@@ -160,7 +160,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** mock JSON behind each feature's `api.ts`. Order, next step, blocked flags and path diffs are precomputed in the JSON; mock mutations only store the user's choice or swap in a precomputed result.
 - **Why:** pages and components never see where data comes from, so moving to the real API changes only function bodies in `api.ts`, with no extra dependency. Trade-offs: the mocks don't exercise HTTP, the request helper or real errors; handwritten types can drift from the Rust DTOs until ts-rs types replace them; the mocks only cover the demo story.
 - **Agent's role:** I chose UI-first and named the decision; the build order and the "only `api.ts` reads mocks" rule were already in the agent instructions. The agent wrote the entity types, the mock data for the demo story and the four `api.ts` files, and proposed precomputed path snapshots so the mocks need no path logic. It asked for the decision ID and day instead of guessing.
-- **Commits:** `eb7fc2e`
+- **Commits:** `eb7fc2e`, `8aeead2`
 - **Looking back:** TBD
 
 ### D11. The gap API returns display-ready groups and adds custom skills in one call
@@ -172,7 +172,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** `GapView` carries `groups` (id, title, description, items) in display order, and `POST /gap/custom-skills` creates the skill and adds it in one call. The separate reject call was dropped; remove covers it.
 - **Why:** the page only renders what it gets, and adding a skill is one atomic write in Rust instead of a two-step flow that can half-fail in the browser. Trade-off: the API now owns presentation groups, so new groups need a backend change.
 - **Agent's role:** the agent proposed and implemented both changes while building the Gap page; I had asked it to log only meaningful UI or architecture choices.
-- **Commits:** this commit (hash added in a later commit)
+- **Commits:** `8aeead2`
 - **Looking back:** TBD
 
 ## Anything else
