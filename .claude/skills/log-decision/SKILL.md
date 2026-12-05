@@ -77,7 +77,8 @@ Never squash, rebase, amend or force-push, and never touch the initial setup com
 Right after committing, the Commits field may stay short or empty: the hash only exists once
 `git commit` succeeds. In a **later** commit, replace placeholders with the exact short hashes
 (never amend). Follow-up commits that carry out the decision get the same trailer, and their
-hashes are added to the list.
+hashes are added to the list. A commit that only updates Commits fields gets **no** trailer;
+if one was trailered anyway, list its hash too, so `git log --grep` and the entry always match.
 
 ## 5. Check
 
