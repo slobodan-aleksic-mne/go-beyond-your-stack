@@ -16,6 +16,21 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       "@typescript-eslint/no-explicit-any": "error",
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+      ],
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "cn",
+              message: 'shadcn generates this import; use `import { cn } from "@/lib/utils"`.',
+            },
+          ],
+        },
+      ],
       "no-restricted-syntax": [
         "error",
         {

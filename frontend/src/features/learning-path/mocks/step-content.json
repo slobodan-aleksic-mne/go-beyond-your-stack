@@ -1,0 +1,47 @@
+{
+  "00000000-0000-7000-8000-00000000e001": {
+    "skillId": "00000000-0000-7000-8000-00000000e001",
+    "targetLevel": 3,
+    "source": "ai",
+    "objectives": [
+      "Write modules and functions with pattern matching",
+      "Transform data with Enum and the pipe operator",
+      "Handle errors with tagged tuples instead of exceptions"
+    ],
+    "exercise": "Port a small Python data-cleaning script to an Elixir module with tests.",
+    "completionCriteria": [
+      "The module passes its ExUnit tests",
+      "No mutable state or loops; recursion and Enum only"
+    ],
+    "transferNote": "Think of a Python list comprehension: Enum.map and Enum.filter piped together do the same job, but nothing is changed in place."
+  },
+  "00000000-0000-7000-8000-00000000e002": {
+    "skillId": "00000000-0000-7000-8000-00000000e002",
+    "targetLevel": 3,
+    "source": "ai",
+    "objectives": [
+      "Model state in a GenServer",
+      "Restart failed work with a Supervisor",
+      "Choose between Task, Agent and GenServer"
+    ],
+    "exercise": "Build a rate-limited job runner as a supervised GenServer.",
+    "completionCriteria": [
+      "A crashing job is restarted by its supervisor",
+      "State survives across calls without a database"
+    ],
+    "transferNote": "Where Django hands background work to Celery workers, OTP keeps it in lightweight processes inside the app, each with its own state and a supervisor that restarts it."
+  },
+  "00000000-0000-7000-8000-00000000e003": {
+    "skillId": "00000000-0000-7000-8000-00000000e003",
+    "targetLevel": 3,
+    "source": "template",
+    "objectives": [
+      "Learn the core concepts of Phoenix",
+      "Build a small working example",
+      "Review it against the official guides"
+    ],
+    "exercise": "Follow the Phoenix getting-started guide and extend the example with one feature of your own.",
+    "completionCriteria": ["The example runs locally", "You can explain each part you added"],
+    "transferNote": "Compare each new concept with the closest one you know from Django."
+  }
+}

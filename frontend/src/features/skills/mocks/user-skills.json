@@ -1,0 +1,37 @@
+[
+  {
+    "skillId": "00000000-0000-5000-8000-000000000075",
+    "name": "Python",
+    "source": "graph",
+    "level": 4,
+    "years": 6
+  },
+  {
+    "skillId": "00000000-0000-5000-8000-000000000057",
+    "name": "Django",
+    "source": "graph",
+    "level": 4,
+    "years": 5
+  },
+  {
+    "skillId": "00000000-0000-5000-8000-000000000014",
+    "name": "PostgreSQL",
+    "source": "graph",
+    "level": 3,
+    "years": 5
+  },
+  {
+    "skillId": "00000000-0000-5000-8000-000000000013",
+    "name": "Docker",
+    "source": "graph",
+    "level": 3,
+    "years": 3
+  },
+  {
+    "skillId": "00000000-0000-5000-8000-000000000233",
+    "name": "Git",
+    "source": "graph",
+    "level": 4,
+    "years": 6
+  }
+]
