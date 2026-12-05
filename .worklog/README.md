@@ -43,22 +43,6 @@ The first command should list the commits for that decision. The second should s
 
 ## Decisions
 
-Copy the block below once per decision.
-
-### D1. Title of the decision
-
-- **When:** day 1, 2, 3, 4 or 5
-- **Area:** for example architecture, data, testing, tooling, interface, agent setup
-- **Context:** what problem or question you faced
-- **Options considered:** the alternatives you weighed, at least two
-- **Choice:** what you went with
-- **Why:** the reasons, including trade-offs you accepted
-- **Agent's role:** what you asked your coding agent to do here, and where you steered, corrected or overruled it
-- **Commits:** short hashes of the commits tagged `Decision: D1`, filled in as you go
-- **Looking back:** would you decide the same way? What would you change with more time?
-
----
-
 ### D1. Rust JSON API with a display-only React client
 
 - **When:** day 1
@@ -68,7 +52,7 @@ Copy the block below once per decision.
 - **Choice:** Axum JSON API holding all business logic, with a React client that only displays what the API returns.
 - **Why:** a UI makes the five capabilities easy to show in a 3-minute video. Trade-off: a second toolchain, and logic could leak into React; a hook and the reviewer agent check for that.
 - **Agent's role:** the rule is set in the agent instructions committed here; git does not record who proposed it.
-- **Commits:** this commit (hash added in a later commit)
+- **Commits:** `8a28ce3`
 - **Looking back:** TBD
 
 ### D2. One crate, hexagonal through modules, checked by a test
@@ -80,7 +64,7 @@ Copy the block below once per decision.
 - **Choice:** one crate; `tests/architecture.rs` fails the build when a layer imports what it must not.
 - **Why:** clean layers without workspace overhead. Trade-off: boundaries are enforced by a test, not by the compiler.
 - **Agent's role:** set in the agent instructions committed here; who proposed it is not recorded. The agent ran fmt, clippy and the architecture test before this commit.
-- **Commits:** this commit (hash added in a later commit)
+- **Commits:** `8a28ce3`
 - **Looking back:** TBD
 
 ### D3. Per-user row lock and version check instead of stricter isolation
@@ -92,7 +76,7 @@ Copy the block below once per decision.
 - **Choice:** the second: lock the user row first in every write transaction; a stale path version returns 409 Conflict.
 - **Why:** one lock order means no deadlocks, and newer work is never overwritten. Trade-off: every write for a user is serialized.
 - **Agent's role:** set in the agent instructions committed here; who proposed it is not recorded.
-- **Commits:** this commit (hash added in a later commit)
+- **Commits:** `8a28ce3`
 - **Looking back:** TBD
 
 ### D4. Keep the skill graph read-only; missing skills come from custom and AI suggestions
@@ -104,7 +88,7 @@ Copy the block below once per decision.
 - **Choice:** read-only graph seeded with UUID v5 IDs (idempotent reseeding); app data uses UUID v7. AI or fallback suggestions start as `suggested` and count only once approved.
 - **Why:** the taxonomy stays the challenge's own and reseeding never duplicates. Trade-off: missing skills depend on the LLM, the fallback catalog or user input.
 - **Agent's role:** set in the agent instructions and enforced by a hook that blocks edits to the file; who proposed it is not recorded.
-- **Commits:** this commit (hash added in a later commit)
+- **Commits:** `8a28ce3`
 - **Looking back:** TBD
 
 ### D5. Every LLM call is bounded and has a labelled fallback
@@ -116,7 +100,7 @@ Copy the block below once per decision.
 - **Choice:** one OpenAI-compatible client plus fake and failing clients (chosen by `LLM_PROVIDER`), all wrapped in `ResilientLlm`: 4 concurrent calls, 10 s per attempt, one retry. Failures use the fallback catalog, labelled `fallback`.
 - **Why:** worst case 25 s stays under the 30 s request timeout, and the failure path can be shown on purpose. Trade-off: fallback content is generic.
 - **Agent's role:** set in the agent instructions committed here; who proposed it is not recorded.
-- **Commits:** this commit (hash added in a later commit)
+- **Commits:** `8a28ce3`
 - **Looking back:** TBD
 
 ### D6. Generate step content once and cache it
@@ -128,7 +112,7 @@ Copy the block below once per decision.
 - **Choice:** at most one LLM call per HTTP request; content is cached per skill + level, with a template as the fallback.
 - **Why:** repeat views are instant and cheap. Trade-off: cached content does not change with later profile edits.
 - **Agent's role:** set in the agent instructions committed here; who proposed it is not recorded.
-- **Commits:** this commit (hash added in a later commit)
+- **Commits:** `8a28ce3`
 - **Looking back:** TBD
 
 ### D7. One demo user, no authentication, everything else hardened
@@ -140,7 +124,7 @@ Copy the block below once per decision.
 - **Choice:** no authentication, as a deliberate scope cut; input validation, bound SQL parameters, body and time limits, strict headers and generic 5xx messages.
 - **Why:** time goes to the judged features. Trade-off: not usable by several people as is.
 - **Agent's role:** set in the agent instructions committed here; who proposed it is not recorded.
-- **Commits:** this commit (hash added in a later commit)
+- **Commits:** `8a28ce3`
 - **Looking back:** TBD
 
 ### D8. One Docker image serves the API and the built UI
@@ -152,7 +136,7 @@ Copy the block below once per decision.
 - **Choice:** a multi-stage Dockerfile and `docker compose up --build`; CORS only for the Vite dev server.
 - **Why:** one command, one origin, and the strict Content-Security-Policy holds. Trade-off: fonts and assets must be self-hosted.
 - **Agent's role:** set in the setup files committed here; who proposed it is not recorded.
-- **Commits:** this commit (hash added in a later commit)
+- **Commits:** `8a28ce3`
 - **Looking back:** TBD
 
 ### D9. Enforce agent rules with hooks, tests and skills
@@ -164,7 +148,7 @@ Copy the block below once per decision.
 - **Choice:** the second, plus a "never say it twice" rule: each correction becomes a written rule, committed as `Learn: …`.
 - **Why:** mistakes are caught at edit or commit time. Trade-off: more configuration to maintain.
 - **Agent's role:** I corrected the worklog procedure twice; the agent recorded both as `Learn:` commits and added a commit-msg hook that rejects `Decision:` trailers with no entry.
-- **Commits:** this commit (hash added in a later commit)
+- **Commits:** `8a28ce3`
 - **Looking back:** TBD
 
 ### D10. UI first, with feature mocks behind api.ts
