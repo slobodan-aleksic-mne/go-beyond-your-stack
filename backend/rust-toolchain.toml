@@ -1,0 +1,4 @@
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]
+# To pin an exact version for reproducible builds, replace "stable" with e.g. "1.97.0".

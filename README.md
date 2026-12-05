@@ -1,75 +1,86 @@
-# Go beyond your stack  
+# Go Beyond Your Stack — learning paths with a transfer coach
 
-**Build learning paths in an unfamiliar stack**
+<!-- One or two sentences: what it does and for whom. Fill in once it works. -->
 
-This repo contains the info to get you started with this challenge and submit your solution.
+A service that takes a developer's skills and a goal (a role, a project or a new stack), finds the
+missing skills from a skill graph, builds an ordered learning path, tracks progress, and replans when
+the goal changes. An LLM acts as a **transfer coach**, explaining each new skill through what the
+developer already knows, and the app keeps working when the LLM fails.
 
-Questions go to the [#hackathon-2026](https://proxify.slack.com/archives/C0CM2646JDD) channel in the network Slack.
+**Stack:** Rust (Axum, sqlx, PostgreSQL), React client (Vite, TypeScript, TanStack Query).
+**Demo video:** <!-- link -->
 
-## Your distance and stacks
+## The five capabilities
 
-Your distance (close, medium, or far) and available stacks are on your dashboard in the Proxify Hackathons app. Pick one stack for your solution and start building with it.
+| Capability | Where to see it | Where it lives |
+| --- | --- | --- |
+| Skill profile | Profile page | `backend/src/services/profile.rs` |
+| Gap analysis | Gap page | `backend/src/domain/gap.rs`, `services/gap.rs` |
+| Learning path | Path page | `backend/src/domain/path.rs`, `services/path.rs` |
+| Progress check | Path page: mark done, next step, replan diff | `domain/progress.rs`, `domain/replan.rs` |
+| Agent feature | Transfer notes, suggested skills, "AI / Fallback" badges | `services/content.rs`, `backend/src/llm/` |
 
-## In this repo
+## Run it locally
 
-- **`README.md`**: the one you and your agents are reading now.
-- **`skills.json`:** the skill graph, a simplified version of Proxify's skill taxonomy.
-- **`.worklog/README.md`:** the work log template.
-- **`STACK_TIERS.md`:** the stack tiers table, showing the stacks in each distance for every home stack.
+Requirements: Docker with Compose.
 
-Clone this repo, then copy these files into your own new repository and build there. You can't push to this one. Your first commit in your own repository comes after kick-off.
+```bash
+cp .env.example .env          # LLM_PROVIDER=fake works with no key
+docker compose up --build     # http://localhost:8080
+```
 
-## What you need
+To use a real model, set in `.env` (any OpenAI-compatible API, including a local Ollama):
 
-You need git and a coding agent signed in with your own account.
+```
+LLM_PROVIDER=real
+LLM_BASE_URL=https://api.anthropic.com/v1/   # Claude; or https://api.openai.com/v1, or Ollama
+LLM_MODEL=claude-sonnet-5-5                  # or claude-haiku-5-5, or your provider's model
+LLM_API_KEY=<key>
+```
 
-**Never keep a secret.** No keys, tokens or `.env` values in your repo, your logs or the data your service stores.
+To see the fallback, set `LLM_PROVIDER=failing` and restart: every AI feature falls back to
+deterministic content, labelled "Fallback" in the UI.
 
-## The five core capabilities of your solution
+## Development
 
-All five core capabilities must be shown working on screen in your demo.
+```bash
+docker compose up -d db
+cd backend && set -a && . ../.env && set +a && cargo run     # API on :8080
+cd frontend && npm install && npm run dev                    # UI on :5173, proxies /api
+```
 
-| Capability | It must |
-|---|---|
-| Skill profile | Store skills, levels, experience and goal (a role, a project or a new stack) of users. |
-| Gap analysis | List the skills missing for the goal, starting from the skill graph. Additional skills can be added or removed. |
-| Learning path | Show the path to achieve the missing skills. |
-| Progress check | Tell when a step is done, what comes next, and what happens if the path changes. |
-| Agent feature | Show how the use of LLM/agent changes the experience. |
+Tests:
 
-Judges score every entry the same way. Your video must show the five core capabilities working. Then we score how idiomatic your code is in the stack you built in, and how well your agent feature works, including when an LLM call fails.
+```bash
+cd backend && cargo test                        # domain, services, API, architecture
+cd backend && cargo test --test architecture    # layer rules only
+cd frontend && npm run lint && npm run typecheck
+```
 
-## Extensions
+## Architecture
 
-Done with the five core capabilities? Go further with features of your own, and show each one in your video. Extensions don't add points, but if two shortlisted entries are tied, the one with more extensions wins.
+```
+api (Axum handlers, DTOs)  →  services (use cases)  →  domain (pure rules)
+                                     │
+                                     ▼
+                              ports (traits)  ◄──  repositories/postgres, llm (adapters)
+```
 
-## Interface and running it
+- One Rust crate, hexagonal through modules. `tests/architecture.rs` fails the build if a layer
+  imports something it must not.
+- All business logic is in Rust; the React app only displays what the API returns.
+- Every LLM call goes through `ResilientLlm` (timeout, retry, validation) and has a labelled,
+  deterministic fallback.
 
-- Any interface works: API, command line or UI.
-- Your README explains how to run it locally.
+Details and reasoning: [`.worklog/README.md`](.worklog/README.md) (decision log) and
+[`AGENTS.md`](AGENTS.md) (rules the coding agent follows).
 
-## Submission checklist
+## How this was built
 
-| Item | What we need |
-|---|---|
-| Repository | A link to your code in your own public repository. |
-| README | Names the stack you built in and explains how to run the service locally. |
-| Stack | The stack you built in, entered in the submission form. |
-| Demo video | Up to 3 minutes, screen recording only. All five core capabilities running on screen. Host it anywhere (YouTube, Vimeo, Loom) and send the link. |
-| Decision log | Your main decisions and why you made them. Use the template, keep it under 200 lines, and be kind to the humans that will read it. |
-| Agent files | Your agent configuration as it lives in your repo (for example AGENTS.md, hooks, plugins, a `.claude` folder), plus any session logs your tool keeps. There's no set format. Remove paths, emails and account IDs from your logs before you submit. |
-| Git history | Keep it as it is: don't squash, rebase or force-push. |
+Built with Claude Code. Agent configuration is in the repo: `AGENTS.md`, `CLAUDE.md`,
+`backend/CLAUDE.md`, `frontend/CLAUDE.md`, `.claude/` (skills, reviewer agent, hooks) and
+`.githooks/`. Scrubbed session logs are in `agent-logs/`.
 
-If your tool keeps no session logs, you can still submit your solution. The downside is that your agentic engineering practice will not be reviewed.
+## Known limitations
 
-## Where to submit
-
-Submit using the challenge page in the Proxify Hackathons app, **before Wed 9 Dec, 09:00 CET**. Results come on Mon 14 Dec, 12:00 CET.
-
-## Rules reminder
-
-- Solo.
-- No client code or client data in your repo, your video or your examples.
-- Your first commit comes after kick-off. Public templates, generators, libraries, plugins, and skills are fine; your own earlier code isn't, unless it's a public plugin or skill you wrote that other people already use.
-- Build in one of the stacks that was assigned based on your distance tier. Solutions built in a different stack are discarded.
-- Deadline: Wed 9 Dec, 09:00 CET.
+<!-- Fill in honestly at the end: e.g. no authentication (one demo user), English only, … -->

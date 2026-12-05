@@ -1,0 +1,4 @@
+# ts-rs writes generated TypeScript types straight into the frontend.
+# relative = true resolves against backend/, so this points to frontend/src/api/generated.
+[env]
+TS_RS_EXPORT_DIR = { value = "../frontend/src/api/generated", relative = true }

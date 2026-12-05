@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Git pre-commit: fast checks on what is being committed.
+# Enable once per clone:  git config core.hooksPath .githooks
+set -euo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+staged="$(git diff --cached --name-only --diff-filter=ACMR)"
+
+fail() { echo "pre-commit: $1" >&2; exit 1; }
+
+# 1. Never commit secrets files or the read-only taxonomy changes.
+if grep -qE '(^|/)\.env$' <<<"$staged"; then
+  fail ".env is staged. Remove it: git restore --staged .env"
+fi
+if grep -q '^backend/seed/skills.json$' <<<"$staged" \
+   && git cat-file -e HEAD:backend/seed/skills.json 2>/dev/null; then
+  fail "backend/seed/skills.json is read-only after the first commit."
+fi
+
+# 2. Secret scan.
+if command -v gitleaks >/dev/null; then
+  if gitleaks git --help >/dev/null 2>&1; then
+    gitleaks git --pre-commit --staged --redact --no-banner || fail "gitleaks found a possible secret."
+  else
+    gitleaks protect --staged --redact --no-banner || fail "gitleaks found a possible secret."
+  fi
+else
+  echo "pre-commit: gitleaks not installed, skipping secret scan (brew install gitleaks)." >&2
+fi
+
+# 3. Backend checks, only when Rust files changed.
+if grep -qE '^backend/' <<<"$staged" && [ -f "$root/backend/Cargo.toml" ] && [ -f "$root/backend/src/lib.rs" ]; then
+  cd "$root/backend"
+  [ -d .sqlx ] && export SQLX_OFFLINE=true
+  cargo fmt --check || fail "run 'cargo fmt' in backend/."
+  cargo clippy --all-targets --quiet -- -D warnings || fail "clippy warnings in backend/."
+  cargo test --lib --quiet || fail "unit tests failed in backend/."
+  cargo test --test architecture --quiet || fail "architecture rules broken (backend/tests/architecture.rs)."
+  if command -v cargo-audit >/dev/null && [ -f Cargo.lock ] && grep -q '^backend/Cargo.lock$' <<<"$staged"; then
+    cargo audit --quiet || fail "cargo audit found a vulnerable dependency."
+  fi
+  cd "$root"
+fi
+
+# 4. Frontend checks, only when frontend files changed.
+if grep -qE '^frontend/' <<<"$staged" && [ -d "$root/frontend/node_modules" ]; then
+  cd "$root/frontend"
+  npm run --silent lint || fail "eslint errors in frontend/."
+  npm run --silent typecheck || fail "type errors in frontend/."
+  cd "$root"
+fi
+
+exit 0
