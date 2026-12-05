@@ -31,6 +31,13 @@ export async function getUserSkills(_userId: string): Promise<UserSkill[]> {
 
 /** PUT /api/users/{userId}/skills/{skillId} — add a skill or change its level and years. */
 export async function upsertUserSkill(_userId: string, input: UserSkillInput): Promise<UserSkill> {
+  // Mock of the API's 422 response; the real rule lives in Rust.
+  if (!Number.isInteger(input.level) || input.level < 1 || input.level > 5) {
+    throw new ApiError(422, "Level must be a whole number from 1 to 5.");
+  }
+  if (!Number.isInteger(input.years) || input.years < 0 || input.years > 60) {
+    throw new ApiError(422, "Years must be a whole number from 0 to 60.");
+  }
   const skill = catalogState.find((s) => s.id === input.skillId);
   if (!skill) throw new ApiError(404, "Skill not found");
   const saved: UserSkill = { ...input, name: skill.name, source: skill.source };

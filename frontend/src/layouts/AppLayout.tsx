@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from "react-router";
 
 import { ProviderStrip } from "@/components/ProviderStrip";
+import { useHealth } from "@/features/provider/api";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -11,12 +12,13 @@ const navItems = [
 ] as const;
 
 export function AppLayout() {
+  const health = useHealth();
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="border-b">
-        <div className="flex items-center gap-8 px-6 py-3">
-          <span className="font-semibold">Go Beyond Your Stack</span>
-          <nav aria-label="Main" className="flex gap-1">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2 px-4 py-3 sm:px-6">
+          <span className="font-semibold whitespace-nowrap">Go Beyond Your Stack</span>
+          <nav aria-label="Main" className="-mx-3 flex flex-wrap gap-1 sm:mx-0">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -33,9 +35,13 @@ export function AppLayout() {
             ))}
           </nav>
         </div>
-        <ProviderStrip />
+        <ProviderStrip
+          loading={health.isPending}
+          provider={health.data?.provider}
+          model={health.data?.model ?? undefined}
+        />
       </header>
-      <main className="mx-auto max-w-5xl px-6 py-8">
+      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <Outlet />
       </main>
     </div>

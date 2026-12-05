@@ -1,69 +1,105 @@
 {
   "goalId": "00000000-0000-7000-8000-00000000a001",
   "source": "ai",
-  "items": [
+  "groups": [
     {
-      "skillId": "00000000-0000-7000-8000-00000000e001",
-      "name": "Elixir",
-      "source": "ai",
-      "status": "approved",
-      "currentLevel": null,
-      "targetLevel": 3,
-      "reason": "The language of the target stack. Functions, pattern matching and immutable data replace Python classes."
+      "id": "language",
+      "title": "Language and runtime",
+      "description": "The foundations every other Elixir skill builds on.",
+      "items": [
+        {
+          "skillId": "00000000-0000-7000-8000-00000000e001",
+          "name": "Elixir",
+          "source": "ai",
+          "status": "approved",
+          "currentLevel": null,
+          "targetLevel": 3,
+          "reason": "The language of the target stack. Functions, pattern matching and immutable data replace Python classes."
+        },
+        {
+          "skillId": "00000000-0000-7000-8000-00000000e002",
+          "name": "OTP",
+          "source": "ai",
+          "status": "approved",
+          "currentLevel": null,
+          "targetLevel": 3,
+          "reason": "Processes, supervisors and GenServers are how Elixir apps stay up; there is no direct Python equivalent."
+        },
+        {
+          "skillId": "00000000-0000-7000-8000-00000000e005",
+          "name": "ExUnit",
+          "source": "ai",
+          "status": "approved",
+          "currentLevel": null,
+          "targetLevel": 3,
+          "reason": "Elixir's built-in test framework; your pytest habits carry over to describe/test blocks."
+        }
+      ]
     },
     {
-      "skillId": "00000000-0000-7000-8000-00000000e002",
-      "name": "OTP",
-      "source": "ai",
-      "status": "approved",
-      "currentLevel": null,
-      "targetLevel": 3,
-      "reason": "Processes, supervisors and GenServers are how Elixir apps stay up; there is no direct Python equivalent."
+      "id": "web",
+      "title": "Web and data",
+      "description": "What replaces Django and its ORM in the goal stack.",
+      "items": [
+        {
+          "skillId": "00000000-0000-7000-8000-00000000e003",
+          "name": "Phoenix",
+          "source": "ai",
+          "status": "approved",
+          "currentLevel": null,
+          "targetLevel": 3,
+          "reason": "The web framework of the goal stack. Routers, controllers and contexts map to Django URLs, views and apps."
+        },
+        {
+          "skillId": "00000000-0000-7000-8000-00000000e004",
+          "name": "Ecto",
+          "source": "ai",
+          "status": "approved",
+          "currentLevel": null,
+          "targetLevel": 3,
+          "reason": "Data access for Phoenix. Builds on your Django ORM and PostgreSQL experience."
+        }
+      ]
     },
     {
-      "skillId": "00000000-0000-7000-8000-00000000e005",
-      "name": "ExUnit",
-      "source": "ai",
-      "status": "approved",
-      "currentLevel": null,
-      "targetLevel": 3,
-      "reason": "Elixir's built-in test framework; your pytest habits carry over to describe/test blocks."
+      "id": "realtime",
+      "title": "Realtime dashboard",
+      "description": "Needed for the dashboard added to the goal.",
+      "items": [
+        {
+          "skillId": "00000000-0000-7000-8000-00000000e006",
+          "name": "Phoenix PubSub",
+          "source": "ai",
+          "status": "approved",
+          "currentLevel": null,
+          "targetLevel": 2,
+          "reason": "The realtime dashboard needs messages broadcast between processes."
+        },
+        {
+          "skillId": "00000000-0000-7000-8000-00000000e007",
+          "name": "Phoenix LiveView",
+          "source": "ai",
+          "status": "approved",
+          "currentLevel": null,
+          "targetLevel": 3,
+          "reason": "The realtime dashboard UI is rendered on the server and pushed over WebSockets."
+        },
+        {
+          "skillId": "00000000-0000-7000-8000-00000000e008",
+          "name": "Phoenix LiveDashboard",
+          "source": "ai",
+          "status": "suggested",
+          "currentLevel": null,
+          "targetLevel": 2,
+          "reason": "A ready-made metrics dashboard to study before building your own."
+        }
+      ]
     },
     {
-      "skillId": "00000000-0000-7000-8000-00000000e004",
-      "name": "Ecto",
-      "source": "ai",
-      "status": "approved",
-      "currentLevel": null,
-      "targetLevel": 3,
-      "reason": "Data access for Phoenix. Builds on your Django ORM and PostgreSQL experience."
-    },
-    {
-      "skillId": "00000000-0000-7000-8000-00000000e003",
-      "name": "Phoenix",
-      "source": "ai",
-      "status": "approved",
-      "currentLevel": null,
-      "targetLevel": 3,
-      "reason": "The web framework of the goal stack. Routers, controllers and contexts map to Django URLs, views and apps."
-    },
-    {
-      "skillId": "00000000-0000-7000-8000-00000000e006",
-      "name": "Phoenix PubSub",
-      "source": "ai",
-      "status": "approved",
-      "currentLevel": null,
-      "targetLevel": 2,
-      "reason": "The realtime dashboard needs messages broadcast between processes."
-    },
-    {
-      "skillId": "00000000-0000-7000-8000-00000000e007",
-      "name": "Phoenix LiveView",
-      "source": "ai",
-      "status": "approved",
-      "currentLevel": null,
-      "targetLevel": 3,
-      "reason": "The realtime dashboard UI is rendered on the server and pushed over WebSockets."
+      "id": "custom",
+      "title": "Your additions",
+      "description": "Skills you add yourself. They count once they are in this list.",
+      "items": []
     }
   ]
 }

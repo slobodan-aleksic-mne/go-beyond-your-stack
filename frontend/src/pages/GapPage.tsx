@@ -1,8 +1,16 @@
+import { PageHeader } from "@/components/PageHeader";
+import { GapList } from "@/features/gap-analysis/components/GapList";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
+
 export function GapPage() {
+  const userId = useCurrentUser();
   return (
-    <section>
-      <h1 className="text-2xl font-semibold">Gap analysis</h1>
-      <p className="mt-2 text-muted-foreground">The skills between you and your goal.</p>
-    </section>
+    <>
+      <PageHeader
+        title="Skill gap"
+        description="The skills between you and your goal. Approve suggestions, remove what you don't need, and add what's missing."
+      />
+      <GapList userId={userId} />
+    </>
   );
 }

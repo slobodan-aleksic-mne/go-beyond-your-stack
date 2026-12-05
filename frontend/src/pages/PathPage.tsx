@@ -1,8 +1,16 @@
+import { PageHeader } from "@/components/PageHeader";
+import { LearningPath } from "@/features/learning-path/components/LearningPath";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
+
 export function PathPage() {
+  const userId = useCurrentUser();
   return (
-    <section>
-      <h1 className="text-2xl font-semibold">Learning path</h1>
-      <p className="mt-2 text-muted-foreground">The ordered steps to close the gap.</p>
-    </section>
+    <>
+      <PageHeader
+        title="Learning path"
+        description="Your steps in order. Each one explains the new skill through what you already know."
+      />
+      <LearningPath userId={userId} />
+    </>
   );
 }

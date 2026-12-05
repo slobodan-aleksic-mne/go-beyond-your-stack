@@ -1,8 +1,16 @@
+import { PageHeader } from "@/components/PageHeader";
+import { HistoryList } from "@/features/learning-path/components/HistoryList";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
+
 export function HistoryPage() {
+  const userId = useCurrentUser();
   return (
-    <section>
-      <h1 className="text-2xl font-semibold">History</h1>
-      <p className="mt-2 text-muted-foreground">Earlier versions of your learning path.</p>
-    </section>
+    <>
+      <PageHeader
+        title="Path history"
+        description="Every version of your path, newest first, and why it changed."
+      />
+      <HistoryList userId={userId} />
+    </>
   );
 }

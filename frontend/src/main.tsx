@@ -7,6 +7,8 @@ import { Toaster } from "sonner";
 
 import { router } from "@/router";
 
+import "@fontsource-variable/instrument-sans";
+
 import "./index.css";
 
 const queryClient = new QueryClient({
@@ -21,7 +23,10 @@ createRoot(root).render(
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />
       <Toaster richColors position="top-right" />
-      <ReactQueryDevtools initialIsOpen={false} />
+      {/* Off by default so it never shows in a recording; set VITE_QUERY_DEVTOOLS=true to use it. */}
+      {import.meta.env.VITE_QUERY_DEVTOOLS === "true" && (
+        <ReactQueryDevtools initialIsOpen={false} />
+      )}
     </QueryClientProvider>
   </StrictMode>,
 );

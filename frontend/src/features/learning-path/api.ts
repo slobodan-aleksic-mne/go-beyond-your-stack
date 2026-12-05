@@ -44,6 +44,14 @@ export async function replanPath(_userId: string, input: ReplanRequest): Promise
   return pathState;
 }
 
+/**
+ * PUT /api/users/{userId}/progress/{skillId}/level — the user's own level after a step.
+ * Completion is not mastery, so this is separate from "mark done". Mock only: no stored change.
+ */
+export async function setSkillLevel(_userId: string, _skillId: string, _level: number) {
+  return;
+}
+
 /** GET /api/users/{userId}/path/history — newest first. */
 export async function getHistory(_userId: string): Promise<PathVersionSummary[]> {
   return historyState;
@@ -64,10 +72,25 @@ export function useHistory(userId: string) {
   return useQuery({ queryKey: keys.history(userId), queryFn: () => getHistory(userId) });
 }
 
-export function useStepContent(userId: string, skillId: string) {
+/** Loads a step's content only once the step is opened. */
+export function useStepContent(userId: string, skillId: string, enabled: boolean) {
   return useQuery({
     queryKey: keys.stepContent(userId, skillId),
     queryFn: () => getStepContent(userId, skillId),
+    enabled,
+  });
+}
+
+export function useSetSkillLevel(userId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ skillId, level }: { skillId: string; level: number }) =>
+      setSkillLevel(userId, skillId, level),
+    onSuccess: () => {
+      for (const key of [keys.userSkills, keys.path, keys.gap, keys.history]) {
+        void qc.invalidateQueries({ queryKey: key(userId) });
+      }
+    },
   });
 }
 
@@ -76,8 +99,9 @@ export function useMarkStepDone(userId: string) {
   return useMutation({
     mutationFn: (skillId: string) => markStepDone(userId, skillId),
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: keys.path(userId) });
-      void qc.invalidateQueries({ queryKey: keys.gap(userId) });
+      for (const key of [keys.path, keys.gap, keys.history]) {
+        void qc.invalidateQueries({ queryKey: key(userId) });
+      }
     },
   });
 }

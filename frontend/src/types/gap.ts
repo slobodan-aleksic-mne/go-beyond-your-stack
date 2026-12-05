@@ -15,14 +15,28 @@ export type GapItem = {
   reason: string;
 };
 
-/** Items arrive in display order. */
+/** A group of gap items. The API decides the groups and their order. */
+export type GapGroup = {
+  id: string;
+  title: string;
+  description: string;
+  items: GapItem[];
+};
+
+/** Groups and items arrive in display order. */
 export type GapView = {
   goalId: string;
   source: ContentSource;
-  items: GapItem[];
+  groups: GapGroup[];
 };
 
 export type GapSkillAdd = {
   skillId: string;
+  targetLevel: number;
+};
+
+/** Creates a custom skill and adds it to the gap in one call; the API validates the name. */
+export type GapCustomSkillAdd = {
+  name: string;
   targetLevel: number;
 };

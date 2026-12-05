@@ -34,7 +34,7 @@
   "00000000-0000-7000-8000-00000000e003": {
     "skillId": "00000000-0000-7000-8000-00000000e003",
     "targetLevel": 3,
-    "source": "template",
+    "source": "fallback",
     "objectives": [
       "Learn the core concepts of Phoenix",
       "Build a small working example",
@@ -43,5 +43,57 @@
     "exercise": "Follow the Phoenix getting-started guide and extend the example with one feature of your own.",
     "completionCriteria": ["The example runs locally", "You can explain each part you added"],
     "transferNote": "Compare each new concept with the closest one you know from Django."
+  },
+  "00000000-0000-7000-8000-00000000e005": {
+    "skillId": "00000000-0000-7000-8000-00000000e005",
+    "targetLevel": 3,
+    "source": "template",
+    "objectives": [
+      "Learn the core concepts of ExUnit",
+      "Build a small working example",
+      "Review it against the official guides"
+    ],
+    "exercise": "Follow the official ExUnit guide and extend its example with one feature of your own.",
+    "completionCriteria": ["The example runs locally", "You can explain each part you added"],
+    "transferNote": "Compare each new concept with the closest one you know from Python and Django."
+  },
+  "00000000-0000-7000-8000-00000000e004": {
+    "skillId": "00000000-0000-7000-8000-00000000e004",
+    "targetLevel": 3,
+    "source": "template",
+    "objectives": [
+      "Learn the core concepts of Ecto",
+      "Build a small working example",
+      "Review it against the official guides"
+    ],
+    "exercise": "Follow the official Ecto guide and extend its example with one feature of your own.",
+    "completionCriteria": ["The example runs locally", "You can explain each part you added"],
+    "transferNote": "Compare each new concept with the closest one you know from Python and Django."
+  },
+  "00000000-0000-7000-8000-00000000e006": {
+    "skillId": "00000000-0000-7000-8000-00000000e006",
+    "targetLevel": 2,
+    "source": "template",
+    "objectives": [
+      "Learn the core concepts of Phoenix PubSub",
+      "Build a small working example",
+      "Review it against the official guides"
+    ],
+    "exercise": "Follow the official Phoenix PubSub guide and extend its example with one feature of your own.",
+    "completionCriteria": ["The example runs locally", "You can explain each part you added"],
+    "transferNote": "Compare each new concept with the closest one you know from Python and Django."
+  },
+  "00000000-0000-7000-8000-00000000e007": {
+    "skillId": "00000000-0000-7000-8000-00000000e007",
+    "targetLevel": 3,
+    "source": "template",
+    "objectives": [
+      "Learn the core concepts of Phoenix LiveView",
+      "Build a small working example",
+      "Review it against the official guides"
+    ],
+    "exercise": "Follow the official Phoenix LiveView guide and extend its example with one feature of your own.",
+    "completionCriteria": ["The example runs locally", "You can explain each part you added"],
+    "transferNote": "Compare each new concept with the closest one you know from Python and Django."
   }
 }

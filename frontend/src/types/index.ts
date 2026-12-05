@@ -7,3 +7,4 @@ export type * from "./profile";
 export type * from "./skill";
 export type * from "./step-content";
 export type * from "./user-skill";
+export type * from "./health";

@@ -244,6 +244,124 @@
           }
         ]
       }
+    },
+    "00000000-0000-7000-8000-00000000e005": {
+      "versionNumber": 2,
+      "goalId": "00000000-0000-7000-8000-00000000a001",
+      "createdAt": "2026-12-04T15:20:00Z",
+      "nextSkillId": "00000000-0000-7000-8000-00000000e004",
+      "steps": [
+        {
+          "order": 1,
+          "skillId": "00000000-0000-7000-8000-00000000e001",
+          "name": "Elixir",
+          "source": "ai",
+          "targetLevel": 3,
+          "status": "done",
+          "blocked": false,
+          "waitingOn": [],
+          "estimatedHours": 20
+        },
+        {
+          "order": 2,
+          "skillId": "00000000-0000-7000-8000-00000000e002",
+          "name": "OTP",
+          "source": "ai",
+          "targetLevel": 3,
+          "status": "done",
+          "blocked": false,
+          "waitingOn": [],
+          "estimatedHours": 16
+        },
+        {
+          "order": 3,
+          "skillId": "00000000-0000-7000-8000-00000000e005",
+          "name": "ExUnit",
+          "source": "ai",
+          "targetLevel": 3,
+          "status": "done",
+          "blocked": false,
+          "waitingOn": [],
+          "estimatedHours": 6
+        },
+        {
+          "order": 4,
+          "skillId": "00000000-0000-7000-8000-00000000e004",
+          "name": "Ecto",
+          "source": "ai",
+          "targetLevel": 3,
+          "status": "todo",
+          "blocked": false,
+          "waitingOn": [],
+          "estimatedHours": 10
+        },
+        {
+          "order": 5,
+          "skillId": "00000000-0000-7000-8000-00000000e003",
+          "name": "Phoenix",
+          "source": "ai",
+          "targetLevel": 3,
+          "status": "todo",
+          "blocked": false,
+          "waitingOn": [],
+          "estimatedHours": 18
+        },
+        {
+          "order": 6,
+          "skillId": "00000000-0000-7000-8000-00000000e006",
+          "name": "Phoenix PubSub",
+          "source": "ai",
+          "targetLevel": 2,
+          "status": "todo",
+          "blocked": true,
+          "waitingOn": [
+            {
+              "skillId": "00000000-0000-7000-8000-00000000e003",
+              "name": "Phoenix"
+            }
+          ],
+          "estimatedHours": 6
+        },
+        {
+          "order": 7,
+          "skillId": "00000000-0000-7000-8000-00000000e007",
+          "name": "Phoenix LiveView",
+          "source": "ai",
+          "targetLevel": 3,
+          "status": "todo",
+          "blocked": true,
+          "waitingOn": [
+            {
+              "skillId": "00000000-0000-7000-8000-00000000e003",
+              "name": "Phoenix"
+            }
+          ],
+          "estimatedHours": 14
+        }
+      ],
+      "lastDiff": {
+        "fromVersion": 1,
+        "toVersion": 2,
+        "reason": "Goal updated: the project now needs a realtime dashboard.",
+        "changes": [
+          {
+            "kind": "added",
+            "skillId": "00000000-0000-7000-8000-00000000e006",
+            "name": "Phoenix PubSub",
+            "fromTargetLevel": null,
+            "toTargetLevel": 2,
+            "reason": "Live dashboard updates are broadcast with PubSub."
+          },
+          {
+            "kind": "added",
+            "skillId": "00000000-0000-7000-8000-00000000e007",
+            "name": "Phoenix LiveView",
+            "fromTargetLevel": null,
+            "toTargetLevel": 3,
+            "reason": "The dashboard UI is built with LiveView."
+          }
+        ]
+      }
     }
   }
 }
