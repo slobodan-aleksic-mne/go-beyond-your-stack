@@ -88,6 +88,9 @@ git log --grep="Decision: D<n>" --oneline
 git log --oneline -- .worklog/README.md
 ```
 
+After **every** commit, report to the user: the exact files staged, the decision ID used
+(or "none, routine work"), and the short commit hash.
+
 ## 6. Before submission
 
 - Every `Decision:` trailer points to a `D<n>` entry, and every entry lists its commits.
