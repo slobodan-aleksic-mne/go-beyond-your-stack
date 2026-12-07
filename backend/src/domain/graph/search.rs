@@ -84,7 +84,8 @@ pub fn search(graph: &SkillGraph, scope: &SearchScope, request: &PageRequest) ->
     let mut hits: Vec<SkillOption> = graph
         .sorted()
         .into_iter()
-        .filter(|node| node.name.to_lowercase().contains(&q) && !scope.exclude.contains(&node.id))
+        .filter(|node| node.source.is_searchable() && node.name.to_lowercase().contains(&q))
+        .filter(|node| !scope.exclude.contains(&node.id))
         .map(|node| SkillOption {
             id: Some(node.id),
             name: node.name.clone(),
@@ -96,7 +97,11 @@ pub fn search(graph: &SkillGraph, scope: &SearchScope, request: &PageRequest) ->
         })
         .collect();
     hits.sort_by_key(|hit| hit.unavailable.is_some());
-    if scope.offer_custom && graph.named(&q).is_none() {
+    // A plan step's name ("Cargo") is offered as a custom skill, which then resolves to it.
+    let listed = graph
+        .named(&q)
+        .is_some_and(|node| node.source.is_searchable());
+    if scope.offer_custom && !listed {
         let name: String = request.q.chars().take(NAME_MAX).collect();
         hits.push(SkillOption {
             id: None,
@@ -194,6 +199,13 @@ mod tests {
             exact.items.iter().all(|o| !o.is_new),
             "Git exists, so no custom row"
         );
+        let plan = search(&graph, &scope, &request("cargo", None, 20));
+        assert_eq!(
+            plan.items.len(),
+            1,
+            "a plan step is not listed, only offered"
+        );
+        assert!(plan.items[0].is_new);
         let first = search(&graph, &scope, &request("s", None, 2));
         assert_eq!(first.next_cursor.as_deref(), Some("2"));
         let past = search(&graph, &scope, &request("s", Some("999"), 2));

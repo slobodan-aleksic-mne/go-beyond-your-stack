@@ -12,7 +12,7 @@ pub mod services;
 pub mod state;
 pub mod telemetry;
 
-use std::{future::Future, path::Path};
+use std::{future::Future, path::Path, sync::Arc};
 
 use axum::{Router, http::HeaderValue, routing::any};
 use sqlx::PgPool;
@@ -75,10 +75,11 @@ pub async fn serve(
 ) -> Result<(), StartError> {
     repositories::postgres::migrate(pool).await?;
     repositories::seed::run(pool, &config.seed_dir).await?;
+    let catalog = Arc::new(repositories::seed::catalog(&config.seed_dir)?);
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", config.port)).await?;
     tracing::info!(address = %listener.local_addr()?, provider = ?config.llm.provider, "listening");
     let app = app(
-        AppState::build(config, pool),
+        AppState::build(config, pool, catalog),
         &config.static_dir,
         config.cors_origin.clone(),
     );
@@ -127,7 +128,7 @@ mod tests {
         serve(&pool, &config(0), std::future::ready(()))
             .await
             .unwrap();
-        let skills: i64 = sqlx::query_scalar("SELECT count(*) FROM skills")
+        let skills: i64 = sqlx::query_scalar("SELECT count(*) FROM skills WHERE source = 'graph'")
             .fetch_one(&pool)
             .await
             .unwrap();

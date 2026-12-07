@@ -4,19 +4,70 @@ use uuid::Uuid;
 
 use super::files::SeedFiles;
 use super::upsert::Tx;
-use crate::domain::SkillId;
+use crate::domain::SkillSource;
+use crate::domain::stack_catalog::StackCatalog;
 use crate::ports::RepoError;
 
-/// The home stack rows in `STACK_TIERS.md` order, then the distances between them.
-pub(super) async fn stacks(tx: &mut Tx, files: &SeedFiles) -> Result<(), RepoError> {
-    let skill_of = |name: &str| files.skills.iter().find(|row| row.name == name);
-    let names: Vec<&str> = files.stacks.iter().map(|row| row.stack.as_str()).collect();
-    let skills: Vec<Option<Uuid>> = files
-        .stacks
+/// The stack skills (with their parents and the relation to each) and the plan skills.
+pub(super) async fn catalog_skills(tx: &mut Tx, catalog: &StackCatalog) -> Result<(), RepoError> {
+    let nodes: Vec<_> = catalog.added_nodes().collect();
+    let ids: Vec<Uuid> = nodes.iter().map(|n| n.id.0).collect();
+    let names: Vec<&str> = nodes.iter().map(|n| n.name.as_str()).collect();
+    let kinds: Vec<&str> = nodes.iter().map(|n| n.kind.as_str()).collect();
+    let sources: Vec<&str> = nodes.iter().map(|n| n.source.as_str()).collect();
+    let categories: Vec<Option<&str>> = nodes
         .iter()
-        .map(|row| row.language.as_deref().and_then(skill_of))
-        .map(|row| row.map(|row| SkillId::from_graph_id(row.id).0))
+        .map(|n| match n.source {
+            SkillSource::Plan(category) => Some(category.as_str()),
+            _ => None,
+        })
         .collect();
+    let parents: Vec<Option<Uuid>> = nodes.iter().map(|n| n.parent.map(|p| p.0)).collect();
+    sqlx::query(
+        "INSERT INTO skills (id, name, kind, source, category, parent_id)
+         SELECT * FROM UNNEST($1::uuid[], $2::text[], $3::text[], $4::text[], $5::text[],
+                              $6::uuid[])
+         ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, kind = EXCLUDED.kind,
+             category = EXCLUDED.category, parent_id = EXCLUDED.parent_id
+         WHERE skills.source IN ('stack', 'plan')",
+    )
+    .bind(&ids)
+    .bind(&names)
+    .bind(&kinds)
+    .bind(&sources)
+    .bind(&categories)
+    .bind(&parents)
+    .execute(&mut **tx)
+    .await?;
+    let kind_of = |id| catalog.nodes.iter().find(|n| n.id == id).map(|n| n.kind);
+    let links: Vec<(Uuid, Uuid, &str)> = nodes
+        .iter()
+        .filter_map(|n| {
+            let parent = n.parent?;
+            Some((parent.0, n.id.0, kind_of(parent)?.link_to_child().as_str()))
+        })
+        .collect();
+    sqlx::query(
+        "INSERT INTO skill_relations (from_skill_id, to_skill_id, kind)
+         SELECT * FROM UNNEST($1::uuid[], $2::uuid[], $3::text[])
+         ON CONFLICT (from_skill_id, to_skill_id) DO UPDATE SET kind = EXCLUDED.kind",
+    )
+    .bind(links.iter().map(|l| l.0).collect::<Vec<_>>())
+    .bind(links.iter().map(|l| l.1).collect::<Vec<_>>())
+    .bind(links.iter().map(|l| l.2).collect::<Vec<_>>())
+    .execute(&mut **tx)
+    .await?;
+    Ok(())
+}
+
+/// The home stack rows in `STACK_TIERS.md` order, then the distances between them.
+pub(super) async fn stacks(
+    tx: &mut Tx,
+    files: &SeedFiles,
+    catalog: &StackCatalog,
+) -> Result<(), RepoError> {
+    let names: Vec<&str> = catalog.rows.iter().map(|row| row.name.as_str()).collect();
+    let skills: Vec<Uuid> = catalog.rows.iter().map(|row| row.language.0).collect();
     sqlx::query(
         "INSERT INTO stack_tiers (stack, language_skill_id, position)
          SELECT stack, skill, position::smallint

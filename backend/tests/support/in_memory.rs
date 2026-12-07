@@ -12,7 +12,7 @@ pub mod user_skill;
 
 use std::sync::{Arc, Mutex, MutexGuard};
 
-use backend::domain::graph::{GraphNode, GraphRow, SkillKinds, combine};
+use backend::domain::graph::GraphNode;
 use backend::domain::{
     SkillId, SkillMerge, User, UserId, UserProject, UserRole, UserSettings, UserSkill,
     UserSkillInput,
@@ -124,31 +124,7 @@ impl Tables {
     }
 }
 
-/// The real graph: `skills.json` combined with `skill_kinds.json`, as the seeder stores it.
+/// Every stored skill as the seeder stores it: the graph, stack and plan skills.
 fn graph() -> Vec<GraphNode> {
-    let rows: Vec<GraphRow> = serde_json::from_str(include_str!("../../seed/skills.json")).unwrap();
-    let file: serde_json::Value =
-        serde_json::from_str(include_str!("../../seed/skill_kinds.json")).unwrap();
-    let text = |value: &serde_json::Value| value.as_str().unwrap().to_owned();
-    let names = |key: &str| file[key].as_array().unwrap().iter().map(text).collect();
-    let languages = file["languages"].as_object().unwrap().values();
-    let reversed = file["reversed"].as_array().unwrap().iter();
-    let kinds = SkillKinds {
-        languages: languages.filter(|v| v.is_string()).map(text).collect(),
-        platforms: names("platforms"),
-        groups: names("groups"),
-        minor: names("minor"),
-        reversed: reversed
-            .map(|r| (text(&r["parent"]), text(&r["child"])))
-            .collect(),
-    };
-    let graph = combine(&rows, &kinds).unwrap();
-    let node = |skill: backend::domain::graph::GraphSkill| GraphNode {
-        id: skill.id,
-        name: skill.name,
-        kind: skill.kind,
-        parent: skill.parent_id,
-        is_custom: false,
-    };
-    graph.skills.into_iter().map(node).collect()
+    super::catalog().nodes.clone()
 }

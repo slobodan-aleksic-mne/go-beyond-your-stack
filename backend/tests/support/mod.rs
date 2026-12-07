@@ -14,6 +14,7 @@ use std::{
 };
 
 use axum::Router;
+use backend::domain::stack_catalog::StackCatalog;
 use backend::ports::Clock;
 use backend::state::{AppState, Repositories};
 use backend::{app, config::Config};
@@ -64,6 +65,17 @@ pub fn static_dir() -> PathBuf {
     .clone()
 }
 
+/// The stack catalog from the real seed files, read once.
+pub fn catalog() -> Arc<StackCatalog> {
+    static CATALOG: OnceLock<Arc<StackCatalog>> = OnceLock::new();
+    CATALOG
+        .get_or_init(|| {
+            let seed = concat!(env!("CARGO_MANIFEST_DIR"), "/seed");
+            Arc::new(backend::repositories::seed::catalog(seed.as_ref()).unwrap())
+        })
+        .clone()
+}
+
 /// Every service on in-memory repositories over `store`.
 pub fn test_state(vars: &[(&str, &str)], store: &Store) -> AppState {
     let repositories = Repositories {
@@ -76,6 +88,7 @@ pub fn test_state(vars: &[(&str, &str)], store: &Store) -> AppState {
         user_roles: Arc::new(InMemoryUserRoleRepository(store.clone())),
         user_projects: Arc::new(InMemoryUserProjectRepository(store.clone())),
         clock: Arc::new(FixedClock),
+        catalog: catalog(),
     };
     AppState::with(&config(vars), repositories)
 }
@@ -99,7 +112,7 @@ pub async fn pg_app(pool: &PgPool) -> Router {
     backend::repositories::seed::run(pool, seed.as_ref())
         .await
         .unwrap();
-    let repositories = Repositories::postgres(pool, Arc::new(FixedClock));
+    let repositories = Repositories::postgres(pool, Arc::new(FixedClock), catalog());
     app(
         AppState::with(&config(&[]), repositories),
         &static_dir(),

@@ -1,5 +1,67 @@
 {
-  "about": "Hand-written stack plans (the mock's stacks.json and elixir-spec.json). A skill with \"graph\" is that skills.json skill; any other is stored as a plan skill (source plan, id from \"plan:<id>\"). Chains without a plan get one built from the graph. \"home\" names the graph skill a carry-over note starts from.",
+  "about": "Hand-written stack plans (from the mock). stackSkills are the languages and frameworks skills.json lacks (Rust, Axum): stored as source stack, parents by name. A plan skill with \"skill\" is that stored skill (graph or stack); any other is a plan skill (source plan, id from \"plan:<stack>:<id>\"). Chains without a plan get one built from the graph. \"home\" names the graph skill a carry-over note starts from.",
+  "stackSkills": [
+    {
+      "name": "Ruby",
+      "kind": "language",
+      "parent": null
+    },
+    {
+      "name": "Scala",
+      "kind": "language",
+      "parent": null
+    },
+    {
+      "name": "Swift",
+      "kind": "language",
+      "parent": null
+    },
+    {
+      "name": "Rust",
+      "kind": "language",
+      "parent": null
+    },
+    {
+      "name": "Elixir",
+      "kind": "language",
+      "parent": null
+    },
+    {
+      "name": "Clojure",
+      "kind": "language",
+      "parent": null
+    },
+    {
+      "name": "Gin",
+      "kind": "skill",
+      "parent": "Golang"
+    },
+    {
+      "name": "Ktor",
+      "kind": "skill",
+      "parent": "Kotlin"
+    },
+    {
+      "name": "Axum",
+      "kind": "skill",
+      "parent": "Rust"
+    },
+    {
+      "name": "Ring",
+      "kind": "skill",
+      "parent": "Clojure"
+    },
+    {
+      "name": "Phoenix",
+      "kind": "skill",
+      "parent": "Elixir"
+    },
+    {
+      "name": "ASP.NET Core",
+      "kind": "skill",
+      "parent": "C#"
+    }
+  ],
   "plans": {
     "node": {
       "title": "Node.js / Express",
@@ -80,7 +142,7 @@
               "url": "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html"
             }
           ],
-          "graph": "TypeScript"
+          "skill": "TypeScript"
         },
         {
           "id": "npm",
@@ -186,7 +248,7 @@
               "url": "https://expressjs.com/en/guide/using-middleware.html"
             }
           ],
-          "graph": "Express.js"
+          "skill": "Express.js"
         },
         {
           "id": "async-js",
@@ -437,7 +499,7 @@
               "url": "https://www.php.net/manual/en/langref.php"
             }
           ],
-          "graph": "PHP"
+          "skill": "PHP"
         },
         {
           "id": "composer",
@@ -529,7 +591,7 @@
               "url": "https://laravel.com/docs/controllers"
             }
           ],
-          "graph": "Laravel"
+          "skill": "Laravel"
         },
         {
           "id": "eloquent",
@@ -766,7 +828,7 @@
               "url": "https://go.dev/doc/effective_go"
             }
           ],
-          "graph": "Golang"
+          "skill": "Golang"
         },
         {
           "id": "gomod",
@@ -852,7 +914,8 @@
               "title": "Gin documentation",
               "url": "https://gin-gonic.com/docs/"
             }
-          ]
+          ],
+          "skill": "Gin"
         },
         {
           "id": "gorm",
@@ -1049,7 +1112,7 @@
               "url": "https://kotlinlang.org/docs/basic-syntax.html"
             }
           ],
-          "graph": "Kotlin"
+          "skill": "Kotlin"
         },
         {
           "id": "gradle",
@@ -1135,7 +1198,8 @@
               "title": "Routing",
               "url": "https://ktor.io/docs/server-routing.html"
             }
-          ]
+          ],
+          "skill": "Ktor"
         },
         {
           "id": "exposed",
@@ -1328,7 +1392,7 @@
               "url": "https://dev.java/learn/"
             }
           ],
-          "graph": "Java"
+          "skill": "Java"
         },
         {
           "id": "maven",
@@ -1415,7 +1479,7 @@
               "url": "https://spring.io/guides/gs/rest-service/"
             }
           ],
-          "graph": "Spring Boot"
+          "skill": "Spring Boot"
         },
         {
           "id": "jpa",
@@ -1638,7 +1702,7 @@
               "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/"
             }
           ],
-          "graph": "C#"
+          "skill": "C#"
         },
         {
           "id": "dotnet-cli",
@@ -1724,7 +1788,8 @@
               "title": "Minimal APIs overview",
               "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis"
             }
-          ]
+          ],
+          "skill": "ASP.NET Core"
         },
         {
           "id": "efcore",
@@ -1955,7 +2020,8 @@
               "title": "The Rust book",
               "url": "https://doc.rust-lang.org/book/"
             }
-          ]
+          ],
+          "skill": "Rust"
         },
         {
           "id": "cargo",
@@ -2076,7 +2142,8 @@
               "title": "axum on docs.rs",
               "url": "https://docs.rs/axum/latest/axum/"
             }
-          ]
+          ],
+          "skill": "Axum"
         },
         {
           "id": "sqlx",
@@ -2263,7 +2330,8 @@
               "title": "Learn Clojure: syntax",
               "url": "https://clojure.org/guides/learn/syntax"
             }
-          ]
+          ],
+          "skill": "Clojure"
         },
         {
           "id": "clj-deps",
@@ -2384,7 +2452,8 @@
               "title": "Ring wiki",
               "url": "https://github.com/ring-clojure/ring/wiki"
             }
-          ]
+          ],
+          "skill": "Ring"
         },
         {
           "id": "next-jdbc",
@@ -2591,7 +2660,8 @@
               "title": "Introduction to Elixir",
               "url": "https://hexdocs.pm/elixir/introduction.html"
             }
-          ]
+          ],
+          "skill": "Elixir"
         },
         {
           "id": "mix",
@@ -2766,7 +2836,8 @@
               "title": "Request life-cycle",
               "url": "https://hexdocs.pm/phoenix/request_lifecycle.html"
             }
-          ]
+          ],
+          "skill": "Phoenix"
         },
         {
           "id": "liveview",
@@ -3003,7 +3074,7 @@
             "title": "Kubernetes basics tutorial",
             "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
           },
-          "graph": "Kubernetes"
+          "skill": "Kubernetes"
         }
       ]
     }

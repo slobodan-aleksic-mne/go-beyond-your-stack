@@ -6,8 +6,12 @@ use serde::{Deserialize, de::DeserializeOwned};
 
 use super::ordered::Ordered;
 
+use std::collections::BTreeMap;
+
 use crate::domain::StackDistance;
 use crate::domain::graph::{GraphRow, SkillKinds};
+use crate::domain::stack_catalog::PlanFile;
+use crate::domain::stack_plan::language::LanguageGoal;
 use crate::ports::RepoError;
 
 /// Everything `seed/` holds, in the shapes the writes need.
@@ -23,6 +27,16 @@ pub(super) struct SeedFiles {
     pub distances: Vec<SeedDistance>,
     /// `job_titles.json`, in display order.
     pub job_titles: Vec<String>,
+    /// `stack_plans.json`.
+    pub plans: PlanFile,
+    /// `language_goals.json`, by stack key.
+    pub language_goals: BTreeMap<String, LanguageGoal>,
+}
+
+/// `language_goals.json` (its `about` text is ignored).
+#[derive(Deserialize)]
+struct GoalsFile {
+    goals: BTreeMap<String, LanguageGoal>,
 }
 
 /// One home stack row.
@@ -113,6 +127,8 @@ impl SeedFiles {
             stacks,
             distances,
             job_titles: read(dir, "job_titles.json")?,
+            plans: read(dir, "stack_plans.json")?,
+            language_goals: read::<GoalsFile>(dir, "language_goals.json")?.goals,
         })
     }
 }
@@ -160,6 +176,8 @@ pub(super) mod tests {
             "skill_kinds.json",
             "stack_tiers.json",
             "job_titles.json",
+            "stack_plans.json",
+            "language_goals.json",
         ] {
             fs::copy(real.join(name), dir.join(name)).unwrap();
         }

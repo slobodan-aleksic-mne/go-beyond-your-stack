@@ -2,7 +2,7 @@
 
 use async_trait::async_trait;
 use backend::domain::graph::GraphNode;
-use backend::domain::{SkillId, SkillKind, UserId};
+use backend::domain::{SkillId, SkillKind, SkillSource, UserId};
 use backend::ports::{RepoError, SkillRepository};
 
 use super::Store;
@@ -35,7 +35,7 @@ impl SkillRepository for InMemorySkillRepository {
             name: name.into(),
             kind: SkillKind::Skill,
             parent: None,
-            is_custom: true,
+            source: SkillSource::Custom,
         });
         Ok(id)
     }

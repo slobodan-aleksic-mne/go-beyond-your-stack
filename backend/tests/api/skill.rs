@@ -57,7 +57,7 @@ async fn excluded_skills_are_left_out_and_count_as_held() {
 #[tokio::test]
 async fn unknown_text_is_offered_as_custom_and_empty_text_finds_nothing() {
     let app = memory_app(&Store::seeded());
-    let page = get(app.clone(), "/api/v1/skills?q=Elixir").await.json();
+    let page = get(app.clone(), "/api/v1/skills?q=Zig").await.json();
     let custom = &page["items"][0];
     assert_eq!(
         (&custom["skillId"], &custom["custom"]),
@@ -65,7 +65,7 @@ async fn unknown_text_is_offered_as_custom_and_empty_text_finds_nothing() {
     );
     assert_eq!(
         (&custom["name"], &custom["category"]),
-        (&json!("Elixir"), &json!("Custom"))
+        (&json!("Zig"), &json!("Custom"))
     );
     let empty = get(app.clone(), "/api/v1/skills").await.json();
     assert_eq!(empty, json!({"items": [], "nextCursor": null, "total": 0}));

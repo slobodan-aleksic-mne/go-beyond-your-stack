@@ -134,9 +134,9 @@ async fn a_custom_skill_is_created_once_and_named_skills_are_matched() {
     let store = Store::seeded();
     let app = memory_app(&store);
     let uri = ana(&app, &store).await;
-    let elixir = json!({"skillId": null, "name": " Elixir ", "level": 1, "years": 0});
+    let elixir = json!({"skillId": null, "name": " Zig ", "level": 1, "years": 0});
     let list = post(&app, &uri, elixir.clone()).await.json();
-    assert_eq!(groups(&list)[2], ("custom".into(), vec!["Elixir".into()]));
+    assert_eq!(groups(&list)[2], ("custom".into(), vec!["Zig".into()]));
     assert_eq!(post(&app, &uri, elixir).await.status, StatusCode::CONFLICT);
     let named = json!({"skillId": null, "name": "docker", "level": 2, "years": 1});
     let list = post(&app, &uri, named).await.json();
@@ -266,7 +266,7 @@ async fn postgres_adds_changes_and_removes_skills(pool: PgPool) {
         json!({"skillId": id(&store, "Express.js"), "name": "Express.js", "level": 3, "years": 2});
     let list = post(&app, &uri, express).await.json();
     assert_eq!(groups(&list)[0].1, ["JavaScript", "Python"]);
-    let custom = json!({"skillId": null, "name": "Elixir", "level": 1, "years": 0});
+    let custom = json!({"skillId": null, "name": "Zig", "level": 1, "years": 0});
     assert_eq!(
         post(&app, &uri, custom.clone()).await.status,
         StatusCode::CREATED

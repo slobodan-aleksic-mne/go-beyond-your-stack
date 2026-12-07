@@ -4,6 +4,8 @@ use std::{fmt, str::FromStr};
 
 use serde::{Deserialize, Serialize};
 
+use crate::domain::graph::Category;
+
 /// A skill's place in the graph, from `seed/skill_kinds.json` (everything else is `Skill`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -68,6 +70,53 @@ impl RelationKind {
     }
 }
 
+/// Where a stored skill comes from (`skills.source`, and `skills.category` for a plan skill).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum SkillSource {
+    /// A `skills.json` row.
+    Graph,
+    /// A skill a user named.
+    Custom,
+    /// A language or framework the graph lacks (Rust, Axum), from `stack_plans.json`.
+    Stack,
+    /// A plan step the graph lacks ("Cargo", a capstone), with the plan's category.
+    Plan(Category),
+}
+
+impl SkillSource {
+    /// The text stored in `skills.source`.
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Graph => "graph",
+            Self::Custom => "custom",
+            Self::Stack => "stack",
+            Self::Plan(_) => "plan",
+        }
+    }
+
+    /// The stored pair back; an unknown source or plan category is an error.
+    pub fn parse(source: &str, category: Option<&str>) -> Result<Self, UnknownSkillKind> {
+        let unknown = || UnknownSkillKind(format!("{source}/{}", category.unwrap_or("")));
+        match source {
+            "graph" => Ok(Self::Graph),
+            "custom" => Ok(Self::Custom),
+            "stack" => Ok(Self::Stack),
+            "plan" => category
+                .and_then(Category::parse)
+                .map(Self::Plan)
+                .ok_or_else(unknown),
+            _ => Err(unknown()),
+        }
+    }
+
+    /// Whether skill searches offer it (plan steps are only reached through a plan).
+    #[must_use]
+    pub fn is_searchable(self) -> bool {
+        !matches!(self, Self::Plan(_))
+    }
+}
+
 #[derive(Debug, thiserror::Error)]
 #[error("unknown skill kind: {0}")]
 /// Text in `skills.kind` that no [`SkillKind`] has.
@@ -126,6 +175,27 @@ mod tests {
         }
         let unknown = "framework".parse::<SkillKind>().unwrap_err();
         assert_eq!(unknown.to_string(), "unknown skill kind: framework");
+    }
+
+    #[test]
+    fn sources_round_trip_through_their_stored_text() {
+        let plan = SkillSource::Plan(Category::Testing);
+        for (source, category) in [
+            (SkillSource::Graph, None),
+            (SkillSource::Custom, None),
+            (SkillSource::Stack, None),
+            (plan, Some("Testing")),
+        ] {
+            assert_eq!(
+                SkillSource::parse(source.as_str(), category).ok(),
+                Some(source)
+            );
+        }
+        assert!(SkillSource::parse("plan", None).is_err());
+        assert!(SkillSource::parse("plan", Some("Nope")).is_err());
+        let unknown = SkillSource::parse("ai", None).unwrap_err();
+        assert_eq!(unknown.to_string(), "unknown skill kind: ai/");
+        assert!(SkillSource::Stack.is_searchable() && !plan.is_searchable());
     }
 
     #[test]

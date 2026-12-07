@@ -7,8 +7,22 @@ use uuid::Uuid;
 
 use crate::domain::SkillId;
 
+pub mod content;
+pub mod from_graph;
+mod graph_step;
+pub mod language;
+pub mod why;
+
+pub use content::{Capstone, Carry, CodePair, CodeSample, Exercise, PlanBadge, Resource};
+
 /// The fixed namespace for plan skill ids. Never change it: stored paths depend on it.
 const PLAN_NAMESPACE: Uuid = Uuid::from_u128(0x3c1d_7a52_94e0_4b6f_8d2e_5f1a_0b7c_9e43);
+
+/// A plan skill's id before the catalog resolves it (never stored).
+#[must_use]
+pub fn unresolved() -> SkillId {
+    SkillId(Uuid::nil())
+}
 
 /// The id of a plan skill the graph lacks, from `"plan:<stack>:<id>"`: stable across reseeds.
 #[must_use]
@@ -17,55 +31,6 @@ pub fn plan_skill_id(stack: &str, id: &str) -> SkillId {
         &PLAN_NAMESPACE,
         format!("plan:{stack}:{id}").as_bytes(),
     ))
-}
-
-/// A code sample in a carry-over note.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
-pub struct CodeSample {
-    /// "Django ORM".
-    pub label: String,
-    /// The fixed snippet (never written by the model).
-    pub code: String,
-}
-
-/// The same small task in a home skill and in the new one.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
-pub struct CodePair {
-    /// In the skill the user knows.
-    pub from: CodeSample,
-    /// In the skill to learn.
-    pub to: CodeSample,
-}
-
-/// What carries over from a home skill.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
-pub struct Carry {
-    /// "Django ORM".
-    pub from: String,
-    /// "Ecto".
-    pub to: String,
-    /// What maps over and what is new.
-    pub text: String,
-}
-
-/// A curated link (video, docs or guide).
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
-pub struct Resource {
-    /// "video", "docs" or "guide".
-    pub kind: String,
-    /// Its title.
-    pub title: String,
-    /// Its address (curated, never invented).
-    pub url: String,
-}
-
-/// A step's exercise: the prompt and the checklist that unlocks "Mark as done".
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
-pub struct Exercise {
-    /// What to build.
-    pub prompt: String,
-    /// The checks, at most ten.
-    pub items: Vec<String>,
 }
 
 /// One skill of a plan.
@@ -108,8 +73,14 @@ pub struct PlanSkill {
     pub exercise: Exercise,
     /// Curated links.
     pub resources: Vec<Resource>,
-    /// The graph skill it is, when the graph has it ("TypeScript").
-    pub graph: Option<String>,
+    /// The stored skill it is, by name ("TypeScript", "Rust"); otherwise a plan skill.
+    pub skill: Option<String>,
+    /// The stored skill it is, set by the catalog.
+    #[serde(skip_deserializing, default = "unresolved")]
+    pub skill_id: SkillId,
+    /// The stored skill `home` names, set by the catalog.
+    #[serde(skip)]
+    pub home_id: Option<SkillId>,
 }
 
 /// A skill the user can add to the plan's gap.
@@ -123,36 +94,11 @@ pub struct PlanExtra {
     pub hours: u16,
     /// One curated link.
     pub resource: Option<Resource>,
-    /// The graph skill it is, when the graph has it.
-    pub graph: Option<String>,
-}
-
-/// The plan's last step: one project that uses every core skill.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
-pub struct Capstone {
-    /// Its id inside the plan.
-    pub id: String,
-    /// "Build the Phoenix API".
-    pub name: String,
-    /// Why it is there.
-    pub why: String,
-    /// What to ship.
-    pub exercise: String,
-    /// The checks.
-    pub items: Vec<String>,
-    /// Curated links.
-    pub resources: Vec<Resource>,
-}
-
-/// The badge for the one truly new idea.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
-pub struct PlanBadge {
-    /// Its id.
-    pub id: String,
-    /// "Into the BEAM".
-    pub title: String,
-    /// How it is earned.
-    pub description: String,
+    /// The stored skill it is, by name; otherwise a plan skill.
+    pub skill: Option<String>,
+    /// The stored skill it is, set by the catalog.
+    #[serde(skip_deserializing, default = "unresolved")]
+    pub skill_id: SkillId,
 }
 
 /// A hand-written plan, as `seed/stack_plans.json` holds it.
@@ -176,11 +122,49 @@ pub struct StackPlan {
     /// Skills the user can add.
     #[serde(default)]
     pub extras: Vec<PlanExtra>,
+    /// Built from the skill graph, not hand-written: no carry-over, head start from skills held.
+    #[serde(skip)]
+    pub from_graph: bool,
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
+    use crate::domain::graph::Category;
+
+    /// A plan step `id` needing `needs`.
+    pub(crate) fn skill(id: &str, needs: &[&str]) -> PlanSkill {
+        let mut skill = graph_step::step(id, plan_skill_id("test", id), id, Category::Tooling);
+        skill.needs = needs.iter().map(|n| (*n).to_owned()).collect();
+        skill
+    }
+
+    /// A plan of `skills` with a capstone.
+    pub(crate) fn plan(skills: Vec<PlanSkill>) -> StackPlan {
+        StackPlan {
+            title: "Test / Stack".into(),
+            target: "Stack".into(),
+            tier: "far".into(),
+            head_start: 40,
+            badge_new: PlanBadge {
+                id: "new".into(),
+                title: "New".into(),
+                description: "Finish it".into(),
+            },
+            capstone: Capstone {
+                id: "capstone".into(),
+                name: "Build it".into(),
+                why: "Together".into(),
+                exercise: "Ship it".into(),
+                items: vec!["It runs".into()],
+                resources: Vec::new(),
+                skill_id: plan_skill_id("test", "capstone"),
+            },
+            skills,
+            extras: Vec::new(),
+            from_graph: false,
+        }
+    }
 
     #[test]
     fn plan_ids_are_stable_per_stack() {
@@ -210,7 +194,7 @@ mod tests {
         let ecto = &elixir.skills[2];
         assert_eq!((ecto.home.as_deref(), ecto.base), (Some("Django"), 1));
         assert_eq!(
-            file.plans["node"].skills[0].graph.as_deref(),
+            file.plans["node"].skills[0].skill.as_deref(),
             Some("TypeScript")
         );
         assert_eq!(file.plans.len(), 9);

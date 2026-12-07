@@ -1,11 +1,11 @@
 //! The composition root: the only module that chooses adapters and builds services.
-
 use std::sync::Arc;
 
 use sqlx::PgPool;
 
 use crate::clock::SystemClock;
 use crate::config::{Config, LlmProvider};
+use crate::domain::stack_catalog::StackCatalog;
 use crate::ports::{
     Clock, JobTitleRepository, SessionRepository, SkillRepository, UserProjectRepository,
     UserRepository, UserRoleRepository, UserSettingRepository, UserSkillRepository,
@@ -66,12 +66,14 @@ pub struct Repositories {
     pub user_projects: Arc<dyn UserProjectRepository>,
     /// The date (tests fix it).
     pub clock: Arc<dyn Clock>,
+    /// The stack catalog, read from the seed files at startup.
+    pub catalog: Arc<StackCatalog>,
 }
 
 impl Repositories {
-    /// Postgres repositories over `pool`, with `clock`.
+    /// Postgres repositories over `pool`, with `clock` and `catalog`.
     #[must_use]
-    pub fn postgres(pool: &PgPool, clock: Arc<dyn Clock>) -> Self {
+    pub fn postgres(pool: &PgPool, clock: Arc<dyn Clock>, catalog: Arc<StackCatalog>) -> Self {
         Self {
             users: Arc::new(PgUserRepository::new(pool.clone())),
             user_settings: Arc::new(PgUserSettingRepository::new(pool.clone())),
@@ -82,15 +84,19 @@ impl Repositories {
             user_roles: Arc::new(PgUserRoleRepository::new(pool.clone())),
             user_projects: Arc::new(PgUserProjectRepository::new(pool.clone())),
             clock,
+            catalog,
         }
     }
 }
 
 impl AppState {
-    /// Builds every service on Postgres repositories over `pool` and the system clock.
+    /// Every service on Postgres over `pool`, with the system clock and `catalog`.
     #[must_use]
-    pub fn build(config: &Config, pool: &PgPool) -> Self {
-        Self::with(config, Repositories::postgres(pool, Arc::new(SystemClock)))
+    pub fn build(config: &Config, pool: &PgPool, catalog: Arc<StackCatalog>) -> Self {
+        Self::with(
+            config,
+            Repositories::postgres(pool, Arc::new(SystemClock), catalog),
+        )
     }
 
     /// Builds every service on the given repositories (tests pass in-memory ones).

@@ -7,7 +7,7 @@ use sqlx::{PgPool, Postgres, Transaction};
 use uuid::Uuid;
 
 use super::files::SeedFiles;
-use super::stacks::{job_titles, stacks};
+use super::stacks::{catalog_skills, job_titles, stacks};
 use crate::domain::graph;
 use crate::ports::RepoError;
 
@@ -24,6 +24,8 @@ pub struct SeedReport {
     pub distances: usize,
     /// Job titles.
     pub job_titles: usize,
+    /// Stack and plan skills (Rust, Axum, "Cargo", capstones).
+    pub catalog_skills: usize,
     /// Graph ids stored with no parent because their parent is not in `skills.json`.
     pub dangling: Vec<i32>,
 }
@@ -34,8 +36,7 @@ pub(super) type Tx = Transaction<'static, Postgres>;
 /// Reads `dir`, checks the files against each other, then upserts everything.
 pub async fn run(pool: &PgPool, dir: &Path) -> Result<SeedReport, RepoError> {
     let files = SeedFiles::load(dir)?;
-    let graph = graph::combine(&files.skills, &files.kinds)
-        .map_err(|error| RepoError::Corrupt(error.to_string()))?;
+    let (graph, catalog) = files.catalog()?;
     for id in &graph.dangling {
         tracing::warn!(graph_id = id, "parent missing; stored without one");
     }
@@ -49,7 +50,8 @@ pub async fn run(pool: &PgPool, dir: &Path) -> Result<SeedReport, RepoError> {
         .await?;
     skills(&mut tx, &graph).await?;
     relations(&mut tx, &graph).await?;
-    stacks(&mut tx, &files).await?;
+    catalog_skills(&mut tx, &catalog).await?;
+    stacks(&mut tx, &files, &catalog).await?;
     job_titles(&mut tx, &files.job_titles).await?;
     tx.commit().await?;
     let report = SeedReport {
@@ -58,6 +60,7 @@ pub async fn run(pool: &PgPool, dir: &Path) -> Result<SeedReport, RepoError> {
         stacks: files.stacks.len(),
         distances: files.distances.len(),
         job_titles: files.job_titles.len(),
+        catalog_skills: catalog.added_nodes().count(),
         dangling: graph.dangling,
     };
     tracing::info!(?report, "seeded");
@@ -170,10 +173,13 @@ mod tests {
             (100, 16, 21)
         );
         assert_eq!(first.dangling, Vec::<i32>::new());
-        assert_eq!(count(&pool, "SELECT count(*) FROM skills").await, 101);
+        let all = 101 + i64::try_from(first.catalog_skills).unwrap();
+        assert_eq!(count(&pool, "SELECT count(*) FROM skills").await, all);
+        assert_eq!(parent_of(&pool, "Axum").await.as_deref(), Some("Rust"));
         assert_eq!(
             count(&pool, "SELECT count(*) FROM skill_relations").await,
-            i64::try_from(first.relations).unwrap()
+            i64::try_from(first.relations).unwrap() + 6,
+            "and one per framework the graph lacks (Gin, Ktor, Axum, Ring, Phoenix, ASP.NET Core)"
         );
         assert_eq!(
             count(&pool, "SELECT count(*) FROM stack_distances").await,
@@ -198,7 +204,7 @@ mod tests {
                 .fetch_one(&pool)
                 .await
                 .unwrap();
-        assert_eq!(rust, None, "Rust is a home stack row with no graph skill");
+        assert!(rust.is_some(), "Rust is a stack skill the graph lacks");
     }
 
     #[sqlx::test]

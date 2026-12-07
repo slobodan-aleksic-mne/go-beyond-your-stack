@@ -52,6 +52,22 @@ pub const GROUPS: [(&str, &str, &[Category]); 6] = [
     ("custom", "Custom skills", &[Category::Custom]),
 ];
 
+/// Every category.
+const ALL: [Category; 12] = [
+    Category::Language,
+    Category::Framework,
+    Category::Library,
+    Category::Runtime,
+    Category::Database,
+    Category::Messaging,
+    Category::DevOps,
+    Category::Tooling,
+    Category::Cloud,
+    Category::Testing,
+    Category::Concept,
+    Category::Custom,
+];
+
 impl Category {
     /// The category named in the graph for a skill by its name, if any (SQL → Database).
     #[must_use]
@@ -89,6 +105,25 @@ impl Category {
         }
     }
 
+    /// The category `as_str` names, if any.
+    #[must_use]
+    pub fn parse(text: &str) -> Option<Self> {
+        ALL.into_iter().find(|c| c.as_str() == text)
+    }
+
+    /// A plan's category label ("Tool", "Data") as a Profile category.
+    #[must_use]
+    pub fn from_plan(label: &str) -> Self {
+        match label {
+            "Language" => Self::Language,
+            "Framework" => Self::Framework,
+            "Data" | "Database" => Self::Database,
+            "Testing" => Self::Testing,
+            "Concept" => Self::Concept,
+            _ => Self::Tooling,
+        }
+    }
+
     /// The id of the Profile group that holds this category.
     #[must_use]
     pub fn group(self) -> &'static str {
@@ -102,6 +137,33 @@ impl Category {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn categories_parse_from_their_text_and_from_plan_labels() {
+        for category in ALL {
+            assert_eq!(Category::parse(category.as_str()), Some(category));
+        }
+        assert_eq!(Category::parse("Nope"), None);
+        let plan = [
+            "Language",
+            "Framework",
+            "Data",
+            "Database",
+            "Testing",
+            "Concept",
+            "Tool",
+        ];
+        let expected = [
+            Category::Language,
+            Category::Framework,
+            Category::Database,
+            Category::Database,
+            Category::Testing,
+            Category::Concept,
+            Category::Tooling,
+        ];
+        assert_eq!(plan.map(Category::from_plan), expected);
+    }
 
     #[test]
     fn named_skills_have_their_category() {

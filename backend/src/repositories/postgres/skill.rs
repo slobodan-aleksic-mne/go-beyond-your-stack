@@ -5,7 +5,7 @@ use sqlx::PgPool;
 use uuid::Uuid;
 
 use crate::domain::graph::GraphNode;
-use crate::domain::{SkillId, SkillKind, UserId};
+use crate::domain::{SkillId, SkillKind, SkillSource, UserId};
 use crate::ports::{RepoError, SkillRepository};
 
 /// Skills in Postgres.
@@ -40,18 +40,20 @@ impl SkillRepository for PgSkillRepository {
     }
 
     async fn graph(&self) -> Result<Vec<GraphNode>, RepoError> {
-        let rows: Vec<(Uuid, String, String, Option<Uuid>, String)> =
-            sqlx::query_as("SELECT id, name, kind, parent_id, source FROM skills")
+        type Row = (Uuid, String, String, Option<Uuid>, String, Option<String>);
+        let rows: Vec<Row> =
+            sqlx::query_as("SELECT id, name, kind, parent_id, source, category FROM skills")
                 .fetch_all(&self.pool)
                 .await?;
         rows.into_iter()
-            .map(|(id, name, kind, parent, source)| {
+            .map(|(id, name, kind, parent, source, category)| {
                 Ok(GraphNode {
                     id: SkillId(id),
                     name,
                     kind: kind_of(&kind)?,
                     parent: parent.map(SkillId),
-                    is_custom: source == "custom",
+                    source: SkillSource::parse(&source, category.as_deref())
+                        .map_err(|e| RepoError::Corrupt(e.to_string()))?,
                 })
             })
             .collect()
@@ -84,5 +86,16 @@ mod tests {
     fn stored_kinds_parse_or_are_corrupt() {
         assert_eq!(kind_of("platform").unwrap(), SkillKind::Platform);
         assert!(matches!(kind_of("other"), Err(RepoError::Corrupt(_))));
+    }
+
+    #[sqlx::test]
+    async fn a_plan_skill_without_its_category_is_corrupt(pool: PgPool) {
+        sqlx::query("INSERT INTO skills (id, name, source) VALUES ($1, 'Odd', 'plan')")
+            .bind(Uuid::now_v7())
+            .execute(&pool)
+            .await
+            .unwrap();
+        let error = PgSkillRepository::new(pool).graph().await.unwrap_err();
+        assert!(matches!(error, RepoError::Corrupt(_)), "{error}");
     }
 }

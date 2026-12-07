@@ -4,7 +4,7 @@
 use std::collections::{HashMap, HashSet};
 
 use crate::domain::graph::category::Category;
-use crate::domain::{SkillId, SkillKind};
+use crate::domain::{SkillId, SkillKind, SkillSource};
 
 /// One stored skill.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -17,8 +17,8 @@ pub struct GraphNode {
     pub kind: SkillKind,
     /// Its parent, if any.
     pub parent: Option<SkillId>,
-    /// A skill a user named, not from the graph.
-    pub is_custom: bool,
+    /// Where it comes from: the graph, a user, or the plan catalog.
+    pub source: SkillSource,
 }
 
 /// Every stored skill, by id.
@@ -120,8 +120,10 @@ impl SkillGraph {
         let Some(node) = self.get(id) else {
             return Category::Custom;
         };
-        if node.is_custom {
-            return Category::Custom;
+        match node.source {
+            SkillSource::Custom => return Category::Custom,
+            SkillSource::Plan(category) => return category,
+            SkillSource::Graph | SkillSource::Stack => {}
         }
         if node.kind == SkillKind::Language {
             return Category::Language;
@@ -174,7 +176,7 @@ pub(crate) mod tests {
                 name: (*name).into(),
                 kind: *kind,
                 parent: parent.map(id),
-                is_custom: false,
+                source: SkillSource::Graph,
             })
             .collect();
         nodes.push(GraphNode {
@@ -182,7 +184,14 @@ pub(crate) mod tests {
             name: "My tool".into(),
             kind: SkillKind::Skill,
             parent: None,
-            is_custom: true,
+            source: SkillSource::Custom,
+        });
+        nodes.push(GraphNode {
+            id: id("Cargo"),
+            name: "Cargo".into(),
+            kind: SkillKind::Skill,
+            parent: None,
+            source: SkillSource::Plan(Category::Tooling),
         });
         (SkillGraph::new(nodes), id)
     }
@@ -262,6 +271,7 @@ pub(crate) mod tests {
         );
         assert_eq!(category("Git"), Category::Tooling);
         assert_eq!(category("My tool"), Category::Custom);
+        assert_eq!(category("Cargo"), Category::Tooling);
         assert_eq!(category("Nope"), Category::Custom);
     }
 }
