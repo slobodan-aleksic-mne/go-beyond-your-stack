@@ -305,7 +305,9 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   after its entity in the singular (`{user_id}`, `{skill_id}`), no singular segments. An id may use
   the last word of a dashed segment when it is the same entity (`checklist-items/{item_id}`,
   `home-stacks/{stack_id}`). Route files group a root entity with its dashed family (`goals` and
-  `goal-…` in `goal.rs`; see backend/CLAUDE.md). Everything
+  `goal-…` in `goal.rs`; see backend/CLAUDE.md). An id after a collection is always that collection's
+  own id; a resource that belongs to another entity nests under it
+  (`…/paths/{path_id}/progress-reports`, never `…/progress-reports/{path_id}`). Everything
   about a skill the user learns hangs under that skill: `/api/v1/users/{user_id}/skills/{skill_id}/contents`,
   `…/quizzes`, `…/checklist-items`, `…/explanations`. Never `/path/steps/…` or `/progress-steps/…`
   (the user rejected both). PUT, PATCH and DELETE always end in the entity's own id
