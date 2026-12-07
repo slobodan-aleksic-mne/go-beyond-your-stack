@@ -4,24 +4,20 @@ use std::sync::Arc;
 
 use sqlx::PgPool;
 
-use crate::clock::SystemClock;
-use crate::config::Config;
 use crate::domain::stack_catalog::StackCatalog;
 use crate::ports::{
     Clock, JobTitleRepository, LlmClient, SessionRepository, SkillCompletionRepository,
-    SkillRepository, UserGapItemRepository, UserGoalRepository, UserPathRepository,
-    UserProjectRepository, UserRepository, UserRoleRepository, UserSettingRepository,
-    UserSkillRepository,
+    SkillContentRepository, SkillRepository, UserGapItemRepository, UserGoalRepository,
+    UserPathRepository, UserProjectRepository, UserRepository, UserRoleRepository,
+    UserSettingRepository, UserSkillRepository,
 };
 use crate::repositories::postgres::{
-    PgJobTitleRepository, PgSessionRepository, PgSkillCompletionRepository, PgSkillRepository,
-    PgUserGapItemRepository, PgUserGoalRepository, PgUserPathRepository, PgUserProjectRepository,
-    PgUserRepository, PgUserRoleRepository, PgUserSettingRepository, PgUserSkillRepository,
+    PgJobTitleRepository, PgSessionRepository, PgSkillCompletionRepository,
+    PgSkillContentRepository, PgSkillRepository, PgUserGapItemRepository, PgUserGoalRepository,
+    PgUserPathRepository, PgUserProjectRepository, PgUserRepository, PgUserRoleRepository,
+    PgUserSettingRepository, PgUserSkillRepository,
 };
 use crate::services::journey::Journeys;
-use crate::services::{UserProjectService, UserRoleService};
-use crate::state::AppState;
-use crate::state::llm::llm_client;
 
 /// One adapter per port (the repositories, the clock and the model), shared by every service that needs it.
 #[derive(Debug, Clone)]
@@ -50,6 +46,8 @@ pub struct Repositories {
     pub user_paths: Arc<dyn UserPathRepository>,
     /// `skill_completions`.
     pub skill_completions: Arc<dyn SkillCompletionRepository>,
+    /// `skill_contents`: the AI's step notes.
+    pub skill_contents: Arc<dyn SkillContentRepository>,
     /// The date (tests fix it).
     pub clock: Arc<dyn Clock>,
     /// The stack catalog, read from the seed files at startup.
@@ -80,6 +78,7 @@ impl Repositories {
             user_gap_items: Arc::new(PgUserGapItemRepository::new(pool.clone())),
             user_paths: Arc::new(PgUserPathRepository::new(pool.clone())),
             skill_completions: Arc::new(PgSkillCompletionRepository::new(pool.clone())),
+            skill_contents: Arc::new(PgSkillContentRepository::new(pool.clone())),
             clock,
             catalog,
             llm,
@@ -100,48 +99,5 @@ impl Repositories {
             completions: self.skill_completions.clone(),
             catalog: self.catalog.clone(),
         }
-    }
-
-    /// The job (role) service.
-    #[must_use]
-    pub fn user_role(&self) -> UserRoleService {
-        UserRoleService::new(
-            self.users.clone(),
-            self.user_roles.clone(),
-            self.user_projects.clone(),
-            self.user_skills.clone(),
-            self.skills.clone(),
-            self.job_titles.clone(),
-            self.clock.clone(),
-        )
-    }
-
-    /// The project service.
-    #[must_use]
-    pub fn user_project(&self) -> UserProjectService {
-        UserProjectService::new(
-            self.users.clone(),
-            self.user_roles.clone(),
-            self.user_projects.clone(),
-            self.user_skills.clone(),
-            self.skills.clone(),
-            self.clock.clone(),
-        )
-    }
-}
-
-impl AppState {
-    /// Every service on Postgres over `pool`, with the system clock and `catalog`.
-    #[must_use]
-    pub fn build(config: &Config, pool: &PgPool, catalog: Arc<StackCatalog>) -> Self {
-        Self::with(
-            config,
-            Repositories::postgres(
-                pool,
-                Arc::new(SystemClock),
-                catalog,
-                llm_client(&config.llm),
-            ),
-        )
     }
 }

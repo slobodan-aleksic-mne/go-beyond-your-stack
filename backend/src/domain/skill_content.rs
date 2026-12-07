@@ -1,16 +1,18 @@
 //! A step's notes: why it is there, how it builds on what the user knows (with a code
 //! comparison), the exercise, curated links and the done hint. Generated once per skill and
-//! target level by the AI and cached; this module builds the template the AI falls back to.
+//! target level by the AI and cached (`lesson`); this module builds the template it starts from.
 
 use crate::domain::SkillId;
 use crate::domain::stack_plan::steps::Step;
 use crate::domain::stack_plan::{CodePair, Exercise, StackPlan};
 
 pub mod code;
+pub mod lesson;
 mod link;
 pub mod pick;
 
 pub use code::{CodeSnippets, FrameworkSnippet, LanguageSide, SnippetKind};
+pub use lesson::{AiNotes, ExplainAction, ExplainKind, LessonSection, explain_actions, with_ai};
 pub use link::Link;
 use link::link;
 pub use pick::{CodeFacts, step_code};
@@ -65,6 +67,10 @@ pub struct StepContent {
     pub resources: Vec<Link>,
     /// "Finish the exercise, then mark it done to earn +80 XP."
     pub done_hint: String,
+    /// The AI's longer lesson; `None` in the template.
+    pub lesson: Option<Vec<LessonSection>>,
+    /// The "explain more" actions; none in the template.
+    pub explain: Vec<ExplainAction>,
 }
 
 /// The template notes of `step`; `code` is its comparison with the name of the known
@@ -117,6 +123,8 @@ pub fn template_content(
         } else {
             "Finish the exercise, then mark the capstone done to complete your path.".into()
         },
+        lesson: None,
+        explain: Vec::new(),
     }
 }
 

@@ -7,11 +7,11 @@ use uuid::Uuid;
 use crate::api::dto::path_progress_report::StepExercise;
 use crate::domain::skill_content as content;
 
+mod lesson;
 mod parts;
 
-pub use parts::{
-    ContentSource, ExplainAction, LessonSection, SnippetPair, StepResource, StepTransfer,
-};
+pub use lesson::{ExplainAction, ExplainKind, LessonSection};
+pub use parts::{ContentSource, SnippetPair, StepResource, StepTransfer};
 
 /// A step's notes (`StepContent` in the client).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
@@ -66,8 +66,8 @@ impl From<content::StepContent> for SkillContent {
             },
             resources: c.resources.into_iter().map(StepResource::from).collect(),
             done_hint: c.done_hint,
-            lesson: None,
-            explain: Vec::new(),
+            lesson: (c.lesson).map(|l| l.into_iter().map(LessonSection::from).collect()),
+            explain: c.explain.into_iter().map(ExplainAction::from).collect(),
         }
     }
 }

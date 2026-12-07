@@ -16,7 +16,11 @@ use crate::support::{delete, get, patch, pg_app, post};
 
 /// Ana (Python / Django) on Postgres with the Elixir / Phoenix goal; returns the app and her URL.
 pub async fn ana_elixir(pool: &PgPool) -> (Router, String) {
-    let app = pg_app(pool).await;
+    ana_elixir_on(pg_app(pool).await).await
+}
+
+/// Ana on `app`, with the stack goal Elixir.
+pub async fn ana_elixir_on(app: Router) -> (Router, String) {
     let user = post(&app, "/api/v1/users", ana_draft(&Store::seeded()))
         .await
         .json();

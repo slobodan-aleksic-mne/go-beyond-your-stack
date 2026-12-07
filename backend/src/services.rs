@@ -10,6 +10,7 @@ pub mod job_title;
 pub mod journey;
 pub mod path_badge;
 pub mod path_progress_report;
+pub mod prompts;
 pub mod session;
 pub mod skill;
 pub mod skill_checklist_item;

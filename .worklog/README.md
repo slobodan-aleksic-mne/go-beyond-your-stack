@@ -82,7 +82,7 @@ The first command should list the commits for that decision. The second should s
 
 - **When:** day 1 · **Area:** architecture · **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
 - **Context:** each step needs objectives, an exercise and a transfer note, and LLM calls are slow and cost money. **Options considered:** generate content on every request; generate once per skill and target level, validate and cache.
-- **Choice:** at most one LLM call per HTTP request; content is cached per skill + level, with a template as the fallback. **Why:** repeat views are instant and cheap. Trade-off: cached content does not change with later profile edits.
+- **Choice:** at most one LLM call per HTTP request; content is cached per skill + level + home stack (day 5: the prompt names only that chain, so one user's typed skills never reach another's notes), with a template as the fallback. **Why:** repeat views are instant and cheap. Trade-off: cached content does not change with later profile edits.
 - **Agent's role:** set in the agent instructions committed here; who proposed it is not recorded.
 
 ### D7. One demo user, no authentication, everything else hardened
@@ -189,7 +189,7 @@ The first command should list the commits for that decision. The second should s
 
 ### D19. Haiku through one OpenAI-compatible adapter; a second provider only on the roadmap
 
-- **When:** day 5 · **Area:** architecture · **Commits:** TBD · **Looking back:** TBD
+- **When:** day 5 · **Area:** architecture · **Commits:** `54d886c` · **Looking back:** TBD
 - **Context:** the AI layer needs a model, and a plan for when the provider fails. **Options considered:** Haiku, Sonnet or Opus; one provider, or a second provider as an automatic fallback; retries in each adapter, or one wrapper over a small `Provider` trait.
 - **Choice:** Haiku (`claude-haiku-5-5`) through the OpenAI-compatible endpoint. Inside `llm/`, a `Provider` trait (real, fake, failing) sits under `ResilientLlm`, the only `LlmClient` services get (D5). No second provider: a failure shows the labelled template.
 - **Why:** the replies are short JSON, and Haiku answers well within 10 s per attempt. A second provider adds a key, cost and another failure mode, and the fixed fallback already covers an outage. Trade-off: the lessons are plainer than a larger model's.

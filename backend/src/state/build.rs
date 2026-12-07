@@ -1,0 +1,64 @@
+//! The services built from more than a few ports, and the app on Postgres.
+
+use std::sync::Arc;
+
+use sqlx::PgPool;
+
+use crate::clock::SystemClock;
+use crate::config::Config;
+use crate::domain::stack_catalog::StackCatalog;
+use crate::services::journey::Journeys;
+use crate::services::{SkillContentService, UserProjectService, UserRoleService};
+use crate::state::llm::llm_client;
+use crate::state::{AppState, Repositories};
+
+impl Repositories {
+    /// The job (role) service.
+    #[must_use]
+    pub fn user_role(&self) -> UserRoleService {
+        UserRoleService::new(
+            self.users.clone(),
+            self.user_roles.clone(),
+            self.user_projects.clone(),
+            self.user_skills.clone(),
+            self.skills.clone(),
+            self.job_titles.clone(),
+            self.clock.clone(),
+        )
+    }
+
+    /// The project service.
+    #[must_use]
+    pub fn user_project(&self) -> UserProjectService {
+        UserProjectService::new(
+            self.users.clone(),
+            self.user_roles.clone(),
+            self.user_projects.clone(),
+            self.user_skills.clone(),
+            self.skills.clone(),
+            self.clock.clone(),
+        )
+    }
+
+    /// The step notes service: the journeys, the model and its cache.
+    #[must_use]
+    pub fn skill_content(&self, journeys: Arc<Journeys>) -> SkillContentService {
+        SkillContentService::new(journeys, self.llm.clone(), self.skill_contents.clone())
+    }
+}
+
+impl AppState {
+    /// Every service on Postgres over `pool`, with the system clock and `catalog`.
+    #[must_use]
+    pub fn build(config: &Config, pool: &PgPool, catalog: Arc<StackCatalog>) -> Self {
+        Self::with(
+            config,
+            Repositories::postgres(
+                pool,
+                Arc::new(SystemClock),
+                catalog,
+                llm_client(&config.llm),
+            ),
+        )
+    }
+}

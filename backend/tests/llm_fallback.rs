@@ -1,0 +1,62 @@
+//! Every AI spot with the failing provider, as `LLM_PROVIDER=failing` builds it: each one shows
+//! its labelled fallback and the core keeps working.
+
+#[allow(dead_code, unused_imports)]
+mod support;
+
+use std::sync::Arc;
+
+use axum::Router;
+use axum::http::StatusCode;
+use backend::llm::{FailingProvider, Limits, ResilientLlm};
+use serde_json::{Value, json};
+use sqlx::PgPool;
+
+use support::ana::ana_draft;
+use support::in_memory::Store;
+use support::{get, pg_app_with, post};
+
+/// Ana with the Elixir goal and a built path, on an app whose model always fails; returns the
+/// app, her URL and the path's step ids.
+async fn ana(pool: &PgPool) -> (Router, String, Vec<String>) {
+    let llm = Arc::new(ResilientLlm::new(FailingProvider, Limits::default()));
+    let app = pg_app_with(pool, llm).await;
+    let user = post(&app, "/api/v1/users", ana_draft(&Store::seeded()))
+        .await
+        .json();
+    let url = format!("/api/v1/users/{}", user["userId"].as_str().unwrap());
+    let goal = json!({"type": "stack", "stackId": "elixir"});
+    post(&app, format!("{url}/goals"), goal).await;
+    let path = post(&app, format!("{url}/paths"), json!({})).await.json();
+    let steps = (path["timeline"].as_array().unwrap().iter())
+        .filter(|i| i["isStep"] == true)
+        .map(|i| i["id"].as_str().unwrap().to_owned())
+        .collect();
+    (app, url, steps)
+}
+
+#[sqlx::test(migrations = false)]
+async fn step_notes_fall_back_to_the_labelled_template(pool: PgPool) {
+    let (app, user, steps) = ana(&pool).await;
+    for step in &steps {
+        let reply = get(app.clone(), &format!("{user}/skills/{step}/contents")).await;
+        assert_eq!(reply.status, StatusCode::OK);
+        let c = &reply.json()["items"][0];
+        assert_eq!(c["transfer"]["source"], "template");
+        assert!(
+            c["notice"]
+                .as_str()
+                .unwrap()
+                .starts_with("AI coach unavailable")
+        );
+        assert_eq!(
+            (c["lesson"].clone(), c["explain"].clone()),
+            (Value::Null, json!([]))
+        );
+        assert_ne!(
+            c["exercise"]["items"],
+            json!([]),
+            "the exercise is unchanged"
+        );
+    }
+}

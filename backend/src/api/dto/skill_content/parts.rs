@@ -105,23 +105,3 @@ impl From<Link> for StepResource {
         }
     }
 }
-
-/// One section of the AI's lesson.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
-#[ts(export)]
-pub struct LessonSection {
-    /// Its heading.
-    pub title: String,
-    /// Its text.
-    pub text: String,
-}
-
-/// A fixed "explain more" action.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
-#[ts(export)]
-pub struct ExplainAction {
-    /// "home", "example" or "mistakes".
-    pub kind: String,
-    /// "Explain it through Python".
-    pub label: String,
-}

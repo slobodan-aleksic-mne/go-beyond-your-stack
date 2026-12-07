@@ -8,7 +8,8 @@ pub use clock::Clock;
 pub use llm::{LlmClient, LlmError, LlmRequest, LlmTask};
 
 pub use repositories::{
-    JobTitleRepository, RepoError, SessionRepository, SkillCompletionRepository, SkillRepository,
-    UserGapItemRepository, UserGoalRepository, UserPathRepository, UserProjectRepository,
-    UserRepository, UserRoleRepository, UserSettingRepository, UserSkillRepository,
+    ContentKey, JobTitleRepository, RepoError, SessionRepository, SkillCompletionRepository,
+    SkillContentRepository, SkillRepository, UserGapItemRepository, UserGoalRepository,
+    UserPathRepository, UserProjectRepository, UserRepository, UserRoleRepository,
+    UserSettingRepository, UserSkillRepository,
 };

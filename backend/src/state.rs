@@ -12,6 +12,7 @@ use crate::services::{
     UserSettingService, UserSkillOptionService, UserSkillService,
 };
 
+mod build;
 mod llm;
 mod repositories;
 
@@ -92,7 +93,7 @@ impl AppState {
             r.clock.clone(),
         ));
         Self {
-            skill_content: Arc::new(SkillContentService::new(journeys.clone())),
+            skill_content: Arc::new(r.skill_content(journeys.clone())),
             path_badge: Arc::new(PathBadgeService::new(journeys.clone())),
             user_schedule_restart: Arc::new(UserScheduleRestartService::new(
                 journeys.clone(),

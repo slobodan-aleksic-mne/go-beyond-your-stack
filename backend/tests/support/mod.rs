@@ -4,8 +4,11 @@
 pub mod ana;
 pub mod http;
 pub mod in_memory;
+pub mod llm;
+pub mod pg;
 
 pub use http::{delete, get, patch, post, put};
+pub use pg::{app_on, lazy_pool, pg_app, pg_app_with, pg_repositories};
 
 use std::{
     fs,
@@ -19,11 +22,10 @@ use backend::llm::{FakeProvider, Limits, ResilientLlm};
 use backend::ports::Clock;
 use backend::ports::LlmClient;
 use backend::repositories::postgres::{
-    PgUserGapItemRepository, PgUserGoalRepository, PgUserPathRepository,
+    PgSkillContentRepository, PgUserGapItemRepository, PgUserGoalRepository, PgUserPathRepository,
 };
 use backend::state::{AppState, Repositories};
 use backend::{app, config::Config};
-use sqlx::PgPool;
 
 use in_memory::{
     InMemoryJobTitleRepository, InMemorySessionRepository, InMemorySkillCompletionRepository,
@@ -101,6 +103,7 @@ pub fn test_state(vars: &[(&str, &str)], store: &Store) -> AppState {
         user_gap_items: Arc::new(PgUserGapItemRepository::new(lazy_pool())),
         user_paths: Arc::new(PgUserPathRepository::new(lazy_pool())),
         skill_completions: Arc::new(InMemorySkillCompletionRepository),
+        skill_contents: Arc::new(PgSkillContentRepository::new(lazy_pool())),
         clock: Arc::new(FixedClock),
         catalog: catalog(),
         llm: fake_llm(),
@@ -113,12 +116,6 @@ pub fn fake_llm() -> Arc<dyn LlmClient> {
     Arc::new(ResilientLlm::new(FakeProvider, Limits::default()))
 }
 
-/// A pool that never connects: the in-memory app has no store for the journey tables, whose
-/// routes are tested through `pg_app`.
-fn lazy_pool() -> PgPool {
-    PgPool::connect_lazy("postgres://unused@localhost:1/none").unwrap()
-}
-
 /// The whole app as Docker serves it, on a fresh in-memory store, from the given variables.
 pub fn test_app(vars: &[(&str, &str)]) -> Router {
     app(test_state(vars, &Store::seeded()), &static_dir(), None)
@@ -127,21 +124,4 @@ pub fn test_app(vars: &[(&str, &str)]) -> Router {
 /// The whole app on in-memory repositories over `store`.
 pub fn memory_app(store: &Store) -> Router {
     app(test_state(&[], store), &static_dir(), None)
-}
-
-/// The whole app on Postgres: `pool` is migrated and seeded first.
-pub async fn pg_app(pool: &PgPool) -> Router {
-    backend::repositories::postgres::migrate(pool)
-        .await
-        .unwrap();
-    let seed = concat!(env!("CARGO_MANIFEST_DIR"), "/seed");
-    backend::repositories::seed::run(pool, seed.as_ref())
-        .await
-        .unwrap();
-    let repositories = Repositories::postgres(pool, Arc::new(FixedClock), catalog(), fake_llm());
-    app(
-        AppState::with(&config(&[]), repositories),
-        &static_dir(),
-        None,
-    )
 }
