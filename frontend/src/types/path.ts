@@ -1,37 +1,68 @@
-import type { PathDiff } from "./path-history";
-import type { SkillSource } from "./skill";
+import type { ContentSource } from "./content-source";
 
-export type StepStatus = "todo" | "in_progress" | "done" | "skipped";
+export type PathStepStatus = "done" | "in_progress" | "up_next" | "locked";
 
-export type SkillRef = {
+export type PathStep = {
   skillId: string;
   name: string;
+  status: PathStepStatus;
+  statusLine: string;
+  lockNote: string | null;
+  source: ContentSource;
+  xp: number;
+  canMarkDone: boolean;
+  /** Why the step sits here in the order (the same reason the Gap page shows); null when done. */
+  reason: string | null;
 };
 
-/** One step of a path. `blocked` and `waitingOn` are computed by the API. */
-export type PathStep = SkillRef & {
-  order: number;
-  source: SkillSource;
-  targetLevel: number;
-  status: StepStatus;
-  blocked: boolean;
-  waitingOn: SkillRef[];
-  estimatedHours: number;
+/** This week and next from the user's hours per week, in path order. */
+export type WeekPlan = {
+  hoursPerWeek: number;
+  weeks: {
+    label: string;
+    hours: number;
+    items: { skillId: string; name: string; text: string }[];
+  }[];
+  later: string;
 };
 
-/** The active path version. Steps arrive ordered; `nextSkillId` is decided by the API. */
+/** One point on Path's timeline: skills the user already has that lead to this path (root first),
+ * then the path's steps and the capstone. Only steps open on click. */
+export type TimelineItem = {
+  id: string;
+  name: string;
+  caption: string;
+  state: "known" | "done" | "current" | "locked" | "goal";
+  /** Its group label: "You have", "Tier 1", "Tier 2", "Capstone". */
+  group: string;
+  isStep: boolean;
+};
+
+/** GET /api/users/{id}/path: the active version. Every number comes from the API. */
 export type PathView = {
   versionNumber: number;
-  goalId: string;
-  createdAt: string;
-  nextSkillId: string | null;
-  steps: PathStep[];
-  /** What changed from the previous version, or null for version 1. */
-  lastDiff: PathDiff | null;
-};
-
-export type ReplanRequest = {
-  /** The version the client was looking at; a newer one on the server means 409 Conflict. */
-  expectedVersion: number;
-  reason: string;
+  goalTitle: string;
+  updated: string;
+  orderSource: ContentSource;
+  notesSource: ContentSource;
+  summary: {
+    doneSteps: number;
+    totalSteps: number;
+    stepsPercent: number;
+    xpEarned: number;
+    xpTotal: number;
+    xpPercent: number;
+    hoursLeft: number;
+    weeksLeft: string;
+    hoursPerWeek: number;
+  };
+  continueStep: { skillId: string; label: string } | null;
+  /** e.g. "Your path changed just now: version 2 → 3."; null once seen on Progress. */
+  changeNote: string | null;
+  /** Null when every step is done. */
+  weekPlan: WeekPlan | null;
+  /** Tiers with at least one step (the capstone always). */
+  tiers: { id: string; title: string; meta: string; steps: PathStep[] }[];
+  /** Empty for a path the API has no timeline for. */
+  timeline: TimelineItem[];
 };

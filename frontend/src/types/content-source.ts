@@ -1,2 +1,2 @@
-/** Who produced a result: the LLM, the fixed fallback catalog, or a step template. */
-export type ContentSource = "ai" | "fallback" | "template";
+/** Who produced a value: the AI, the skill graph, a template, the fallback catalog or the user. */
+export type ContentSource = "ai" | "graph" | "template" | "fallback" | "user";
