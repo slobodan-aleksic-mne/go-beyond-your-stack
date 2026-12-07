@@ -1,0 +1,276 @@
+{
+  "about": "A language on its own as a goal: the stack plan without its framework skills (\"drop\"), field overrides (\"keep\") and a CLI capstone.",
+  "goals": {
+    "node": {
+      "title": "TypeScript",
+      "drop": [
+        "express"
+      ],
+      "keep": {
+        "vitest": {
+          "needs": [
+            "ts-basics"
+          ]
+        }
+      },
+      "description": "TypeScript on its own: scripts, CLIs and automation on Node.js.",
+      "capstone": {
+        "id": "node-lang-capstone",
+        "name": "Build a TypeScript CLI",
+        "why": "Put it together: a typed command-line tool with tests, like a Python script you would write.",
+        "exercise": "Ship a CLI that reads a CSV of orders and prints totals per customer.",
+        "items": [
+          "npx orders report orders.csv prints totals",
+          "Bad rows are reported, not crashed on",
+          "Vitest covers parsing and totals"
+        ],
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Node.js: command-line apps",
+            "url": "https://nodejs.org/en/learn/command-line/run-nodejs-scripts-from-the-command-line"
+          }
+        ]
+      }
+    },
+    "php": {
+      "drop": [
+        "laravel-routing",
+        "container",
+        "eloquent"
+      ],
+      "keep": {
+        "phpunit": {
+          "needs": [
+            "php-syntax"
+          ],
+          "name": "Testing with PHPUnit"
+        }
+      },
+      "description": "Modern PHP on its own: scripts and command-line tools.",
+      "capstone": {
+        "id": "php-lang-capstone",
+        "name": "Build a PHP CLI",
+        "why": "Put it together: a small command-line tool in modern PHP with tests.",
+        "exercise": "Ship a script that reads a CSV of orders and prints totals per customer.",
+        "items": [
+          "php report.php orders.csv prints totals",
+          "Typed classes, no arrays of arrays",
+          "PHPUnit covers parsing and totals"
+        ],
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "PHP: command line usage",
+            "url": "https://www.php.net/manual/en/features.commandline.php"
+          }
+        ]
+      }
+    },
+    "go": {
+      "drop": [
+        "gin"
+      ],
+      "keep": {},
+      "description": "Go on its own: fast CLIs, tools and automation.",
+      "capstone": {
+        "id": "go-lang-capstone",
+        "name": "Build a Go CLI",
+        "why": "Put it together: a single-binary tool with explicit errors and tests.",
+        "exercise": "Ship a CLI that reads a CSV of orders and prints totals per customer.",
+        "items": [
+          "go run . report orders.csv prints totals",
+          "Every error is returned and handled",
+          "go test covers parsing and totals"
+        ],
+        "resources": [
+          {
+            "kind": "guide",
+            "title": "Go: command-line interfaces",
+            "url": "https://go.dev/solutions/clis"
+          }
+        ]
+      }
+    },
+    "kotlin": {
+      "drop": [
+        "ktor"
+      ],
+      "keep": {},
+      "description": "Kotlin on its own: scripts, tools and coroutines on the JVM.",
+      "capstone": {
+        "id": "kotlin-lang-capstone",
+        "name": "Build a Kotlin CLI",
+        "why": "Put it together: a small JVM tool with coroutines and tests.",
+        "exercise": "Ship a CLI that reads a CSV of orders and prints totals per customer.",
+        "items": [
+          "The jar prints totals for orders.csv",
+          "Files are read concurrently with coroutines",
+          "Tests cover parsing and totals"
+        ],
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Kotlin: get started with Kotlin/JVM",
+            "url": "https://kotlinlang.org/docs/jvm-get-started.html"
+          }
+        ]
+      }
+    },
+    "java": {
+      "drop": [
+        "spring-web",
+        "spring-di",
+        "jpa"
+      ],
+      "keep": {
+        "junit": {
+          "needs": [
+            "java-syntax"
+          ],
+          "name": "Testing with JUnit",
+          "short": "JUnit"
+        }
+      },
+      "description": "Modern Java on its own: tools and automation on the JVM.",
+      "capstone": {
+        "id": "java-lang-capstone",
+        "name": "Build a Java CLI",
+        "why": "Put it together: records, streams and tests in one small tool.",
+        "exercise": "Ship a CLI that reads a CSV of orders and prints totals per customer.",
+        "items": [
+          "java -jar report.jar orders.csv prints totals",
+          "Records and streams, no raw loops",
+          "JUnit covers parsing and totals"
+        ],
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Java: learn the language",
+            "url": "https://dev.java/learn/"
+          }
+        ]
+      }
+    },
+    "csharp": {
+      "drop": [
+        "aspnet"
+      ],
+      "keep": {
+        "xunit": {
+          "needs": [
+            "csharp-syntax"
+          ]
+        }
+      },
+      "description": "C# on its own: console apps, tools and automation on .NET.",
+      "capstone": {
+        "id": "csharp-lang-capstone",
+        "name": "Build a C# console app",
+        "why": "Put it together: LINQ, records and tests in one small tool.",
+        "exercise": "Ship a console app that reads a CSV of orders and prints totals per customer.",
+        "items": [
+          "dotnet run -- orders.csv prints totals",
+          "Totals use LINQ",
+          "xUnit covers parsing and totals"
+        ],
+        "resources": [
+          {
+            "kind": "docs",
+            "title": ".NET: create a console app",
+            "url": "https://learn.microsoft.com/dotnet/core/tutorials/with-visual-studio-code"
+          }
+        ]
+      }
+    },
+    "rust": {
+      "drop": [
+        "axum"
+      ],
+      "keep": {
+        "rust-tests": {
+          "needs": [
+            "ownership"
+          ]
+        }
+      },
+      "description": "Rust on its own: fast, safe CLIs and automation.",
+      "capstone": {
+        "id": "rust-lang-capstone",
+        "name": "Build a Rust CLI",
+        "why": "Put it together: ownership, errors as values and tests in one small tool.",
+        "exercise": "Ship a CLI that reads a CSV of orders and prints totals per customer.",
+        "items": [
+          "cargo run -- orders.csv prints totals",
+          "Errors are Results, no unwrap in the main path",
+          "cargo test covers parsing and totals"
+        ],
+        "resources": [
+          {
+            "kind": "guide",
+            "title": "Command line applications in Rust",
+            "url": "https://rust-cli.github.io/book/"
+          }
+        ]
+      }
+    },
+    "clojure": {
+      "drop": [
+        "ring"
+      ],
+      "keep": {
+        "clj-test": {
+          "needs": [
+            "immutable"
+          ]
+        }
+      },
+      "description": "Clojure on its own: data-first scripts and tools.",
+      "capstone": {
+        "id": "clojure-lang-capstone",
+        "name": "Build a Clojure CLI",
+        "why": "Put it together: immutable data and pure functions in one small tool.",
+        "exercise": "Ship a CLI that reads a CSV of orders and prints totals per customer.",
+        "items": [
+          "clj -M -m report orders.csv prints totals",
+          "Pure functions over maps",
+          "clojure.test covers parsing and totals"
+        ],
+        "resources": [
+          {
+            "kind": "guide",
+            "title": "Clojure: deps and CLI",
+            "url": "https://clojure.org/guides/deps_and_cli"
+          }
+        ]
+      }
+    },
+    "elixir": {
+      "drop": [
+        "routing",
+        "liveview",
+        "pubsub"
+      ],
+      "keep": {},
+      "description": "Elixir on its own: concurrent scripts and tools on the BEAM.",
+      "capstone": {
+        "id": "elixir-lang-capstone",
+        "name": "Build an Elixir CLI",
+        "why": "Put it together: pattern matching, OTP and tests in one small tool.",
+        "exercise": "Ship an escript that reads a CSV of orders and prints totals per customer.",
+        "items": [
+          "./report orders.csv prints totals",
+          "A GenServer keeps running totals",
+          "mix test covers parsing and totals"
+        ],
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Elixir: Mix and OTP",
+            "url": "https://hexdocs.pm/elixir/introduction-to-mix.html"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -8,6 +8,7 @@ pub mod paging;
 pub mod skill;
 pub mod skill_use;
 pub mod span;
+pub mod stack_plan;
 pub mod stack_tier;
 pub mod user;
 pub mod user_project;
