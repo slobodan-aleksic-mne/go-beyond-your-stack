@@ -19,7 +19,8 @@ src/
   domain/            pure rules and types; unit tests at the bottom of each file
     entity types, <parent>_<entity> like every layer: ids skill user user_skill user_role
     user_project user_goal user_gap_item user_path skill_completion skill_checklist_item
-    skill_content skill_explanation skill_quiz user_custom_skill_draft onboarding_check;
+    skill_content skill_explanation skill_quiz user_custom_skill_draft onboarding_check
+    stack_suggestion;
     cross-entity rules keep rule names:
     graph replan paging validation stack_tier demo (Ana, the one demo source), span (role and
     project years), experience (skill links, profile merge), skill_use (derived skill years),

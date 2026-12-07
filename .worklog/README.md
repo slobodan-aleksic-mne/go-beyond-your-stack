@@ -189,7 +189,7 @@ The first command should list the commits for that decision. The second should s
 
 ### D20. Custom skill drafts are stored, never changed, and saved with the gap add
 
-- **When:** day 5 · **Area:** data · **Commits:** TBD · **Looking back:** TBD
+- **When:** day 5 · **Area:** data · **Commits:** `b2cef92` · **Looking back:** TBD
 - **Context:** a custom skill needs a description, prerequisites, hours and a checklist, from the AI or a labelled template, which the user may edit before adding it. **Options considered:** send the draft back with the add and store it only on the gap item; store drafts as their own rows and edit them in place; store them write-once.
 - **Choice:** route 26 stores each draft as its own row (`user_custom_skill_drafts`); a gap item points at the draft its step is built from. A draft never changes: edited words become a new draft (source `user`), stored by the gap add in its own transaction, and a draft only adds the skill it was made for.
 - **Why:** the step stays reproducible at every replan, the AI's label stays honest, and a refused add leaves nothing behind. Trade-off: an extra table, and drafts that are never added stay stored.

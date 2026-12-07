@@ -7,9 +7,10 @@ use crate::services::{
     GoalRoleService, GoalStackService, HealthService, HomeStackService, JobTitleService,
     OnboardingCheckService, OnboardingOptionService, PathBadgeService, PathProgressReportService,
     QuizAttemptService, SessionService, SkillChecklistItemService, SkillCompletionService,
-    SkillService, UserGapItemService, UserGapPreviewService, UserGoalOptionService,
-    UserGoalPreviewService, UserGoalService, UserPathService, UserScheduleRestartService,
-    UserService, UserSettingService, UserSkillOptionService, UserSkillService,
+    SkillService, StackSuggestionService, UserGapItemService, UserGapPreviewService,
+    UserGoalOptionService, UserGoalPreviewService, UserGoalService, UserPathService,
+    UserScheduleRestartService, UserService, UserSettingService, UserSkillOptionService,
+    UserSkillService,
 };
 use crate::state::{AppState, Repositories};
 
@@ -74,6 +75,11 @@ impl AppState {
                 r.catalog.clone(),
                 r.skills.clone(),
                 r.job_titles.clone(),
+            )),
+            stack_suggestion: Arc::new(StackSuggestionService::new(
+                r.catalog.clone(),
+                r.llm.clone(),
+                r.user_settings.clone(),
             )),
             goal_role: Arc::new(GoalRoleService::new(job_title.clone())),
             job_title,

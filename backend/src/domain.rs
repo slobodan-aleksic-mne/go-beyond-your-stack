@@ -20,6 +20,7 @@ pub mod skill_use;
 pub mod span;
 pub mod stack_catalog;
 pub mod stack_plan;
+pub mod stack_suggestion;
 pub mod stack_tier;
 pub mod user;
 pub mod user_custom_skill_draft;

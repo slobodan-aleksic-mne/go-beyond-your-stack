@@ -67,7 +67,7 @@ name in PascalCase (`user_goal.rs` → `UserGoal`, `UserGoalList`, `UserGoalCrea
 | `goal_stack.rs` | 5 | `GoalStackQuery` | `GoalStackPage` | `OptionPage<StackOption>` |
 | `goal_role.rs` | 6 | – (`PageQuery`) | `GoalRolePage` | `OptionPage<SelectOption>` |
 | `job_title.rs` | 7 | – (`PageQuery`) | `JobTitlePage` | `OptionPage<SelectOption>` |
-| `stack_suggestion.rs` | 8 | `StackSuggestionCreate` | `StackSuggestion` | `StackSuggestions` |
+| `stack_suggestion.rs` | 8 | `StackSuggestionCreate` (optional `userId`: their AI switch is honoured) | `StackSuggestions` | `StackSuggestions` |
 | `onboarding_option.rs` | 9 | – | `OnboardingOptionList` | `OnboardingOptions` |
 | `onboarding_check.rs` | 10 | `OnboardingCheckCreate` | `OnboardingCheck` | `OnboardingDraft`, `OnboardingCheck` |
 | `cv_analysis.rs` | 11 | multipart form | `CvAnalysis` | `CvImport` |

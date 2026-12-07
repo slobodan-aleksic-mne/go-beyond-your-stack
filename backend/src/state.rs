@@ -7,10 +7,10 @@ use crate::services::{
     OnboardingCheckService, OnboardingOptionService, PathBadgeService, PathProgressReportService,
     QuizAttemptService, SessionService, SkillChecklistItemService, SkillCompletionService,
     SkillContentService, SkillExplanationService, SkillQuizService, SkillService,
-    UserCustomSkillDraftService, UserGapItemService, UserGapPreviewService, UserGoalOptionService,
-    UserGoalPreviewService, UserGoalService, UserPathService, UserProjectService, UserRoleService,
-    UserScheduleRestartService, UserService, UserSettingService, UserSkillOptionService,
-    UserSkillService,
+    StackSuggestionService, UserCustomSkillDraftService, UserGapItemService, UserGapPreviewService,
+    UserGoalOptionService, UserGoalPreviewService, UserGoalService, UserPathService,
+    UserProjectService, UserRoleService, UserScheduleRestartService, UserService,
+    UserSettingService, UserSkillOptionService, UserSkillService,
 };
 
 mod build;
@@ -40,6 +40,8 @@ pub struct AppState {
     pub onboarding_option: Arc<OnboardingOptionService>,
     /// `/api/v1/onboarding-checks`.
     pub onboarding_check: Arc<OnboardingCheckService>,
+    /// `/api/v1/stack-suggestions`.
+    pub stack_suggestion: Arc<StackSuggestionService>,
     /// `/api/v1/users`.
     pub user: Arc<UserService>,
     /// `/api/v1/sessions`.

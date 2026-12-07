@@ -21,6 +21,7 @@ mod api {
     mod skill_content;
     mod skill_explanation;
     mod skill_quiz;
+    mod stack_suggestion;
     mod user;
     mod user_custom_skill_draft;
     mod user_gap_item;

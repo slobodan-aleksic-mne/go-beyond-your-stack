@@ -41,6 +41,10 @@ fn reply(task: LlmTask) -> &'static str {
 "transferNote": "Start from the part that matches what you already do in your home stack, then learn where it differs.",
 "checklist": ["Set it up in your project", "Build one small feature with it", "Write one test that covers it"]}"#
         }
+        LlmTask::StackSuggestion => {
+            r#"{"stacks": [{"stackId": "elixir", "reason": "Phoenix LiveView fits a real-time app with many open connections."},
+{"stackId": "Go", "reason": "Small, fast services with simple concurrency."}]}"#
+        }
     }
 }
 
@@ -67,6 +71,7 @@ mod tests {
             LlmTask::Quiz,
             LlmTask::ProjectSkills,
             LlmTask::CustomSkillDraft,
+            LlmTask::StackSuggestion,
         ] {
             let request = LlmRequest {
                 task,

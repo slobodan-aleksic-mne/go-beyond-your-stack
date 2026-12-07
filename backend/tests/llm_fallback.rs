@@ -138,3 +138,17 @@ async fn a_custom_skill_draft_falls_back_to_the_labelled_template(pool: PgPool) 
             .starts_with("AI coach unavailable")
     );
 }
+
+#[sqlx::test(migrations = false)]
+async fn stack_suggestions_fall_back_to_the_labelled_keyword_match(pool: PgPool) {
+    let (app, _, _) = ana(&pool).await;
+    let body = json!({"description": "A Phoenix LiveView app", "homeStack": "Python / Django"});
+    let reply = post(&app, "/api/v1/stack-suggestions", body).await;
+    assert_eq!(reply.status, StatusCode::OK);
+    let s = reply.json();
+    assert_eq!(
+        (&s["source"], &s["stacks"][0]["stackId"]),
+        (&json!("fallback"), &json!("elixir"))
+    );
+    assert!(s["notice"].as_str().unwrap().starts_with("AI unavailable"));
+}

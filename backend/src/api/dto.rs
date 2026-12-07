@@ -19,6 +19,7 @@ pub mod skill_completion;
 pub mod skill_content;
 pub mod skill_explanation;
 pub mod skill_quiz;
+pub mod stack_suggestion;
 pub mod user;
 pub mod user_custom_skill_draft;
 pub mod user_gap_item;
