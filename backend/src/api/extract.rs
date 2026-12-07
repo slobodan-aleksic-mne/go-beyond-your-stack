@@ -3,7 +3,7 @@
 
 use axum::{
     extract::{FromRequest, FromRequestParts, Request},
-    http::request::Parts,
+    http::{StatusCode, request::Parts},
     response::{IntoResponse, Response},
 };
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
@@ -30,6 +30,22 @@ impl<T: DeserializeOwned, S: Send + Sync> FromRequest<S> for Json<T> {
 impl<T: Serialize> IntoResponse for Json<T> {
     fn into_response(self) -> Response {
         axum::Json(self.0).into_response()
+    }
+}
+
+/// `201 Created` with the new resource's URL in `Location` and its JSON body.
+#[derive(Debug, Clone)]
+pub struct Created<T> {
+    /// The new resource's URL.
+    pub location: String,
+    /// The body.
+    pub body: T,
+}
+
+impl<T: Serialize> IntoResponse for Created<T> {
+    fn into_response(self) -> Response {
+        let location = [(axum::http::header::LOCATION, self.location)];
+        (StatusCode::CREATED, location, axum::Json(self.body)).into_response()
     }
 }
 

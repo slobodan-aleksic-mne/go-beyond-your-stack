@@ -77,7 +77,7 @@ pub async fn serve(
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", config.port)).await?;
     tracing::info!(address = %listener.local_addr()?, provider = ?config.llm.provider, "listening");
     let app = app(
-        AppState::build(config),
+        AppState::build(config, pool),
         &config.static_dir,
         config.cors_origin.clone(),
     );

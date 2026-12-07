@@ -1,6 +1,18 @@
 //! Repository ports, one file per stored entity (backend/CLAUDE.md "Naming across layers"),
 //! and the one error type they all return.
 
+pub mod session;
+pub mod skill;
+pub mod user;
+pub mod user_setting;
+pub mod user_skill;
+
+pub use session::SessionRepository;
+pub use skill::SkillRepository;
+pub use user::UserRepository;
+pub use user_setting::UserSettingRepository;
+pub use user_skill::UserSkillRepository;
+
 /// What a repository can report. Adapters map their driver errors into it; services map it on.
 #[derive(Debug, thiserror::Error)]
 pub enum RepoError {

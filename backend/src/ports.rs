@@ -2,4 +2,7 @@
 
 pub mod repositories;
 
-pub use repositories::RepoError;
+pub use repositories::{
+    RepoError, SessionRepository, SkillRepository, UserRepository, UserSettingRepository,
+    UserSkillRepository,
+};

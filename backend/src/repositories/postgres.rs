@@ -1,6 +1,18 @@
 //! Postgres adapters, one file per stored entity, plus what they all share: the write
 //! transaction in the fixed lock order, the error mapping, and paging and search helpers.
 
+pub mod session;
+pub mod skill;
+pub mod user;
+pub mod user_setting;
+pub mod user_skill;
+
+pub use session::PgSessionRepository;
+pub use skill::PgSkillRepository;
+pub use user::PgUserRepository;
+pub use user_setting::PgUserSettingRepository;
+pub use user_skill::PgUserSkillRepository;
+
 use std::time::Duration;
 
 use sqlx::{PgPool, Postgres, Transaction, postgres::PgPoolOptions};
@@ -72,6 +84,12 @@ pub fn total(count: Option<i64>) -> Result<u64, RepoError> {
     u64::try_from(count.unwrap_or(0)).map_err(|e| RepoError::Corrupt(e.to_string()))
 }
 
+/// A `smallint` the schema keeps small (a level, years, a weekday) as a `u8`; anything else is
+/// corrupt data.
+pub fn small(value: i16) -> Result<u8, RepoError> {
+    u8::try_from(value).map_err(|e| RepoError::Corrupt(e.to_string()))
+}
+
 /// A case-insensitive "contains" pattern for `ILIKE $n ESCAPE '\'`: the user's `%`, `_` and
 /// `\` match themselves, never as wildcards.
 #[must_use]
@@ -106,6 +124,12 @@ mod tests {
         assert_eq!(total(None).unwrap(), 0);
         assert_eq!(total(Some(45)).unwrap(), 45);
         assert!(matches!(total(Some(-1)), Err(RepoError::Corrupt(_))));
+    }
+
+    #[test]
+    fn small_columns_fit_a_byte_or_are_corrupt() {
+        assert_eq!(small(60).unwrap(), 60);
+        assert!(matches!(small(-1), Err(RepoError::Corrupt(_))));
     }
 
     #[test]

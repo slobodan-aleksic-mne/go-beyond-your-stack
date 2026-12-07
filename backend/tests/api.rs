@@ -5,4 +5,7 @@ mod support;
 
 mod api {
     mod health;
+    mod session;
+    mod user;
+    mod user_setting;
 }

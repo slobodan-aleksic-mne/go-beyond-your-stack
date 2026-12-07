@@ -2,8 +2,14 @@
 //! and the one error type they all return.
 
 pub mod health;
+pub mod session;
+pub mod user;
+pub mod user_setting;
 
 pub use health::HealthService;
+pub use session::SessionService;
+pub use user::UserService;
+pub use user_setting::UserSettingService;
 
 use crate::domain::FieldErrors;
 use crate::ports::RepoError;

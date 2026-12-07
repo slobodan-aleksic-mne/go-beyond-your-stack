@@ -18,7 +18,7 @@ src/
     entity types, <parent>_<entity> like every layer: ids skill user user_skill user_role
     user_project user_goal user_gap_item user_path skill_completion skill_checklist_item
     skill_content skill_explanation skill_quiz; cross-entity rules keep rule names:
-    graph replan paging validation stack_tier
+    graph replan paging validation stack_tier demo (Ana, the one demo source)
     graph/           check.rs (GraphError, cycles) combine.rs (skills + kinds → Graph) kinds.rs
   ports/             contracts the services need
     repositories/    one file per repository (see "Naming across layers") + RepoError
@@ -57,8 +57,10 @@ tests/
   api.rs             the one API test binary: `mod support;` + `mod api { … }`
   api/<file>.rs      one per route file, same 35 names (user_goal.rs …); in-memory tests and
                      #[sqlx::test] tests against Postgres side by side
-  support/mod.rs     test_state(), test_app() (the only mod.rs)
+  support/mod.rs     test_state(), memory_app(), pg_app() (the only mod.rs)
+  support/http.rs    get, post, patch, delete through the router without a network
   support/ana.rs     Ana's fixtures (the demo data, one source)
+  support/in_memory.rs          Store: the tables every in-memory repository shares
   support/in_memory/<name>.rs   InMemory<Name>Repository, one per repository
 ```
 
