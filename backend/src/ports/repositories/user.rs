@@ -3,7 +3,8 @@
 
 use async_trait::async_trait;
 
-use crate::domain::{NewGoal, User, UserId, UserSettings, UserSkillInput};
+use crate::domain::project_skill::GoalStart;
+use crate::domain::{User, UserId, UserSettings, UserSkillInput};
 use crate::ports::RepoError;
 
 /// Stores users.
@@ -16,7 +17,7 @@ pub trait UserRepository: Send + Sync + std::fmt::Debug {
         user: &User,
         settings: &UserSettings,
         skills: &[UserSkillInput],
-        goal: Option<&NewGoal>,
+        start: Option<&GoalStart>,
     ) -> Result<(), RepoError>;
 
     /// One user; `NotFound("user")` for an unknown id.

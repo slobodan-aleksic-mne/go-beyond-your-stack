@@ -8,6 +8,7 @@ pub mod onboarding_check;
 pub mod paging;
 pub mod path_badge;
 pub mod path_progress_report;
+pub mod project_skill;
 pub mod schedule;
 pub mod skill;
 pub mod skill_checklist_item;
@@ -34,6 +35,7 @@ pub mod user_role;
 pub mod user_setting;
 pub mod user_skill;
 pub mod validation;
+pub mod words;
 
 pub use experience::{LinkedSkill, SkillLink, SkillMerge};
 pub use ids::{

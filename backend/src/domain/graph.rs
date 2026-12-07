@@ -6,6 +6,7 @@ pub mod category;
 pub mod check;
 pub mod combine;
 pub mod kinds;
+mod learn;
 pub mod lookup;
 pub mod quick_add;
 pub mod search;

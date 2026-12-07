@@ -80,7 +80,7 @@ impl Journeys {
             .iter()
             .filter(|g| g.id != goal.id && g.finished_at.is_some())
         {
-            let plan = self.plan(&other.goal, &graph, &Have::new())?;
+            let plan = self.plan(other, &graph, &Have::new(), &reached)?;
             let added = self.gap_items.edits(other.id).await?.added;
             let skills = plan.skills.iter().map(|s| s.skill_id);
             have.extend(
@@ -89,7 +89,7 @@ impl Journeys {
                     .filter(|id| reached.contains_key(id)),
             );
         }
-        let base = self.plan(&goal.goal, &graph, &have)?;
+        let base = self.plan(&goal, &graph, &have, &reached)?;
         let edits = self.gap_items.edits(goal.id).await?;
         let tier = self.distance_of(&user, &goal.goal.stack);
         let plan = edited(
@@ -110,6 +110,7 @@ impl Journeys {
         let per_week = settings.study_hours * settings.study_days.len() as f32;
         Ok(Journey {
             versions: self.paths.list(goal.id).await?,
+            suggestions: self.gap_items.suggestions(goal.id).await?,
             base,
             tier,
             reached,

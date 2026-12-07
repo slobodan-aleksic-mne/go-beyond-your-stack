@@ -12,7 +12,7 @@ use super::ordered::Ordered;
 use crate::domain::StackDistance;
 use crate::domain::graph::{GraphRow, SkillKinds};
 use crate::domain::skill_content::CodeSnippets;
-use crate::domain::stack_catalog::{PlanFile, RoleFile};
+use crate::domain::stack_catalog::{KeywordFile, PlanFile, RoleFile};
 use crate::domain::stack_plan::language::LanguageGoal;
 use crate::ports::RepoError;
 
@@ -37,6 +37,8 @@ pub(super) struct SeedFiles {
     pub snippets: CodeSnippets,
     /// `role_skills.json`.
     pub roles: RoleFile,
+    /// `project_keywords.json`.
+    pub keywords: KeywordFile,
 }
 
 /// `language_goals.json` (its `about` text is ignored).
@@ -120,6 +122,7 @@ impl SeedFiles {
             language_goals: read::<GoalsFile>(dir, "language_goals.json")?.goals,
             snippets: read(dir, "code_snippets.json")?,
             roles: read(dir, "role_skills.json")?,
+            keywords: read(dir, "project_keywords.json")?,
         })
     }
 }
@@ -171,6 +174,7 @@ pub(super) mod tests {
             "language_goals.json",
             "code_snippets.json",
             "role_skills.json",
+            "project_keywords.json",
         ] {
             fs::copy(real.join(name), dir.join(name)).unwrap();
         }

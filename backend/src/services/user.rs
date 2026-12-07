@@ -9,7 +9,7 @@ use crate::domain::stack_catalog::StackCatalog;
 use crate::domain::user::{self, HOME_STACK_MAX};
 use crate::domain::{FieldErrors, User, UserFact, UserId, UserSettings};
 use crate::ports::{JobTitleRepository, SkillRepository, UserRepository, UserSkillRepository};
-use crate::services::{ServiceError, ServiceResult};
+use crate::services::{ProjectSkillService, ServiceError, ServiceResult};
 
 /// A change to the profile header: a new name, or a new home stack (`Some(None)` clears it).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -39,10 +39,12 @@ pub struct UserService {
     skills: Arc<dyn SkillRepository>,
     titles: Arc<dyn JobTitleRepository>,
     catalog: Arc<StackCatalog>,
+    projects: Arc<ProjectSkillService>,
 }
 
 impl UserService {
-    /// A service over the given repositories, the role titles and the stack catalog.
+    /// A service over the given repositories, the role titles, the stack catalog and
+    /// the project suggestions.
     #[must_use]
     pub fn new(
         users: Arc<dyn UserRepository>,
@@ -50,6 +52,7 @@ impl UserService {
         skills: Arc<dyn SkillRepository>,
         titles: Arc<dyn JobTitleRepository>,
         catalog: Arc<StackCatalog>,
+        projects: Arc<ProjectSkillService>,
     ) -> Self {
         Self {
             users,
@@ -57,6 +60,7 @@ impl UserService {
             skills,
             titles,
             catalog,
+            projects,
         }
     }
 
@@ -78,9 +82,15 @@ impl UserService {
             home_stack: checked.chain,
         };
         let settings = UserSettings::default();
-        let goal = checked.goal.as_ref();
+        let start = match checked.goal {
+            Some(goal) => {
+                let have = draft.skills.iter().map(|s| s.skill_id).collect();
+                Some((self.projects.start(goal, &have, settings.ai_assistance)).await?)
+            }
+            None => None,
+        };
         self.users
-            .create(&user, &settings, &draft.skills, goal)
+            .create(&user, &settings, &draft.skills, start.as_ref())
             .await?;
         self.get(user.id).await
     }

@@ -9,8 +9,8 @@ use crate::config::Config;
 use crate::domain::stack_catalog::StackCatalog;
 use crate::services::journey::Journeys;
 use crate::services::{
-    SkillContentService, SkillExplanationService, SkillQuizService, UserCustomSkillDraftService,
-    UserProjectService, UserRoleService,
+    ProjectSkillService, SkillContentService, SkillExplanationService, SkillQuizService,
+    UserCustomSkillDraftService, UserProjectService, UserRoleService,
 };
 use crate::state::llm::llm_client;
 use crate::state::{AppState, Repositories};
@@ -41,6 +41,12 @@ impl Repositories {
             self.skills.clone(),
             self.clock.clone(),
         )
+    }
+
+    /// The project suggestions: the catalog, the skill graph and the model.
+    #[must_use]
+    pub fn project_skill(&self) -> ProjectSkillService {
+        ProjectSkillService::new(self.catalog.clone(), self.skills.clone(), self.llm.clone())
     }
 
     /// The step notes service: the journeys, the model and its cache.

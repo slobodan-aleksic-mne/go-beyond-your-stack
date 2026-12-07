@@ -1,0 +1,204 @@
+{
+  "about": "The fallback for a project goal when the AI is off or fails: words in the description and the skill (a skills.json name) they point at, with the reason. A skill named in the description matches on its own.",
+  "keywords": [
+    {
+      "skill": "PostgreSQL",
+      "reason": "The project has data to store and look up.",
+      "words": [
+        "shop",
+        "store",
+        "orders",
+        "order",
+        "booking",
+        "bookings",
+        "inventory",
+        "products",
+        "customers",
+        "database",
+        "catalog",
+        "postgres"
+      ]
+    },
+    {
+      "skill": "React.js",
+      "reason": "Its pages react to what the user does.",
+      "words": [
+        "dashboard",
+        "website",
+        "web app",
+        "frontend",
+        "admin panel",
+        "single page"
+      ]
+    },
+    {
+      "skill": "Redis",
+      "reason": "It keeps fast-changing data close at hand.",
+      "words": [
+        "chat",
+        "live",
+        "real-time",
+        "realtime",
+        "leaderboard",
+        "cache",
+        "presence"
+      ]
+    },
+    {
+      "skill": "JWT",
+      "reason": "Users have to prove who they are.",
+      "words": [
+        "login",
+        "log in",
+        "sign in",
+        "sign-in",
+        "accounts",
+        "authentication",
+        "permissions"
+      ]
+    },
+    {
+      "skill": "REST API",
+      "reason": "Other programs talk to the project through one.",
+      "words": [
+        "api",
+        "integration",
+        "integrations",
+        "payments",
+        "payment",
+        "webhook",
+        "webhooks"
+      ]
+    },
+    {
+      "skill": "RabbitMQ",
+      "reason": "Slow work should not keep the user waiting.",
+      "words": [
+        "email",
+        "emails",
+        "newsletter",
+        "jobs",
+        "queue",
+        "background",
+        "reminders"
+      ]
+    },
+    {
+      "skill": "AWS S3",
+      "reason": "Files need a place outside the database.",
+      "words": [
+        "upload",
+        "uploads",
+        "files",
+        "images",
+        "photos",
+        "videos",
+        "documents",
+        "s3"
+      ]
+    },
+    {
+      "skill": "React Native",
+      "reason": "It puts the project on a phone.",
+      "words": [
+        "mobile app",
+        "phone",
+        "iphone",
+        "smartphone",
+        "app store"
+      ]
+    },
+    {
+      "skill": "Firebase",
+      "reason": "It sends messages to the user's device.",
+      "words": [
+        "push",
+        "notification",
+        "notifications"
+      ]
+    },
+    {
+      "skill": "Tableau",
+      "reason": "It turns the project's data into readable reports.",
+      "words": [
+        "report",
+        "reports",
+        "reporting",
+        "charts",
+        "analytics",
+        "statistics"
+      ]
+    },
+    {
+      "skill": "OpenAI API",
+      "reason": "A language model can write or read text for the project.",
+      "words": [
+        "ai",
+        "chatbot",
+        "assistant",
+        "summarize",
+        "summaries",
+        "gpt",
+        "llm",
+        "openai"
+      ]
+    },
+    {
+      "skill": "Machine Learning",
+      "reason": "The project has to learn from its data.",
+      "words": [
+        "recommend",
+        "recommendation",
+        "recommendations",
+        "predict",
+        "prediction",
+        "forecast",
+        "detect"
+      ]
+    },
+    {
+      "skill": "Pandas",
+      "reason": "It cleans and combines tables of data.",
+      "words": [
+        "csv",
+        "excel",
+        "spreadsheet",
+        "spreadsheets",
+        "dataset"
+      ]
+    },
+    {
+      "skill": "Docker",
+      "reason": "The project should run the same way everywhere.",
+      "words": [
+        "deploy",
+        "deployment",
+        "container",
+        "containers",
+        "self-hosted"
+      ]
+    },
+    {
+      "skill": "Kubernetes",
+      "reason": "It runs many copies of the project at once.",
+      "words": [
+        "scale",
+        "scalable",
+        "cluster",
+        "high availability",
+        "k8s"
+      ]
+    },
+    {
+      "skill": "Grafana",
+      "reason": "It shows whether the project is healthy.",
+      "words": [
+        "monitoring",
+        "metrics",
+        "alerts",
+        "uptime",
+        "sensors"
+      ]
+    }
+  ]
+}

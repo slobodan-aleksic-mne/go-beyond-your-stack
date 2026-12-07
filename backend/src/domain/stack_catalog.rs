@@ -6,6 +6,7 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 use crate::domain::graph::{GraphNode, SkillGraph};
+use crate::domain::project_skill::ProjectKeyword;
 use crate::domain::skill_content::CodeSnippets;
 use crate::domain::stack_plan::role::RoleSkill;
 use crate::domain::stack_plan::{StackPlan, from_graph::graph_plan};
@@ -18,6 +19,7 @@ pub mod file;
 pub mod goal;
 pub mod home;
 mod input;
+mod keyword;
 mod resolve;
 mod role;
 
@@ -25,6 +27,7 @@ pub use chain::{StackChain, StackRow, chain_children, chains, graph_key};
 pub use choice::{HomeStackCard, StackChoice};
 pub use file::{PlanFile, StackSkillRow};
 pub use input::CatalogInput;
+pub use keyword::{KeywordFile, KeywordRow};
 pub use role::{RoleFile, RoleNeed, RoleStep};
 
 /// The suffix of a language-only goal: "rust" → "rust-lang".
@@ -54,6 +57,8 @@ pub struct StackCatalog {
     pub snippets: CodeSnippets,
     /// What each job title adds to its stack's plan.
     pub roles: BTreeMap<String, Vec<RoleSkill>>,
+    /// The words that point a project at a skill, for the fallback.
+    pub keywords: Vec<ProjectKeyword>,
 }
 
 impl StackCatalog {
@@ -75,6 +80,7 @@ impl StackCatalog {
             })
             .collect::<Result<Vec<_>, CatalogError>>()?;
         let roles = role::roles(&graph, &input.roles, &input.job_titles)?;
+        let keywords = keyword::keywords(&graph, input.keywords)?;
         let chains = chains(&graph, &rows);
         let mut plans = BTreeMap::new();
         let mut descriptions = BTreeMap::new();
@@ -109,6 +115,7 @@ impl StackCatalog {
             descriptions,
             snippets: input.snippets,
             roles,
+            keywords,
         })
     }
 

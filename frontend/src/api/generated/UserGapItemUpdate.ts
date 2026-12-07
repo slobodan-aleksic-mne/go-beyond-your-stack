@@ -2,7 +2,7 @@
 import type { GapItemStatus } from "./GapItemStatus";
 
 /**
- * A review decision (`{ status }`); a stack goal has nothing to review.
+ * A review decision (`{ status }`); only a project goal has suggestions to review.
  */
 export type UserGapItemUpdate = { 
 /**

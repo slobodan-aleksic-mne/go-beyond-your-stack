@@ -11,6 +11,9 @@ use crate::domain::graph::{Category, SkillGraph};
 use crate::domain::user_custom_skill_draft::CustomDetails;
 use crate::domain::{SkillId, SkillKind, SkillSource};
 
+/// The study hours of an added skill the plan knows nothing about.
+const ADDED_HOURS: u16 = 4;
+
 /// Where an added skill goes: its tier and the plan ids it needs.
 pub(super) fn place(
     graph: &SkillGraph,
@@ -65,8 +68,9 @@ pub(super) fn added_step(base: &StackPlan, graph: &SkillGraph, added: &AddedSkil
     if let Some(custom) = &added.custom {
         return custom_step(skill, &added.name, &custom.details);
     }
-    skill.hours = 4;
-    skill.why = "You added it to this goal.".into();
+    skill.hours = ADDED_HOURS;
+    let why = added.reason.clone();
+    skill.why = why.unwrap_or_else(|| "You added it to this goal.".into());
     let target = &base.target;
     skill.transfer = format!(
         "Learn {} for {target}: start from the official docs, then use it in one endpoint of your project.",

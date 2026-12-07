@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use super::{PlanFile, RoleFile};
+use super::{KeywordFile, PlanFile, RoleFile};
 use crate::domain::StackDistance;
 use crate::domain::graph::Graph;
 use crate::domain::skill_content::CodeSnippets;
@@ -25,6 +25,8 @@ pub struct CatalogInput {
     pub snippets: CodeSnippets,
     /// `role_skills.json`.
     pub roles: RoleFile,
+    /// `project_keywords.json`.
+    pub keywords: KeywordFile,
     /// `job_titles.json`: every title needs its role skills.
     pub job_titles: Vec<String>,
 }

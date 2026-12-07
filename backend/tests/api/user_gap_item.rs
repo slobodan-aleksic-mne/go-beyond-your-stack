@@ -1,5 +1,7 @@
 //! Routes 40–43, `/api/v1/users/{user_id}/gap-items`: the gap of the current goal and its edits.
 
+mod review;
+
 use axum::Router;
 use axum::http::StatusCode;
 use serde_json::{Value, json};
@@ -126,13 +128,15 @@ async fn removing_and_adding_back_restores_a_plan_skill(pool: PgPool) {
 #[sqlx::test(migrations = false)]
 async fn a_graph_skill_comes_with_its_missing_parents(pool: PgPool) {
     let (app, user) = ana_elixir(&pool).await;
-    let before = card_ids(&gap(&app, &user).await).len();
+    let before = card_names(&gap(&app, &user).await);
     let k8s = skill_id(&pool, "Kubernetes").await;
     let reply = post(&app, format!("{user}/gap-items"), json!({"skillId": k8s})).await;
     assert_eq!(reply.status, StatusCode::CREATED);
     let after = card_ids(&gap(&app, &user).await);
     assert!(after.contains(&k8s));
-    assert!(after.len() > before);
+    let names = card_names(&gap(&app, &user).await);
+    let added: Vec<_> = names.iter().filter(|n| !before.contains(n)).collect();
+    assert_eq!(added.len(), 1, "its group DevOps is no step: {added:?}");
     let again = post(&app, format!("{user}/gap-items"), json!({"skillId": k8s})).await;
     assert_eq!(again.status, StatusCode::CONFLICT);
     let unknown = json!({"skillId": Uuid::nil().to_string()});

@@ -12,6 +12,7 @@ use super::owned::{with_known, without_owned};
 use super::{PlanSkill, StackPlan};
 use crate::domain::SkillId;
 use crate::domain::graph::SkillGraph;
+use crate::domain::project_skill::ReviewStatus;
 use crate::domain::user_custom_skill_draft::CustomDraft;
 
 /// A skill the user added to the gap.
@@ -23,6 +24,8 @@ pub struct AddedSkill {
     pub name: String,
     /// Added after the path was finished: it follows the capstone.
     pub after_capstone: bool,
+    /// Why a project needs it, for an approved suggestion.
+    pub reason: Option<String>,
     /// A custom skill's draft; its step is built from it.
     pub custom: Option<CustomDraft>,
 }
@@ -35,7 +38,9 @@ pub enum GapEdit {
     /// Put a removed plan skill back in its place (before the path is built).
     Restore(SkillId),
     /// Add a skill as the user's (`approved`, source `user`).
-    Add(AddedSkill),
+    Add(Box<AddedSkill>),
+    /// Reject a project's suggestion, or put it back up for review; it leaves the gap.
+    Review(SkillId, ReviewStatus),
 }
 
 /// The gap edits of one goal, in the order they were made.
@@ -51,15 +56,15 @@ impl GapEdits {
     /// The edits after `edit`, as the stored rows read back (one row per skill).
     pub fn apply(&mut self, edit: &GapEdit) {
         let skill = match edit {
-            GapEdit::Remove(skill) | GapEdit::Restore(skill) => *skill,
+            GapEdit::Remove(skill) | GapEdit::Restore(skill) | GapEdit::Review(skill, _) => *skill,
             GapEdit::Add(added) => added.skill_id,
         };
         self.removed.retain(|id| *id != skill);
         self.added.retain(|a| a.skill_id != skill);
         match edit {
             GapEdit::Remove(_) => self.removed.push(skill),
-            GapEdit::Restore(_) => {}
-            GapEdit::Add(added) => self.added.push(added.clone()),
+            GapEdit::Restore(_) | GapEdit::Review(..) => {}
+            GapEdit::Add(added) => self.added.push((**added).clone()),
         }
     }
 }
@@ -165,6 +170,7 @@ mod tests {
             skill_id: id,
             name: name.into(),
             after_capstone: false,
+            reason: None,
             custom: None,
         }
     }
@@ -188,10 +194,10 @@ mod tests {
         let (_, id) = graph();
         let mut edits = GapEdits::default();
         edits.apply(&GapEdit::Remove(id("Node.js")));
-        edits.apply(&GapEdit::Add(added(id("Terraform"), "Terraform")));
+        edits.apply(&GapEdit::Add(Box::new(added(id("Terraform"), "Terraform"))));
         assert_eq!(edits.removed, [id("Node.js")]);
         edits.apply(&GapEdit::Restore(id("Node.js")));
-        edits.apply(&GapEdit::Restore(id("Terraform")));
+        edits.apply(&GapEdit::Review(id("Terraform"), ReviewStatus::Rejected));
         assert_eq!(edits, GapEdits::default());
     }
 

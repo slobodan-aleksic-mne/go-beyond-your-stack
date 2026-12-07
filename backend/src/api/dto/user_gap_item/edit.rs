@@ -83,7 +83,7 @@ impl UserGapItemCreate {
 }
 
 /// A review decision.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, TS)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "lowercase")]
 #[ts(export)]
 pub enum GapItemStatus {
@@ -95,7 +95,7 @@ pub enum GapItemStatus {
     Suggested,
 }
 
-/// A review decision (`{ status }`); a stack goal has nothing to review.
+/// A review decision (`{ status }`); only a project goal has suggestions to review.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 #[ts(export)]

@@ -2,6 +2,7 @@
 //! order and the skills that can still be added.
 
 use super::card::GapCard;
+use super::review::GapReview;
 use crate::domain::skill_tree::SkillTree;
 use crate::domain::{SkillId, StackDistance};
 
@@ -84,6 +85,8 @@ pub struct GapView {
     pub groups: Vec<GapGroup>,
     /// The first open step: (skill, short name, why).
     pub start_here: Option<(SkillId, String, String)>,
+    /// A project's suggestions; `None` for a stack or role goal.
+    pub review: Option<GapReview>,
     /// Skills that can be added: (skill, name).
     pub addable: Vec<(SkillId, String)>,
 }

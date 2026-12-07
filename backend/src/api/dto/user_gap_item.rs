@@ -8,6 +8,7 @@ use crate::api::dto::user_goal::Distance;
 
 mod card;
 mod edit;
+mod review;
 mod tree;
 mod view;
 
@@ -15,6 +16,7 @@ pub use card::{GapCard, GapCarry, GapLevel, GapPriority};
 pub use edit::{
     GapItemStatus, UserGapItemCreate, UserGapItemDelete, UserGapItemSaved, UserGapItemUpdate,
 };
+pub use review::{GapReview, UserGapItem};
 pub use tree::{SkillTree, SkillTreeColumn, SkillTreeEdge, SkillTreeNode, SkillTreeNodeState};
 
 /// The gap's header.
@@ -117,6 +119,8 @@ pub struct StackGap {
     pub groups: Vec<GapGroup>,
     /// The first open step.
     pub start_here: Option<GapStart>,
+    /// A project's suggestions; null for a stack or role goal.
+    pub review: Option<GapReview>,
     /// Skills that can be added.
     pub addable: Vec<GapAddable>,
 }

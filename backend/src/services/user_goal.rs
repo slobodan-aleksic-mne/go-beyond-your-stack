@@ -3,11 +3,12 @@
 
 use std::sync::Arc;
 
+use crate::domain::project_skill::GoalStart;
 use crate::domain::user_goal::{CardFacts, GoalCard, GoalChoice, HomeStackOffer, goal_card};
 use crate::domain::{UserGoal, UserId, UserPathId};
 use crate::ports::JobTitleRepository;
-use crate::services::ServiceResult;
 use crate::services::journey::{Journey, Journeys};
+use crate::services::{ProjectSkillService, ServiceResult};
 
 /// One goal with its card.
 #[derive(Debug, Clone)]
@@ -34,13 +35,22 @@ pub struct GoalList {
 pub struct UserGoalService {
     journeys: Arc<Journeys>,
     titles: Arc<dyn JobTitleRepository>,
+    projects: Arc<ProjectSkillService>,
 }
 
 impl UserGoalService {
-    /// A service over the journeys and the role titles.
+    /// A service over the journeys, the role titles and the project suggestions.
     #[must_use]
-    pub fn new(journeys: Arc<Journeys>, titles: Arc<dyn JobTitleRepository>) -> Self {
-        Self { journeys, titles }
+    pub fn new(
+        journeys: Arc<Journeys>,
+        titles: Arc<dyn JobTitleRepository>,
+        projects: Arc<ProjectSkillService>,
+    ) -> Self {
+        Self {
+            journeys,
+            titles,
+            projects,
+        }
     }
 
     /// The current goal with its card; 404 for an unknown user.
@@ -59,12 +69,27 @@ impl UserGoalService {
     }
 
     /// Makes `choice` the active goal and returns it with its card; 404 for an unknown user,
-    /// 422 for an unknown stack or role or a missing project description.
+    /// 422 for an unknown stack or role or a missing project description. A new project gets
+    /// its skill suggestions; one that comes back keeps the ones it has.
     pub async fn create(&self, user: UserId, choice: &GoalChoice) -> ServiceResult<GoalItem> {
         let profile = self.journeys.users.get(user).await?;
         let roles = self.titles.list().await?;
         let goal = choice.resolve(&self.journeys.catalog, &roles)?;
-        let stored = self.journeys.goals.choose(user, &goal).await?;
+        let goals = self.journeys.goals.list(user).await?;
+        let back = (goals.iter()).any(|g| g.finished_at.is_none() && g.is_same(&goal));
+        let start = if back {
+            GoalStart {
+                goal,
+                suggestions: None,
+            }
+        } else {
+            let known = self.journeys.user_skills.list(user).await?;
+            let learned = self.journeys.completions.reached(user).await?;
+            let have = (known.iter().map(|s| s.skill_id)).chain(learned.into_keys());
+            let ai = self.journeys.settings.get(user).await?.ai_assistance;
+            self.projects.start(goal, &have.collect(), ai).await?
+        };
+        let stored = self.journeys.goals.choose(user, &start).await?;
         let goals = self.journeys.goals.list(user).await?;
         Ok(self.item(self.journeys.of(profile, stored, &goals).await?))
     }

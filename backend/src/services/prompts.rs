@@ -6,9 +6,11 @@ use crate::domain::skill_content::ExplainKind;
 use crate::ports::{LlmRequest, LlmTask};
 
 mod custom_skill;
+mod project_skill;
 mod stack_suggestion;
 
 pub use custom_skill::{DraftFacts, custom_skill_draft};
+pub use project_skill::project_skill;
 pub use stack_suggestion::stack_suggestion;
 
 /// The longest piece of user text sent to the model.

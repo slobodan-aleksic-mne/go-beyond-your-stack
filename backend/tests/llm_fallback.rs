@@ -152,3 +152,16 @@ async fn stack_suggestions_fall_back_to_the_labelled_keyword_match(pool: PgPool)
     );
     assert!(s["notice"].as_str().unwrap().starts_with("AI unavailable"));
 }
+
+#[sqlx::test(migrations = false)]
+async fn project_skills_fall_back_to_the_labelled_words(pool: PgPool) {
+    let (app, url, _) = ana(&pool).await;
+    let goal = json!({"type": "project", "description": "A live chat", "stackId": "elixir"});
+    post(&app, format!("{url}/goals"), goal).await;
+    let view = get(app, &format!("{url}/gap-items")).await.json();
+    let first = &view["review"]["items"][0];
+    assert_eq!(
+        (&first["name"], &first["source"]),
+        (&json!("Redis"), &json!("fallback"))
+    );
+}

@@ -82,7 +82,7 @@ Notes the frontend already follows:
   to gap", `role:<id>` or `project:<id>` when learning for one.
 - **Path ids:** the frontend reads the active path's id from `GET …/goals` (`items[0].pathId`).
 - **Gap items (42):** `{ status }` is `approved`, `rejected` or `suggested` (undo); "Approve all"
-  sends one PATCH per suggestion.
+  sends one PATCH per suggestion. Only a project goal has suggestions (`review` in 40).
 - **`/api/demo/switches`** is a dev-only mock helper (`?llm=`, `?conflict=`, `?fail=`, `?missed=`),
   not part of the contract.
 

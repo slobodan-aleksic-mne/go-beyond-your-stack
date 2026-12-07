@@ -2,6 +2,7 @@
 //! path got and its versions.
 
 use crate::domain::graph::SkillGraph;
+use crate::domain::project_skill::ProjectSkill;
 use crate::domain::stack_catalog::{StackCatalog, goal_label};
 use crate::domain::stack_plan::StackPlan;
 use crate::domain::user_gap_item::GapState;
@@ -39,6 +40,8 @@ pub struct Journey {
     pub versions: Vec<UserPath>,
     /// The gap's edits.
     pub edits: GapEdits,
+    /// The skills suggested for a project goal, with their review.
+    pub suggestions: Vec<ProjectSkill>,
     /// What the user knows before this goal: profile skills and other finished goals' skills.
     pub have: Have,
     /// The profile.

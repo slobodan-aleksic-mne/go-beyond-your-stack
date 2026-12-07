@@ -101,7 +101,7 @@ name in PascalCase (`user_goal.rs` → `UserGoal`, `UserGoalList`, `UserGoalCrea
 | `user_goal_preview.rs` | 39 | `UserGoalPreviewCreate` | `UserGoalPreview` | `GoalChoice`, `GoalPreview` |
 | `user_gap_item.rs` | 40 | – | `UserGapItemList` | `GapView`, `SkillTree` |
 | | 41 | `UserGapItemCreate` | `UserGapItemList` | `GapSkillAdd` |
-| | 42 | `UserGapItemUpdate` | `UserGapItem` | `ReviewItem` |
+| | 42 | `UserGapItemUpdate` | `UserGapItemSaved` (the items are in 40: `GapReview`, `UserGapItem`) | `ReviewItem` |
 | | 43 | – | `UserGapItemList` | – |
 | `user_gap_preview.rs` | 44 | `UserGapPreviewCreate` | `UserGapPreview` | `PathChange` |
 | `user_path.rs` | 45 | – | `UserPathList` | – |

@@ -58,6 +58,7 @@ impl From<Option<gap::GapView>> for UserGapItemList {
                 name,
                 text,
             }),
+            review: v.review.map(Into::into),
             addable: v
                 .addable
                 .into_iter()

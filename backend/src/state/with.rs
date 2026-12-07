@@ -20,12 +20,14 @@ impl AppState {
     pub fn with(config: &Config, r: Repositories) -> Self {
         let is_ai_configured = config.llm.provider != LlmProvider::Failing;
         let job_title = Arc::new(JobTitleService::new(r.job_titles.clone()));
+        let projects = Arc::new(r.project_skill());
         let user = Arc::new(UserService::new(
             r.users.clone(),
             r.user_skills.clone(),
             r.skills.clone(),
             r.job_titles.clone(),
             r.catalog.clone(),
+            projects.clone(),
         ));
         let journeys = Arc::new(r.journeys());
         let user_path = Arc::new(UserPathService::new(journeys.clone()));
@@ -36,7 +38,11 @@ impl AppState {
             r.clock.clone(),
             is_ai_configured,
         ));
-        let user_goal = Arc::new(UserGoalService::new(journeys.clone(), r.job_titles.clone()));
+        let user_goal = Arc::new(UserGoalService::new(
+            journeys.clone(),
+            r.job_titles.clone(),
+            projects,
+        ));
         let skill_completion = Arc::new(SkillCompletionService::new(
             journeys.clone(),
             r.user_projects.clone(),

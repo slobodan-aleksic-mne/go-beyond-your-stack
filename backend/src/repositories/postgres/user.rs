@@ -9,7 +9,8 @@ use super::{begin_timed, begin_write};
 mod demo;
 
 use super::user_goal::insert_goal;
-use crate::domain::{NewGoal, User, UserId, UserSettings, UserSkillInput};
+use crate::domain::project_skill::GoalStart;
+use crate::domain::{User, UserId, UserSettings, UserSkillInput};
 use crate::ports::{RepoError, UserRepository};
 
 /// Users in Postgres.
@@ -67,7 +68,7 @@ impl UserRepository for PgUserRepository {
         user: &User,
         settings: &UserSettings,
         skills: &[UserSkillInput],
-        goal: Option<&NewGoal>,
+        start: Option<&GoalStart>,
     ) -> Result<(), RepoError> {
         let mut tx = begin_timed(&self.pool).await?;
         insert(&mut tx, user, settings).await?;
@@ -87,8 +88,8 @@ impl UserRepository for PgUserRepository {
         .bind(&years)
         .execute(&mut *tx)
         .await?;
-        if let Some(goal) = goal {
-            insert_goal(&mut tx, user.id, goal).await?;
+        if let Some(start) = start {
+            insert_goal(&mut tx, user.id, start).await?;
         }
         Ok(tx.commit().await?)
     }

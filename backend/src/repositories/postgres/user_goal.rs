@@ -11,11 +11,13 @@ use super::begin_write;
 mod guard;
 mod insert;
 
+use crate::domain::project_skill::GoalStart;
 use crate::domain::user_goal::UnknownGoalKind;
 use crate::domain::{GoalKind, NewGoal, UserGoal, UserGoalId, UserId};
 use crate::ports::{RepoError, UserGoalRepository};
 pub(super) use guard::own_goal;
 pub(super) use insert::insert_goal;
+use insert::insert_suggestions;
 
 /// Goals in Postgres.
 #[derive(Debug, Clone)]
@@ -81,7 +83,8 @@ impl UserGoalRepository for PgUserGoalRepository {
         rows.into_iter().map(goal).collect()
     }
 
-    async fn choose(&self, user: UserId, new: &NewGoal) -> Result<UserGoal, RepoError> {
+    async fn choose(&self, user: UserId, start: &GoalStart) -> Result<UserGoal, RepoError> {
+        let new = &start.goal;
         let mut tx = begin_write(&self.pool, user).await?;
         sqlx::query("UPDATE user_goals SET active = false WHERE user_id = $1 AND active")
             .bind(user.0)
@@ -119,6 +122,12 @@ impl UserGoalRepository for PgUserGoalRepository {
         .bind(&new.description)
         .fetch_one(&mut *tx)
         .await?;
+        if same.is_none() {
+            // `None`: expected back, but finished meanwhile. The user looks again first.
+            let changed = || RepoError::Conflict("Your goals changed meanwhile.".into());
+            let suggestions = start.suggestions.as_deref().ok_or_else(changed)?;
+            insert_suggestions(&mut tx, UserGoalId(id), suggestions).await?;
+        }
         tx.commit().await?;
         goal(row)
     }
@@ -160,6 +169,10 @@ mod tests {
         assert!(finished.is_some());
         let again = repo.choose(user, &stack_goal("elixir")).await.unwrap();
         assert_ne!(again.id, goal, "a finished goal is not resumed");
+        let mut gone = stack_goal("rust");
+        gone.suggestions = None;
+        let gone = repo.choose(user, &gone).await;
+        assert!(matches!(gone, Err(RepoError::Conflict(_))), "not there");
         let goals = repo.list(user).await.unwrap();
         assert_eq!(
             (goals.len(), goals[0].id, goals[1].is_active),

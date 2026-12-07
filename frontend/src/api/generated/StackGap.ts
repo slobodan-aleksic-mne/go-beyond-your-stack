@@ -3,6 +3,7 @@ import type { GapAddable } from "./GapAddable";
 import type { GapGroup } from "./GapGroup";
 import type { GapOrder } from "./GapOrder";
 import type { GapQuest } from "./GapQuest";
+import type { GapReview } from "./GapReview";
 import type { GapStart } from "./GapStart";
 import type { SkillTree } from "./SkillTree";
 
@@ -46,6 +47,10 @@ groups: Array<GapGroup>,
  * The first open step.
  */
 startHere: GapStart | null, 
+/**
+ * A project's suggestions; null for a stack or role goal.
+ */
+review: GapReview | null, 
 /**
  * Skills that can be added.
  */

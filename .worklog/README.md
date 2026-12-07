@@ -185,7 +185,7 @@ The first command should list the commits for that decision. The second should s
 
 ### D21. The goal type decides the skills, not only the label
 
-- **When:** day 5 · **Area:** data, scope · **Commits:** TBD · **Looking back:** TBD
+- **When:** day 5 · **Area:** data, scope · **Commits:** `d7f5753` · **Looking back:** TBD
 - **Context:** a role, a project and a stack goal on one stack all gave the same gap. **Options considered:** leave it; let the AI pick every skill; keep the stack's plan as the base and let the role or project add to it.
 - **Choice:** a role adds 2–5 fixed skills from the seed, straight into the gap; a project's description gives AI suggestions the user approves, with a labelled keyword fallback. **Why:** what a role needs is the same for everyone, so it needs no AI; a project is different every time. Trade-off: the role lists are our own judgement, and suggestions are limited to the graph's 100 skills.
 - **Agent's role:** the user asked whether role and project were "just a type". The agent confirmed that they were, proposed this design, and the user approved it.

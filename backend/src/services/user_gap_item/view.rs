@@ -5,7 +5,7 @@ use std::collections::{HashMap, HashSet};
 
 use crate::domain::skill_tree::{Lineage, TreeInput, stack_tree};
 use crate::domain::stack_catalog::StackCatalog;
-use crate::domain::user_gap_item::{GapFacts, GapView, addable, gap_view};
+use crate::domain::user_gap_item::{GapFacts, GapView, addable, gap_review, gap_view};
 use crate::domain::{GoalKind, SkillId};
 use crate::services::journey::Journey;
 
@@ -93,6 +93,7 @@ pub fn gap_of(journey: &Journey, catalog: &StackCatalog) -> GapView {
     gap_view(
         &facts,
         tree,
+        (goal.kind == GoalKind::Project).then(|| gap_review(&journey.suggestions, &journey.have)),
         addable(&journey.base, &journey.edits, &journey.have),
     )
 }

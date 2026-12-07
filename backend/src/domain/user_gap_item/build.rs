@@ -1,13 +1,10 @@
 //! Building the gap view from the plan's step states, and the skills the gap offers.
 
-use std::collections::HashSet;
-
 use super::card::card;
+use super::review::GapReview;
 use super::view::{GapGroup, GapView, Quest};
 use crate::domain::skill_tree::SkillTree;
 use crate::domain::stack_plan::StackPlan;
-use crate::domain::stack_plan::edits::GapEdits;
-use crate::domain::stack_plan::fit::Have;
 use crate::domain::stack_plan::states::{StepState, StepStatus};
 use crate::domain::user_goal::weeks_text;
 use crate::domain::{SkillId, StackDistance};
@@ -33,9 +30,14 @@ pub struct GapFacts<'a> {
     pub homes: &'a [String],
 }
 
-/// The view; `tree` and `addable` are built by the caller from the same states.
+/// The view; `tree`, `review` and `addable` are built by the caller from the same states.
 #[must_use]
-pub fn gap_view(facts: &GapFacts<'_>, tree: SkillTree, addable: Vec<(SkillId, String)>) -> GapView {
+pub fn gap_view(
+    facts: &GapFacts<'_>,
+    tree: SkillTree,
+    review: Option<GapReview>,
+    addable: Vec<(SkillId, String)>,
+) -> GapView {
     let GapFacts {
         plan,
         states,
@@ -122,27 +124,7 @@ pub fn gap_view(facts: &GapFacts<'_>, tree: SkillTree, addable: Vec<(SkillId, St
             let s = x.step.skill.as_ref()?;
             Some((x.step.skill_id, x.step.short.clone(), s.why.clone()))
         }),
+        review,
         addable: if complete { Vec::new() } else { addable },
     }
-}
-
-/// Skills the gap offers: the plan's extras not added or held, then plan skills the user removed.
-#[must_use]
-pub fn addable(base: &StackPlan, edits: &GapEdits, have: &Have) -> Vec<(SkillId, String)> {
-    let taken: HashSet<SkillId> = edits
-        .added
-        .iter()
-        .map(|a| a.skill_id)
-        .chain(have.iter().copied())
-        .collect();
-    let extras = base.extras.iter().map(|x| (x.skill_id, x.name.clone()));
-    let back = base
-        .skills
-        .iter()
-        .filter(|s| edits.removed.contains(&s.skill_id))
-        .map(|s| (s.skill_id, s.name.clone()));
-    extras
-        .chain(back)
-        .filter(|(id, _)| !taken.contains(id))
-        .collect()
 }

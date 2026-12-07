@@ -259,12 +259,13 @@ async fn the_next_goal_after_a_finished_one_loads(pool: PgPool) {
             .unwrap();
     }
     let git = catalog().nodes.iter().find(|n| n.name == "Git").unwrap().id;
-    let added = [GapEdit::Add(AddedSkill {
+    let added = [GapEdit::Add(Box::new(AddedSkill {
         skill_id: git,
         name: "Git".into(),
         after_capstone: false,
+        reason: None,
         custom: None,
-    })];
+    }))];
     let gap = PgUserGapItemRepository::new(pool.clone());
     gap.save(user_id, goal_id, &added, None, 0).await.unwrap();
     completions.complete(user_id, git, 3).await.unwrap();

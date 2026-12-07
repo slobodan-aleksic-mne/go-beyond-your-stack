@@ -28,6 +28,7 @@ impl SeedFiles {
             language_goals: self.language_goals.clone(),
             snippets: self.snippets.clone(),
             roles: self.roles.clone(),
+            keywords: self.keywords.clone(),
             job_titles: self.job_titles.clone(),
         })
         .map_err(|error| RepoError::Corrupt(error.to_string()))?;
@@ -245,6 +246,15 @@ mod tests {
             let error = catalog_with(&[("role_skills.json", &text)]).unwrap_err();
             assert!(error.contains(message), "{error}");
         }
+    }
+
+    #[test]
+    fn project_keywords_name_graph_skills() {
+        assert_eq!(catalog_with(&[]).unwrap().keywords.len(), 16);
+        let words = include_str!("../../../seed/project_keywords.json");
+        let words = words.replace("\"skill\": \"Redis\"", "\"skill\": \"Reddis\"");
+        let error = catalog_with(&[("project_keywords.json", &words)]).unwrap_err();
+        assert!(error.contains("unknown skill Reddis"), "{error}");
     }
 
     #[test]

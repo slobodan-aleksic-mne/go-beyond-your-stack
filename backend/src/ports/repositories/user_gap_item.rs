@@ -2,6 +2,7 @@
 
 use async_trait::async_trait;
 
+use crate::domain::project_skill::ProjectSkill;
 use crate::domain::stack_plan::edits::{GapEdit, GapEdits};
 use crate::domain::{NewPath, UserGoalId, UserId};
 use crate::ports::RepoError;
@@ -11,6 +12,9 @@ use crate::ports::RepoError;
 pub trait UserGapItemRepository: Send + Sync + std::fmt::Debug {
     /// The goal's edits, oldest first.
     async fn edits(&self, goal: UserGoalId) -> Result<GapEdits, RepoError>;
+
+    /// The skills suggested for the goal's project, with their review, in the order suggested.
+    async fn suggestions(&self, goal: UserGoalId) -> Result<Vec<ProjectSkill>, RepoError>;
 
     /// Saves `edits` in order, and with a built path the next version (`path`), in one
     /// transaction. A conflict when the goal's latest version is not `expected` (0 before the

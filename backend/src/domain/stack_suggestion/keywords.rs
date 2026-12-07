@@ -7,24 +7,12 @@ use std::collections::HashMap;
 
 use super::{PICKS_MAX, StackPick};
 use crate::domain::stack_catalog::{StackCatalog, StackChoice};
+use crate::domain::words::{has_word, names};
 
 /// A skill in more plans than this is too common to point at one stack.
 const COMMON: usize = 4;
 /// How many nearest stacks are offered when no word matched.
 const NEAREST: usize = 2;
-/// Stack names that are also everyday English words (lowercase).
-const EVERYDAY: [&str; 8] = [
-    "go", "rust", "swift", "dart", "spring", "express", "rails", "flask",
-];
-
-/// Whether `word` appears in `text` as a whole word (an empty word never does).
-fn has_word(text: &str, word: &str) -> bool {
-    let edge = |c: Option<char>| !c.is_some_and(char::is_alphanumeric);
-    !word.is_empty()
-        && text.match_indices(word).any(|(at, _)| {
-            edge(text[..at].chars().next_back()) && edge(text[at + word.len()..].chars().next())
-        })
-}
 
 /// Up to three goal stacks from `choices` for `description`, measured from home row `row`
 /// (empty: no home stack).
@@ -49,11 +37,7 @@ pub fn keyword_picks(
     let mut hits: Vec<(usize, &StackChoice, String)> = Vec::new();
     for choice in choices {
         let named = (choice.label.split(" / "))
-            .find(|part| {
-                let lower = part.to_lowercase();
-                has_word(&text, &lower)
-                    && (!EVERYDAY.contains(&lower.as_str()) || has_word(description, part))
-            })
+            .find(|part| names(description, part))
             .map(|part| format!("Matches “{part}” (its name)."));
         let in_plan: Vec<String> = (skills(choice).into_iter())
             .filter(|s| plans_with.get(s).is_some_and(|n| *n <= COMMON) && has_word(&text, s))
@@ -127,22 +111,5 @@ mod tests {
             reasons("nothing here", "Python")[1].1,
             "Closest to your home stack in the skill graph."
         );
-    }
-
-    #[test]
-    fn non_ascii_text_and_empty_words_are_safe() {
-        assert!(has_word("café phoenix", "phoenix"));
-        assert!(!has_word("straßego", "go"));
-        assert!(has_word("i̇stanbul go", "go"));
-        assert!(!has_word("anything", ""));
-    }
-
-    #[test]
-    fn only_whole_words_match() {
-        assert!(has_word("a phoenix app", "phoenix"));
-        assert!(has_word("built with c#, fast", "c#"));
-        assert!(!has_word("a good idea", "go"));
-        assert!(has_word("go", "go"));
-        assert!(!has_word("cargo", "go"));
     }
 }

@@ -26,6 +26,17 @@ pub enum SuggestionSource {
     Fallback,
 }
 
+impl SuggestionSource {
+    /// The text stored in `user_gap_items.source`.
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Ai => "ai",
+            Self::Fallback => "fallback",
+        }
+    }
+}
+
 /// One suggested stack.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct StackPick {

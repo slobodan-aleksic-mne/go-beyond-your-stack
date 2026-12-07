@@ -307,6 +307,12 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   backend and a frontend engineer on one stack get different gaps. They enter the gap directly and
   can be removed; parents come first, a group ("DevOps") is never a step, and a skill the user has
   covers what it builds on (PostgreSQL covers SQL). Derived from the seed, never stored.
+- **A project suggests its own skills:** saving a new project goal (or a first one in onboarding)
+  makes one AI call for up to five graph skills its description needs next to the stack; AI off or
+  failing: skills the description names, then `seed/project_keywords.json`, labelled `fallback`.
+  They are stored with the goal as `suggested` gap items and shown as the gap's `review`; approving
+  adds the skill with its reason, rejecting an approved one is a replan. A project chosen again
+  keeps its reviewed list and asks nothing.
 - **Routes:** the contract is `backend/ROUTES.md` (59 routes); change a route there first.
 - **REST paths follow one pattern:** `/api/v1/<entities>/{<entity>_id}/<entities>/{<entity>_id}…`:
   every resource segment plural, kebab-case for two words (`checklist-items`), each id named

@@ -20,14 +20,14 @@ src/
     entity types, <parent>_<entity> like every layer: ids skill user user_skill user_role
     user_project user_goal user_gap_item user_path skill_completion skill_checklist_item
     skill_content skill_explanation skill_quiz user_custom_skill_draft onboarding_check
-    stack_suggestion;
+    stack_suggestion; project_skill (a project's suggestions: no route, stored as gap items);
     cross-entity rules keep rule names:
-    graph replan paging validation stack_tier demo (Ana, the one demo source), span (role and
+    graph replan paging validation words (whole-word matching) stack_tier demo (Ana, the one demo source), span (role and
     project years), experience (skill links, profile merge), skill_use (derived skill years),
     schedule (the study plan's finish date and missed days)
     graph/           check.rs (GraphError, cycles) combine.rs (skills + kinds → Graph) kinds.rs
     stack_plan/      plan types (seed/stack_plans.json), language-only plans, graph-built
-                     plans, head start (fit.rs), order reasons (why.rs)
+                     plans, role skills (role.rs), head start (fit.rs), order reasons (why.rs)
     stack_catalog/   built once at startup from seed/ (D16): stack + plan skills, chains,
                      every goal's plan, home and goal stack choices, distances
   ports/             contracts the services need
@@ -39,6 +39,7 @@ src/
                      in services.rs); a replan is a UserPathService method
     prompts.rs       prompt text as pure functions (user text delimited and capped)
     experience.rs    what the role and project services share (link input, resolving links)
+    project_skill.rs a project goal's suggestions, for the goal and user services
   repositories/
     postgres/        Pg<Name>Repository, one per port, sqlx only here (+ shared helpers
                      in postgres.rs: From<sqlx::Error>, paging, search; write.rs: begin_write, begin_timed)

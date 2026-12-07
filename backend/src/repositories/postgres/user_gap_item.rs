@@ -5,10 +5,13 @@ use async_trait::async_trait;
 use sqlx::PgPool;
 use uuid::Uuid;
 
+mod suggestion;
+
 use super::begin_write;
 use super::user_custom_skill_draft::{by_ids, insert};
 use super::user_goal::own_goal;
 use super::user_path::{check_version, insert_version};
+use crate::domain::project_skill::ProjectSkill;
 use crate::domain::stack_plan::edits::{AddedSkill, GapEdit, GapEdits};
 use crate::domain::{NewPath, SkillId, UserGoalId, UserId};
 use crate::ports::{RepoError, UserGapItemRepository};
@@ -27,12 +30,16 @@ impl PgUserGapItemRepository {
     }
 }
 
+/// An edit as read: skill, name, status, after the capstone, draft, a suggestion's reason.
+type EditRow = (Uuid, String, String, bool, Option<Uuid>, Option<String>);
+
 #[async_trait]
 impl UserGapItemRepository for PgUserGapItemRepository {
     async fn edits(&self, goal: UserGoalId) -> Result<GapEdits, RepoError> {
         let mut conn = self.pool.acquire().await?;
-        let rows: Vec<(Uuid, String, String, bool, Option<Uuid>)> = sqlx::query_as(
-            "SELECT g.skill_id, s.name, g.status, g.after_capstone, g.user_custom_skill_draft_id
+        let rows: Vec<EditRow> = sqlx::query_as(
+            "SELECT g.skill_id, s.name, g.status, g.after_capstone, g.user_custom_skill_draft_id,
+                 CASE WHEN g.source IN ('ai', 'fallback') THEN g.reason END
              FROM user_gap_items g JOIN skills s ON s.id = g.skill_id
              WHERE g.user_goal_id = $1 AND g.status IN ('removed', 'approved')
              ORDER BY g.created_at, g.id",
@@ -43,7 +50,7 @@ impl UserGapItemRepository for PgUserGapItemRepository {
         let ids: Vec<Uuid> = rows.iter().filter_map(|r| r.4).collect();
         let mut drafts = by_ids(&mut conn, &ids).await?;
         let mut edits = GapEdits::default();
-        for (skill, name, status, after_capstone, draft) in rows {
+        for (skill, name, status, after_capstone, draft, reason) in rows {
             if status == "removed" {
                 edits.removed.push(SkillId(skill));
             } else {
@@ -51,11 +58,16 @@ impl UserGapItemRepository for PgUserGapItemRepository {
                     skill_id: SkillId(skill),
                     name,
                     after_capstone,
+                    reason,
                     custom: draft.and_then(|id| drafts.remove(&id)),
                 });
             }
         }
         Ok(edits)
+    }
+
+    async fn suggestions(&self, goal: UserGoalId) -> Result<Vec<ProjectSkill>, RepoError> {
+        suggestion::list(&self.pool, goal).await
     }
 
     async fn save(
@@ -83,6 +95,7 @@ impl UserGapItemRepository for PgUserGapItemRepository {
                     continue;
                 }
                 GapEdit::Remove(skill) => (*skill, "removed", "graph", false, None),
+                GapEdit::Review(skill, to) => (*skill, to.as_str(), "user", false, None),
                 GapEdit::Add(added) => {
                     // A new or edited draft is stored with the skill; a stored one is kept.
                     if let Some(custom) = &added.custom {
@@ -99,17 +112,19 @@ impl UserGapItemRepository for PgUserGapItemRepository {
                 }
             };
             // Re-adding a removed skill (or removing an added one) updates its one row and keeps
-            // where it came from.
+            // where it came from; a suggestion always stays one. The clock time (not
+            // the transaction's) keeps parents before the skill they were saved with.
             sqlx::query(
                 "INSERT INTO user_gap_items (id, user_goal_id, skill_id, target_level, status, source,
-                     after_capstone, user_custom_skill_draft_id)
-                 VALUES ($1, $2, $3, 3, $4, $5, $6, $7)
+                     after_capstone, user_custom_skill_draft_id, created_at)
+                 VALUES ($1, $2, $3, 3, $4, $5, $6, $7, clock_timestamp())
                  ON CONFLICT (user_goal_id, skill_id) DO UPDATE SET status = EXCLUDED.status,
-                     source = CASE WHEN EXCLUDED.status = 'removed' THEN user_gap_items.source ELSE EXCLUDED.source END,
+                     source = CASE WHEN EXCLUDED.status = 'removed' OR user_gap_items.source IN ('ai', 'fallback')
+                         THEN user_gap_items.source ELSE EXCLUDED.source END,
                      after_capstone = EXCLUDED.after_capstone,
                      user_custom_skill_draft_id = COALESCE(EXCLUDED.user_custom_skill_draft_id,
                          user_gap_items.user_custom_skill_draft_id),
-                     created_at = now()",
+                     created_at = EXCLUDED.created_at",
             )
             .bind(Uuid::now_v7())
             .bind(goal.0)
@@ -151,12 +166,13 @@ mod tests {
         let remove = [GapEdit::Remove(skill)];
         repo.save(user, goal, &remove, None, 0).await.unwrap();
         assert_eq!(repo.edits(goal).await.unwrap().removed, [skill]);
-        let add = GapEdit::Add(AddedSkill {
+        let add = GapEdit::Add(Box::new(AddedSkill {
             skill_id: skill,
             name: String::new(),
             after_capstone: true,
+            reason: None,
             custom: None,
-        });
+        }));
         repo.save(user, goal, &[add], Some(&path(skill)), 0)
             .await
             .unwrap();

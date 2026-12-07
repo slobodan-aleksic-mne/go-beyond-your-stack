@@ -4,8 +4,7 @@ use axum::extract::State;
 use uuid::Uuid;
 
 use crate::api::dto::user_gap_item::{
-    GapItemStatus, UserGapItemCreate, UserGapItemDelete, UserGapItemList, UserGapItemSaved,
-    UserGapItemUpdate,
+    UserGapItemCreate, UserGapItemDelete, UserGapItemList, UserGapItemSaved, UserGapItemUpdate,
 };
 use crate::api::extract::{Created, Json, Path, Query, UserParam};
 use crate::domain::SkillId;
@@ -49,10 +48,8 @@ pub async fn update_user_gap_item(
     Path((_, item)): Path<(Uuid, Uuid)>,
     Json(body): Json<UserGapItemUpdate>,
 ) -> ApiResult<Json<UserGapItemSaved>> {
-    let approve = body.status == GapItemStatus::Approved;
-    let message = state
-        .user_gap_item
-        .update(user, SkillId(item), approve, body.expected_version);
+    let (to, seen) = (body.status.into(), body.expected_version);
+    let message = state.user_gap_item.update(user, SkillId(item), to, seen);
     Ok(Json(UserGapItemSaved {
         message: message.await?,
     }))

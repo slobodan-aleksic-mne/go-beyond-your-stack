@@ -13,6 +13,7 @@ use crate::services::{ServiceError, ServiceResult, UserPathService};
 
 mod adding;
 mod custom;
+mod review;
 mod view;
 
 pub use adding::Adding;
@@ -91,24 +92,6 @@ impl UserGapItemService {
             skill,
             self.paths.replan(&journey, &edits, true, &name).await?,
         ))
-    }
-
-    /// A review decision; a stack goal's gap has no suggestions (422), except that approving
-    /// a skill adds it.
-    pub async fn update(
-        &self,
-        user: UserId,
-        skill: SkillId,
-        approve: bool,
-        seen: Option<u32>,
-    ) -> ServiceResult<String> {
-        if approve {
-            return Ok(self.create(user, &GapAdd::Skill(skill), seen).await?.1);
-        }
-        self.journeys.open(user).await?;
-        let mut errors = FieldErrors::default();
-        errors.add("status", "Nothing in this gap waits for review.");
-        Err(errors.into())
     }
 
     /// Removes `skill` from the open goal's gap; finished steps stay (409).

@@ -33,7 +33,10 @@ fn reply(task: LlmTask) -> &'static str {
  {"level": 5, "question": "When would an expert not use it?", "options": ["Always", "When its trade-offs outweigh the gain", "Never", "Only in tests"], "answer": 1, "explanation": "Every tool has a cost."}
 ]}"#
         }
-        LlmTask::ProjectSkills => r#"{"skills": []}"#,
+        LlmTask::ProjectSkills => {
+            r#"{"skills": [{"name": "Redis", "reason": "It keeps what changes every second close at hand."},
+{"name": "JWT", "reason": "Users have to sign in before they see their own data."}]}"#
+        }
         LlmTask::CustomSkillDraft => {
             r#"{"description": "A library that fits your goal's stack; learn the part your project needs.",
 "prerequisites": [{"name": "Elixir", "reason": "It is written in the language, so the basics come first."}],

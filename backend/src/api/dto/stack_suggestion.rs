@@ -51,6 +51,15 @@ pub enum SuggestionSource {
     Fallback,
 }
 
+impl From<domain::SuggestionSource> for SuggestionSource {
+    fn from(source: domain::SuggestionSource) -> Self {
+        match source {
+            domain::SuggestionSource::Ai => Self::Ai,
+            domain::SuggestionSource::Fallback => Self::Fallback,
+        }
+    }
+}
+
 /// One suggested stack (`StackSuggestion` in the client).
 #[derive(Debug, Clone, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -96,10 +105,6 @@ pub struct StackSuggestions {
 
 impl From<domain::StackSuggestions> for StackSuggestions {
     fn from(s: domain::StackSuggestions) -> Self {
-        let source = match s.source {
-            domain::SuggestionSource::Ai => SuggestionSource::Ai,
-            domain::SuggestionSource::Fallback => SuggestionSource::Fallback,
-        };
         let notice = s.notice().map(str::to_owned);
         let stacks = (s.picks.into_iter().enumerate())
             .map(|(i, p)| StackSuggestion {
@@ -114,7 +119,7 @@ impl From<domain::StackSuggestions> for StackSuggestions {
             .map(|(stack_id, label)| OtherStack { stack_id, label })
             .collect();
         Self {
-            source,
+            source: s.source.into(),
             notice,
             stacks,
             others,

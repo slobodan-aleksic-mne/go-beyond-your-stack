@@ -252,18 +252,23 @@ pub(crate) mod testing {
     use uuid::Uuid;
 
     use super::PgUserGoalRepository;
+    use crate::domain::project_skill::GoalStart;
     use crate::domain::user_path::{PathChangeKind, PathDiff, PathStepRow};
     use crate::domain::{GoalKind, NewGoal, NewPath, SkillId, UserGoalId, UserId};
     use crate::ports::UserGoalRepository;
 
     /// A stack goal on plan `stack`.
-    pub(crate) fn stack_goal(stack: &str) -> NewGoal {
-        NewGoal {
+    pub(crate) fn stack_goal(stack: &str) -> GoalStart {
+        let goal = NewGoal {
             kind: GoalKind::Stack,
             title: stack.to_owned(),
             stack: stack.to_owned(),
             role: None,
             description: None,
+        };
+        GoalStart {
+            goal,
+            suggestions: Some(Vec::new()),
         }
     }
 
