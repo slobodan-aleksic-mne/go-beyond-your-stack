@@ -1,5 +1,9 @@
 # Go beyond your stack  
 
+> **Note:** this is the original challenge brief, kept as it was given. Our solution is described in
+> [`README.md`](README.md); the skill graph now lives in [`backend/seed/skills.json`](backend/seed/skills.json)
+> (read-only) and the work log in [`.worklog/README.md`](.worklog/README.md).
+
 **Build learning paths in an unfamiliar stack**
 
 This repo contains the info to get you started with this challenge and submit your solution.

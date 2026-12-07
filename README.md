@@ -1,7 +1,5 @@
 # Go Beyond Your Stack — learning paths with a transfer coach
 
-<!-- One or two sentences: what it does and for whom. Fill in once it works. -->
-
 A service that takes a developer's skills and a goal (a role, a project or a new stack), finds the
 missing skills from a skill graph, builds an ordered learning path, tracks progress, and replans when
 the goal changes. An LLM acts as a **transfer coach**, explaining each new skill through what the
@@ -44,8 +42,10 @@ LLM_MODEL=claude-sonnet-5-5                  # or claude-haiku-5-5, or your prov
 LLM_API_KEY=<key>
 ```
 
-To see the fallback, set `LLM_PROVIDER=failing` and restart: every AI feature falls back to
-deterministic content, labelled "Fallback" in the UI.
+To see the fallback, open the "AI online" chip in the header and switch the AI off (the chip then
+says "AI off"): every AI feature falls back to deterministic content, labelled in the UI, and the
+level quiz becomes a level picker. The switch is a demo control, enabled by config. Without it, set
+`LLM_PROVIDER=failing` and restart for the same effect.
 
 ## Development
 
@@ -90,4 +90,11 @@ Built with Claude Code. Agent configuration is in the repo: `AGENTS.md`, `CLAUDE
 
 ## Known limitations
 
-<!-- Fill in honestly at the end: e.g. no authentication (one demo user), English only, … -->
+- No authentication: demo users without passwords (a deliberate scope cut; the API is user-scoped).
+- English only.
+- Stack plans, code comparisons and quiz fallbacks cover the stacks in the seed data; other graph
+  chains get a plan generated from the skill graph.
+- Curated resources are a small hand-checked list in `backend/seed/resources.json`.
+- The AI on/off switch is a demo control, not a production feature.
+- Until every route is in Rust, the client can still run on the temporary mock API in
+  `frontend/mock-api/` (`npm run dev`); it is deleted once the Rust API serves everything.
