@@ -16,12 +16,12 @@ src/
   domain/            pure rules and types; unit tests at the bottom of each file
     ids.rs skill.rs graph.rs goal.rs gap.rs path.rs progress.rs replan.rs content.rs
   ports/             contracts the services need
-    repositories/    skill.rs user.rs goal.rs path.rs progress.rs step_content.rs (+ RepoError)
+    repositories/    one file per repository (see "Naming across layers") + RepoError
     llm.rs           trait LlmClient, LlmError, LlmRequest/LlmResponse
     clock.rs         trait Clock
     fallback_catalog.rs  trait FallbackCatalog (fixed fallback data only)
-  services/          use cases as structs: ProfileService GoalService GapService PathService
-                     ReplanService ProgressService ContentService (+ ServiceError in services.rs)
+  services/          use cases as structs, one per route file: <File>Service (+ ServiceError
+                     in services.rs); a replan is a PathService method
     prompts.rs       prompt text as pure functions (user text delimited and capped)
   repositories/
     postgres/        PgSkillRepository … one per port, sqlx only here
@@ -42,6 +42,7 @@ src/
                      explanation quiz checklist_item completion home_stack stack_suggestion
                      job_title role project goal gap path schedule
                      Every route: ROUTES.md. Every DTO and status code: DTOS.md.
+                     services/ has the same 22 files (see "Naming across layers").
 tests/
   support/mod.rs     in-memory ports, Ana fixtures, test app builder (the only mod.rs)
   architecture.rs    layer rules; keep it passing
@@ -61,6 +62,53 @@ singular: every path family that starts with that entity lives there (`goal.rs` 
 routes by "public", "catalog" or "learning" (the user rejected them): a group name must be an
 entity in the path. A resource nested under another entity's id gets its own file named after its
 own segment (`…/skills/{skill_id}/contents` → `content.rs`, `…/checklist-items` → `checklist_item.rs`).
+
+## Naming across layers
+
+One entity name runs through every layer. For the 22 files above:
+
+| Layer | File | Name |
+|---|---|---|
+| route | `api/routes/<file>.rs` | `pub fn router() -> Router<AppState>` |
+| handler | `api/handlers/<file>.rs` | `<action>_<parent>_<entity>` |
+| DTO | `api/dto/<file>.rs` | `<Entity>`, `<Entity>List`, `<Entity>Create`… (DTOS.md) |
+| service | `services/<file>.rs` | `<File>Service::<action>[_<entity>]` |
+| repository | `ports/repositories/<table entity>.rs`, `repositories/postgres/<table entity>.rs` | `<Entity>Repository`, `Pg<Entity>Repository` |
+
+- **Handlers:** `<action>_<entity>` with `list_`, `get_`, `create_`, `update_`, `delete_` (plus
+  `search_skills`), the entity named after the route segment. A resource nested under another
+  entity's id always names that nearest parent, not counting `{user_id}`: `list_skill_contents`,
+  `create_skill_completion`, `list_path_badges`, `create_quiz_attempt`; so a handler name is unique
+  across the whole API. Directly under the user there is no parent (`list_roles`), except
+  `skill.rs`, where `list_user_skills`… keep "user" to differ from the public `search_skills`.
+  A PATCH or PUT is always `update_` (never `approve_`); a POST to a collection is always
+  `create_` (never a verb like `complete_`).
+- **Services:** the handler's action without the service's own entity: `update_gap_item` →
+  `GapService::update`, `list_path_badges` → `PathService::list_badges`, `create_skill_completion`
+  → `CompletionService::create`. A replan is a `PathService` method; `GapService` and
+  `GoalService` hold an `Arc<PathService>`.
+- **Repositories** follow the tables, not the route files; several services share one:
+
+| Repository | Tables |
+|---|---|
+| `UserRepository` | users (the settings are its columns) |
+| `SessionRepository` | sessions |
+| `SkillRepository` | skills, skill_relations |
+| `UserSkillRepository` | user_skills |
+| `StackTierRepository` | stack_tiers, stack_distances |
+| `JobTitleRepository` | job_titles |
+| `RoleRepository` | experience_roles, role_skills |
+| `ProjectRepository` | experience_projects, project_skills |
+| `GoalRepository` | goals |
+| `GapItemRepository` | gap_items |
+| `PathRepository` | path_versions, path_steps, path_changes |
+| `ProgressRepository` | skill_progress |
+| `ChecklistItemRepository` | checklist_items |
+| `ContentRepository` | contents |
+| `ExplanationRepository` | explanations |
+| `QuizRepository` | quizzes |
+
+Other ports: `LlmClient`, `FallbackCatalog`, `Clock`.
 
 ## Layer rules (enforced by tests/architecture.rs)
 

@@ -84,8 +84,8 @@ go-beyond-your-stack/
 │   │   ├── domain.rs        domain/        pure rules: ids skill graph goal gap path progress replan content
 │   │   ├── ports.rs         ports/         contracts: repositories/ (one per entity), llm, clock,
 │   │   │                                   fallback_catalog
-│   │   ├── services.rs      services/      use cases as structs: profile goal gap path replan
-│   │   │                                   progress content, + prompts.rs (prompt text, pure)
+│   │   ├── services.rs      services/      use cases as structs, one per route file (backend/
+│   │   │                                   CLAUDE.md "Naming across layers"), + prompts.rs
 │   │   ├── repositories.rs  repositories/  postgres/ (one per entity) + seed.rs
 │   │   ├── llm.rs           llm/           resilient json openai fake failing fallback
 │   │   └── api.rs           api/           routes.rs handlers/ dto/

@@ -624,11 +624,11 @@ pub type ApiResult<T> = Result<T, ApiError>;
 // src/state.rs
 #[derive(Debug, Clone)]
 pub struct AppState {
-    pub profiles: Arc<ProfileService>,
+    pub users: Arc<UserService>,
     pub gaps: Arc<GapService>,
     pub paths: Arc<PathService>,
-    pub progress: Arc<ProgressService>,
-    pub content: Arc<ContentService>,
+    pub completions: Arc<CompletionService>,
+    pub contents: Arc<ContentService>,
     pub provider: LlmProviderName, // shown by /api/health for the demo strip
 }
 
@@ -691,7 +691,7 @@ pub fn router() -> Router<AppState> {
     Router::new()
         .route("/health", get(handlers::health::get_health))
         .route("/v1/users/{user_id}/paths/{path_id}", get(handlers::path::get_path))
-        .route("/v1/users/{user_id}/skills/{skill_id}/completions", post(handlers::completion::complete_skill))
+        .route("/v1/users/{user_id}/skills/{skill_id}/completions", post(handlers::completion::create_skill_completion))
 }
 ```
 

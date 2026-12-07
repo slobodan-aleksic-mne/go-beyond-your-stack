@@ -51,7 +51,7 @@ return `{ items, nextCursor, total }`.
 | 39 | POST | `/api/v1/users/{user_id}/goal-previews` | goal | `create_goal_preview` |
 | 40 | GET | `/api/v1/users/{user_id}/gap-items` | gap | `list_gap_items` |
 | 41 | POST | `/api/v1/users/{user_id}/gap-items` | gap | `create_gap_item` |
-| 42 | PATCH | `/api/v1/users/{user_id}/gap-items/{item_id}` | gap | `approve_gap_item` |
+| 42 | PATCH | `/api/v1/users/{user_id}/gap-items/{item_id}` | gap | `update_gap_item` |
 | 43 | DELETE | `/api/v1/users/{user_id}/gap-items/{item_id}` | gap | `delete_gap_item` |
 | 44 | POST | `/api/v1/users/{user_id}/gap-previews` | gap | `create_gap_preview` |
 | 45 | GET | `/api/v1/users/{user_id}/paths` | path | `list_paths` |
@@ -65,9 +65,9 @@ return `{ items, nextCursor, total }`.
 | 53 | GET | `/api/v1/users/{user_id}/skills/{skill_id}/quizzes` | quiz | `list_skill_quizzes` |
 | 54 | GET | `/api/v1/users/{user_id}/skills/{skill_id}/quizzes/{quiz_id}?attempt=` | quiz | `get_skill_quiz` |
 | 55 | POST | `/api/v1/users/{user_id}/skills/{skill_id}/quizzes/{quiz_id}/attempts` | quiz | `create_quiz_attempt` |
-| 56 | GET | `/api/v1/users/{user_id}/skills/{skill_id}/checklist-items` | checklist_item | `list_checklist_items` |
-| 57 | PUT | `/api/v1/users/{user_id}/skills/{skill_id}/checklist-items/{item_id}` | checklist_item | `update_checklist_item` |
-| 58 | POST | `/api/v1/users/{user_id}/skills/{skill_id}/completions` | completion | `complete_skill` |
+| 56 | GET | `/api/v1/users/{user_id}/skills/{skill_id}/checklist-items` | checklist_item | `list_skill_checklist_items` |
+| 57 | PUT | `/api/v1/users/{user_id}/skills/{skill_id}/checklist-items/{item_id}` | checklist_item | `update_skill_checklist_item` |
+| 58 | POST | `/api/v1/users/{user_id}/skills/{skill_id}/completions` | completion | `create_skill_completion` |
 | 59 | POST | `/api/v1/users/{user_id}/schedule-restarts` | schedule | `create_schedule_restart` |
 
 Notes the frontend already follows:
