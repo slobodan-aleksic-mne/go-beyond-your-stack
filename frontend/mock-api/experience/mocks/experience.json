@@ -1,0 +1,296 @@
+{
+  "catalog": [
+    { "skillId": "python", "name": "Python", "category": "Language" },
+    { "skillId": "django", "name": "Django", "category": "Framework" },
+    { "skillId": "postgresql", "name": "PostgreSQL", "category": "Database" },
+    { "skillId": "docker", "name": "Docker", "category": "DevOps" },
+    { "skillId": "git", "name": "Git", "category": "Tooling" },
+    { "skillId": "celery", "name": "Celery", "category": "Framework" },
+    { "skillId": "redis", "name": "Redis", "category": "Database" },
+    { "skillId": "pytest", "name": "pytest", "category": "Testing" },
+    { "skillId": "rest", "name": "REST APIs", "category": "Concept" },
+    { "skillId": "flask", "name": "Flask", "category": "Framework" },
+    { "skillId": "fastapi", "name": "FastAPI", "category": "Framework" },
+    { "skillId": "sqlalchemy", "name": "SQLAlchemy", "category": "Library" },
+    { "skillId": "javascript", "name": "JavaScript", "category": "Language" },
+    { "skillId": "typescript", "name": "TypeScript", "category": "Language" },
+    { "skillId": "react", "name": "React", "category": "Framework" },
+    { "skillId": "nodejs", "name": "Node.js", "category": "Runtime" },
+    { "skillId": "go", "name": "Go", "category": "Language" },
+    { "skillId": "kubernetes", "name": "Kubernetes", "category": "DevOps" },
+    { "skillId": "aws", "name": "AWS", "category": "Cloud" },
+    { "skillId": "linux", "name": "Linux", "category": "Tooling" },
+    { "skillId": "graphql", "name": "GraphQL", "category": "Concept" },
+    { "skillId": "mysql", "name": "MySQL", "category": "Database" },
+    { "skillId": "rabbitmq", "name": "RabbitMQ", "category": "Messaging" },
+    { "skillId": "terraform", "name": "Terraform", "category": "DevOps" },
+    { "skillId": "pandas", "name": "pandas", "category": "Library" },
+    { "skillId": "elixir-lang", "name": "Elixir", "category": "Language" },
+    { "skillId": "phoenix", "name": "Phoenix", "category": "Framework" }
+  ],
+  "cv": {
+    "fileName": "ana-cv-sample.pdf",
+    "pages": 2,
+    "ok": {
+      "skills": [
+        {
+          "skillId": "python",
+          "name": "Python",
+          "category": "Language",
+          "level": 4,
+          "years": 6,
+          "evidence": "Both roles, 2019–now",
+          "match": "alias"
+        },
+        {
+          "skillId": "django",
+          "name": "Django",
+          "category": "Framework",
+          "level": 4,
+          "years": 5,
+          "evidence": "Both roles · Order API, Stock alerts",
+          "match": "graph"
+        },
+        {
+          "skillId": "postgresql",
+          "name": "PostgreSQL",
+          "category": "Database",
+          "level": 4,
+          "years": 5,
+          "evidence": "Shopwave 2021–now · led the move to partitioned tables",
+          "match": "alias"
+        },
+        {
+          "skillId": "docker",
+          "name": "Docker",
+          "category": "DevOps",
+          "level": 3,
+          "years": 3,
+          "evidence": "Shopwave 2021–now",
+          "match": "graph"
+        },
+        {
+          "skillId": "git",
+          "name": "Git",
+          "category": "Tooling",
+          "level": 4,
+          "years": 6,
+          "evidence": "DataNest 2019–2021",
+          "match": "graph"
+        },
+        {
+          "skillId": "celery",
+          "name": "Celery",
+          "category": "Framework",
+          "level": 3,
+          "years": 4,
+          "evidence": "Shopwave · Order API background jobs",
+          "match": "graph"
+        },
+        {
+          "skillId": "redis",
+          "name": "Redis",
+          "category": "Database",
+          "level": 3,
+          "years": 4,
+          "evidence": "Shopwave · Stock alerts pub/sub",
+          "match": "graph"
+        },
+        {
+          "skillId": "pytest",
+          "name": "pytest",
+          "category": "Testing",
+          "level": 3,
+          "years": 5,
+          "evidence": "DataNest · 90% test coverage",
+          "match": "graph"
+        },
+        {
+          "skillId": "rest",
+          "name": "REST APIs",
+          "category": "Concept",
+          "level": 4,
+          "years": 5,
+          "evidence": "Order management API",
+          "match": "alias"
+        },
+        {
+          "skillId": "pandas",
+          "name": "pandas",
+          "category": "Library",
+          "level": 2,
+          "years": 2,
+          "evidence": "DataNest reporting",
+          "match": "graph"
+        },
+        {
+          "skillId": "custom-websockets",
+          "name": "WebSockets",
+          "category": "Custom",
+          "level": 2,
+          "years": 2,
+          "evidence": "Realtime stock alerts",
+          "match": "custom"
+        }
+      ],
+      "roles": [
+        {
+          "id": "role-shopwave",
+          "title": "Backend Engineer",
+          "company": "Shopwave",
+          "startYear": 2021,
+          "endYear": null,
+          "skills": [
+            { "skillId": "python", "name": "Python" },
+            { "skillId": "django", "name": "Django" },
+            { "skillId": "postgresql", "name": "PostgreSQL" },
+            { "skillId": "celery", "name": "Celery" },
+            { "skillId": "redis", "name": "Redis" },
+            { "skillId": "docker", "name": "Docker" }
+          ]
+        },
+        {
+          "id": "role-datanest",
+          "title": "Software Engineer",
+          "company": "DataNest",
+          "startYear": 2019,
+          "endYear": 2021,
+          "skills": [
+            { "skillId": "python", "name": "Python" },
+            { "skillId": "django", "name": "Django" },
+            { "skillId": "pytest", "name": "pytest" },
+            { "skillId": "pandas", "name": "pandas" },
+            { "skillId": "git", "name": "Git" }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "project-orders",
+          "startYear": 2021,
+          "endYear": 2024,
+          "name": "Order management API",
+          "summary": "REST API for 40k orders a day, with background jobs and reporting.",
+          "roleId": "role-shopwave",
+          "skills": [
+            { "skillId": "django", "name": "Django" },
+            { "skillId": "rest", "name": "REST APIs" },
+            { "skillId": "celery", "name": "Celery" },
+            { "skillId": "postgresql", "name": "PostgreSQL" }
+          ]
+        },
+        {
+          "id": "project-alerts",
+          "startYear": 2024,
+          "endYear": null,
+          "name": "Realtime stock alerts",
+          "summary": "Pushes price changes to 3k shop owners over WebSockets.",
+          "roleId": "role-shopwave",
+          "skills": [
+            { "skillId": "django", "name": "Django" },
+            { "skillId": "redis", "name": "Redis" },
+            { "skillId": "custom-websockets", "name": "WebSockets" }
+          ]
+        }
+      ],
+      "notice": null
+    },
+    "failing": {
+      "skills": [
+        {
+          "skillId": "python",
+          "name": "Python",
+          "category": "Language",
+          "level": 3,
+          "years": 1,
+          "evidence": "Mentioned 7 times",
+          "match": "alias"
+        },
+        {
+          "skillId": "django",
+          "name": "Django",
+          "category": "Framework",
+          "level": 3,
+          "years": 1,
+          "evidence": "Mentioned 6 times",
+          "match": "graph"
+        },
+        {
+          "skillId": "postgresql",
+          "name": "PostgreSQL",
+          "category": "Database",
+          "level": 3,
+          "years": 1,
+          "evidence": "Mentioned 4 times",
+          "match": "alias"
+        },
+        {
+          "skillId": "docker",
+          "name": "Docker",
+          "category": "DevOps",
+          "level": 3,
+          "years": 1,
+          "evidence": "Mentioned 2 times",
+          "match": "graph"
+        },
+        {
+          "skillId": "git",
+          "name": "Git",
+          "category": "Tooling",
+          "level": 3,
+          "years": 1,
+          "evidence": "Mentioned once",
+          "match": "graph"
+        },
+        {
+          "skillId": "celery",
+          "name": "Celery",
+          "category": "Framework",
+          "level": 3,
+          "years": 1,
+          "evidence": "Mentioned 3 times",
+          "match": "graph"
+        },
+        {
+          "skillId": "redis",
+          "name": "Redis",
+          "category": "Database",
+          "level": 3,
+          "years": 1,
+          "evidence": "Mentioned 2 times",
+          "match": "graph"
+        },
+        {
+          "skillId": "pytest",
+          "name": "pytest",
+          "category": "Testing",
+          "level": 3,
+          "years": 1,
+          "evidence": "Mentioned 2 times",
+          "match": "graph"
+        },
+        {
+          "skillId": "rest",
+          "name": "REST APIs",
+          "category": "Concept",
+          "level": 3,
+          "years": 1,
+          "evidence": "Mentioned 3 times",
+          "match": "alias"
+        },
+        {
+          "skillId": "pandas",
+          "name": "pandas",
+          "category": "Library",
+          "level": 3,
+          "years": 1,
+          "evidence": "Mentioned once",
+          "match": "graph"
+        }
+      ],
+      "roles": [],
+      "projects": [],
+      "notice": "AI unavailable: skills were matched by keyword against the skill graph, so levels start at 3 and years at 1. Check them. Roles and projects need the AI: add them by hand or try again later."
+    }
+  }
+}

@@ -1,0 +1,1908 @@
+{
+  "homeStacks": [
+    "Python / Django",
+    "Node.js / Express",
+    "PHP / Laravel",
+    "Ruby / Rails",
+    "Java / Spring",
+    "C# / ASP.NET",
+    "Go / Gin",
+    "Kotlin / Ktor"
+  ],
+  "goalStacksByHome": {
+    "Python / Django": [
+      {
+        "id": "node",
+        "label": "Node.js / Express",
+        "distance": "close",
+        "description": "JavaScript on the server with a minimal framework.",
+        "summary": "75% head start · 6 skills to learn",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": 3
+          },
+          {
+            "name": "Node.js",
+            "level": 3
+          },
+          {
+            "name": "Express",
+            "level": 3
+          },
+          {
+            "name": "Jest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "php",
+        "label": "PHP / Laravel",
+        "distance": "close",
+        "description": "Convention-first web apps.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "PHP",
+            "level": 3
+          },
+          {
+            "name": "Laravel",
+            "level": 3
+          },
+          {
+            "name": "Eloquent",
+            "level": 3
+          },
+          {
+            "name": "PHPUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Go / Gin",
+        "distance": "medium",
+        "description": "Small, fast services with explicit errors.",
+        "summary": "52% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Go",
+            "level": 3
+          },
+          {
+            "name": "Gin",
+            "level": 3
+          },
+          {
+            "name": "GORM",
+            "level": 2
+          },
+          {
+            "name": "Go testing",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "kotlin",
+        "label": "Kotlin / Ktor",
+        "distance": "medium",
+        "description": "Coroutine-based services on the JVM.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Kotlin",
+            "level": 3
+          },
+          {
+            "name": "Ktor",
+            "level": 3
+          },
+          {
+            "name": "Coroutines",
+            "level": 3
+          },
+          {
+            "name": "Exposed",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "java",
+        "label": "Java / Spring",
+        "distance": "medium",
+        "description": "Enterprise services with Spring Boot.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Java",
+            "level": 3
+          },
+          {
+            "name": "Spring Boot",
+            "level": 3
+          },
+          {
+            "name": "JPA / Hibernate",
+            "level": 3
+          },
+          {
+            "name": "JUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "38% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "Node.js / Express": [
+      {
+        "id": "python",
+        "label": "Python / Django",
+        "distance": "close",
+        "description": "Batteries-included web apps and APIs.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Python",
+            "level": 3
+          },
+          {
+            "name": "Django",
+            "level": 3
+          },
+          {
+            "name": "Django ORM",
+            "level": 3
+          },
+          {
+            "name": "pytest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "php",
+        "label": "PHP / Laravel",
+        "distance": "close",
+        "description": "Convention-first web apps.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "PHP",
+            "level": 3
+          },
+          {
+            "name": "Laravel",
+            "level": 3
+          },
+          {
+            "name": "Eloquent",
+            "level": 3
+          },
+          {
+            "name": "PHPUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Go / Gin",
+        "distance": "medium",
+        "description": "Small, fast services with explicit errors.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Go",
+            "level": 3
+          },
+          {
+            "name": "Gin",
+            "level": 3
+          },
+          {
+            "name": "GORM",
+            "level": 2
+          },
+          {
+            "name": "Go testing",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "kotlin",
+        "label": "Kotlin / Ktor",
+        "distance": "medium",
+        "description": "Coroutine-based services on the JVM.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Kotlin",
+            "level": 3
+          },
+          {
+            "name": "Ktor",
+            "level": 3
+          },
+          {
+            "name": "Coroutines",
+            "level": 3
+          },
+          {
+            "name": "Exposed",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "java",
+        "label": "Java / Spring",
+        "distance": "medium",
+        "description": "Enterprise services with Spring Boot.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Java",
+            "level": 3
+          },
+          {
+            "name": "Spring Boot",
+            "level": 3
+          },
+          {
+            "name": "JPA / Hibernate",
+            "level": 3
+          },
+          {
+            "name": "JUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "PHP / Laravel": [
+      {
+        "id": "python",
+        "label": "Python / Django",
+        "distance": "close",
+        "description": "Batteries-included web apps and APIs.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Python",
+            "level": 3
+          },
+          {
+            "name": "Django",
+            "level": 3
+          },
+          {
+            "name": "Django ORM",
+            "level": 3
+          },
+          {
+            "name": "pytest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "node",
+        "label": "Node.js / Express",
+        "distance": "close",
+        "description": "JavaScript on the server with a minimal framework.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": 3
+          },
+          {
+            "name": "Node.js",
+            "level": 3
+          },
+          {
+            "name": "Express",
+            "level": 3
+          },
+          {
+            "name": "Jest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Go / Gin",
+        "distance": "medium",
+        "description": "Small, fast services with explicit errors.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Go",
+            "level": 3
+          },
+          {
+            "name": "Gin",
+            "level": 3
+          },
+          {
+            "name": "GORM",
+            "level": 2
+          },
+          {
+            "name": "Go testing",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "kotlin",
+        "label": "Kotlin / Ktor",
+        "distance": "medium",
+        "description": "Coroutine-based services on the JVM.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Kotlin",
+            "level": 3
+          },
+          {
+            "name": "Ktor",
+            "level": 3
+          },
+          {
+            "name": "Coroutines",
+            "level": 3
+          },
+          {
+            "name": "Exposed",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "java",
+        "label": "Java / Spring",
+        "distance": "medium",
+        "description": "Enterprise services with Spring Boot.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Java",
+            "level": 3
+          },
+          {
+            "name": "Spring Boot",
+            "level": 3
+          },
+          {
+            "name": "JPA / Hibernate",
+            "level": 3
+          },
+          {
+            "name": "JUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "Ruby / Rails": [
+      {
+        "id": "python",
+        "label": "Python / Django",
+        "distance": "close",
+        "description": "Batteries-included web apps and APIs.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Python",
+            "level": 3
+          },
+          {
+            "name": "Django",
+            "level": 3
+          },
+          {
+            "name": "Django ORM",
+            "level": 3
+          },
+          {
+            "name": "pytest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "php",
+        "label": "PHP / Laravel",
+        "distance": "close",
+        "description": "Convention-first web apps.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "PHP",
+            "level": 3
+          },
+          {
+            "name": "Laravel",
+            "level": 3
+          },
+          {
+            "name": "Eloquent",
+            "level": 3
+          },
+          {
+            "name": "PHPUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "node",
+        "label": "Node.js / Express",
+        "distance": "close",
+        "description": "JavaScript on the server with a minimal framework.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": 3
+          },
+          {
+            "name": "Node.js",
+            "level": 3
+          },
+          {
+            "name": "Express",
+            "level": 3
+          },
+          {
+            "name": "Jest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Go / Gin",
+        "distance": "medium",
+        "description": "Small, fast services with explicit errors.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Go",
+            "level": 3
+          },
+          {
+            "name": "Gin",
+            "level": 3
+          },
+          {
+            "name": "GORM",
+            "level": 2
+          },
+          {
+            "name": "Go testing",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "kotlin",
+        "label": "Kotlin / Ktor",
+        "distance": "medium",
+        "description": "Coroutine-based services on the JVM.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Kotlin",
+            "level": 3
+          },
+          {
+            "name": "Ktor",
+            "level": 3
+          },
+          {
+            "name": "Coroutines",
+            "level": 3
+          },
+          {
+            "name": "Exposed",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "java",
+        "label": "Java / Spring",
+        "distance": "medium",
+        "description": "Enterprise services with Spring Boot.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Java",
+            "level": 3
+          },
+          {
+            "name": "Spring Boot",
+            "level": 3
+          },
+          {
+            "name": "JPA / Hibernate",
+            "level": 3
+          },
+          {
+            "name": "JUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "Java / Spring": [
+      {
+        "id": "kotlin",
+        "label": "Kotlin / Ktor",
+        "distance": "close",
+        "description": "Coroutine-based services on the JVM.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Kotlin",
+            "level": 3
+          },
+          {
+            "name": "Ktor",
+            "level": 3
+          },
+          {
+            "name": "Coroutines",
+            "level": 3
+          },
+          {
+            "name": "Exposed",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "csharp",
+        "label": "C# / ASP.NET",
+        "distance": "close",
+        "description": "Web APIs on .NET.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "C#",
+            "level": 3
+          },
+          {
+            "name": "ASP.NET Core",
+            "level": 3
+          },
+          {
+            "name": "Entity Framework",
+            "level": 3
+          },
+          {
+            "name": "xUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Go / Gin",
+        "distance": "medium",
+        "description": "Small, fast services with explicit errors.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Go",
+            "level": 3
+          },
+          {
+            "name": "Gin",
+            "level": 3
+          },
+          {
+            "name": "GORM",
+            "level": 2
+          },
+          {
+            "name": "Go testing",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "node",
+        "label": "Node.js / Express",
+        "distance": "medium",
+        "description": "JavaScript on the server with a minimal framework.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": 3
+          },
+          {
+            "name": "Node.js",
+            "level": 3
+          },
+          {
+            "name": "Express",
+            "level": 3
+          },
+          {
+            "name": "Jest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "python",
+        "label": "Python / Django",
+        "distance": "medium",
+        "description": "Batteries-included web apps and APIs.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Python",
+            "level": 3
+          },
+          {
+            "name": "Django",
+            "level": 3
+          },
+          {
+            "name": "Django ORM",
+            "level": 3
+          },
+          {
+            "name": "pytest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "C# / ASP.NET": [
+      {
+        "id": "java",
+        "label": "Java / Spring",
+        "distance": "close",
+        "description": "Enterprise services with Spring Boot.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Java",
+            "level": 3
+          },
+          {
+            "name": "Spring Boot",
+            "level": 3
+          },
+          {
+            "name": "JPA / Hibernate",
+            "level": 3
+          },
+          {
+            "name": "JUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "kotlin",
+        "label": "Kotlin / Ktor",
+        "distance": "close",
+        "description": "Coroutine-based services on the JVM.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Kotlin",
+            "level": 3
+          },
+          {
+            "name": "Ktor",
+            "level": 3
+          },
+          {
+            "name": "Coroutines",
+            "level": 3
+          },
+          {
+            "name": "Exposed",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Go / Gin",
+        "distance": "medium",
+        "description": "Small, fast services with explicit errors.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Go",
+            "level": 3
+          },
+          {
+            "name": "Gin",
+            "level": 3
+          },
+          {
+            "name": "GORM",
+            "level": 2
+          },
+          {
+            "name": "Go testing",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "node",
+        "label": "Node.js / Express",
+        "distance": "medium",
+        "description": "JavaScript on the server with a minimal framework.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": 3
+          },
+          {
+            "name": "Node.js",
+            "level": 3
+          },
+          {
+            "name": "Express",
+            "level": 3
+          },
+          {
+            "name": "Jest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "python",
+        "label": "Python / Django",
+        "distance": "medium",
+        "description": "Batteries-included web apps and APIs.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Python",
+            "level": 3
+          },
+          {
+            "name": "Django",
+            "level": 3
+          },
+          {
+            "name": "Django ORM",
+            "level": 3
+          },
+          {
+            "name": "pytest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "Go / Gin": [
+      {
+        "id": "java",
+        "label": "Java / Spring",
+        "distance": "close",
+        "description": "Enterprise services with Spring Boot.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Java",
+            "level": 3
+          },
+          {
+            "name": "Spring Boot",
+            "level": 3
+          },
+          {
+            "name": "JPA / Hibernate",
+            "level": 3
+          },
+          {
+            "name": "JUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "csharp",
+        "label": "C# / ASP.NET",
+        "distance": "close",
+        "description": "Web APIs on .NET.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "C#",
+            "level": 3
+          },
+          {
+            "name": "ASP.NET Core",
+            "level": 3
+          },
+          {
+            "name": "Entity Framework",
+            "level": 3
+          },
+          {
+            "name": "xUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "python",
+        "label": "Python / Django",
+        "distance": "medium",
+        "description": "Batteries-included web apps and APIs.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Python",
+            "level": 3
+          },
+          {
+            "name": "Django",
+            "level": 3
+          },
+          {
+            "name": "Django ORM",
+            "level": 3
+          },
+          {
+            "name": "pytest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "node",
+        "label": "Node.js / Express",
+        "distance": "medium",
+        "description": "JavaScript on the server with a minimal framework.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": 3
+          },
+          {
+            "name": "Node.js",
+            "level": 3
+          },
+          {
+            "name": "Express",
+            "level": 3
+          },
+          {
+            "name": "Jest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "php",
+        "label": "PHP / Laravel",
+        "distance": "medium",
+        "description": "Convention-first web apps.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "PHP",
+            "level": 3
+          },
+          {
+            "name": "Laravel",
+            "level": 3
+          },
+          {
+            "name": "Eloquent",
+            "level": 3
+          },
+          {
+            "name": "PHPUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "Kotlin / Ktor": [
+      {
+        "id": "java",
+        "label": "Java / Spring",
+        "distance": "close",
+        "description": "Enterprise services with Spring Boot.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Java",
+            "level": 3
+          },
+          {
+            "name": "Spring Boot",
+            "level": 3
+          },
+          {
+            "name": "JPA / Hibernate",
+            "level": 3
+          },
+          {
+            "name": "JUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "csharp",
+        "label": "C# / ASP.NET",
+        "distance": "close",
+        "description": "Web APIs on .NET.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "C#",
+            "level": 3
+          },
+          {
+            "name": "ASP.NET Core",
+            "level": 3
+          },
+          {
+            "name": "Entity Framework",
+            "level": 3
+          },
+          {
+            "name": "xUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Go / Gin",
+        "distance": "medium",
+        "description": "Small, fast services with explicit errors.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Go",
+            "level": 3
+          },
+          {
+            "name": "Gin",
+            "level": 3
+          },
+          {
+            "name": "GORM",
+            "level": 2
+          },
+          {
+            "name": "Go testing",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "node",
+        "label": "Node.js / Express",
+        "distance": "medium",
+        "description": "JavaScript on the server with a minimal framework.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": 3
+          },
+          {
+            "name": "Node.js",
+            "level": 3
+          },
+          {
+            "name": "Express",
+            "level": 3
+          },
+          {
+            "name": "Jest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "python",
+        "label": "Python / Django",
+        "distance": "medium",
+        "description": "Batteries-included web apps and APIs.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Python",
+            "level": 3
+          },
+          {
+            "name": "Django",
+            "level": 3
+          },
+          {
+            "name": "Django ORM",
+            "level": 3
+          },
+          {
+            "name": "pytest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "": [
+      {
+        "id": "csharp",
+        "label": "C# / ASP.NET",
+        "distance": "far",
+        "description": "Web APIs on .NET.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "C#",
+            "level": 3
+          },
+          {
+            "name": "ASP.NET Core",
+            "level": 3
+          },
+          {
+            "name": "Entity Framework",
+            "level": 3
+          },
+          {
+            "name": "xUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Go / Gin",
+        "distance": "far",
+        "description": "Small, fast services with explicit errors.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "Go",
+            "level": 3
+          },
+          {
+            "name": "Gin",
+            "level": 3
+          },
+          {
+            "name": "GORM",
+            "level": 2
+          },
+          {
+            "name": "Go testing",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "java",
+        "label": "Java / Spring",
+        "distance": "far",
+        "description": "Enterprise services with Spring Boot.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "Java",
+            "level": 3
+          },
+          {
+            "name": "Spring Boot",
+            "level": 3
+          },
+          {
+            "name": "JPA / Hibernate",
+            "level": 3
+          },
+          {
+            "name": "JUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "kotlin",
+        "label": "Kotlin / Ktor",
+        "distance": "far",
+        "description": "Coroutine-based services on the JVM.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "Kotlin",
+            "level": 3
+          },
+          {
+            "name": "Ktor",
+            "level": 3
+          },
+          {
+            "name": "Coroutines",
+            "level": 3
+          },
+          {
+            "name": "Exposed",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "node",
+        "label": "Node.js / Express",
+        "distance": "far",
+        "description": "JavaScript on the server with a minimal framework.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": 3
+          },
+          {
+            "name": "Node.js",
+            "level": 3
+          },
+          {
+            "name": "Express",
+            "level": 3
+          },
+          {
+            "name": "Jest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "php",
+        "label": "PHP / Laravel",
+        "distance": "far",
+        "description": "Convention-first web apps.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "PHP",
+            "level": 3
+          },
+          {
+            "name": "Laravel",
+            "level": 3
+          },
+          {
+            "name": "Eloquent",
+            "level": 3
+          },
+          {
+            "name": "PHPUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "python",
+        "label": "Python / Django",
+        "distance": "far",
+        "description": "Batteries-included web apps and APIs.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "Python",
+            "level": 3
+          },
+          {
+            "name": "Django",
+            "level": 3
+          },
+          {
+            "name": "Django ORM",
+            "level": 3
+          },
+          {
+            "name": "pytest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      }
+    ]
+  },
+  "roles": [
+    {
+      "id": "backend-elixir",
+      "label": "Backend engineer, Elixir",
+      "description": "Build and run Phoenix services: APIs, data and supervision.",
+      "summary": "4 skills from the skill graph · Python, Django and PostgreSQL carry over",
+      "skills": [
+        {
+          "name": "Elixir syntax",
+          "level": 3
+        },
+        {
+          "name": "Phoenix routing",
+          "level": 3
+        },
+        {
+          "name": "Ecto",
+          "level": 3
+        },
+        {
+          "name": "OTP & GenServer",
+          "level": 2
+        }
+      ]
+    }
+  ],
+  "projectExamples": [
+    "A realtime order dashboard in Phoenix LiveView",
+    "A live collaboration board with presence",
+    "A tested JSON API in Phoenix with a relational data model"
+  ],
+  "catalog": [
+    {
+      "skillId": "python",
+      "name": "Python",
+      "category": "Language"
+    },
+    {
+      "skillId": "django",
+      "name": "Django",
+      "category": "Framework"
+    },
+    {
+      "skillId": "postgresql",
+      "name": "PostgreSQL",
+      "category": "Database"
+    },
+    {
+      "skillId": "docker",
+      "name": "Docker",
+      "category": "DevOps"
+    },
+    {
+      "skillId": "git",
+      "name": "Git",
+      "category": "Tooling"
+    },
+    {
+      "skillId": "celery",
+      "name": "Celery",
+      "category": "Framework"
+    },
+    {
+      "skillId": "redis",
+      "name": "Redis",
+      "category": "Database"
+    },
+    {
+      "skillId": "pytest",
+      "name": "pytest",
+      "category": "Testing"
+    },
+    {
+      "skillId": "rest",
+      "name": "REST APIs",
+      "category": "Concept"
+    },
+    {
+      "skillId": "flask",
+      "name": "Flask",
+      "category": "Framework"
+    },
+    {
+      "skillId": "fastapi",
+      "name": "FastAPI",
+      "category": "Framework"
+    },
+    {
+      "skillId": "sqlalchemy",
+      "name": "SQLAlchemy",
+      "category": "Library"
+    },
+    {
+      "skillId": "javascript",
+      "name": "JavaScript",
+      "category": "Language"
+    },
+    {
+      "skillId": "typescript",
+      "name": "TypeScript",
+      "category": "Language"
+    },
+    {
+      "skillId": "react",
+      "name": "React",
+      "category": "Framework"
+    },
+    {
+      "skillId": "nodejs",
+      "name": "Node.js",
+      "category": "Runtime"
+    },
+    {
+      "skillId": "go",
+      "name": "Go",
+      "category": "Language"
+    },
+    {
+      "skillId": "kubernetes",
+      "name": "Kubernetes",
+      "category": "DevOps"
+    },
+    {
+      "skillId": "aws",
+      "name": "AWS",
+      "category": "Cloud"
+    },
+    {
+      "skillId": "linux",
+      "name": "Linux",
+      "category": "Tooling"
+    },
+    {
+      "skillId": "graphql",
+      "name": "GraphQL",
+      "category": "Concept"
+    },
+    {
+      "skillId": "mysql",
+      "name": "MySQL",
+      "category": "Database"
+    },
+    {
+      "skillId": "rabbitmq",
+      "name": "RabbitMQ",
+      "category": "Messaging"
+    },
+    {
+      "skillId": "terraform",
+      "name": "Terraform",
+      "category": "DevOps"
+    },
+    {
+      "skillId": "pandas",
+      "name": "pandas",
+      "category": "Library"
+    },
+    {
+      "skillId": "elixir-lang",
+      "name": "Elixir",
+      "category": "Language"
+    },
+    {
+      "skillId": "phoenix",
+      "name": "Phoenix",
+      "category": "Framework"
+    }
+  ],
+  "quickAdd": [
+    "python",
+    "django",
+    "postgresql",
+    "docker",
+    "git",
+    "celery",
+    "redis",
+    "pytest",
+    "rest"
+  ],
+  "minSkills": 0,
+  "progress": [0, 25, 50, 75, 100],
+  "demo": {
+    "homeStack": "Python",
+    "skills": [
+      {
+        "skillId": "python",
+        "name": "Python",
+        "category": "Language",
+        "years": 6,
+        "level": 4,
+        "source": "profile"
+      },
+      {
+        "skillId": "django",
+        "name": "Django",
+        "category": "Framework",
+        "years": 5,
+        "level": 4,
+        "source": "profile"
+      },
+      {
+        "skillId": "postgresql",
+        "name": "PostgreSQL",
+        "category": "Database",
+        "years": 5,
+        "level": 3,
+        "source": "profile"
+      },
+      {
+        "skillId": "docker",
+        "name": "Docker",
+        "category": "DevOps",
+        "years": 3,
+        "level": 3,
+        "source": "profile"
+      },
+      {
+        "skillId": "git",
+        "name": "Git",
+        "category": "Tooling",
+        "years": 6,
+        "level": 4,
+        "source": "profile"
+      }
+    ]
+  }
+}

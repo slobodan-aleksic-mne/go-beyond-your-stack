@@ -1,0 +1,1296 @@
+{
+  "ok": {
+    "mode": "review",
+    "goalType": "role",
+    "quest": {
+      "chip": "Role goal",
+      "title": "Backend engineer, Elixir",
+      "text": "Matched to the role “Backend engineer” in the skill graph, which lists the first four skills. The AI suggested two more; approve the ones you want."
+    },
+    "notice": null,
+    "listTitle": "Skills this role needs",
+    "items": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax & pattern matching",
+        "hours": 12,
+        "note": "Listed for this role in the skill graph",
+        "source": "graph",
+        "kind": "graph"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing & controllers",
+        "hours": 10,
+        "note": "Listed for this role in the skill graph",
+        "source": "graph",
+        "kind": "graph"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "hours": 6,
+        "note": "Listed for this role; you know half of it from the Django ORM",
+        "source": "graph",
+        "kind": "graph"
+      },
+      {
+        "skillId": "otp",
+        "name": "OTP & GenServer",
+        "hours": 10,
+        "note": "Listed for this role; new concept",
+        "source": "graph",
+        "kind": "graph"
+      },
+      {
+        "skillId": "liveview",
+        "name": "Phoenix LiveView",
+        "hours": 8,
+        "note": "Often expected in Elixir backend roles",
+        "source": "ai",
+        "kind": "suggestion"
+      },
+      {
+        "skillId": "telemetry",
+        "name": "Telemetry & observability",
+        "hours": 4,
+        "note": "Production backend work in Elixir relies on it",
+        "source": "ai",
+        "kind": "suggestion"
+      },
+      {
+        "skillId": "pubsub",
+        "name": "Phoenix PubSub",
+        "hours": 4,
+        "note": "Added by you from the skill graph",
+        "source": "user",
+        "kind": "addable"
+      },
+      {
+        "skillId": "exunit",
+        "name": "ExUnit testing",
+        "hours": 5,
+        "note": "Added by you from the skill graph",
+        "source": "user",
+        "kind": "addable"
+      }
+    ],
+    "initial": "GGGGSSNN",
+    "tree": {
+      "columns": [
+        { "id": "stack", "title": "Your stack" },
+        { "id": "tier1", "title": "Foundations" },
+        { "id": "tier2", "title": "Core" },
+        { "id": "goal", "title": "Goal" }
+      ],
+      "rows": 7,
+      "base": [
+        {
+          "id": "python",
+          "name": "Python",
+          "caption": "Lv 4 · carries over",
+          "state": "have",
+          "column": 0,
+          "row": 0
+        },
+        {
+          "id": "django",
+          "name": "Django",
+          "caption": "Lv 4 · carries over",
+          "state": "have",
+          "column": 0,
+          "row": 1
+        },
+        {
+          "id": "postgresql",
+          "name": "PostgreSQL",
+          "caption": "Lv 3 · carries over",
+          "state": "have",
+          "column": 0,
+          "row": 2
+        },
+        {
+          "id": "goal",
+          "name": "Backend engineer",
+          "caption": "Role goal",
+          "state": "goal",
+          "column": 3,
+          "row": 2
+        }
+      ],
+      "variants": {
+        "elixir": {
+          "in_gap": {
+            "id": "elixir",
+            "name": "Elixir syntax",
+            "column": 1,
+            "row": 0,
+            "state": "in_gap",
+            "caption": "In the gap · 12 h"
+          },
+          "suggested": {
+            "id": "elixir",
+            "name": "Elixir syntax",
+            "column": 1,
+            "row": 0,
+            "state": "suggested",
+            "caption": "Suggested · review · 12 h"
+          }
+        },
+        "routing": {
+          "in_gap": {
+            "id": "routing",
+            "name": "Phoenix routing",
+            "column": 2,
+            "row": 0,
+            "state": "in_gap",
+            "caption": "In the gap · 10 h"
+          },
+          "suggested": {
+            "id": "routing",
+            "name": "Phoenix routing",
+            "column": 2,
+            "row": 0,
+            "state": "suggested",
+            "caption": "Suggested · review · 10 h"
+          }
+        },
+        "ecto": {
+          "in_gap": {
+            "id": "ecto",
+            "name": "Ecto",
+            "column": 2,
+            "row": 1,
+            "state": "in_gap",
+            "caption": "In the gap · 6 h"
+          },
+          "suggested": {
+            "id": "ecto",
+            "name": "Ecto",
+            "column": 2,
+            "row": 1,
+            "state": "suggested",
+            "caption": "Suggested · review · 6 h"
+          }
+        },
+        "otp": {
+          "in_gap": {
+            "id": "otp",
+            "name": "OTP / GenServer",
+            "column": 2,
+            "row": 2,
+            "state": "in_gap",
+            "caption": "In the gap · 10 h"
+          },
+          "suggested": {
+            "id": "otp",
+            "name": "OTP / GenServer",
+            "column": 2,
+            "row": 2,
+            "state": "suggested",
+            "caption": "Suggested · review · 10 h"
+          }
+        },
+        "liveview": {
+          "in_gap": {
+            "id": "liveview",
+            "name": "Phoenix LiveView",
+            "column": 2,
+            "row": 3,
+            "state": "in_gap",
+            "caption": "In the gap · 8 h"
+          },
+          "suggested": {
+            "id": "liveview",
+            "name": "Phoenix LiveView",
+            "column": 2,
+            "row": 3,
+            "state": "suggested",
+            "caption": "Suggested · review · 8 h"
+          }
+        },
+        "telemetry": {
+          "in_gap": {
+            "id": "telemetry",
+            "name": "Telemetry",
+            "column": 2,
+            "row": 4,
+            "state": "in_gap",
+            "caption": "In the gap · 4 h"
+          },
+          "suggested": {
+            "id": "telemetry",
+            "name": "Telemetry",
+            "column": 2,
+            "row": 4,
+            "state": "suggested",
+            "caption": "Suggested · review · 4 h"
+          }
+        },
+        "pubsub": {
+          "in_gap": {
+            "id": "pubsub",
+            "name": "Phoenix PubSub",
+            "column": 2,
+            "row": 5,
+            "state": "in_gap",
+            "caption": "In the gap · 4 h"
+          },
+          "suggested": {
+            "id": "pubsub",
+            "name": "Phoenix PubSub",
+            "column": 2,
+            "row": 5,
+            "state": "suggested",
+            "caption": "Suggested · review · 4 h"
+          }
+        },
+        "exunit": {
+          "in_gap": {
+            "id": "exunit",
+            "name": "ExUnit",
+            "column": 2,
+            "row": 6,
+            "state": "in_gap",
+            "caption": "In the gap · 5 h"
+          },
+          "suggested": {
+            "id": "exunit",
+            "name": "ExUnit",
+            "column": 2,
+            "row": 6,
+            "state": "suggested",
+            "caption": "Suggested · review · 5 h"
+          }
+        }
+      },
+      "edges": [
+        { "from": "python", "to": "elixir", "kind": "carries_over" },
+        { "from": "django", "to": "routing", "kind": "carries_over" },
+        { "from": "postgresql", "to": "ecto", "kind": "carries_over" },
+        { "from": "django", "to": "liveview", "kind": "carries_over" },
+        { "from": "elixir", "to": "routing", "kind": "prerequisite" },
+        { "from": "elixir", "to": "ecto", "kind": "prerequisite" },
+        { "from": "elixir", "to": "otp", "kind": "prerequisite" },
+        { "from": "routing", "to": "otp", "kind": "prerequisite" },
+        { "from": "routing", "to": "liveview", "kind": "prerequisite" },
+        { "from": "routing", "to": "telemetry", "kind": "prerequisite" },
+        { "from": "routing", "to": "pubsub", "kind": "prerequisite" },
+        { "from": "routing", "to": "exunit", "kind": "prerequisite" },
+        { "from": "ecto", "to": "goal", "kind": "prerequisite" },
+        { "from": "otp", "to": "goal", "kind": "prerequisite" },
+        { "from": "liveview", "to": "goal", "kind": "prerequisite" },
+        { "from": "telemetry", "to": "goal", "kind": "prerequisite" },
+        { "from": "pubsub", "to": "goal", "kind": "prerequisite" },
+        { "from": "exunit", "to": "goal", "kind": "prerequisite" }
+      ]
+    },
+    "priority": {
+      "orders": {
+        "": [],
+        "elixir": ["elixir"],
+        "routing": ["routing"],
+        "ecto": ["ecto"],
+        "otp": ["otp"],
+        "liveview": ["liveview"],
+        "telemetry": ["telemetry"],
+        "pubsub": ["pubsub"],
+        "exunit": ["exunit"],
+        "elixir,routing": ["elixir", "routing"],
+        "elixir,ecto": ["elixir", "ecto"],
+        "elixir,otp": ["elixir", "otp"],
+        "elixir,liveview": ["elixir", "liveview"],
+        "elixir,telemetry": ["elixir", "telemetry"],
+        "elixir,pubsub": ["elixir", "pubsub"],
+        "elixir,exunit": ["elixir", "exunit"],
+        "routing,ecto": ["routing", "ecto"],
+        "routing,otp": ["routing", "otp"],
+        "routing,liveview": ["routing", "liveview"],
+        "routing,telemetry": ["routing", "telemetry"],
+        "routing,pubsub": ["routing", "pubsub"],
+        "routing,exunit": ["routing", "exunit"],
+        "ecto,otp": ["ecto", "otp"],
+        "ecto,liveview": ["ecto", "liveview"],
+        "ecto,telemetry": ["ecto", "telemetry"],
+        "ecto,pubsub": ["ecto", "pubsub"],
+        "ecto,exunit": ["ecto", "exunit"],
+        "otp,liveview": ["otp", "liveview"],
+        "otp,telemetry": ["otp", "telemetry"],
+        "otp,pubsub": ["otp", "pubsub"],
+        "otp,exunit": ["exunit", "otp"],
+        "liveview,telemetry": ["liveview", "telemetry"],
+        "liveview,pubsub": ["liveview", "pubsub"],
+        "liveview,exunit": ["exunit", "liveview"],
+        "telemetry,pubsub": ["pubsub", "telemetry"],
+        "telemetry,exunit": ["exunit", "telemetry"],
+        "pubsub,exunit": ["exunit", "pubsub"],
+        "elixir,routing,ecto": ["elixir", "routing", "ecto"],
+        "elixir,routing,otp": ["elixir", "routing", "otp"],
+        "elixir,routing,liveview": ["elixir", "routing", "liveview"],
+        "elixir,routing,telemetry": ["elixir", "routing", "telemetry"],
+        "elixir,routing,pubsub": ["elixir", "routing", "pubsub"],
+        "elixir,routing,exunit": ["elixir", "routing", "exunit"],
+        "elixir,ecto,otp": ["elixir", "ecto", "otp"],
+        "elixir,ecto,liveview": ["elixir", "ecto", "liveview"],
+        "elixir,ecto,telemetry": ["elixir", "ecto", "telemetry"],
+        "elixir,ecto,pubsub": ["elixir", "ecto", "pubsub"],
+        "elixir,ecto,exunit": ["elixir", "ecto", "exunit"],
+        "elixir,otp,liveview": ["elixir", "otp", "liveview"],
+        "elixir,otp,telemetry": ["elixir", "otp", "telemetry"],
+        "elixir,otp,pubsub": ["elixir", "otp", "pubsub"],
+        "elixir,otp,exunit": ["elixir", "exunit", "otp"],
+        "elixir,liveview,telemetry": ["elixir", "liveview", "telemetry"],
+        "elixir,liveview,pubsub": ["elixir", "liveview", "pubsub"],
+        "elixir,liveview,exunit": ["elixir", "exunit", "liveview"],
+        "elixir,telemetry,pubsub": ["elixir", "pubsub", "telemetry"],
+        "elixir,telemetry,exunit": ["elixir", "exunit", "telemetry"],
+        "elixir,pubsub,exunit": ["elixir", "exunit", "pubsub"],
+        "routing,ecto,otp": ["routing", "ecto", "otp"],
+        "routing,ecto,liveview": ["routing", "ecto", "liveview"],
+        "routing,ecto,telemetry": ["routing", "ecto", "telemetry"],
+        "routing,ecto,pubsub": ["routing", "ecto", "pubsub"],
+        "routing,ecto,exunit": ["routing", "ecto", "exunit"],
+        "routing,otp,liveview": ["routing", "otp", "liveview"],
+        "routing,otp,telemetry": ["routing", "otp", "telemetry"],
+        "routing,otp,pubsub": ["routing", "otp", "pubsub"],
+        "routing,otp,exunit": ["routing", "exunit", "otp"],
+        "routing,liveview,telemetry": ["routing", "liveview", "telemetry"],
+        "routing,liveview,pubsub": ["routing", "liveview", "pubsub"],
+        "routing,liveview,exunit": ["routing", "exunit", "liveview"],
+        "routing,telemetry,pubsub": ["routing", "pubsub", "telemetry"],
+        "routing,telemetry,exunit": ["routing", "exunit", "telemetry"],
+        "routing,pubsub,exunit": ["routing", "exunit", "pubsub"],
+        "ecto,otp,liveview": ["ecto", "otp", "liveview"],
+        "ecto,otp,telemetry": ["ecto", "otp", "telemetry"],
+        "ecto,otp,pubsub": ["ecto", "otp", "pubsub"],
+        "ecto,otp,exunit": ["ecto", "exunit", "otp"],
+        "ecto,liveview,telemetry": ["ecto", "liveview", "telemetry"],
+        "ecto,liveview,pubsub": ["ecto", "liveview", "pubsub"],
+        "ecto,liveview,exunit": ["ecto", "exunit", "liveview"],
+        "ecto,telemetry,pubsub": ["ecto", "pubsub", "telemetry"],
+        "ecto,telemetry,exunit": ["ecto", "exunit", "telemetry"],
+        "ecto,pubsub,exunit": ["ecto", "exunit", "pubsub"],
+        "otp,liveview,telemetry": ["otp", "liveview", "telemetry"],
+        "otp,liveview,pubsub": ["otp", "liveview", "pubsub"],
+        "otp,liveview,exunit": ["exunit", "otp", "liveview"],
+        "otp,telemetry,pubsub": ["otp", "pubsub", "telemetry"],
+        "otp,telemetry,exunit": ["exunit", "otp", "telemetry"],
+        "otp,pubsub,exunit": ["exunit", "otp", "pubsub"],
+        "liveview,telemetry,pubsub": ["liveview", "pubsub", "telemetry"],
+        "liveview,telemetry,exunit": ["exunit", "liveview", "telemetry"],
+        "liveview,pubsub,exunit": ["exunit", "liveview", "pubsub"],
+        "telemetry,pubsub,exunit": ["exunit", "pubsub", "telemetry"],
+        "elixir,routing,ecto,otp": ["elixir", "routing", "ecto", "otp"],
+        "elixir,routing,ecto,liveview": ["elixir", "routing", "ecto", "liveview"],
+        "elixir,routing,ecto,telemetry": ["elixir", "routing", "ecto", "telemetry"],
+        "elixir,routing,ecto,pubsub": ["elixir", "routing", "ecto", "pubsub"],
+        "elixir,routing,ecto,exunit": ["elixir", "routing", "ecto", "exunit"],
+        "elixir,routing,otp,liveview": ["elixir", "routing", "otp", "liveview"],
+        "elixir,routing,otp,telemetry": ["elixir", "routing", "otp", "telemetry"],
+        "elixir,routing,otp,pubsub": ["elixir", "routing", "otp", "pubsub"],
+        "elixir,routing,otp,exunit": ["elixir", "routing", "exunit", "otp"],
+        "elixir,routing,liveview,telemetry": ["elixir", "routing", "liveview", "telemetry"],
+        "elixir,routing,liveview,pubsub": ["elixir", "routing", "liveview", "pubsub"],
+        "elixir,routing,liveview,exunit": ["elixir", "routing", "exunit", "liveview"],
+        "elixir,routing,telemetry,pubsub": ["elixir", "routing", "pubsub", "telemetry"],
+        "elixir,routing,telemetry,exunit": ["elixir", "routing", "exunit", "telemetry"],
+        "elixir,routing,pubsub,exunit": ["elixir", "routing", "exunit", "pubsub"],
+        "elixir,ecto,otp,liveview": ["elixir", "ecto", "otp", "liveview"],
+        "elixir,ecto,otp,telemetry": ["elixir", "ecto", "otp", "telemetry"],
+        "elixir,ecto,otp,pubsub": ["elixir", "ecto", "otp", "pubsub"],
+        "elixir,ecto,otp,exunit": ["elixir", "ecto", "exunit", "otp"],
+        "elixir,ecto,liveview,telemetry": ["elixir", "ecto", "liveview", "telemetry"],
+        "elixir,ecto,liveview,pubsub": ["elixir", "ecto", "liveview", "pubsub"],
+        "elixir,ecto,liveview,exunit": ["elixir", "ecto", "exunit", "liveview"],
+        "elixir,ecto,telemetry,pubsub": ["elixir", "ecto", "pubsub", "telemetry"],
+        "elixir,ecto,telemetry,exunit": ["elixir", "ecto", "exunit", "telemetry"],
+        "elixir,ecto,pubsub,exunit": ["elixir", "ecto", "exunit", "pubsub"],
+        "elixir,otp,liveview,telemetry": ["elixir", "otp", "liveview", "telemetry"],
+        "elixir,otp,liveview,pubsub": ["elixir", "otp", "liveview", "pubsub"],
+        "elixir,otp,liveview,exunit": ["elixir", "exunit", "otp", "liveview"],
+        "elixir,otp,telemetry,pubsub": ["elixir", "otp", "pubsub", "telemetry"],
+        "elixir,otp,telemetry,exunit": ["elixir", "exunit", "otp", "telemetry"],
+        "elixir,otp,pubsub,exunit": ["elixir", "exunit", "otp", "pubsub"],
+        "elixir,liveview,telemetry,pubsub": ["elixir", "liveview", "pubsub", "telemetry"],
+        "elixir,liveview,telemetry,exunit": ["elixir", "exunit", "liveview", "telemetry"],
+        "elixir,liveview,pubsub,exunit": ["elixir", "exunit", "liveview", "pubsub"],
+        "elixir,telemetry,pubsub,exunit": ["elixir", "exunit", "pubsub", "telemetry"],
+        "routing,ecto,otp,liveview": ["routing", "ecto", "otp", "liveview"],
+        "routing,ecto,otp,telemetry": ["routing", "ecto", "otp", "telemetry"],
+        "routing,ecto,otp,pubsub": ["routing", "ecto", "otp", "pubsub"],
+        "routing,ecto,otp,exunit": ["routing", "ecto", "exunit", "otp"],
+        "routing,ecto,liveview,telemetry": ["routing", "ecto", "liveview", "telemetry"],
+        "routing,ecto,liveview,pubsub": ["routing", "ecto", "liveview", "pubsub"],
+        "routing,ecto,liveview,exunit": ["routing", "ecto", "exunit", "liveview"],
+        "routing,ecto,telemetry,pubsub": ["routing", "ecto", "pubsub", "telemetry"],
+        "routing,ecto,telemetry,exunit": ["routing", "ecto", "exunit", "telemetry"],
+        "routing,ecto,pubsub,exunit": ["routing", "ecto", "exunit", "pubsub"],
+        "routing,otp,liveview,telemetry": ["routing", "otp", "liveview", "telemetry"],
+        "routing,otp,liveview,pubsub": ["routing", "otp", "liveview", "pubsub"],
+        "routing,otp,liveview,exunit": ["routing", "exunit", "otp", "liveview"],
+        "routing,otp,telemetry,pubsub": ["routing", "otp", "pubsub", "telemetry"],
+        "routing,otp,telemetry,exunit": ["routing", "exunit", "otp", "telemetry"],
+        "routing,otp,pubsub,exunit": ["routing", "exunit", "otp", "pubsub"],
+        "routing,liveview,telemetry,pubsub": ["routing", "liveview", "pubsub", "telemetry"],
+        "routing,liveview,telemetry,exunit": ["routing", "exunit", "liveview", "telemetry"],
+        "routing,liveview,pubsub,exunit": ["routing", "exunit", "liveview", "pubsub"],
+        "routing,telemetry,pubsub,exunit": ["routing", "exunit", "pubsub", "telemetry"],
+        "ecto,otp,liveview,telemetry": ["ecto", "otp", "liveview", "telemetry"],
+        "ecto,otp,liveview,pubsub": ["ecto", "otp", "liveview", "pubsub"],
+        "ecto,otp,liveview,exunit": ["ecto", "exunit", "otp", "liveview"],
+        "ecto,otp,telemetry,pubsub": ["ecto", "otp", "pubsub", "telemetry"],
+        "ecto,otp,telemetry,exunit": ["ecto", "exunit", "otp", "telemetry"],
+        "ecto,otp,pubsub,exunit": ["ecto", "exunit", "otp", "pubsub"],
+        "ecto,liveview,telemetry,pubsub": ["ecto", "liveview", "pubsub", "telemetry"],
+        "ecto,liveview,telemetry,exunit": ["ecto", "exunit", "liveview", "telemetry"],
+        "ecto,liveview,pubsub,exunit": ["ecto", "exunit", "liveview", "pubsub"],
+        "ecto,telemetry,pubsub,exunit": ["ecto", "exunit", "pubsub", "telemetry"],
+        "otp,liveview,telemetry,pubsub": ["otp", "liveview", "pubsub", "telemetry"],
+        "otp,liveview,telemetry,exunit": ["exunit", "otp", "liveview", "telemetry"],
+        "otp,liveview,pubsub,exunit": ["exunit", "otp", "liveview", "pubsub"],
+        "otp,telemetry,pubsub,exunit": ["exunit", "otp", "pubsub", "telemetry"],
+        "liveview,telemetry,pubsub,exunit": ["exunit", "liveview", "pubsub", "telemetry"],
+        "elixir,routing,ecto,otp,liveview": ["elixir", "routing", "ecto", "otp", "liveview"],
+        "elixir,routing,ecto,otp,telemetry": ["elixir", "routing", "ecto", "otp", "telemetry"],
+        "elixir,routing,ecto,otp,pubsub": ["elixir", "routing", "ecto", "otp", "pubsub"],
+        "elixir,routing,ecto,otp,exunit": ["elixir", "routing", "ecto", "exunit", "otp"],
+        "elixir,routing,ecto,liveview,telemetry": [
+          "elixir",
+          "routing",
+          "ecto",
+          "liveview",
+          "telemetry"
+        ],
+        "elixir,routing,ecto,liveview,pubsub": ["elixir", "routing", "ecto", "liveview", "pubsub"],
+        "elixir,routing,ecto,liveview,exunit": ["elixir", "routing", "ecto", "exunit", "liveview"],
+        "elixir,routing,ecto,telemetry,pubsub": [
+          "elixir",
+          "routing",
+          "ecto",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,routing,ecto,telemetry,exunit": [
+          "elixir",
+          "routing",
+          "ecto",
+          "exunit",
+          "telemetry"
+        ],
+        "elixir,routing,ecto,pubsub,exunit": ["elixir", "routing", "ecto", "exunit", "pubsub"],
+        "elixir,routing,otp,liveview,telemetry": [
+          "elixir",
+          "routing",
+          "otp",
+          "liveview",
+          "telemetry"
+        ],
+        "elixir,routing,otp,liveview,pubsub": ["elixir", "routing", "otp", "liveview", "pubsub"],
+        "elixir,routing,otp,liveview,exunit": ["elixir", "routing", "exunit", "otp", "liveview"],
+        "elixir,routing,otp,telemetry,pubsub": ["elixir", "routing", "otp", "pubsub", "telemetry"],
+        "elixir,routing,otp,telemetry,exunit": ["elixir", "routing", "exunit", "otp", "telemetry"],
+        "elixir,routing,otp,pubsub,exunit": ["elixir", "routing", "exunit", "otp", "pubsub"],
+        "elixir,routing,liveview,telemetry,pubsub": [
+          "elixir",
+          "routing",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,routing,liveview,telemetry,exunit": [
+          "elixir",
+          "routing",
+          "exunit",
+          "liveview",
+          "telemetry"
+        ],
+        "elixir,routing,liveview,pubsub,exunit": [
+          "elixir",
+          "routing",
+          "exunit",
+          "liveview",
+          "pubsub"
+        ],
+        "elixir,routing,telemetry,pubsub,exunit": [
+          "elixir",
+          "routing",
+          "exunit",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,ecto,otp,liveview,telemetry": ["elixir", "ecto", "otp", "liveview", "telemetry"],
+        "elixir,ecto,otp,liveview,pubsub": ["elixir", "ecto", "otp", "liveview", "pubsub"],
+        "elixir,ecto,otp,liveview,exunit": ["elixir", "ecto", "exunit", "otp", "liveview"],
+        "elixir,ecto,otp,telemetry,pubsub": ["elixir", "ecto", "otp", "pubsub", "telemetry"],
+        "elixir,ecto,otp,telemetry,exunit": ["elixir", "ecto", "exunit", "otp", "telemetry"],
+        "elixir,ecto,otp,pubsub,exunit": ["elixir", "ecto", "exunit", "otp", "pubsub"],
+        "elixir,ecto,liveview,telemetry,pubsub": [
+          "elixir",
+          "ecto",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,ecto,liveview,telemetry,exunit": [
+          "elixir",
+          "ecto",
+          "exunit",
+          "liveview",
+          "telemetry"
+        ],
+        "elixir,ecto,liveview,pubsub,exunit": ["elixir", "ecto", "exunit", "liveview", "pubsub"],
+        "elixir,ecto,telemetry,pubsub,exunit": ["elixir", "ecto", "exunit", "pubsub", "telemetry"],
+        "elixir,otp,liveview,telemetry,pubsub": [
+          "elixir",
+          "otp",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,otp,liveview,telemetry,exunit": [
+          "elixir",
+          "exunit",
+          "otp",
+          "liveview",
+          "telemetry"
+        ],
+        "elixir,otp,liveview,pubsub,exunit": ["elixir", "exunit", "otp", "liveview", "pubsub"],
+        "elixir,otp,telemetry,pubsub,exunit": ["elixir", "exunit", "otp", "pubsub", "telemetry"],
+        "elixir,liveview,telemetry,pubsub,exunit": [
+          "elixir",
+          "exunit",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "routing,ecto,otp,liveview,telemetry": ["routing", "ecto", "otp", "liveview", "telemetry"],
+        "routing,ecto,otp,liveview,pubsub": ["routing", "ecto", "otp", "liveview", "pubsub"],
+        "routing,ecto,otp,liveview,exunit": ["routing", "ecto", "exunit", "otp", "liveview"],
+        "routing,ecto,otp,telemetry,pubsub": ["routing", "ecto", "otp", "pubsub", "telemetry"],
+        "routing,ecto,otp,telemetry,exunit": ["routing", "ecto", "exunit", "otp", "telemetry"],
+        "routing,ecto,otp,pubsub,exunit": ["routing", "ecto", "exunit", "otp", "pubsub"],
+        "routing,ecto,liveview,telemetry,pubsub": [
+          "routing",
+          "ecto",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "routing,ecto,liveview,telemetry,exunit": [
+          "routing",
+          "ecto",
+          "exunit",
+          "liveview",
+          "telemetry"
+        ],
+        "routing,ecto,liveview,pubsub,exunit": ["routing", "ecto", "exunit", "liveview", "pubsub"],
+        "routing,ecto,telemetry,pubsub,exunit": [
+          "routing",
+          "ecto",
+          "exunit",
+          "pubsub",
+          "telemetry"
+        ],
+        "routing,otp,liveview,telemetry,pubsub": [
+          "routing",
+          "otp",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "routing,otp,liveview,telemetry,exunit": [
+          "routing",
+          "exunit",
+          "otp",
+          "liveview",
+          "telemetry"
+        ],
+        "routing,otp,liveview,pubsub,exunit": ["routing", "exunit", "otp", "liveview", "pubsub"],
+        "routing,otp,telemetry,pubsub,exunit": ["routing", "exunit", "otp", "pubsub", "telemetry"],
+        "routing,liveview,telemetry,pubsub,exunit": [
+          "routing",
+          "exunit",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "ecto,otp,liveview,telemetry,pubsub": ["ecto", "otp", "liveview", "pubsub", "telemetry"],
+        "ecto,otp,liveview,telemetry,exunit": ["ecto", "exunit", "otp", "liveview", "telemetry"],
+        "ecto,otp,liveview,pubsub,exunit": ["ecto", "exunit", "otp", "liveview", "pubsub"],
+        "ecto,otp,telemetry,pubsub,exunit": ["ecto", "exunit", "otp", "pubsub", "telemetry"],
+        "ecto,liveview,telemetry,pubsub,exunit": [
+          "ecto",
+          "exunit",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "otp,liveview,telemetry,pubsub,exunit": [
+          "exunit",
+          "otp",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,routing,ecto,otp,liveview,telemetry": [
+          "elixir",
+          "routing",
+          "ecto",
+          "otp",
+          "liveview",
+          "telemetry"
+        ],
+        "elixir,routing,ecto,otp,liveview,pubsub": [
+          "elixir",
+          "routing",
+          "ecto",
+          "otp",
+          "liveview",
+          "pubsub"
+        ],
+        "elixir,routing,ecto,otp,liveview,exunit": [
+          "elixir",
+          "routing",
+          "ecto",
+          "exunit",
+          "otp",
+          "liveview"
+        ],
+        "elixir,routing,ecto,otp,telemetry,pubsub": [
+          "elixir",
+          "routing",
+          "ecto",
+          "otp",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,routing,ecto,otp,telemetry,exunit": [
+          "elixir",
+          "routing",
+          "ecto",
+          "exunit",
+          "otp",
+          "telemetry"
+        ],
+        "elixir,routing,ecto,otp,pubsub,exunit": [
+          "elixir",
+          "routing",
+          "ecto",
+          "exunit",
+          "otp",
+          "pubsub"
+        ],
+        "elixir,routing,ecto,liveview,telemetry,pubsub": [
+          "elixir",
+          "routing",
+          "ecto",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,routing,ecto,liveview,telemetry,exunit": [
+          "elixir",
+          "routing",
+          "ecto",
+          "exunit",
+          "liveview",
+          "telemetry"
+        ],
+        "elixir,routing,ecto,liveview,pubsub,exunit": [
+          "elixir",
+          "routing",
+          "ecto",
+          "exunit",
+          "liveview",
+          "pubsub"
+        ],
+        "elixir,routing,ecto,telemetry,pubsub,exunit": [
+          "elixir",
+          "routing",
+          "ecto",
+          "exunit",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,routing,otp,liveview,telemetry,pubsub": [
+          "elixir",
+          "routing",
+          "otp",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,routing,otp,liveview,telemetry,exunit": [
+          "elixir",
+          "routing",
+          "exunit",
+          "otp",
+          "liveview",
+          "telemetry"
+        ],
+        "elixir,routing,otp,liveview,pubsub,exunit": [
+          "elixir",
+          "routing",
+          "exunit",
+          "otp",
+          "liveview",
+          "pubsub"
+        ],
+        "elixir,routing,otp,telemetry,pubsub,exunit": [
+          "elixir",
+          "routing",
+          "exunit",
+          "otp",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,routing,liveview,telemetry,pubsub,exunit": [
+          "elixir",
+          "routing",
+          "exunit",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,ecto,otp,liveview,telemetry,pubsub": [
+          "elixir",
+          "ecto",
+          "otp",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,ecto,otp,liveview,telemetry,exunit": [
+          "elixir",
+          "ecto",
+          "exunit",
+          "otp",
+          "liveview",
+          "telemetry"
+        ],
+        "elixir,ecto,otp,liveview,pubsub,exunit": [
+          "elixir",
+          "ecto",
+          "exunit",
+          "otp",
+          "liveview",
+          "pubsub"
+        ],
+        "elixir,ecto,otp,telemetry,pubsub,exunit": [
+          "elixir",
+          "ecto",
+          "exunit",
+          "otp",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,ecto,liveview,telemetry,pubsub,exunit": [
+          "elixir",
+          "ecto",
+          "exunit",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,otp,liveview,telemetry,pubsub,exunit": [
+          "elixir",
+          "exunit",
+          "otp",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "routing,ecto,otp,liveview,telemetry,pubsub": [
+          "routing",
+          "ecto",
+          "otp",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "routing,ecto,otp,liveview,telemetry,exunit": [
+          "routing",
+          "ecto",
+          "exunit",
+          "otp",
+          "liveview",
+          "telemetry"
+        ],
+        "routing,ecto,otp,liveview,pubsub,exunit": [
+          "routing",
+          "ecto",
+          "exunit",
+          "otp",
+          "liveview",
+          "pubsub"
+        ],
+        "routing,ecto,otp,telemetry,pubsub,exunit": [
+          "routing",
+          "ecto",
+          "exunit",
+          "otp",
+          "pubsub",
+          "telemetry"
+        ],
+        "routing,ecto,liveview,telemetry,pubsub,exunit": [
+          "routing",
+          "ecto",
+          "exunit",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "routing,otp,liveview,telemetry,pubsub,exunit": [
+          "routing",
+          "exunit",
+          "otp",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "ecto,otp,liveview,telemetry,pubsub,exunit": [
+          "ecto",
+          "exunit",
+          "otp",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,routing,ecto,otp,liveview,telemetry,pubsub": [
+          "elixir",
+          "routing",
+          "ecto",
+          "otp",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,routing,ecto,otp,liveview,telemetry,exunit": [
+          "elixir",
+          "routing",
+          "ecto",
+          "exunit",
+          "otp",
+          "liveview",
+          "telemetry"
+        ],
+        "elixir,routing,ecto,otp,liveview,pubsub,exunit": [
+          "elixir",
+          "routing",
+          "ecto",
+          "exunit",
+          "otp",
+          "liveview",
+          "pubsub"
+        ],
+        "elixir,routing,ecto,otp,telemetry,pubsub,exunit": [
+          "elixir",
+          "routing",
+          "ecto",
+          "exunit",
+          "otp",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,routing,ecto,liveview,telemetry,pubsub,exunit": [
+          "elixir",
+          "routing",
+          "ecto",
+          "exunit",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,routing,otp,liveview,telemetry,pubsub,exunit": [
+          "elixir",
+          "routing",
+          "exunit",
+          "otp",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,ecto,otp,liveview,telemetry,pubsub,exunit": [
+          "elixir",
+          "ecto",
+          "exunit",
+          "otp",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "routing,ecto,otp,liveview,telemetry,pubsub,exunit": [
+          "routing",
+          "ecto",
+          "exunit",
+          "otp",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ],
+        "elixir,routing,ecto,otp,liveview,telemetry,pubsub,exunit": [
+          "elixir",
+          "routing",
+          "ecto",
+          "exunit",
+          "otp",
+          "liveview",
+          "pubsub",
+          "telemetry"
+        ]
+      },
+      "reasons": {
+        "elixir": "Nothing else starts without it, so it goes first.",
+        "routing": "Most role tasks start with an endpoint; your Django views carry over.",
+        "ecto": "Data access is daily work in this role; half known from the Django ORM.",
+        "exunit": "Backend teams expect tested code from day one.",
+        "otp": "What sets Elixir backends apart; interviews ask about it.",
+        "liveview": "Often expected, but not the core of a backend role.",
+        "pubsub": "Useful for events between services, after the core.",
+        "telemetry": "Production work relies on it once the service runs."
+      },
+      "short": {
+        "elixir": "Elixir syntax",
+        "routing": "Phoenix routing",
+        "ecto": "Ecto",
+        "otp": "OTP",
+        "liveview": "LiveView",
+        "telemetry": "Telemetry",
+        "pubsub": "PubSub",
+        "exunit": "ExUnit"
+      },
+      "labels": ["Start here", "Next", "Next", "Later", "Later", "Later", "Later", "Later"],
+      "source": "ai",
+      "note": "Suggested by AI for your goal, checked against the skill graph: prerequisites always come first."
+    },
+    "wording": ["in the gap", "Add at least one skill to build a path."]
+  },
+  "failing": {
+    "mode": "review",
+    "goalType": "role",
+    "quest": {
+      "chip": "Role goal",
+      "title": "Backend engineer, Elixir",
+      "text": "Matched to the role “Backend engineer” in the skill graph. The AI is unavailable, so only the graph's skills are shown; nothing blocks your path."
+    },
+    "notice": {
+      "text": "AI unavailable. Only the skills listed for this role in the skill graph are shown; nothing blocks your path.",
+      "pickStack": false
+    },
+    "listTitle": "Skills this role needs",
+    "items": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax & pattern matching",
+        "hours": 12,
+        "note": "Listed for this role in the skill graph",
+        "source": "graph",
+        "kind": "graph"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing & controllers",
+        "hours": 10,
+        "note": "Listed for this role in the skill graph",
+        "source": "graph",
+        "kind": "graph"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "hours": 6,
+        "note": "Listed for this role; you know half of it from the Django ORM",
+        "source": "graph",
+        "kind": "graph"
+      },
+      {
+        "skillId": "otp",
+        "name": "OTP & GenServer",
+        "hours": 10,
+        "note": "Listed for this role; new concept",
+        "source": "graph",
+        "kind": "graph"
+      },
+      {
+        "skillId": "pubsub",
+        "name": "Phoenix PubSub",
+        "hours": 4,
+        "note": "Added by you from the skill graph",
+        "source": "user",
+        "kind": "addable"
+      },
+      {
+        "skillId": "exunit",
+        "name": "ExUnit testing",
+        "hours": 5,
+        "note": "Added by you from the skill graph",
+        "source": "user",
+        "kind": "addable"
+      }
+    ],
+    "initial": "GGGGNN",
+    "tree": {
+      "columns": [
+        { "id": "stack", "title": "Your stack" },
+        { "id": "tier1", "title": "Foundations" },
+        { "id": "tier2", "title": "Core" },
+        { "id": "goal", "title": "Goal" }
+      ],
+      "rows": 7,
+      "base": [
+        {
+          "id": "python",
+          "name": "Python",
+          "caption": "Lv 4 · carries over",
+          "state": "have",
+          "column": 0,
+          "row": 0
+        },
+        {
+          "id": "django",
+          "name": "Django",
+          "caption": "Lv 4 · carries over",
+          "state": "have",
+          "column": 0,
+          "row": 1
+        },
+        {
+          "id": "postgresql",
+          "name": "PostgreSQL",
+          "caption": "Lv 3 · carries over",
+          "state": "have",
+          "column": 0,
+          "row": 2
+        },
+        {
+          "id": "goal",
+          "name": "Backend engineer",
+          "caption": "Role goal",
+          "state": "goal",
+          "column": 3,
+          "row": 2
+        }
+      ],
+      "variants": {
+        "elixir": {
+          "in_gap": {
+            "id": "elixir",
+            "name": "Elixir syntax",
+            "column": 1,
+            "row": 0,
+            "state": "in_gap",
+            "caption": "In the gap · 12 h"
+          },
+          "suggested": {
+            "id": "elixir",
+            "name": "Elixir syntax",
+            "column": 1,
+            "row": 0,
+            "state": "suggested",
+            "caption": "Suggested · review · 12 h"
+          }
+        },
+        "routing": {
+          "in_gap": {
+            "id": "routing",
+            "name": "Phoenix routing",
+            "column": 2,
+            "row": 0,
+            "state": "in_gap",
+            "caption": "In the gap · 10 h"
+          },
+          "suggested": {
+            "id": "routing",
+            "name": "Phoenix routing",
+            "column": 2,
+            "row": 0,
+            "state": "suggested",
+            "caption": "Suggested · review · 10 h"
+          }
+        },
+        "ecto": {
+          "in_gap": {
+            "id": "ecto",
+            "name": "Ecto",
+            "column": 2,
+            "row": 1,
+            "state": "in_gap",
+            "caption": "In the gap · 6 h"
+          },
+          "suggested": {
+            "id": "ecto",
+            "name": "Ecto",
+            "column": 2,
+            "row": 1,
+            "state": "suggested",
+            "caption": "Suggested · review · 6 h"
+          }
+        },
+        "otp": {
+          "in_gap": {
+            "id": "otp",
+            "name": "OTP / GenServer",
+            "column": 2,
+            "row": 2,
+            "state": "in_gap",
+            "caption": "In the gap · 10 h"
+          },
+          "suggested": {
+            "id": "otp",
+            "name": "OTP / GenServer",
+            "column": 2,
+            "row": 2,
+            "state": "suggested",
+            "caption": "Suggested · review · 10 h"
+          }
+        },
+        "pubsub": {
+          "in_gap": {
+            "id": "pubsub",
+            "name": "Phoenix PubSub",
+            "column": 2,
+            "row": 5,
+            "state": "in_gap",
+            "caption": "In the gap · 4 h"
+          },
+          "suggested": {
+            "id": "pubsub",
+            "name": "Phoenix PubSub",
+            "column": 2,
+            "row": 5,
+            "state": "suggested",
+            "caption": "Suggested · review · 4 h"
+          }
+        },
+        "exunit": {
+          "in_gap": {
+            "id": "exunit",
+            "name": "ExUnit",
+            "column": 2,
+            "row": 6,
+            "state": "in_gap",
+            "caption": "In the gap · 5 h"
+          },
+          "suggested": {
+            "id": "exunit",
+            "name": "ExUnit",
+            "column": 2,
+            "row": 6,
+            "state": "suggested",
+            "caption": "Suggested · review · 5 h"
+          }
+        }
+      },
+      "edges": [
+        { "from": "python", "to": "elixir", "kind": "carries_over" },
+        { "from": "django", "to": "routing", "kind": "carries_over" },
+        { "from": "postgresql", "to": "ecto", "kind": "carries_over" },
+        { "from": "elixir", "to": "routing", "kind": "prerequisite" },
+        { "from": "elixir", "to": "ecto", "kind": "prerequisite" },
+        { "from": "elixir", "to": "otp", "kind": "prerequisite" },
+        { "from": "routing", "to": "otp", "kind": "prerequisite" },
+        { "from": "routing", "to": "pubsub", "kind": "prerequisite" },
+        { "from": "routing", "to": "exunit", "kind": "prerequisite" },
+        { "from": "ecto", "to": "goal", "kind": "prerequisite" },
+        { "from": "otp", "to": "goal", "kind": "prerequisite" },
+        { "from": "pubsub", "to": "goal", "kind": "prerequisite" },
+        { "from": "exunit", "to": "goal", "kind": "prerequisite" }
+      ]
+    },
+    "priority": {
+      "orders": {
+        "": [],
+        "elixir": ["elixir"],
+        "routing": ["routing"],
+        "ecto": ["ecto"],
+        "otp": ["otp"],
+        "pubsub": ["pubsub"],
+        "exunit": ["exunit"],
+        "elixir,routing": ["elixir", "routing"],
+        "elixir,ecto": ["elixir", "ecto"],
+        "elixir,otp": ["elixir", "otp"],
+        "elixir,pubsub": ["pubsub", "elixir"],
+        "elixir,exunit": ["exunit", "elixir"],
+        "routing,ecto": ["ecto", "routing"],
+        "routing,otp": ["routing", "otp"],
+        "routing,pubsub": ["routing", "pubsub"],
+        "routing,exunit": ["routing", "exunit"],
+        "ecto,otp": ["ecto", "otp"],
+        "ecto,pubsub": ["pubsub", "ecto"],
+        "ecto,exunit": ["exunit", "ecto"],
+        "otp,pubsub": ["pubsub", "otp"],
+        "otp,exunit": ["exunit", "otp"],
+        "pubsub,exunit": ["pubsub", "exunit"],
+        "elixir,routing,ecto": ["elixir", "ecto", "routing"],
+        "elixir,routing,otp": ["elixir", "routing", "otp"],
+        "elixir,routing,pubsub": ["elixir", "routing", "pubsub"],
+        "elixir,routing,exunit": ["elixir", "routing", "exunit"],
+        "elixir,ecto,otp": ["elixir", "ecto", "otp"],
+        "elixir,ecto,pubsub": ["elixir", "pubsub", "ecto"],
+        "elixir,ecto,exunit": ["elixir", "exunit", "ecto"],
+        "elixir,otp,pubsub": ["elixir", "pubsub", "otp"],
+        "elixir,otp,exunit": ["elixir", "exunit", "otp"],
+        "elixir,pubsub,exunit": ["pubsub", "exunit", "elixir"],
+        "routing,ecto,otp": ["routing", "ecto", "otp"],
+        "routing,ecto,pubsub": ["routing", "pubsub", "ecto"],
+        "routing,ecto,exunit": ["routing", "exunit", "ecto"],
+        "routing,otp,pubsub": ["routing", "pubsub", "otp"],
+        "routing,otp,exunit": ["routing", "exunit", "otp"],
+        "routing,pubsub,exunit": ["routing", "pubsub", "exunit"],
+        "ecto,otp,pubsub": ["pubsub", "ecto", "otp"],
+        "ecto,otp,exunit": ["exunit", "ecto", "otp"],
+        "ecto,pubsub,exunit": ["pubsub", "exunit", "ecto"],
+        "otp,pubsub,exunit": ["pubsub", "exunit", "otp"],
+        "elixir,routing,ecto,otp": ["elixir", "routing", "ecto", "otp"],
+        "elixir,routing,ecto,pubsub": ["elixir", "routing", "pubsub", "ecto"],
+        "elixir,routing,ecto,exunit": ["elixir", "routing", "exunit", "ecto"],
+        "elixir,routing,otp,pubsub": ["elixir", "routing", "pubsub", "otp"],
+        "elixir,routing,otp,exunit": ["elixir", "routing", "exunit", "otp"],
+        "elixir,routing,pubsub,exunit": ["elixir", "routing", "pubsub", "exunit"],
+        "elixir,ecto,otp,pubsub": ["elixir", "pubsub", "ecto", "otp"],
+        "elixir,ecto,otp,exunit": ["elixir", "exunit", "ecto", "otp"],
+        "elixir,ecto,pubsub,exunit": ["elixir", "pubsub", "exunit", "ecto"],
+        "elixir,otp,pubsub,exunit": ["elixir", "pubsub", "exunit", "otp"],
+        "routing,ecto,otp,pubsub": ["routing", "pubsub", "ecto", "otp"],
+        "routing,ecto,otp,exunit": ["routing", "exunit", "ecto", "otp"],
+        "routing,ecto,pubsub,exunit": ["routing", "pubsub", "exunit", "ecto"],
+        "routing,otp,pubsub,exunit": ["routing", "pubsub", "exunit", "otp"],
+        "ecto,otp,pubsub,exunit": ["pubsub", "exunit", "ecto", "otp"],
+        "elixir,routing,ecto,otp,pubsub": ["elixir", "routing", "pubsub", "ecto", "otp"],
+        "elixir,routing,ecto,otp,exunit": ["elixir", "routing", "exunit", "ecto", "otp"],
+        "elixir,routing,ecto,pubsub,exunit": ["elixir", "routing", "pubsub", "exunit", "ecto"],
+        "elixir,routing,otp,pubsub,exunit": ["elixir", "routing", "pubsub", "exunit", "otp"],
+        "elixir,ecto,otp,pubsub,exunit": ["elixir", "pubsub", "exunit", "ecto", "otp"],
+        "routing,ecto,otp,pubsub,exunit": ["routing", "pubsub", "exunit", "ecto", "otp"],
+        "elixir,routing,ecto,otp,pubsub,exunit": [
+          "elixir",
+          "routing",
+          "pubsub",
+          "exunit",
+          "ecto",
+          "otp"
+        ]
+      },
+      "reasons": {
+        "elixir": "Unlocks 5 other skills in your gap.",
+        "routing": "Unlocks 3 other skills in your gap.",
+        "pubsub": "Carries over from Django signals; 4 h.",
+        "exunit": "Carries over from Django TestCase; 5 h.",
+        "ecto": "Carries over from Django ORM; 6 h.",
+        "otp": "Nothing waits on it; 10 h."
+      },
+      "short": {
+        "elixir": "Elixir syntax",
+        "routing": "Phoenix routing",
+        "ecto": "Ecto",
+        "otp": "OTP",
+        "pubsub": "PubSub",
+        "exunit": "ExUnit"
+      },
+      "labels": ["Start here", "Next", "Next", "Later", "Later", "Later"],
+      "source": "fallback",
+      "note": "AI unavailable: ordered by the skill graph (what unlocks most, then carry-over, then hours)."
+    },
+    "wording": ["in the gap", "Add at least one skill to build a path."]
+  }
+}

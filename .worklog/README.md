@@ -153,26 +153,46 @@ The first command should list the commits for that decision. The second should s
 
 ### D10. UI first, with feature mocks behind api.ts
 
-- **When:** day 1
-- **Area:** architecture, interface
+- **When:** day 1 · **Area:** architecture, interface
 - **Context:** the five capabilities must live in Rust and the React client is display-only, but no backend endpoints exist yet. The UI still has to be built and reviewed for the demo.
-- **Options considered:** build the backend first and the UI once endpoints exist; put a mock HTTP layer in front of the client (MSW or json-server, both on the project's do-not-add list); keep mock JSON per feature, read only by that feature's `api.ts`, behind the function signatures the real API will have.
+- **Options considered:** backend first; a mock HTTP layer (MSW or json-server, both on the do-not-add list); mock JSON per feature, read only by its `api.ts`, behind the real API's signatures.
 - **Choice:** mock JSON behind each feature's `api.ts`. Order, next step, blocked flags and path diffs are precomputed in the JSON; mock mutations only store the user's choice or swap in a precomputed result.
 - **Why:** pages and components never see where data comes from, so moving to the real API changes only function bodies in `api.ts`, with no extra dependency. Trade-offs: the mocks don't exercise HTTP, the request helper or real errors; handwritten types can drift from the Rust DTOs until ts-rs types replace them; the mocks only cover the demo story.
-- **Agent's role:** I chose UI-first and named the decision; the build order and the "only `api.ts` reads mocks" rule were already in the agent instructions. The agent wrote the entity types, the mock data for the demo story and the four `api.ts` files, and proposed precomputed path snapshots so the mocks need no path logic. It asked for the decision ID and day instead of guessing.
+- **Agent's role:** I chose UI-first. The agent wrote the types, the demo mock data and the four `api.ts` files, and proposed precomputed path snapshots so the mocks need no path logic.
 - **Commits:** `eb7fc2e`, `8aeead2`
 - **Looking back:** TBD
 
 ### D11. The gap API returns display-ready groups and adds custom skills in one call
 
-- **When:** day 1
-- **Area:** interface
+- **When:** day 1 · **Area:** interface
 - **Context:** the Gap page shows missing skills in groups and lets the user add a custom skill, but React may not group, sort or filter domain data.
 - **Options considered:** group items in React; have the API return groups in display order. For custom skills: React creates the skill, then adds it to the gap (two calls across two features); one gap endpoint that does both.
 - **Choice:** `GapView` carries `groups` (id, title, description, items) in display order, and `POST /gap/custom-skills` creates the skill and adds it in one call. The separate reject call was dropped; remove covers it.
 - **Why:** the page only renders what it gets, and adding a skill is one atomic write in Rust instead of a two-step flow that can half-fail in the browser. Trade-off: the API now owns presentation groups, so new groups need a backend change.
 - **Agent's role:** the agent proposed and implemented both changes while building the Gap page; I had asked it to log only meaningful UI or architecture choices.
 - **Commits:** `8aeead2`
+- **Looking back:** TBD
+
+### D12. A temporary json-server mock API instead of mocks inside api.ts
+
+- **When:** day 3 · **Area:** architecture, tooling
+- **Context:** the mock logic in each `api.ts` had grown into a small backend (gap edits, path versions, goal switches), state lived in sessionStorage, and nothing exercised the real REST paths, HTTP errors or `request()`. Revises D10.
+- **Options considered:** keep mocks in `api.ts`; a dev-only fetch interceptor with localStorage state; plain json-server CRUD (loses the computed behaviour or pushes it into React); json-server's module API running the existing mock logic as routes.
+- **Choice:** json-server 0.17 in `frontend/mock-api/` (run by `tsx`, started by `npm run dev`, proxied at `/api`). Every route has the path the Rust handler will have; state persists in a gitignored `db.json`. `src/` only calls `request()`. `npm run dev:api` proxies to Rust.
+- **Why:** the client is now final, so swapping to Rust changes no React code, only the proxy target. Trade-offs: four temporary dev dependencies, overriding the "no json-server" rule, and a second mock process. Everything is deleted with `mock-api/` once Rust serves every route.
+- **Agent's role:** I asked for json-server; the agent flagged the rule and proposed a fetch interceptor. I chose json-server as a temporary stand-in; the agent built it on the module API so logic stays out of React.
+- **Commits:** TBD
+- **Looking back:** TBD
+
+### D13. Real framework logos from simple-icons on profile badges
+
+- **When:** day 5 · **Area:** interface, tooling
+- **Context:** I wanted profile badges shown as framework logos (Laravel, PHP), with a hover description and a click that opens the path's badges. The CSP blocks CDNs, and new dependencies need asking first.
+- **Options considered:** monogram tiles (no dependency); hand-copied SVGs; the `simple-icons` npm package (CC0, about 3,000 brand logos).
+- **Choice:** `simple-icons`, with only the ~40 needed logos imported by name in `components/StackLogo.tsx`. The API names the logo per stack (a slug, or none for a medal); React only draws it.
+- **Why:** real logos, self-hosted in the bundle, no licence issue, `npm audit` clean. Trade-off: one more runtime dependency, and a logo the API names must also be imported in `StackLogo`.
+- **Agent's role:** the agent stopped before adding the package and asked me to choose between it and monogram tiles; I chose simple-icons.
+- **Commits:** TBD
 - **Looking back:** TBD
 
 ## Anything else

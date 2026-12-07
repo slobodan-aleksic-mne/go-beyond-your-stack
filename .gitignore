@@ -21,3 +21,12 @@ frontend/dist/
 
 # Playwright MCP screenshots (ui-reviewer)
 .playwright-mcp/
+
+# json-server mock API state (temporary, until the Rust API)
+frontend/mock-api/db.json
+
+# Saved UI looks to compare and revert (local only)
+.design-backup/
+
+# TypeScript incremental build info
+frontend/tsconfig.tsbuildinfo

@@ -1,0 +1,58 @@
+{
+  "about": "Combined with skills.json (read-only) when the graph is loaded. A parent link is a prerequisite (learn the parent first) when the parent is a language or a platform; under a group it only sets the category. Names are skills.json names. Minor skills are never offered as a home stack or a quick-add suggestion.",
+  "languages": {
+    "TypeScript (Node.js)": "TypeScript",
+    "JavaScript (Node.js)": "JavaScript",
+    "Python": "Python",
+    "PHP": "PHP",
+    "Ruby": null,
+    "Java": "Java",
+    "C# (.NET)": "C#",
+    "Kotlin": "Kotlin",
+    "Scala": null,
+    "Swift": null,
+    "Dart": "Dart",
+    "Go": "Golang",
+    "Rust": null,
+    "C / C++": "C++",
+    "Elixir": null,
+    "Clojure": null
+  },
+  "platforms": [
+    "SQL",
+    "NoSQL",
+    "Node.js",
+    ".NET",
+    "CSS",
+    "AWS",
+    "Azure",
+    "Android",
+    "Microsoft Power Platform"
+  ],
+  "groups": [
+    "DevOps",
+    "Project Management",
+    "QA",
+    "Mobile",
+    "Design",
+    "Automation Testing",
+    "API",
+    "MS 365",
+    "AI",
+    "Data Analytics"
+  ],
+  "reversed": [
+    {
+      "parent": "Android",
+      "child": "Kotlin"
+    },
+    {
+      "parent": ".NET",
+      "child": "C#"
+    }
+  ],
+  "minor": [
+    "JSON",
+    "jQuery"
+  ]
+}

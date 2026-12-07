@@ -1,0 +1,4466 @@
+{
+  "v2:0": {
+    "versionNumber": 2,
+    "variant": "v2",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 8,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 8,
+          "items": [
+            { "skillId": "ecto", "name": "Ecto", "text": "Finish · 6 h" },
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Start · 2 of 10 h" }
+          ]
+        },
+        {
+          "label": "Next week",
+          "hours": 8,
+          "items": [{ "skillId": "routing", "name": "Phoenix routing", "text": "Finish · 8 h" }]
+        }
+      ],
+      "later": "Then: ExUnit, OTP · about 2 weeks"
+    },
+    "notesSource": "ai",
+    "updated": "updated today",
+    "summary": {
+      "doneSteps": 2,
+      "totalSteps": 7,
+      "stepsPercent": 29,
+      "xpEarned": 150,
+      "xpTotal": 460,
+      "xpPercent": 33,
+      "hoursLeft": 31,
+      "weeksLeft": "about 4 weeks",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "ecto", "label": "Continue: Ecto" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "4 steps · 31 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "in_progress",
+            "statusLine": "In progress · 6 h · +60 XP · Lv 2 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Half known from the Django ORM: a quick win that the capstone needs."
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "Your urls.py and views map straight onto it, and it opens most of Tier 2."
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "locked",
+            "statusLine": "Locked · 5 h · +50 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": false,
+            "reason": "Test what you have built so far; Django TestCase carries over."
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "locked",
+            "statusLine": "Locked · 10 h · +100 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v2:1": {
+    "versionNumber": 2,
+    "variant": "v2",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 8,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 8,
+          "items": [
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Start · 8 of 10 h" }
+          ]
+        },
+        {
+          "label": "Next week",
+          "hours": 8,
+          "items": [
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Finish · 2 h" },
+            { "skillId": "exunit", "name": "ExUnit", "text": "Start and finish · 5 h" },
+            { "skillId": "otp", "name": "OTP", "text": "Start · 1 of 10 h" }
+          ]
+        }
+      ],
+      "later": "Then: the rest of OTP · about 1 week"
+    },
+    "notesSource": "ai",
+    "updated": "updated today",
+    "summary": {
+      "doneSteps": 3,
+      "totalSteps": 7,
+      "stepsPercent": 43,
+      "xpEarned": 210,
+      "xpTotal": 460,
+      "xpPercent": 46,
+      "hoursLeft": 25,
+      "weeksLeft": "about 3 weeks",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "routing", "label": "Continue: Phoenix routing" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "4 steps · 31 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP · Lv 0 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Your urls.py and views map straight onto it, and it opens most of Tier 2."
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "locked",
+            "statusLine": "Locked · 5 h · +50 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": false,
+            "reason": "Test what you have built so far; Django TestCase carries over."
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "locked",
+            "statusLine": "Locked · 10 h · +100 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v2:2": {
+    "versionNumber": 2,
+    "variant": "v2",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 8,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 8,
+          "items": [
+            { "skillId": "exunit", "name": "ExUnit", "text": "Start and finish · 5 h" },
+            { "skillId": "otp", "name": "OTP", "text": "Start · 3 of 10 h" }
+          ]
+        },
+        {
+          "label": "Next week",
+          "hours": 7,
+          "items": [{ "skillId": "otp", "name": "OTP", "text": "Finish · 7 h" }]
+        }
+      ],
+      "later": "Then: the capstone, the Phoenix API"
+    },
+    "notesSource": "ai",
+    "updated": "updated today",
+    "summary": {
+      "doneSteps": 4,
+      "totalSteps": 7,
+      "stepsPercent": 57,
+      "xpEarned": 310,
+      "xpTotal": 460,
+      "xpPercent": 67,
+      "hoursLeft": 15,
+      "weeksLeft": "about 2 weeks",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "exunit", "label": "Continue: ExUnit" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "4 steps · 31 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "up_next",
+            "statusLine": "Up next · 5 h · +50 XP · Lv 0 → 3",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Test what you have built so far; Django TestCase carries over."
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v2:3": {
+    "versionNumber": 2,
+    "variant": "v2",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 8,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 8,
+          "items": [{ "skillId": "otp", "name": "OTP", "text": "Start · 8 of 10 h" }]
+        },
+        {
+          "label": "Next week",
+          "hours": 2,
+          "items": [{ "skillId": "otp", "name": "OTP", "text": "Finish · 2 h" }]
+        }
+      ],
+      "later": "Then: the capstone, the Phoenix API"
+    },
+    "notesSource": "ai",
+    "updated": "updated today",
+    "summary": {
+      "doneSteps": 5,
+      "totalSteps": 7,
+      "stepsPercent": 71,
+      "xpEarned": 360,
+      "xpTotal": 460,
+      "xpPercent": 78,
+      "hoursLeft": 10,
+      "weeksLeft": "about 1 week",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "otp", "label": "Continue: OTP" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "4 steps · 31 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "done",
+            "statusLine": "Done · 5 h · 50 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP · Lv 0 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v2:4": {
+    "versionNumber": 2,
+    "variant": "v2",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": null,
+    "notesSource": "ai",
+    "updated": "updated today",
+    "summary": {
+      "doneSteps": 6,
+      "totalSteps": 7,
+      "stepsPercent": 86,
+      "xpEarned": 460,
+      "xpTotal": 460,
+      "xpPercent": 100,
+      "hoursLeft": 0,
+      "weeksLeft": "done",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "capstone", "label": "Continue: Phoenix API" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "4 steps · 31 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "done",
+            "statusLine": "Done · 5 h · 50 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "up_next",
+            "statusLine": "Up next · ship the capstone",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": true,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v2:5": {
+    "versionNumber": 2,
+    "variant": "v2",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": null,
+    "notesSource": "ai",
+    "updated": "updated today",
+    "summary": {
+      "doneSteps": 7,
+      "totalSteps": 7,
+      "stepsPercent": 100,
+      "xpEarned": 460,
+      "xpTotal": 460,
+      "xpPercent": 100,
+      "hoursLeft": 0,
+      "weeksLeft": "done",
+      "hoursPerWeek": 8
+    },
+    "continueStep": null,
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "4 steps · 31 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "done",
+            "statusLine": "Done · 5 h · 50 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "done",
+            "statusLine": "Done · 0 h · 0 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-realtime:0": {
+    "versionNumber": 3,
+    "variant": "v3-realtime",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 8,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 8,
+          "items": [
+            { "skillId": "ecto", "name": "Ecto", "text": "Finish · 6 h" },
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Start · 2 of 10 h" }
+          ]
+        },
+        {
+          "label": "Next week",
+          "hours": 8,
+          "items": [{ "skillId": "routing", "name": "Phoenix routing", "text": "Finish · 8 h" }]
+        }
+      ],
+      "later": "Then: Phoenix LiveView, Phoenix PubSub, ExUnit, OTP · about 3 weeks"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 2,
+      "totalSteps": 9,
+      "stepsPercent": 22,
+      "xpEarned": 150,
+      "xpTotal": 580,
+      "xpPercent": 26,
+      "hoursLeft": 43,
+      "weeksLeft": "about 5 weeks",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "ecto", "label": "Continue: Ecto" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "6 steps · 43 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "in_progress",
+            "statusLine": "In progress · 6 h · +60 XP · Lv 2 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Half known from the Django ORM: a quick win that the capstone needs."
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "Your urls.py and views map straight onto it, and it opens most of Tier 2."
+          },
+          {
+            "skillId": "liveview",
+            "name": "Phoenix LiveView",
+            "status": "locked",
+            "statusLine": "Locked · 8 h · +80 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "ai",
+            "xp": 80,
+            "canMarkDone": false,
+            "reason": "Builds on routing; Django templates carry over."
+          },
+          {
+            "skillId": "pubsub",
+            "name": "Phoenix PubSub",
+            "status": "locked",
+            "statusLine": "Locked · 4 h · +40 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "ai",
+            "xp": 40,
+            "canMarkDone": false,
+            "reason": "Small once LiveView works; it pushes updates to every open page."
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "locked",
+            "statusLine": "Locked · 5 h · +50 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": false,
+            "reason": "Test what you have built so far; Django TestCase carries over."
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "locked",
+            "statusLine": "Locked · 10 h · +100 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-realtime:1": {
+    "versionNumber": 3,
+    "variant": "v3-realtime",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 8,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 8,
+          "items": [
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Start · 8 of 10 h" }
+          ]
+        },
+        {
+          "label": "Next week",
+          "hours": 8,
+          "items": [
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Finish · 2 h" },
+            { "skillId": "liveview", "name": "Phoenix LiveView", "text": "Start · 6 of 8 h" }
+          ]
+        }
+      ],
+      "later": "Then: the rest of Phoenix LiveView, Phoenix PubSub, ExUnit, OTP · about 3 weeks"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 3,
+      "totalSteps": 9,
+      "stepsPercent": 33,
+      "xpEarned": 210,
+      "xpTotal": 580,
+      "xpPercent": 36,
+      "hoursLeft": 37,
+      "weeksLeft": "about 5 weeks",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "routing", "label": "Continue: Phoenix routing" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "6 steps · 43 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP · Lv 0 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Your urls.py and views map straight onto it, and it opens most of Tier 2."
+          },
+          {
+            "skillId": "liveview",
+            "name": "Phoenix LiveView",
+            "status": "locked",
+            "statusLine": "Locked · 8 h · +80 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "ai",
+            "xp": 80,
+            "canMarkDone": false,
+            "reason": "Builds on routing; Django templates carry over."
+          },
+          {
+            "skillId": "pubsub",
+            "name": "Phoenix PubSub",
+            "status": "locked",
+            "statusLine": "Locked · 4 h · +40 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "ai",
+            "xp": 40,
+            "canMarkDone": false,
+            "reason": "Small once LiveView works; it pushes updates to every open page."
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "locked",
+            "statusLine": "Locked · 5 h · +50 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": false,
+            "reason": "Test what you have built so far; Django TestCase carries over."
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "locked",
+            "statusLine": "Locked · 10 h · +100 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-realtime:2": {
+    "versionNumber": 3,
+    "variant": "v3-realtime",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 8,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 8,
+          "items": [
+            { "skillId": "liveview", "name": "Phoenix LiveView", "text": "Start and finish · 8 h" }
+          ]
+        },
+        {
+          "label": "Next week",
+          "hours": 8,
+          "items": [
+            { "skillId": "pubsub", "name": "Phoenix PubSub", "text": "Start and finish · 4 h" },
+            { "skillId": "exunit", "name": "ExUnit", "text": "Start · 4 of 5 h" }
+          ]
+        }
+      ],
+      "later": "Then: the rest of ExUnit, OTP · about 1 week"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 4,
+      "totalSteps": 9,
+      "stepsPercent": 44,
+      "xpEarned": 310,
+      "xpTotal": 580,
+      "xpPercent": 53,
+      "hoursLeft": 27,
+      "weeksLeft": "about 3 weeks",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "liveview", "label": "Continue: Phoenix LiveView" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "6 steps · 43 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "liveview",
+            "name": "Phoenix LiveView",
+            "status": "up_next",
+            "statusLine": "Up next · 8 h · +80 XP · Lv 0 → 2",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 80,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Builds on routing; Django templates carry over."
+          },
+          {
+            "skillId": "pubsub",
+            "name": "Phoenix PubSub",
+            "status": "up_next",
+            "statusLine": "Up next · 4 h · +40 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 40,
+            "canMarkDone": false,
+            "reason": "Small once LiveView works; it pushes updates to every open page."
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "up_next",
+            "statusLine": "Up next · 5 h · +50 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": false,
+            "reason": "Test what you have built so far; Django TestCase carries over."
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-realtime:3": {
+    "versionNumber": 3,
+    "variant": "v3-realtime",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 8,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 8,
+          "items": [
+            { "skillId": "pubsub", "name": "Phoenix PubSub", "text": "Start and finish · 4 h" },
+            { "skillId": "exunit", "name": "ExUnit", "text": "Start · 4 of 5 h" }
+          ]
+        },
+        {
+          "label": "Next week",
+          "hours": 8,
+          "items": [
+            { "skillId": "exunit", "name": "ExUnit", "text": "Finish · 1 h" },
+            { "skillId": "otp", "name": "OTP", "text": "Start · 7 of 10 h" }
+          ]
+        }
+      ],
+      "later": "Then: the rest of OTP · about 1 week"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 5,
+      "totalSteps": 9,
+      "stepsPercent": 56,
+      "xpEarned": 390,
+      "xpTotal": 580,
+      "xpPercent": 67,
+      "hoursLeft": 19,
+      "weeksLeft": "about 2 weeks",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "pubsub", "label": "Continue: Phoenix PubSub" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "6 steps · 43 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "liveview",
+            "name": "Phoenix LiveView",
+            "status": "done",
+            "statusLine": "Done · 8 h · 80 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 80,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "pubsub",
+            "name": "Phoenix PubSub",
+            "status": "up_next",
+            "statusLine": "Up next · 4 h · +40 XP · Lv 0 → 2",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 40,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Small once LiveView works; it pushes updates to every open page."
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "up_next",
+            "statusLine": "Up next · 5 h · +50 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": false,
+            "reason": "Test what you have built so far; Django TestCase carries over."
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-realtime:4": {
+    "versionNumber": 3,
+    "variant": "v3-realtime",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 8,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 8,
+          "items": [
+            { "skillId": "exunit", "name": "ExUnit", "text": "Start and finish · 5 h" },
+            { "skillId": "otp", "name": "OTP", "text": "Start · 3 of 10 h" }
+          ]
+        },
+        {
+          "label": "Next week",
+          "hours": 7,
+          "items": [{ "skillId": "otp", "name": "OTP", "text": "Finish · 7 h" }]
+        }
+      ],
+      "later": "Then: the capstone, the Phoenix API"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 6,
+      "totalSteps": 9,
+      "stepsPercent": 67,
+      "xpEarned": 430,
+      "xpTotal": 580,
+      "xpPercent": 74,
+      "hoursLeft": 15,
+      "weeksLeft": "about 2 weeks",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "exunit", "label": "Continue: ExUnit" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "6 steps · 43 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "liveview",
+            "name": "Phoenix LiveView",
+            "status": "done",
+            "statusLine": "Done · 8 h · 80 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 80,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "pubsub",
+            "name": "Phoenix PubSub",
+            "status": "done",
+            "statusLine": "Done · 4 h · 40 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 40,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "up_next",
+            "statusLine": "Up next · 5 h · +50 XP · Lv 0 → 3",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Test what you have built so far; Django TestCase carries over."
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-realtime:5": {
+    "versionNumber": 3,
+    "variant": "v3-realtime",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 8,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 8,
+          "items": [{ "skillId": "otp", "name": "OTP", "text": "Start · 8 of 10 h" }]
+        },
+        {
+          "label": "Next week",
+          "hours": 2,
+          "items": [{ "skillId": "otp", "name": "OTP", "text": "Finish · 2 h" }]
+        }
+      ],
+      "later": "Then: the capstone, the Phoenix API"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 7,
+      "totalSteps": 9,
+      "stepsPercent": 78,
+      "xpEarned": 480,
+      "xpTotal": 580,
+      "xpPercent": 83,
+      "hoursLeft": 10,
+      "weeksLeft": "about 1 week",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "otp", "label": "Continue: OTP" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "6 steps · 43 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "liveview",
+            "name": "Phoenix LiveView",
+            "status": "done",
+            "statusLine": "Done · 8 h · 80 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 80,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "pubsub",
+            "name": "Phoenix PubSub",
+            "status": "done",
+            "statusLine": "Done · 4 h · 40 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 40,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "done",
+            "statusLine": "Done · 5 h · 50 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP · Lv 0 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-realtime:6": {
+    "versionNumber": 3,
+    "variant": "v3-realtime",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": null,
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 8,
+      "totalSteps": 9,
+      "stepsPercent": 89,
+      "xpEarned": 580,
+      "xpTotal": 580,
+      "xpPercent": 100,
+      "hoursLeft": 0,
+      "weeksLeft": "done",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "capstone", "label": "Continue: Phoenix API" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "6 steps · 43 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "liveview",
+            "name": "Phoenix LiveView",
+            "status": "done",
+            "statusLine": "Done · 8 h · 80 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 80,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "pubsub",
+            "name": "Phoenix PubSub",
+            "status": "done",
+            "statusLine": "Done · 4 h · 40 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 40,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "done",
+            "statusLine": "Done · 5 h · 50 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "up_next",
+            "statusLine": "Up next · ship the capstone",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": true,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-realtime:7": {
+    "versionNumber": 3,
+    "variant": "v3-realtime",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": null,
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 9,
+      "totalSteps": 9,
+      "stepsPercent": 100,
+      "xpEarned": 580,
+      "xpTotal": 580,
+      "xpPercent": 100,
+      "hoursLeft": 0,
+      "weeksLeft": "done",
+      "hoursPerWeek": 8
+    },
+    "continueStep": null,
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "6 steps · 43 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "liveview",
+            "name": "Phoenix LiveView",
+            "status": "done",
+            "statusLine": "Done · 8 h · 80 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 80,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "pubsub",
+            "name": "Phoenix PubSub",
+            "status": "done",
+            "statusLine": "Done · 4 h · 40 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 40,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "done",
+            "statusLine": "Done · 5 h · 50 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "done",
+            "statusLine": "Done · 0 h · 0 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-know-exunit:0": {
+    "versionNumber": 3,
+    "variant": "v3-know-exunit",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 8,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 8,
+          "items": [
+            { "skillId": "ecto", "name": "Ecto", "text": "Finish · 6 h" },
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Start · 2 of 10 h" }
+          ]
+        },
+        {
+          "label": "Next week",
+          "hours": 8,
+          "items": [{ "skillId": "routing", "name": "Phoenix routing", "text": "Finish · 8 h" }]
+        }
+      ],
+      "later": "Then: OTP · about 1 week"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 2,
+      "totalSteps": 6,
+      "stepsPercent": 33,
+      "xpEarned": 150,
+      "xpTotal": 410,
+      "xpPercent": 37,
+      "hoursLeft": 26,
+      "weeksLeft": "about 3 weeks",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "ecto", "label": "Continue: Ecto" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 26 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "in_progress",
+            "statusLine": "In progress · 6 h · +60 XP · Lv 2 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Half known from the Django ORM: a quick win that the capstone needs."
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "Your urls.py and views map straight onto it, and it opens most of Tier 2."
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "locked",
+            "statusLine": "Locked · 10 h · +100 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-know-exunit:1": {
+    "versionNumber": 3,
+    "variant": "v3-know-exunit",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 8,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 8,
+          "items": [
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Start · 8 of 10 h" }
+          ]
+        },
+        {
+          "label": "Next week",
+          "hours": 8,
+          "items": [
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Finish · 2 h" },
+            { "skillId": "otp", "name": "OTP", "text": "Start · 6 of 10 h" }
+          ]
+        }
+      ],
+      "later": "Then: the rest of OTP · about 1 week"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 3,
+      "totalSteps": 6,
+      "stepsPercent": 50,
+      "xpEarned": 210,
+      "xpTotal": 410,
+      "xpPercent": 51,
+      "hoursLeft": 20,
+      "weeksLeft": "about 2 weeks",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "routing", "label": "Continue: Phoenix routing" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 26 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP · Lv 0 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Your urls.py and views map straight onto it, and it opens most of Tier 2."
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "locked",
+            "statusLine": "Locked · 10 h · +100 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-know-exunit:2": {
+    "versionNumber": 3,
+    "variant": "v3-know-exunit",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 8,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 8,
+          "items": [{ "skillId": "otp", "name": "OTP", "text": "Start · 8 of 10 h" }]
+        },
+        {
+          "label": "Next week",
+          "hours": 2,
+          "items": [{ "skillId": "otp", "name": "OTP", "text": "Finish · 2 h" }]
+        }
+      ],
+      "later": "Then: the capstone, the Phoenix API"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 4,
+      "totalSteps": 6,
+      "stepsPercent": 67,
+      "xpEarned": 310,
+      "xpTotal": 410,
+      "xpPercent": 76,
+      "hoursLeft": 10,
+      "weeksLeft": "about 1 week",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "otp", "label": "Continue: OTP" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 26 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP · Lv 0 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-know-exunit:3": {
+    "versionNumber": 3,
+    "variant": "v3-know-exunit",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": null,
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 5,
+      "totalSteps": 6,
+      "stepsPercent": 83,
+      "xpEarned": 410,
+      "xpTotal": 410,
+      "xpPercent": 100,
+      "hoursLeft": 0,
+      "weeksLeft": "done",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "capstone", "label": "Continue: Phoenix API" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 26 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "up_next",
+            "statusLine": "Up next · ship the capstone",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": true,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-know-exunit:4": {
+    "versionNumber": 3,
+    "variant": "v3-know-exunit",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": null,
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 6,
+      "totalSteps": 6,
+      "stepsPercent": 100,
+      "xpEarned": 410,
+      "xpTotal": 410,
+      "xpPercent": 100,
+      "hoursLeft": 0,
+      "weeksLeft": "done",
+      "hoursPerWeek": 8
+    },
+    "continueStep": null,
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 26 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "done",
+            "statusLine": "Done · 0 h · 0 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-know-otp:0": {
+    "versionNumber": 3,
+    "variant": "v3-know-otp",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 8,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 8,
+          "items": [
+            { "skillId": "ecto", "name": "Ecto", "text": "Finish · 6 h" },
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Start · 2 of 10 h" }
+          ]
+        },
+        {
+          "label": "Next week",
+          "hours": 8,
+          "items": [{ "skillId": "routing", "name": "Phoenix routing", "text": "Finish · 8 h" }]
+        }
+      ],
+      "later": "Then: ExUnit · about 1 week"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 2,
+      "totalSteps": 6,
+      "stepsPercent": 33,
+      "xpEarned": 150,
+      "xpTotal": 360,
+      "xpPercent": 42,
+      "hoursLeft": 21,
+      "weeksLeft": "about 3 weeks",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "ecto", "label": "Continue: Ecto" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 21 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "in_progress",
+            "statusLine": "In progress · 6 h · +60 XP · Lv 2 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Half known from the Django ORM: a quick win that the capstone needs."
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "Your urls.py and views map straight onto it, and it opens most of Tier 2."
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "locked",
+            "statusLine": "Locked · 5 h · +50 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": false,
+            "reason": "Test what you have built so far; Django TestCase carries over."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-know-otp:1": {
+    "versionNumber": 3,
+    "variant": "v3-know-otp",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 8,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 8,
+          "items": [
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Start · 8 of 10 h" }
+          ]
+        },
+        {
+          "label": "Next week",
+          "hours": 7,
+          "items": [
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Finish · 2 h" },
+            { "skillId": "exunit", "name": "ExUnit", "text": "Start and finish · 5 h" }
+          ]
+        }
+      ],
+      "later": "Then: the capstone, the Phoenix API"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 3,
+      "totalSteps": 6,
+      "stepsPercent": 50,
+      "xpEarned": 210,
+      "xpTotal": 360,
+      "xpPercent": 58,
+      "hoursLeft": 15,
+      "weeksLeft": "about 2 weeks",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "routing", "label": "Continue: Phoenix routing" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 21 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP · Lv 0 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Your urls.py and views map straight onto it, and it opens most of Tier 2."
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "locked",
+            "statusLine": "Locked · 5 h · +50 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": false,
+            "reason": "Test what you have built so far; Django TestCase carries over."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-know-otp:2": {
+    "versionNumber": 3,
+    "variant": "v3-know-otp",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 8,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 5,
+          "items": [{ "skillId": "exunit", "name": "ExUnit", "text": "Start and finish · 5 h" }]
+        },
+        { "label": "Next week", "hours": 0, "items": [] }
+      ],
+      "later": "Then: the capstone, the Phoenix API"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 4,
+      "totalSteps": 6,
+      "stepsPercent": 67,
+      "xpEarned": 310,
+      "xpTotal": 360,
+      "xpPercent": 86,
+      "hoursLeft": 5,
+      "weeksLeft": "about 1 week",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "exunit", "label": "Continue: ExUnit" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 21 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "up_next",
+            "statusLine": "Up next · 5 h · +50 XP · Lv 0 → 3",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Test what you have built so far; Django TestCase carries over."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-know-otp:3": {
+    "versionNumber": 3,
+    "variant": "v3-know-otp",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": null,
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 5,
+      "totalSteps": 6,
+      "stepsPercent": 83,
+      "xpEarned": 360,
+      "xpTotal": 360,
+      "xpPercent": 100,
+      "hoursLeft": 0,
+      "weeksLeft": "done",
+      "hoursPerWeek": 8
+    },
+    "continueStep": { "skillId": "capstone", "label": "Continue: Phoenix API" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 21 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "done",
+            "statusLine": "Done · 5 h · 50 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "up_next",
+            "statusLine": "Up next · ship the capstone",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": true,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-know-otp:4": {
+    "versionNumber": 3,
+    "variant": "v3-know-otp",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": null,
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 6,
+      "totalSteps": 6,
+      "stepsPercent": 100,
+      "xpEarned": 360,
+      "xpTotal": 360,
+      "xpPercent": 100,
+      "hoursLeft": 0,
+      "weeksLeft": "done",
+      "hoursPerWeek": 8
+    },
+    "continueStep": null,
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 21 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "exunit",
+            "name": "ExUnit testing",
+            "status": "done",
+            "statusLine": "Done · 5 h · 50 XP",
+            "lockNote": null,
+            "source": "ai",
+            "xp": 50,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "done",
+            "statusLine": "Done · 0 h · 0 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-less-4:0": {
+    "versionNumber": 3,
+    "variant": "v3-less-4",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 4,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 4,
+          "items": [{ "skillId": "ecto", "name": "Ecto", "text": "Continue · 4 h, 2 h left after" }]
+        },
+        {
+          "label": "Next week",
+          "hours": 4,
+          "items": [
+            { "skillId": "ecto", "name": "Ecto", "text": "Finish · 2 h" },
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Start · 2 of 10 h" }
+          ]
+        }
+      ],
+      "later": "Then: the rest of Phoenix routing, OTP · about 4 weeks"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 2,
+      "totalSteps": 6,
+      "stepsPercent": 33,
+      "xpEarned": 150,
+      "xpTotal": 410,
+      "xpPercent": 37,
+      "hoursLeft": 26,
+      "weeksLeft": "about 6 weeks",
+      "hoursPerWeek": 4
+    },
+    "continueStep": { "skillId": "ecto", "label": "Continue: Ecto" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 26 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "in_progress",
+            "statusLine": "In progress · 6 h · +60 XP · Lv 2 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Half known from the Django ORM: a quick win that the capstone needs."
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "Your urls.py and views map straight onto it, and it opens most of Tier 2."
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "locked",
+            "statusLine": "Locked · 10 h · +100 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-less-4:1": {
+    "versionNumber": 3,
+    "variant": "v3-less-4",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 4,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 4,
+          "items": [
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Start · 4 of 10 h" }
+          ]
+        },
+        {
+          "label": "Next week",
+          "hours": 4,
+          "items": [
+            {
+              "skillId": "routing",
+              "name": "Phoenix routing",
+              "text": "Continue · 4 h, 2 h left after"
+            }
+          ]
+        }
+      ],
+      "later": "Then: the rest of Phoenix routing, OTP · about 3 weeks"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 3,
+      "totalSteps": 6,
+      "stepsPercent": 50,
+      "xpEarned": 210,
+      "xpTotal": 410,
+      "xpPercent": 51,
+      "hoursLeft": 20,
+      "weeksLeft": "about 5 weeks",
+      "hoursPerWeek": 4
+    },
+    "continueStep": { "skillId": "routing", "label": "Continue: Phoenix routing" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 26 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP · Lv 0 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Your urls.py and views map straight onto it, and it opens most of Tier 2."
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "locked",
+            "statusLine": "Locked · 10 h · +100 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-less-4:2": {
+    "versionNumber": 3,
+    "variant": "v3-less-4",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 4,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 4,
+          "items": [{ "skillId": "otp", "name": "OTP", "text": "Start · 4 of 10 h" }]
+        },
+        {
+          "label": "Next week",
+          "hours": 4,
+          "items": [{ "skillId": "otp", "name": "OTP", "text": "Continue · 4 h, 2 h left after" }]
+        }
+      ],
+      "later": "Then: the rest of OTP · about 1 week"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 4,
+      "totalSteps": 6,
+      "stepsPercent": 67,
+      "xpEarned": 310,
+      "xpTotal": 410,
+      "xpPercent": 76,
+      "hoursLeft": 10,
+      "weeksLeft": "about 2 weeks",
+      "hoursPerWeek": 4
+    },
+    "continueStep": { "skillId": "otp", "label": "Continue: OTP" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 26 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP · Lv 0 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-less-4:3": {
+    "versionNumber": 3,
+    "variant": "v3-less-4",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": null,
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 5,
+      "totalSteps": 6,
+      "stepsPercent": 83,
+      "xpEarned": 410,
+      "xpTotal": 410,
+      "xpPercent": 100,
+      "hoursLeft": 0,
+      "weeksLeft": "done",
+      "hoursPerWeek": 4
+    },
+    "continueStep": { "skillId": "capstone", "label": "Continue: Phoenix API" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 26 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "up_next",
+            "statusLine": "Up next · ship the capstone",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": true,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-less-4:4": {
+    "versionNumber": 3,
+    "variant": "v3-less-4",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": null,
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 6,
+      "totalSteps": 6,
+      "stepsPercent": 100,
+      "xpEarned": 410,
+      "xpTotal": 410,
+      "xpPercent": 100,
+      "hoursLeft": 0,
+      "weeksLeft": "done",
+      "hoursPerWeek": 4
+    },
+    "continueStep": null,
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 26 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "done",
+            "statusLine": "Done · 0 h · 0 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-less-6:0": {
+    "versionNumber": 3,
+    "variant": "v3-less-6",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 6,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 6,
+          "items": [{ "skillId": "ecto", "name": "Ecto", "text": "Finish · 6 h" }]
+        },
+        {
+          "label": "Next week",
+          "hours": 6,
+          "items": [
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Start · 6 of 10 h" }
+          ]
+        }
+      ],
+      "later": "Then: the rest of Phoenix routing, OTP · about 2 weeks"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 2,
+      "totalSteps": 6,
+      "stepsPercent": 33,
+      "xpEarned": 150,
+      "xpTotal": 410,
+      "xpPercent": 37,
+      "hoursLeft": 26,
+      "weeksLeft": "about 4 weeks",
+      "hoursPerWeek": 6
+    },
+    "continueStep": { "skillId": "ecto", "label": "Continue: Ecto" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 26 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "in_progress",
+            "statusLine": "In progress · 6 h · +60 XP · Lv 2 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Half known from the Django ORM: a quick win that the capstone needs."
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "Your urls.py and views map straight onto it, and it opens most of Tier 2."
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "locked",
+            "statusLine": "Locked · 10 h · +100 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-less-6:1": {
+    "versionNumber": 3,
+    "variant": "v3-less-6",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 6,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 6,
+          "items": [
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Start · 6 of 10 h" }
+          ]
+        },
+        {
+          "label": "Next week",
+          "hours": 6,
+          "items": [
+            { "skillId": "routing", "name": "Phoenix routing", "text": "Finish · 4 h" },
+            { "skillId": "otp", "name": "OTP", "text": "Start · 2 of 10 h" }
+          ]
+        }
+      ],
+      "later": "Then: the rest of OTP · about 1 week"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 3,
+      "totalSteps": 6,
+      "stepsPercent": 50,
+      "xpEarned": 210,
+      "xpTotal": 410,
+      "xpPercent": 51,
+      "hoursLeft": 20,
+      "weeksLeft": "about 3 weeks",
+      "hoursPerWeek": 6
+    },
+    "continueStep": { "skillId": "routing", "label": "Continue: Phoenix routing" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 26 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP · Lv 0 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. Your urls.py and views map straight onto it, and it opens most of Tier 2."
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "locked",
+            "statusLine": "Locked · 10 h · +100 XP",
+            "lockNote": "Unlocks after Phoenix routing",
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": "The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-less-6:2": {
+    "versionNumber": 3,
+    "variant": "v3-less-6",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": {
+      "hoursPerWeek": 6,
+      "weeks": [
+        {
+          "label": "This week",
+          "hours": 6,
+          "items": [{ "skillId": "otp", "name": "OTP", "text": "Start · 6 of 10 h" }]
+        },
+        {
+          "label": "Next week",
+          "hours": 4,
+          "items": [{ "skillId": "otp", "name": "OTP", "text": "Finish · 4 h" }]
+        }
+      ],
+      "later": "Then: the capstone, the Phoenix API"
+    },
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 4,
+      "totalSteps": 6,
+      "stepsPercent": 67,
+      "xpEarned": 310,
+      "xpTotal": 410,
+      "xpPercent": 76,
+      "hoursLeft": 10,
+      "weeksLeft": "about 2 weeks",
+      "hoursPerWeek": 6
+    },
+    "continueStep": { "skillId": "otp", "label": "Continue: OTP" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 26 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "up_next",
+            "statusLine": "Up next · 10 h · +100 XP · Lv 0 → 3",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": true,
+            "reason": "Current step: finish it first. The one truly new idea, easier once the rest feels familiar."
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "locked",
+            "statusLine": "Locked",
+            "lockNote": "Unlocks after all Tier 2 steps",
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-less-6:3": {
+    "versionNumber": 3,
+    "variant": "v3-less-6",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": null,
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 5,
+      "totalSteps": 6,
+      "stepsPercent": 83,
+      "xpEarned": 410,
+      "xpTotal": 410,
+      "xpPercent": 100,
+      "hoursLeft": 0,
+      "weeksLeft": "done",
+      "hoursPerWeek": 6
+    },
+    "continueStep": { "skillId": "capstone", "label": "Continue: Phoenix API" },
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 26 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "up_next",
+            "statusLine": "Up next · ship the capstone",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": true,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "v3-less-6:4": {
+    "versionNumber": 3,
+    "variant": "v3-less-6",
+    "goalTitle": "Python / Django → Elixir / Phoenix",
+    "orderSource": "ai",
+    "weekPlan": null,
+    "notesSource": "ai",
+    "updated": "updated just now",
+    "summary": {
+      "doneSteps": 6,
+      "totalSteps": 6,
+      "stepsPercent": 100,
+      "xpEarned": 410,
+      "xpTotal": 410,
+      "xpPercent": 100,
+      "hoursLeft": 0,
+      "weeksLeft": "done",
+      "hoursPerWeek": 6
+    },
+    "continueStep": null,
+    "tiers": [
+      {
+        "id": "tier1",
+        "title": "Tier 1 · Foundations",
+        "meta": "2 steps · 15 h",
+        "steps": [
+          {
+            "skillId": "elixir",
+            "name": "Elixir syntax & pattern matching",
+            "status": "done",
+            "statusLine": "Done · 12 h · 120 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 120,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "mix",
+            "name": "Mix & Hex",
+            "status": "done",
+            "statusLine": "Done · 3 h · 30 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 30,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "tier2",
+        "title": "Tier 2 · Core",
+        "meta": "3 steps · 26 h",
+        "steps": [
+          {
+            "skillId": "ecto",
+            "name": "Ecto: schemas, migrations, queries",
+            "status": "done",
+            "statusLine": "Done · 6 h · 60 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 60,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "routing",
+            "name": "Phoenix routing & controllers",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          },
+          {
+            "skillId": "otp",
+            "name": "OTP & GenServer",
+            "status": "done",
+            "statusLine": "Done · 10 h · 100 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 100,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "title": "Capstone",
+        "meta": "1 step",
+        "steps": [
+          {
+            "skillId": "capstone",
+            "name": "Build the Phoenix API",
+            "status": "done",
+            "statusLine": "Done · 0 h · 0 XP",
+            "lockNote": null,
+            "source": "graph",
+            "xp": 0,
+            "canMarkDone": false,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,14 +1,3639 @@
 {
-  "userId": "00000000-0000-7000-8000-00000000a0a1",
-  "displayName": "Ana",
-  "headline": "Python/Django developer",
-  "homeStack": "Python",
-  "goal": {
-    "id": "00000000-0000-7000-8000-00000000a001",
-    "kind": "stack",
-    "title": "Move from Python/Django to Elixir/Phoenix",
-    "description": "Build backend services in Elixir and Phoenix, including a realtime operations dashboard.",
-    "targetStack": "Elixir",
-    "tier": "far"
-  }
+  "goalCards": {
+    "python": {
+      "typeLabel": "Your goal · New stack",
+      "title": "Python / Django",
+      "distance": "far",
+      "carryOver": {
+        "headStart": null,
+        "items": [],
+        "text": "Open the gap analysis to see what carries over to Python / Django."
+      }
+    },
+    "node": {
+      "typeLabel": "Your goal · New stack",
+      "title": "Node.js / Express",
+      "distance": "close",
+      "carryOver": {
+        "headStart": null,
+        "items": [],
+        "text": null
+      }
+    },
+    "php": {
+      "typeLabel": "Your goal · New stack",
+      "title": "PHP / Laravel",
+      "distance": "close",
+      "carryOver": {
+        "headStart": null,
+        "items": [],
+        "text": "Open the gap analysis to see what carries over to PHP / Laravel."
+      }
+    },
+    "go": {
+      "typeLabel": "Your goal · New stack",
+      "title": "Go / Gin",
+      "distance": "medium",
+      "carryOver": {
+        "headStart": "52% head start",
+        "items": [
+          {
+            "from": "Django views",
+            "to": "Gin handlers"
+          },
+          {
+            "from": "Django ORM",
+            "to": "GORM"
+          },
+          {
+            "from": "pip / poetry",
+            "to": "Go modules"
+          }
+        ],
+        "text": null
+      }
+    },
+    "kotlin": {
+      "typeLabel": "Your goal · New stack",
+      "title": "Kotlin / Ktor",
+      "distance": "medium",
+      "carryOver": {
+        "headStart": null,
+        "items": [],
+        "text": "Open the gap analysis to see what carries over to Kotlin / Ktor."
+      }
+    },
+    "java": {
+      "typeLabel": "Your goal · New stack",
+      "title": "Java / Spring",
+      "distance": "medium",
+      "carryOver": {
+        "headStart": null,
+        "items": [],
+        "text": "Open the gap analysis to see what carries over to Java / Spring."
+      }
+    },
+    "csharp": {
+      "typeLabel": "Your goal · New stack",
+      "title": "C# / ASP.NET",
+      "distance": "far",
+      "carryOver": {
+        "headStart": null,
+        "items": [],
+        "text": "Open the gap analysis to see what carries over to C# / ASP.NET."
+      }
+    },
+    "rust": {
+      "typeLabel": "Your goal · New stack",
+      "title": "Rust / Axum",
+      "distance": "far",
+      "carryOver": {
+        "headStart": null,
+        "items": [],
+        "text": "Open the gap analysis to see what carries over to Rust / Axum."
+      }
+    },
+    "elixir": {
+      "typeLabel": "Your goal · New stack",
+      "title": "Elixir / Phoenix",
+      "distance": "far",
+      "carryOver": {
+        "headStart": "38% head start",
+        "items": [
+          {
+            "from": "Django ORM",
+            "to": "Ecto"
+          },
+          {
+            "from": "urls.py and views",
+            "to": "Phoenix router"
+          },
+          {
+            "from": "pip / poetry",
+            "to": "Mix"
+          }
+        ],
+        "text": null
+      }
+    },
+    "clojure": {
+      "typeLabel": "Your goal · New stack",
+      "title": "Clojure / Ring",
+      "distance": "far",
+      "carryOver": {
+        "headStart": null,
+        "items": [],
+        "text": "Open the gap analysis to see what carries over to Clojure / Ring."
+      }
+    },
+    "project": {
+      "typeLabel": "Your goal · Project",
+      "title": null,
+      "distance": null,
+      "carryOver": {
+        "headStart": null,
+        "items": [],
+        "text": "Your Python and Django carry over to the skills the AI proposed; approve them on the Gap page to see the head start."
+      }
+    },
+    "role": {
+      "typeLabel": "Your goal · Role",
+      "title": "Backend engineer, Elixir",
+      "distance": null,
+      "carryOver": {
+        "headStart": null,
+        "items": [],
+        "text": "Python, Django and PostgreSQL carry over to the role's skills: the Django ORM to Ecto, urls.py to the Phoenix router."
+      }
+    }
+  },
+  "goalProgress": {
+    "none": {
+      "progressLabel": "No learning path yet",
+      "progressCount": null,
+      "progressPercent": 0,
+      "nextText": "Review your gap, then generate the path.",
+      "primary": {
+        "label": "Open the gap analysis",
+        "to": "/gap"
+      }
+    },
+    "v2:0": {
+      "progressLabel": "Path version 2",
+      "progressCount": "2 of 7 steps",
+      "progressPercent": 29,
+      "nextText": "Next: Ecto: schemas, migrations, queries · about 4 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v2:1": {
+      "progressLabel": "Path version 2",
+      "progressCount": "3 of 7 steps",
+      "progressPercent": 43,
+      "nextText": "Next: Phoenix routing & controllers · about 3 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v2:2": {
+      "progressLabel": "Path version 2",
+      "progressCount": "4 of 7 steps",
+      "progressPercent": 57,
+      "nextText": "Next: ExUnit testing · about 2 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v2:3": {
+      "progressLabel": "Path version 2",
+      "progressCount": "5 of 7 steps",
+      "progressPercent": 71,
+      "nextText": "Next: OTP & GenServer · about 1 week left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v2:4": {
+      "progressLabel": "Path version 2",
+      "progressCount": "6 of 7 steps",
+      "progressPercent": 86,
+      "nextText": "Next: Build the Phoenix API · done left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v2:5": {
+      "progressLabel": "Path version 2",
+      "progressCount": "7 of 7 steps",
+      "progressPercent": 100,
+      "nextText": "Every step is done. Pick a new goal when you are ready.",
+      "primary": {
+        "label": "See your progress",
+        "to": "/progress"
+      }
+    },
+    "v3-realtime:0": {
+      "progressLabel": "Path version 3",
+      "progressCount": "2 of 9 steps",
+      "progressPercent": 22,
+      "nextText": "Next: Ecto: schemas, migrations, queries · about 5 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-realtime:1": {
+      "progressLabel": "Path version 3",
+      "progressCount": "3 of 9 steps",
+      "progressPercent": 33,
+      "nextText": "Next: Phoenix routing & controllers · about 5 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-realtime:2": {
+      "progressLabel": "Path version 3",
+      "progressCount": "4 of 9 steps",
+      "progressPercent": 44,
+      "nextText": "Next: Phoenix LiveView · about 3 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-realtime:3": {
+      "progressLabel": "Path version 3",
+      "progressCount": "5 of 9 steps",
+      "progressPercent": 56,
+      "nextText": "Next: Phoenix PubSub · about 2 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-realtime:4": {
+      "progressLabel": "Path version 3",
+      "progressCount": "6 of 9 steps",
+      "progressPercent": 67,
+      "nextText": "Next: ExUnit testing · about 2 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-realtime:5": {
+      "progressLabel": "Path version 3",
+      "progressCount": "7 of 9 steps",
+      "progressPercent": 78,
+      "nextText": "Next: OTP & GenServer · about 1 week left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-realtime:6": {
+      "progressLabel": "Path version 3",
+      "progressCount": "8 of 9 steps",
+      "progressPercent": 89,
+      "nextText": "Next: Build the Phoenix API · done left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-realtime:7": {
+      "progressLabel": "Path version 3",
+      "progressCount": "9 of 9 steps",
+      "progressPercent": 100,
+      "nextText": "Every step is done. Pick a new goal when you are ready.",
+      "primary": {
+        "label": "See your progress",
+        "to": "/progress"
+      }
+    },
+    "v3-know-exunit:0": {
+      "progressLabel": "Path version 3",
+      "progressCount": "2 of 6 steps",
+      "progressPercent": 33,
+      "nextText": "Next: Ecto: schemas, migrations, queries · about 3 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-know-exunit:1": {
+      "progressLabel": "Path version 3",
+      "progressCount": "3 of 6 steps",
+      "progressPercent": 50,
+      "nextText": "Next: Phoenix routing & controllers · about 2 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-know-exunit:2": {
+      "progressLabel": "Path version 3",
+      "progressCount": "4 of 6 steps",
+      "progressPercent": 67,
+      "nextText": "Next: OTP & GenServer · about 1 week left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-know-exunit:3": {
+      "progressLabel": "Path version 3",
+      "progressCount": "5 of 6 steps",
+      "progressPercent": 83,
+      "nextText": "Next: Build the Phoenix API · done left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-know-exunit:4": {
+      "progressLabel": "Path version 3",
+      "progressCount": "6 of 6 steps",
+      "progressPercent": 100,
+      "nextText": "Every step is done. Pick a new goal when you are ready.",
+      "primary": {
+        "label": "See your progress",
+        "to": "/progress"
+      }
+    },
+    "v3-know-otp:0": {
+      "progressLabel": "Path version 3",
+      "progressCount": "2 of 6 steps",
+      "progressPercent": 33,
+      "nextText": "Next: Ecto: schemas, migrations, queries · about 3 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-know-otp:1": {
+      "progressLabel": "Path version 3",
+      "progressCount": "3 of 6 steps",
+      "progressPercent": 50,
+      "nextText": "Next: Phoenix routing & controllers · about 2 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-know-otp:2": {
+      "progressLabel": "Path version 3",
+      "progressCount": "4 of 6 steps",
+      "progressPercent": 67,
+      "nextText": "Next: ExUnit testing · about 1 week left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-know-otp:3": {
+      "progressLabel": "Path version 3",
+      "progressCount": "5 of 6 steps",
+      "progressPercent": 83,
+      "nextText": "Next: Build the Phoenix API · done left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-know-otp:4": {
+      "progressLabel": "Path version 3",
+      "progressCount": "6 of 6 steps",
+      "progressPercent": 100,
+      "nextText": "Every step is done. Pick a new goal when you are ready.",
+      "primary": {
+        "label": "See your progress",
+        "to": "/progress"
+      }
+    },
+    "v3-less-4:0": {
+      "progressLabel": "Path version 3",
+      "progressCount": "2 of 6 steps",
+      "progressPercent": 33,
+      "nextText": "Next: Ecto: schemas, migrations, queries · about 6 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-less-4:1": {
+      "progressLabel": "Path version 3",
+      "progressCount": "3 of 6 steps",
+      "progressPercent": 50,
+      "nextText": "Next: Phoenix routing & controllers · about 5 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-less-4:2": {
+      "progressLabel": "Path version 3",
+      "progressCount": "4 of 6 steps",
+      "progressPercent": 67,
+      "nextText": "Next: OTP & GenServer · about 2 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-less-4:3": {
+      "progressLabel": "Path version 3",
+      "progressCount": "5 of 6 steps",
+      "progressPercent": 83,
+      "nextText": "Next: Build the Phoenix API · done left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-less-4:4": {
+      "progressLabel": "Path version 3",
+      "progressCount": "6 of 6 steps",
+      "progressPercent": 100,
+      "nextText": "Every step is done. Pick a new goal when you are ready.",
+      "primary": {
+        "label": "See your progress",
+        "to": "/progress"
+      }
+    },
+    "v3-less-6:0": {
+      "progressLabel": "Path version 3",
+      "progressCount": "2 of 6 steps",
+      "progressPercent": 33,
+      "nextText": "Next: Ecto: schemas, migrations, queries · about 4 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-less-6:1": {
+      "progressLabel": "Path version 3",
+      "progressCount": "3 of 6 steps",
+      "progressPercent": 50,
+      "nextText": "Next: Phoenix routing & controllers · about 3 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-less-6:2": {
+      "progressLabel": "Path version 3",
+      "progressCount": "4 of 6 steps",
+      "progressPercent": 67,
+      "nextText": "Next: OTP & GenServer · about 2 weeks left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-less-6:3": {
+      "progressLabel": "Path version 3",
+      "progressCount": "5 of 6 steps",
+      "progressPercent": 83,
+      "nextText": "Next: Build the Phoenix API · done left",
+      "primary": {
+        "label": "Continue my path",
+        "to": "/path"
+      }
+    },
+    "v3-less-6:4": {
+      "progressLabel": "Path version 3",
+      "progressCount": "6 of 6 steps",
+      "progressPercent": 100,
+      "nextText": "Every step is done. Pick a new goal when you are ready.",
+      "primary": {
+        "label": "See your progress",
+        "to": "/progress"
+      }
+    }
+  },
+  "previews": {
+    "python|none": {
+      "versionText": "no path yet",
+      "rows": [
+        {
+          "kind": "add",
+          "text": "Python / Django skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "history",
+          "text": "You have no path yet, so nothing is replaced"
+        }
+      ]
+    },
+    "python|2": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "Python / Django skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 2) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "python|3": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "Python / Django skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 3) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "node|none": {
+      "versionText": "no path yet",
+      "rows": [
+        {
+          "kind": "add",
+          "text": "Node.js / Express skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "history",
+          "text": "You have no path yet, so nothing is replaced"
+        }
+      ]
+    },
+    "node|2": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "Node.js / Express skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 2) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "node|3": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "Node.js / Express skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 3) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "php|none": {
+      "versionText": "no path yet",
+      "rows": [
+        {
+          "kind": "add",
+          "text": "PHP / Laravel skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "history",
+          "text": "You have no path yet, so nothing is replaced"
+        }
+      ]
+    },
+    "php|2": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "PHP / Laravel skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 2) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "php|3": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "PHP / Laravel skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 3) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "go|none": {
+      "versionText": "no path yet",
+      "rows": [
+        {
+          "kind": "add",
+          "text": "Go / Gin skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "history",
+          "text": "You have no path yet, so nothing is replaced"
+        }
+      ]
+    },
+    "go|2": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "Go / Gin skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 2) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "go|3": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "Go / Gin skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 3) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "kotlin|none": {
+      "versionText": "no path yet",
+      "rows": [
+        {
+          "kind": "add",
+          "text": "Kotlin / Ktor skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "history",
+          "text": "You have no path yet, so nothing is replaced"
+        }
+      ]
+    },
+    "kotlin|2": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "Kotlin / Ktor skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 2) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "kotlin|3": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "Kotlin / Ktor skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 3) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "java|none": {
+      "versionText": "no path yet",
+      "rows": [
+        {
+          "kind": "add",
+          "text": "Java / Spring skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "history",
+          "text": "You have no path yet, so nothing is replaced"
+        }
+      ]
+    },
+    "java|2": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "Java / Spring skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 2) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "java|3": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "Java / Spring skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 3) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "csharp|none": {
+      "versionText": "no path yet",
+      "rows": [
+        {
+          "kind": "add",
+          "text": "C# / ASP.NET skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "history",
+          "text": "You have no path yet, so nothing is replaced"
+        }
+      ]
+    },
+    "csharp|2": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "C# / ASP.NET skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 2) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "csharp|3": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "C# / ASP.NET skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 3) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "rust|none": {
+      "versionText": "no path yet",
+      "rows": [
+        {
+          "kind": "add",
+          "text": "Rust / Axum skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "history",
+          "text": "You have no path yet, so nothing is replaced"
+        }
+      ]
+    },
+    "rust|2": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "Rust / Axum skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 2) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "rust|3": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "Rust / Axum skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 3) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "elixir|none": {
+      "versionText": "no path yet",
+      "rows": [
+        {
+          "kind": "add",
+          "text": "Elixir / Phoenix skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "history",
+          "text": "You have no path yet, so nothing is replaced"
+        }
+      ]
+    },
+    "elixir|2": {
+      "versionText": "version 2 → 3",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept: Elixir syntax and Mix & Hex (finished work is never lost)"
+        },
+        {
+          "kind": "add",
+          "text": "Elixir / Phoenix skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "Steps not needed for the new goal leave the path; their progress stays on your profile"
+        },
+        {
+          "kind": "history",
+          "text": "Version 2 stays in history; you can compare both on Progress"
+        }
+      ]
+    },
+    "elixir|3": {
+      "versionText": "version 3 → 4",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept: Elixir syntax and Mix & Hex (finished work is never lost)"
+        },
+        {
+          "kind": "add",
+          "text": "Elixir / Phoenix skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "Steps not needed for the new goal leave the path; their progress stays on your profile"
+        },
+        {
+          "kind": "history",
+          "text": "Version 3 stays in history; you can compare both on Progress"
+        }
+      ]
+    },
+    "clojure|none": {
+      "versionText": "no path yet",
+      "rows": [
+        {
+          "kind": "add",
+          "text": "Clojure / Ring skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "history",
+          "text": "You have no path yet, so nothing is replaced"
+        }
+      ]
+    },
+    "clojure|2": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "Clojure / Ring skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 2) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "clojure|3": {
+      "versionText": "starts a new path",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept on your profile: Elixir syntax, Mix & Hex and the levels you reached"
+        },
+        {
+          "kind": "add",
+          "text": "Clojure / Ring skills from the skill graph enter your gap"
+        },
+        {
+          "kind": "remove",
+          "text": "No steps carry over: the new goal starts with no path until you generate one from the gap"
+        },
+        {
+          "kind": "history",
+          "text": "Your Elixir / Phoenix path (version 3) is kept and comes back if you switch back"
+        }
+      ]
+    },
+    "project|none": {
+      "versionText": "no path yet",
+      "rows": [
+        {
+          "kind": "add",
+          "text": "New skills are suggested from your description; you approve them on Gap"
+        },
+        {
+          "kind": "history",
+          "text": "You have no path yet, so nothing is replaced"
+        }
+      ]
+    },
+    "project|2": {
+      "versionText": "version 2 → 3",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept: Elixir syntax and Mix & Hex (finished work is never lost)"
+        },
+        {
+          "kind": "add",
+          "text": "New skills are suggested from your description; you approve them on Gap"
+        },
+        {
+          "kind": "remove",
+          "text": "Steps not needed for the new goal leave the path; their progress stays on your profile"
+        },
+        {
+          "kind": "history",
+          "text": "Version 2 stays in history; you can compare both on Progress"
+        }
+      ]
+    },
+    "project|3": {
+      "versionText": "version 3 → 4",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept: Elixir syntax and Mix & Hex (finished work is never lost)"
+        },
+        {
+          "kind": "add",
+          "text": "New skills are suggested from your description; you approve them on Gap"
+        },
+        {
+          "kind": "remove",
+          "text": "Steps not needed for the new goal leave the path; their progress stays on your profile"
+        },
+        {
+          "kind": "history",
+          "text": "Version 3 stays in history; you can compare both on Progress"
+        }
+      ]
+    },
+    "role|none": {
+      "versionText": "no path yet",
+      "rows": [
+        {
+          "kind": "add",
+          "text": "The role's skills from the graph enter your gap; AI extras wait for your approval"
+        },
+        {
+          "kind": "history",
+          "text": "You have no path yet, so nothing is replaced"
+        }
+      ]
+    },
+    "role|2": {
+      "versionText": "version 2 → 3",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept: Elixir syntax and Mix & Hex (finished work is never lost)"
+        },
+        {
+          "kind": "add",
+          "text": "The role's skills from the graph enter your gap; AI extras wait for your approval"
+        },
+        {
+          "kind": "remove",
+          "text": "Steps not needed for the new goal leave the path; their progress stays on your profile"
+        },
+        {
+          "kind": "history",
+          "text": "Version 2 stays in history; you can compare both on Progress"
+        }
+      ]
+    },
+    "role|3": {
+      "versionText": "version 3 → 4",
+      "rows": [
+        {
+          "kind": "kept",
+          "text": "Kept: Elixir syntax and Mix & Hex (finished work is never lost)"
+        },
+        {
+          "kind": "add",
+          "text": "The role's skills from the graph enter your gap; AI extras wait for your approval"
+        },
+        {
+          "kind": "remove",
+          "text": "Steps not needed for the new goal leave the path; their progress stays on your profile"
+        },
+        {
+          "kind": "history",
+          "text": "Version 3 stays in history; you can compare both on Progress"
+        }
+      ]
+    }
+  },
+  "goalStacksByHome": {
+    "Python / Django": [
+      {
+        "id": "node",
+        "label": "Node.js / Express",
+        "distance": "close",
+        "description": "JavaScript on the server with a minimal framework.",
+        "summary": "75% head start · 6 skills to learn",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": 3
+          },
+          {
+            "name": "Node.js",
+            "level": 3
+          },
+          {
+            "name": "Express",
+            "level": 3
+          },
+          {
+            "name": "Jest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "php",
+        "label": "PHP / Laravel",
+        "distance": "close",
+        "description": "Convention-first web apps.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "PHP",
+            "level": 3
+          },
+          {
+            "name": "Laravel",
+            "level": 3
+          },
+          {
+            "name": "Eloquent",
+            "level": 3
+          },
+          {
+            "name": "PHPUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Go / Gin",
+        "distance": "medium",
+        "description": "Small, fast services with explicit errors.",
+        "summary": "52% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Go",
+            "level": 3
+          },
+          {
+            "name": "Gin",
+            "level": 3
+          },
+          {
+            "name": "GORM",
+            "level": 2
+          },
+          {
+            "name": "Go testing",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "kotlin",
+        "label": "Kotlin / Ktor",
+        "distance": "medium",
+        "description": "Coroutine-based services on the JVM.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Kotlin",
+            "level": 3
+          },
+          {
+            "name": "Ktor",
+            "level": 3
+          },
+          {
+            "name": "Coroutines",
+            "level": 3
+          },
+          {
+            "name": "Exposed",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "java",
+        "label": "Java / Spring",
+        "distance": "medium",
+        "description": "Enterprise services with Spring Boot.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Java",
+            "level": 3
+          },
+          {
+            "name": "Spring Boot",
+            "level": 3
+          },
+          {
+            "name": "JPA / Hibernate",
+            "level": 3
+          },
+          {
+            "name": "JUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "38% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "Node.js / Express": [
+      {
+        "id": "python",
+        "label": "Python / Django",
+        "distance": "close",
+        "description": "Batteries-included web apps and APIs.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Python",
+            "level": 3
+          },
+          {
+            "name": "Django",
+            "level": 3
+          },
+          {
+            "name": "Django ORM",
+            "level": 3
+          },
+          {
+            "name": "pytest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "php",
+        "label": "PHP / Laravel",
+        "distance": "close",
+        "description": "Convention-first web apps.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "PHP",
+            "level": 3
+          },
+          {
+            "name": "Laravel",
+            "level": 3
+          },
+          {
+            "name": "Eloquent",
+            "level": 3
+          },
+          {
+            "name": "PHPUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Go / Gin",
+        "distance": "medium",
+        "description": "Small, fast services with explicit errors.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Go",
+            "level": 3
+          },
+          {
+            "name": "Gin",
+            "level": 3
+          },
+          {
+            "name": "GORM",
+            "level": 2
+          },
+          {
+            "name": "Go testing",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "kotlin",
+        "label": "Kotlin / Ktor",
+        "distance": "medium",
+        "description": "Coroutine-based services on the JVM.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Kotlin",
+            "level": 3
+          },
+          {
+            "name": "Ktor",
+            "level": 3
+          },
+          {
+            "name": "Coroutines",
+            "level": 3
+          },
+          {
+            "name": "Exposed",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "java",
+        "label": "Java / Spring",
+        "distance": "medium",
+        "description": "Enterprise services with Spring Boot.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Java",
+            "level": 3
+          },
+          {
+            "name": "Spring Boot",
+            "level": 3
+          },
+          {
+            "name": "JPA / Hibernate",
+            "level": 3
+          },
+          {
+            "name": "JUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "PHP / Laravel": [
+      {
+        "id": "python",
+        "label": "Python / Django",
+        "distance": "close",
+        "description": "Batteries-included web apps and APIs.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Python",
+            "level": 3
+          },
+          {
+            "name": "Django",
+            "level": 3
+          },
+          {
+            "name": "Django ORM",
+            "level": 3
+          },
+          {
+            "name": "pytest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "node",
+        "label": "Node.js / Express",
+        "distance": "close",
+        "description": "JavaScript on the server with a minimal framework.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": 3
+          },
+          {
+            "name": "Node.js",
+            "level": 3
+          },
+          {
+            "name": "Express",
+            "level": 3
+          },
+          {
+            "name": "Jest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Go / Gin",
+        "distance": "medium",
+        "description": "Small, fast services with explicit errors.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Go",
+            "level": 3
+          },
+          {
+            "name": "Gin",
+            "level": 3
+          },
+          {
+            "name": "GORM",
+            "level": 2
+          },
+          {
+            "name": "Go testing",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "kotlin",
+        "label": "Kotlin / Ktor",
+        "distance": "medium",
+        "description": "Coroutine-based services on the JVM.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Kotlin",
+            "level": 3
+          },
+          {
+            "name": "Ktor",
+            "level": 3
+          },
+          {
+            "name": "Coroutines",
+            "level": 3
+          },
+          {
+            "name": "Exposed",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "java",
+        "label": "Java / Spring",
+        "distance": "medium",
+        "description": "Enterprise services with Spring Boot.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Java",
+            "level": 3
+          },
+          {
+            "name": "Spring Boot",
+            "level": 3
+          },
+          {
+            "name": "JPA / Hibernate",
+            "level": 3
+          },
+          {
+            "name": "JUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "Ruby / Rails": [
+      {
+        "id": "python",
+        "label": "Python / Django",
+        "distance": "close",
+        "description": "Batteries-included web apps and APIs.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Python",
+            "level": 3
+          },
+          {
+            "name": "Django",
+            "level": 3
+          },
+          {
+            "name": "Django ORM",
+            "level": 3
+          },
+          {
+            "name": "pytest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "php",
+        "label": "PHP / Laravel",
+        "distance": "close",
+        "description": "Convention-first web apps.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "PHP",
+            "level": 3
+          },
+          {
+            "name": "Laravel",
+            "level": 3
+          },
+          {
+            "name": "Eloquent",
+            "level": 3
+          },
+          {
+            "name": "PHPUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "node",
+        "label": "Node.js / Express",
+        "distance": "close",
+        "description": "JavaScript on the server with a minimal framework.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": 3
+          },
+          {
+            "name": "Node.js",
+            "level": 3
+          },
+          {
+            "name": "Express",
+            "level": 3
+          },
+          {
+            "name": "Jest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Go / Gin",
+        "distance": "medium",
+        "description": "Small, fast services with explicit errors.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Go",
+            "level": 3
+          },
+          {
+            "name": "Gin",
+            "level": 3
+          },
+          {
+            "name": "GORM",
+            "level": 2
+          },
+          {
+            "name": "Go testing",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "kotlin",
+        "label": "Kotlin / Ktor",
+        "distance": "medium",
+        "description": "Coroutine-based services on the JVM.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Kotlin",
+            "level": 3
+          },
+          {
+            "name": "Ktor",
+            "level": 3
+          },
+          {
+            "name": "Coroutines",
+            "level": 3
+          },
+          {
+            "name": "Exposed",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "java",
+        "label": "Java / Spring",
+        "distance": "medium",
+        "description": "Enterprise services with Spring Boot.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Java",
+            "level": 3
+          },
+          {
+            "name": "Spring Boot",
+            "level": 3
+          },
+          {
+            "name": "JPA / Hibernate",
+            "level": 3
+          },
+          {
+            "name": "JUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "Java / Spring": [
+      {
+        "id": "kotlin",
+        "label": "Kotlin / Ktor",
+        "distance": "close",
+        "description": "Coroutine-based services on the JVM.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Kotlin",
+            "level": 3
+          },
+          {
+            "name": "Ktor",
+            "level": 3
+          },
+          {
+            "name": "Coroutines",
+            "level": 3
+          },
+          {
+            "name": "Exposed",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "csharp",
+        "label": "C# / ASP.NET",
+        "distance": "close",
+        "description": "Web APIs on .NET.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "C#",
+            "level": 3
+          },
+          {
+            "name": "ASP.NET Core",
+            "level": 3
+          },
+          {
+            "name": "Entity Framework",
+            "level": 3
+          },
+          {
+            "name": "xUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Go / Gin",
+        "distance": "medium",
+        "description": "Small, fast services with explicit errors.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Go",
+            "level": 3
+          },
+          {
+            "name": "Gin",
+            "level": 3
+          },
+          {
+            "name": "GORM",
+            "level": 2
+          },
+          {
+            "name": "Go testing",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "node",
+        "label": "Node.js / Express",
+        "distance": "medium",
+        "description": "JavaScript on the server with a minimal framework.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": 3
+          },
+          {
+            "name": "Node.js",
+            "level": 3
+          },
+          {
+            "name": "Express",
+            "level": 3
+          },
+          {
+            "name": "Jest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "python",
+        "label": "Python / Django",
+        "distance": "medium",
+        "description": "Batteries-included web apps and APIs.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Python",
+            "level": 3
+          },
+          {
+            "name": "Django",
+            "level": 3
+          },
+          {
+            "name": "Django ORM",
+            "level": 3
+          },
+          {
+            "name": "pytest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "C# / ASP.NET": [
+      {
+        "id": "java",
+        "label": "Java / Spring",
+        "distance": "close",
+        "description": "Enterprise services with Spring Boot.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Java",
+            "level": 3
+          },
+          {
+            "name": "Spring Boot",
+            "level": 3
+          },
+          {
+            "name": "JPA / Hibernate",
+            "level": 3
+          },
+          {
+            "name": "JUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "kotlin",
+        "label": "Kotlin / Ktor",
+        "distance": "close",
+        "description": "Coroutine-based services on the JVM.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Kotlin",
+            "level": 3
+          },
+          {
+            "name": "Ktor",
+            "level": 3
+          },
+          {
+            "name": "Coroutines",
+            "level": 3
+          },
+          {
+            "name": "Exposed",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Go / Gin",
+        "distance": "medium",
+        "description": "Small, fast services with explicit errors.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Go",
+            "level": 3
+          },
+          {
+            "name": "Gin",
+            "level": 3
+          },
+          {
+            "name": "GORM",
+            "level": 2
+          },
+          {
+            "name": "Go testing",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "node",
+        "label": "Node.js / Express",
+        "distance": "medium",
+        "description": "JavaScript on the server with a minimal framework.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": 3
+          },
+          {
+            "name": "Node.js",
+            "level": 3
+          },
+          {
+            "name": "Express",
+            "level": 3
+          },
+          {
+            "name": "Jest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "python",
+        "label": "Python / Django",
+        "distance": "medium",
+        "description": "Batteries-included web apps and APIs.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Python",
+            "level": 3
+          },
+          {
+            "name": "Django",
+            "level": 3
+          },
+          {
+            "name": "Django ORM",
+            "level": 3
+          },
+          {
+            "name": "pytest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "Go / Gin": [
+      {
+        "id": "java",
+        "label": "Java / Spring",
+        "distance": "close",
+        "description": "Enterprise services with Spring Boot.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Java",
+            "level": 3
+          },
+          {
+            "name": "Spring Boot",
+            "level": 3
+          },
+          {
+            "name": "JPA / Hibernate",
+            "level": 3
+          },
+          {
+            "name": "JUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "csharp",
+        "label": "C# / ASP.NET",
+        "distance": "close",
+        "description": "Web APIs on .NET.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "C#",
+            "level": 3
+          },
+          {
+            "name": "ASP.NET Core",
+            "level": 3
+          },
+          {
+            "name": "Entity Framework",
+            "level": 3
+          },
+          {
+            "name": "xUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "python",
+        "label": "Python / Django",
+        "distance": "medium",
+        "description": "Batteries-included web apps and APIs.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Python",
+            "level": 3
+          },
+          {
+            "name": "Django",
+            "level": 3
+          },
+          {
+            "name": "Django ORM",
+            "level": 3
+          },
+          {
+            "name": "pytest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "node",
+        "label": "Node.js / Express",
+        "distance": "medium",
+        "description": "JavaScript on the server with a minimal framework.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": 3
+          },
+          {
+            "name": "Node.js",
+            "level": 3
+          },
+          {
+            "name": "Express",
+            "level": 3
+          },
+          {
+            "name": "Jest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "php",
+        "label": "PHP / Laravel",
+        "distance": "medium",
+        "description": "Convention-first web apps.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "PHP",
+            "level": 3
+          },
+          {
+            "name": "Laravel",
+            "level": 3
+          },
+          {
+            "name": "Eloquent",
+            "level": 3
+          },
+          {
+            "name": "PHPUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "Kotlin / Ktor": [
+      {
+        "id": "java",
+        "label": "Java / Spring",
+        "distance": "close",
+        "description": "Enterprise services with Spring Boot.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Java",
+            "level": 3
+          },
+          {
+            "name": "Spring Boot",
+            "level": 3
+          },
+          {
+            "name": "JPA / Hibernate",
+            "level": 3
+          },
+          {
+            "name": "JUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "csharp",
+        "label": "C# / ASP.NET",
+        "distance": "close",
+        "description": "Web APIs on .NET.",
+        "summary": "70% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "C#",
+            "level": 3
+          },
+          {
+            "name": "ASP.NET Core",
+            "level": 3
+          },
+          {
+            "name": "Entity Framework",
+            "level": 3
+          },
+          {
+            "name": "xUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Go / Gin",
+        "distance": "medium",
+        "description": "Small, fast services with explicit errors.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Go",
+            "level": 3
+          },
+          {
+            "name": "Gin",
+            "level": 3
+          },
+          {
+            "name": "GORM",
+            "level": 2
+          },
+          {
+            "name": "Go testing",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "node",
+        "label": "Node.js / Express",
+        "distance": "medium",
+        "description": "JavaScript on the server with a minimal framework.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": 3
+          },
+          {
+            "name": "Node.js",
+            "level": 3
+          },
+          {
+            "name": "Express",
+            "level": 3
+          },
+          {
+            "name": "Jest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "python",
+        "label": "Python / Django",
+        "distance": "medium",
+        "description": "Batteries-included web apps and APIs.",
+        "summary": "50% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Python",
+            "level": 3
+          },
+          {
+            "name": "Django",
+            "level": 3
+          },
+          {
+            "name": "Django ORM",
+            "level": 3
+          },
+          {
+            "name": "pytest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "35% head start · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "": [
+      {
+        "id": "csharp",
+        "label": "C# / ASP.NET",
+        "distance": "far",
+        "description": "Web APIs on .NET.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "C#",
+            "level": 3
+          },
+          {
+            "name": "ASP.NET Core",
+            "level": 3
+          },
+          {
+            "name": "Entity Framework",
+            "level": 3
+          },
+          {
+            "name": "xUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "elixir",
+        "label": "Elixir / Phoenix",
+        "distance": "far",
+        "description": "Concurrent, fault-tolerant web apps on the BEAM.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "Elixir",
+            "level": 3
+          },
+          {
+            "name": "Phoenix",
+            "level": 3
+          },
+          {
+            "name": "Ecto",
+            "level": 3
+          },
+          {
+            "name": "OTP",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Go / Gin",
+        "distance": "far",
+        "description": "Small, fast services with explicit errors.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "Go",
+            "level": 3
+          },
+          {
+            "name": "Gin",
+            "level": 3
+          },
+          {
+            "name": "GORM",
+            "level": 2
+          },
+          {
+            "name": "Go testing",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "java",
+        "label": "Java / Spring",
+        "distance": "far",
+        "description": "Enterprise services with Spring Boot.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "Java",
+            "level": 3
+          },
+          {
+            "name": "Spring Boot",
+            "level": 3
+          },
+          {
+            "name": "JPA / Hibernate",
+            "level": 3
+          },
+          {
+            "name": "JUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "kotlin",
+        "label": "Kotlin / Ktor",
+        "distance": "far",
+        "description": "Coroutine-based services on the JVM.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "Kotlin",
+            "level": 3
+          },
+          {
+            "name": "Ktor",
+            "level": 3
+          },
+          {
+            "name": "Coroutines",
+            "level": 3
+          },
+          {
+            "name": "Exposed",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "node",
+        "label": "Node.js / Express",
+        "distance": "far",
+        "description": "JavaScript on the server with a minimal framework.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "JavaScript",
+            "level": 3
+          },
+          {
+            "name": "Node.js",
+            "level": 3
+          },
+          {
+            "name": "Express",
+            "level": 3
+          },
+          {
+            "name": "Jest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "php",
+        "label": "PHP / Laravel",
+        "distance": "far",
+        "description": "Convention-first web apps.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "PHP",
+            "level": 3
+          },
+          {
+            "name": "Laravel",
+            "level": 3
+          },
+          {
+            "name": "Eloquent",
+            "level": 3
+          },
+          {
+            "name": "PHPUnit",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "python",
+        "label": "Python / Django",
+        "distance": "far",
+        "description": "Batteries-included web apps and APIs.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "Python",
+            "level": 3
+          },
+          {
+            "name": "Django",
+            "level": 3
+          },
+          {
+            "name": "Django ORM",
+            "level": 3
+          },
+          {
+            "name": "pytest",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "id": "rust",
+        "label": "Rust / Axum",
+        "distance": "far",
+        "description": "Safe, fast services: ownership and async.",
+        "summary": "Starting fresh · 4 core skills",
+        "skills": [
+          {
+            "name": "Rust",
+            "level": 3
+          },
+          {
+            "name": "Ownership & borrowing",
+            "level": 3
+          },
+          {
+            "name": "Axum",
+            "level": 3
+          },
+          {
+            "name": "sqlx",
+            "level": 2
+          }
+        ]
+      }
+    ]
+  },
+  "distances": {
+    "Python / Django": {
+      "node": "close",
+      "php": "close",
+      "go": "medium",
+      "kotlin": "medium",
+      "java": "medium",
+      "rust": "far",
+      "elixir": "far"
+    },
+    "Node.js / Express": {
+      "python": "close",
+      "php": "close",
+      "go": "medium",
+      "kotlin": "medium",
+      "java": "medium",
+      "rust": "far",
+      "elixir": "far"
+    },
+    "PHP / Laravel": {
+      "python": "close",
+      "node": "close",
+      "go": "medium",
+      "kotlin": "medium",
+      "java": "medium",
+      "rust": "far",
+      "elixir": "far"
+    },
+    "Ruby / Rails": {
+      "python": "close",
+      "php": "close",
+      "node": "close",
+      "go": "medium",
+      "kotlin": "medium",
+      "java": "medium",
+      "rust": "far",
+      "elixir": "far"
+    },
+    "Java / Spring": {
+      "kotlin": "close",
+      "csharp": "close",
+      "go": "medium",
+      "node": "medium",
+      "python": "medium",
+      "rust": "far",
+      "elixir": "far"
+    },
+    "C# / ASP.NET": {
+      "java": "close",
+      "kotlin": "close",
+      "go": "medium",
+      "node": "medium",
+      "python": "medium",
+      "rust": "far",
+      "elixir": "far"
+    },
+    "Go / Gin": {
+      "java": "close",
+      "csharp": "close",
+      "python": "medium",
+      "node": "medium",
+      "php": "medium",
+      "rust": "far",
+      "elixir": "far"
+    },
+    "Kotlin / Ktor": {
+      "java": "close",
+      "csharp": "close",
+      "go": "medium",
+      "node": "medium",
+      "python": "medium",
+      "rust": "far",
+      "elixir": "far"
+    },
+    "": {
+      "node": "far",
+      "php": "far",
+      "go": "far",
+      "kotlin": "far",
+      "java": "far",
+      "rust": "far",
+      "elixir": "far",
+      "python": "far",
+      "csharp": "far"
+    }
+  },
+  "roles": [
+    {
+      "id": "backend-elixir",
+      "label": "Backend engineer, Elixir",
+      "description": "Build and run Phoenix services: APIs, data and supervision.",
+      "summary": "4 skills from the skill graph · Python, Django and PostgreSQL carry over",
+      "skills": [
+        {
+          "name": "Elixir syntax",
+          "level": 3
+        },
+        {
+          "name": "Phoenix routing",
+          "level": 3
+        },
+        {
+          "name": "Ecto",
+          "level": 3
+        },
+        {
+          "name": "OTP & GenServer",
+          "level": 2
+        }
+      ]
+    }
+  ],
+  "projectExamples": [
+    "A realtime order dashboard in Phoenix LiveView",
+    "A live collaboration board with presence",
+    "A tested JSON API in Phoenix with a relational data model"
+  ],
+  "earned": {
+    "v2:0": [],
+    "v2:1": ["Bridge builder"],
+    "v2:2": ["Bridge builder"],
+    "v2:3": ["Bridge builder"],
+    "v2:4": ["Bridge builder", "Into the BEAM"],
+    "v2:5": ["Bridge builder", "Into the BEAM", "Boss: Phoenix API"],
+    "v3-realtime:0": [],
+    "v3-realtime:1": ["Bridge builder"],
+    "v3-realtime:2": ["Bridge builder"],
+    "v3-realtime:3": ["Bridge builder"],
+    "v3-realtime:4": ["Bridge builder"],
+    "v3-realtime:5": ["Bridge builder"],
+    "v3-realtime:6": ["Bridge builder", "Into the BEAM"],
+    "v3-realtime:7": ["Bridge builder", "Into the BEAM", "Boss: Phoenix API"],
+    "v3-know-exunit:0": [],
+    "v3-know-exunit:1": ["Bridge builder"],
+    "v3-know-exunit:2": ["Bridge builder"],
+    "v3-know-exunit:3": ["Bridge builder", "Into the BEAM"],
+    "v3-know-exunit:4": ["Bridge builder", "Into the BEAM", "Boss: Phoenix API"],
+    "v3-know-otp:0": [],
+    "v3-know-otp:1": ["Bridge builder"],
+    "v3-know-otp:2": ["Bridge builder"],
+    "v3-know-otp:3": ["Bridge builder"],
+    "v3-know-otp:4": ["Bridge builder", "Boss: Phoenix API"],
+    "v3-less-4:0": [],
+    "v3-less-4:1": ["Bridge builder"],
+    "v3-less-4:2": ["Bridge builder"],
+    "v3-less-4:3": ["Bridge builder", "Into the BEAM"],
+    "v3-less-4:4": ["Bridge builder", "Into the BEAM", "Boss: Phoenix API"],
+    "v3-less-6:0": [],
+    "v3-less-6:1": ["Bridge builder"],
+    "v3-less-6:2": ["Bridge builder"],
+    "v3-less-6:3": ["Bridge builder", "Into the BEAM"],
+    "v3-less-6:4": ["Bridge builder", "Into the BEAM", "Boss: Phoenix API"]
+  },
+  "learned": {
+    "v2:0": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      }
+    ],
+    "v2:1": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      }
+    ],
+    "v2:2": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      }
+    ],
+    "v2:3": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      },
+      {
+        "skillId": "exunit",
+        "level": 0
+      }
+    ],
+    "v2:4": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      },
+      {
+        "skillId": "exunit",
+        "level": 0
+      },
+      {
+        "skillId": "otp",
+        "level": 0
+      }
+    ],
+    "v2:5": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      },
+      {
+        "skillId": "exunit",
+        "level": 0
+      },
+      {
+        "skillId": "otp",
+        "level": 0
+      }
+    ],
+    "v3-realtime:0": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      }
+    ],
+    "v3-realtime:1": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      }
+    ],
+    "v3-realtime:2": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      }
+    ],
+    "v3-realtime:3": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      },
+      {
+        "skillId": "liveview",
+        "level": 0
+      }
+    ],
+    "v3-realtime:4": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      },
+      {
+        "skillId": "liveview",
+        "level": 0
+      },
+      {
+        "skillId": "pubsub",
+        "level": 0
+      }
+    ],
+    "v3-realtime:5": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      },
+      {
+        "skillId": "liveview",
+        "level": 0
+      },
+      {
+        "skillId": "pubsub",
+        "level": 0
+      },
+      {
+        "skillId": "exunit",
+        "level": 0
+      }
+    ],
+    "v3-realtime:6": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      },
+      {
+        "skillId": "liveview",
+        "level": 0
+      },
+      {
+        "skillId": "pubsub",
+        "level": 0
+      },
+      {
+        "skillId": "exunit",
+        "level": 0
+      },
+      {
+        "skillId": "otp",
+        "level": 0
+      }
+    ],
+    "v3-realtime:7": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      },
+      {
+        "skillId": "liveview",
+        "level": 0
+      },
+      {
+        "skillId": "pubsub",
+        "level": 0
+      },
+      {
+        "skillId": "exunit",
+        "level": 0
+      },
+      {
+        "skillId": "otp",
+        "level": 0
+      }
+    ],
+    "v3-know-exunit:0": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      }
+    ],
+    "v3-know-exunit:1": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      }
+    ],
+    "v3-know-exunit:2": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      }
+    ],
+    "v3-know-exunit:3": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      },
+      {
+        "skillId": "otp",
+        "level": 0
+      }
+    ],
+    "v3-know-exunit:4": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      },
+      {
+        "skillId": "otp",
+        "level": 0
+      }
+    ],
+    "v3-know-otp:0": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      }
+    ],
+    "v3-know-otp:1": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      }
+    ],
+    "v3-know-otp:2": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      }
+    ],
+    "v3-know-otp:3": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      },
+      {
+        "skillId": "exunit",
+        "level": 0
+      }
+    ],
+    "v3-know-otp:4": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      },
+      {
+        "skillId": "exunit",
+        "level": 0
+      }
+    ],
+    "v3-less-4:0": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      }
+    ],
+    "v3-less-4:1": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      }
+    ],
+    "v3-less-4:2": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      }
+    ],
+    "v3-less-4:3": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      },
+      {
+        "skillId": "otp",
+        "level": 0
+      }
+    ],
+    "v3-less-4:4": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      },
+      {
+        "skillId": "otp",
+        "level": 0
+      }
+    ],
+    "v3-less-6:0": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      }
+    ],
+    "v3-less-6:1": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      }
+    ],
+    "v3-less-6:2": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      }
+    ],
+    "v3-less-6:3": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      },
+      {
+        "skillId": "otp",
+        "level": 0
+      }
+    ],
+    "v3-less-6:4": [
+      {
+        "skillId": "elixir",
+        "level": 3
+      },
+      {
+        "skillId": "mix",
+        "level": 2
+      },
+      {
+        "skillId": "ecto",
+        "level": 2
+      },
+      {
+        "skillId": "routing",
+        "level": 0
+      },
+      {
+        "skillId": "otp",
+        "level": 0
+      }
+    ]
+  },
+  "badgeTotal": 3,
+  "levelWords": ["Basics", "Working", "Solid", "Strong", "Expert"]
 }

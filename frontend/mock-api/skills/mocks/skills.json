@@ -1,0 +1,1345 @@
+{
+  "demo": [
+    {
+      "skillId": "python",
+      "name": "Python",
+      "category": "Language",
+      "years": 6,
+      "level": 4,
+      "source": "profile"
+    },
+    {
+      "skillId": "django",
+      "name": "Django",
+      "category": "Framework",
+      "years": 5,
+      "level": 4,
+      "source": "profile"
+    },
+    {
+      "skillId": "postgresql",
+      "name": "PostgreSQL",
+      "category": "Database",
+      "years": 5,
+      "level": 3,
+      "source": "profile"
+    },
+    {
+      "skillId": "docker",
+      "name": "Docker",
+      "category": "DevOps",
+      "years": 3,
+      "level": 3,
+      "source": "profile"
+    },
+    {
+      "skillId": "git",
+      "name": "Git",
+      "category": "Tooling",
+      "years": 6,
+      "level": 4,
+      "source": "profile"
+    }
+  ],
+  "learned": {
+    "v2:0": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      }
+    ],
+    "v2:1": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      }
+    ],
+    "v2:2": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v2:3": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "exunit",
+        "name": "ExUnit",
+        "category": "Testing",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v2:4": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "exunit",
+        "name": "ExUnit",
+        "category": "Testing",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "otp",
+        "name": "OTP / GenServer",
+        "category": "Concurrency",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v2:5": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "exunit",
+        "name": "ExUnit",
+        "category": "Testing",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "otp",
+        "name": "OTP / GenServer",
+        "category": "Concurrency",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-realtime:0": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      }
+    ],
+    "v3-realtime:1": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      }
+    ],
+    "v3-realtime:2": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-realtime:3": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "liveview",
+        "name": "Phoenix LiveView",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-realtime:4": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "liveview",
+        "name": "Phoenix LiveView",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "pubsub",
+        "name": "Phoenix PubSub",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-realtime:5": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "liveview",
+        "name": "Phoenix LiveView",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "pubsub",
+        "name": "Phoenix PubSub",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "exunit",
+        "name": "ExUnit",
+        "category": "Testing",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-realtime:6": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "liveview",
+        "name": "Phoenix LiveView",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "pubsub",
+        "name": "Phoenix PubSub",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "exunit",
+        "name": "ExUnit",
+        "category": "Testing",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "otp",
+        "name": "OTP / GenServer",
+        "category": "Concurrency",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-realtime:7": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "liveview",
+        "name": "Phoenix LiveView",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "pubsub",
+        "name": "Phoenix PubSub",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "exunit",
+        "name": "ExUnit",
+        "category": "Testing",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "otp",
+        "name": "OTP / GenServer",
+        "category": "Concurrency",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-know-exunit:0": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      }
+    ],
+    "v3-know-exunit:1": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      }
+    ],
+    "v3-know-exunit:2": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-know-exunit:3": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "otp",
+        "name": "OTP / GenServer",
+        "category": "Concurrency",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-know-exunit:4": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "otp",
+        "name": "OTP / GenServer",
+        "category": "Concurrency",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-know-otp:0": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      }
+    ],
+    "v3-know-otp:1": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      }
+    ],
+    "v3-know-otp:2": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-know-otp:3": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "exunit",
+        "name": "ExUnit",
+        "category": "Testing",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-know-otp:4": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "exunit",
+        "name": "ExUnit",
+        "category": "Testing",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-less-4:0": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      }
+    ],
+    "v3-less-4:1": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      }
+    ],
+    "v3-less-4:2": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-less-4:3": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "otp",
+        "name": "OTP / GenServer",
+        "category": "Concurrency",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-less-4:4": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "otp",
+        "name": "OTP / GenServer",
+        "category": "Concurrency",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-less-6:0": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      }
+    ],
+    "v3-less-6:1": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      }
+    ],
+    "v3-less-6:2": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-less-6:3": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "otp",
+        "name": "OTP / GenServer",
+        "category": "Concurrency",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ],
+    "v3-less-6:4": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax",
+        "category": "Language",
+        "years": null,
+        "level": 3,
+        "source": "path"
+      },
+      {
+        "skillId": "mix",
+        "name": "Mix & Hex",
+        "category": "Tooling",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "category": "Database",
+        "years": null,
+        "level": 2,
+        "source": "path"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "category": "Framework",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      },
+      {
+        "skillId": "otp",
+        "name": "OTP / GenServer",
+        "category": "Concurrency",
+        "years": null,
+        "level": 0,
+        "source": "path"
+      }
+    ]
+  },
+  "catalog": [
+    { "skillId": "python", "name": "Python", "category": "Language" },
+    { "skillId": "django", "name": "Django", "category": "Framework" },
+    { "skillId": "postgresql", "name": "PostgreSQL", "category": "Database" },
+    { "skillId": "docker", "name": "Docker", "category": "DevOps" },
+    { "skillId": "git", "name": "Git", "category": "Tooling" },
+    { "skillId": "celery", "name": "Celery", "category": "Framework" },
+    { "skillId": "redis", "name": "Redis", "category": "Database" },
+    { "skillId": "pytest", "name": "pytest", "category": "Testing" },
+    { "skillId": "rest", "name": "REST APIs", "category": "Concept" },
+    { "skillId": "flask", "name": "Flask", "category": "Framework" },
+    { "skillId": "fastapi", "name": "FastAPI", "category": "Framework" },
+    { "skillId": "sqlalchemy", "name": "SQLAlchemy", "category": "Library" },
+    { "skillId": "javascript", "name": "JavaScript", "category": "Language" },
+    { "skillId": "typescript", "name": "TypeScript", "category": "Language" },
+    { "skillId": "react", "name": "React", "category": "Framework" },
+    { "skillId": "nodejs", "name": "Node.js", "category": "Runtime" },
+    { "skillId": "go", "name": "Go", "category": "Language" },
+    { "skillId": "kubernetes", "name": "Kubernetes", "category": "DevOps" },
+    { "skillId": "aws", "name": "AWS", "category": "Cloud" },
+    { "skillId": "linux", "name": "Linux", "category": "Tooling" },
+    { "skillId": "graphql", "name": "GraphQL", "category": "Concept" },
+    { "skillId": "mysql", "name": "MySQL", "category": "Database" },
+    { "skillId": "rabbitmq", "name": "RabbitMQ", "category": "Messaging" },
+    { "skillId": "terraform", "name": "Terraform", "category": "DevOps" },
+    { "skillId": "pandas", "name": "pandas", "category": "Library" },
+    { "skillId": "elixir-lang", "name": "Elixir", "category": "Language" },
+    { "skillId": "phoenix", "name": "Phoenix", "category": "Framework" }
+  ],
+  "carries": {
+    "elixir": {
+      "python": "Elixir syntax",
+      "django": "Phoenix routing",
+      "postgresql": "Ecto",
+      "docker": "Phoenix API deploy"
+    },
+    "go": { "python": "Go syntax", "django": "Gin routing", "postgresql": "GORM" }
+  },
+  "groups": [
+    { "id": "languages", "title": "Languages", "categories": ["Language"] },
+    {
+      "id": "frameworks",
+      "title": "Frameworks",
+      "categories": ["Framework", "Library", "Runtime"]
+    },
+    { "id": "data", "title": "Data", "categories": ["Database", "Messaging"] },
+    {
+      "id": "tools",
+      "title": "Tools and DevOps",
+      "categories": ["DevOps", "Tooling", "Cloud", "Testing"]
+    },
+    { "id": "concepts", "title": "Concepts", "categories": ["Concept"] },
+    { "id": "custom", "title": "Custom skills", "categories": ["Custom"] }
+  ],
+  "filters": [
+    { "id": "all", "label": "All" },
+    { "id": "experience", "label": "From experience" },
+    { "id": "path", "label": "Learned on path" }
+  ],
+  "levelWords": ["Basics", "Working", "Solid", "Strong", "Expert"],
+  "quickAdd": [
+    "python",
+    "django",
+    "postgresql",
+    "docker",
+    "git",
+    "celery",
+    "redis",
+    "pytest",
+    "rest"
+  ]
+}

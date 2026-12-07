@@ -1,0 +1,2406 @@
+{
+  "node": {
+    "title": "Node.js / Express",
+    "target": "Express",
+    "tier": "close",
+    "headStart": 75,
+    "badgeNew": {
+      "id": "loop",
+      "title": "Event loop explorer",
+      "description": "Finish async / await, the one truly new idea"
+    },
+    "capstone": {
+      "id": "node-capstone",
+      "name": "Build the Express API",
+      "why": "Put it together: a typed Express API on PostgreSQL with tests, like the Django API you know.",
+      "exercise": "Ship a small orders API: list, create and fetch by id, backed by Prisma.",
+      "items": [
+        "GET /orders and POST /orders work end to end",
+        "Invalid input returns 422 with field errors",
+        "Vitest covers the happy path and one error"
+      ],
+      "resources": [
+        {
+          "kind": "guide",
+          "title": "Express: production best practices",
+          "url": "https://expressjs.com/en/advanced/best-practice-performance.html"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "id": "ts-basics",
+        "name": "TypeScript essentials",
+        "short": "TypeScript",
+        "category": "Language",
+        "tier": 1,
+        "hours": 8,
+        "target": 3,
+        "base": 0,
+        "needs": [],
+        "home": "python",
+        "carry": {
+          "from": "Python",
+          "to": "TypeScript",
+          "text": "Functions, modules and classes map over; type hints become real, checked types."
+        },
+        "newConcept": null,
+        "why": "Everything else builds on it, and your Python type hints carry over.",
+        "transfer": "TypeScript reads like Python with type hints that the compiler enforces. Modules are files, like Python modules; interfaces describe the shapes you would put in a dataclass.",
+        "template": "TypeScript is JavaScript with static types: declare shapes with interfaces and let the compiler check them.",
+        "code": {
+          "from": {
+            "label": "Python",
+            "code": "def total(items: list[float]) -> float:\n    return sum(items)"
+          },
+          "to": {
+            "label": "TypeScript",
+            "code": "function total(items: number[]): number {\n  return items.reduce((a, b) => a + b, 0);\n}"
+          }
+        },
+        "exercise": {
+          "prompt": "Port a small Python module with type hints to TypeScript and make tsc pass with strict mode.",
+          "items": [
+            "tsc --strict reports no errors",
+            "Every function has typed inputs and output",
+            "One interface replaces a Python dataclass"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "TypeScript handbook",
+            "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+          },
+          {
+            "kind": "guide",
+            "title": "TypeScript for the Python developer",
+            "url": "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html"
+          }
+        ]
+      },
+      {
+        "id": "npm",
+        "name": "npm & package.json",
+        "short": "npm",
+        "category": "Tooling",
+        "tier": 1,
+        "hours": 2,
+        "target": 2,
+        "base": 0,
+        "needs": [],
+        "home": null,
+        "carry": {
+          "from": "pip / poetry",
+          "to": "npm",
+          "text": "Dependencies and scripts live in package.json, like pyproject.toml."
+        },
+        "newConcept": null,
+        "why": "About 2 hours; pip and poetry carry over.",
+        "transfer": "package.json is your pyproject.toml: dependencies, dev dependencies and scripts. npm install is pip install; npx runs a tool like pipx.",
+        "template": "npm installs packages listed in package.json and runs the scripts defined there.",
+        "code": {
+          "from": {
+            "label": "pyproject.toml",
+            "code": "[tool.poetry.dependencies]\nfastapi = \"^0.110\""
+          },
+          "to": {
+            "label": "package.json",
+            "code": "\"dependencies\": {\n  \"express\": \"^4.19.2\"\n}"
+          }
+        },
+        "exercise": {
+          "prompt": "Create a project with npm init, add Express and a dev script.",
+          "items": [
+            "package.json lists express",
+            "npm run dev starts the server",
+            "node_modules is in .gitignore"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "package.json",
+            "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-json"
+          },
+          {
+            "kind": "docs",
+            "title": "npm scripts",
+            "url": "https://docs.npmjs.com/cli/v10/using-npm/scripts"
+          }
+        ]
+      },
+      {
+        "id": "express",
+        "name": "Express routing & middleware",
+        "short": "Express",
+        "category": "Framework",
+        "tier": 2,
+        "hours": 6,
+        "target": 3,
+        "base": 0,
+        "needs": ["ts-basics", "npm"],
+        "home": "django",
+        "carry": {
+          "from": "Django views",
+          "to": "Express routes",
+          "text": "Routes and views become handlers; middleware works like Django middleware."
+        },
+        "newConcept": null,
+        "why": "Your urls.py and views map straight onto it, and it opens the rest of Tier 2.",
+        "transfer": "An Express route is a urls.py entry and its view in one line. Middleware runs in order on every request, exactly like Django middleware, and a router groups routes like include().",
+        "template": "Express maps HTTP methods and paths to handler functions; middleware runs before them in order.",
+        "code": {
+          "from": {
+            "label": "Django",
+            "code": "urlpatterns = [\n    path(\"posts/<int:id>/\", views.show),\n]"
+          },
+          "to": {
+            "label": "Express",
+            "code": "router.get(\"/posts/:id\", (req, res) => {\n  res.json(findPost(Number(req.params.id)));\n});"
+          }
+        },
+        "exercise": {
+          "prompt": "Add a JSON endpoint that returns one post by id, with a 404 for a missing post.",
+          "items": [
+            "GET /posts/:id returns JSON",
+            "A missing id returns 404",
+            "A logging middleware runs on every request"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Routing",
+            "url": "https://expressjs.com/en/guide/routing.html"
+          },
+          {
+            "kind": "docs",
+            "title": "Using middleware",
+            "url": "https://expressjs.com/en/guide/using-middleware.html"
+          }
+        ]
+      },
+      {
+        "id": "async-js",
+        "name": "Async / await & the event loop",
+        "short": "Async / await",
+        "category": "Concept",
+        "tier": 2,
+        "hours": 6,
+        "target": 3,
+        "base": 0,
+        "needs": ["ts-basics"],
+        "home": null,
+        "carry": null,
+        "newConcept": "New for you: a single-threaded event loop. Blocking code stops every request, not just one.",
+        "why": "The one truly new idea: one thread, and nothing may block it.",
+        "transfer": "Node runs your code on one thread. Anything slow (a query, a request) returns a Promise, and await pauses only your function while the event loop serves other requests. Think asyncio, but everywhere and by default.",
+        "template": "Promises represent work that finishes later; await waits for one without blocking the event loop.",
+        "code": {
+          "from": {
+            "label": "Python (asyncio)",
+            "code": "async def load(id: int):\n    return await db.fetch(id)"
+          },
+          "to": {
+            "label": "TypeScript",
+            "code": "async function load(id: number) {\n  return await db.fetch(id);\n}"
+          }
+        },
+        "exercise": {
+          "prompt": "Fetch three resources in parallel with Promise.all and handle one failure.",
+          "items": [
+            "The three calls run in parallel",
+            "A rejected promise is caught and logged",
+            "No synchronous file or network call blocks a request"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "async function",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function"
+          },
+          {
+            "kind": "guide",
+            "title": "The Node.js event loop",
+            "url": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+          }
+        ]
+      },
+      {
+        "id": "prisma",
+        "name": "Prisma ORM",
+        "short": "Prisma",
+        "category": "Database",
+        "tier": 2,
+        "hours": 5,
+        "target": 3,
+        "base": 1,
+        "needs": ["ts-basics"],
+        "home": "postgresql",
+        "carry": {
+          "from": "Django ORM",
+          "to": "Prisma",
+          "text": "Models, migrations and queries map over; the schema lives in one file."
+        },
+        "newConcept": null,
+        "why": "Half known from the Django ORM: a quick win that the capstone needs.",
+        "transfer": "schema.prisma is your models.py; prisma migrate is makemigrations plus migrate. Queries return plain typed objects instead of model instances.",
+        "template": "Prisma generates a typed client from a schema file and manages migrations.",
+        "code": {
+          "from": {
+            "label": "Django ORM",
+            "code": "Post.objects.filter(published=True)[:10]"
+          },
+          "to": {
+            "label": "Prisma",
+            "code": "await prisma.post.findMany({\n  where: { published: true },\n  take: 10,\n});"
+          }
+        },
+        "exercise": {
+          "prompt": "Model Post in schema.prisma, migrate, and query the 10 newest published posts.",
+          "items": [
+            "The migration runs on PostgreSQL",
+            "The query returns 10 published posts",
+            "Types flow into the route handler"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Prisma ORM",
+            "url": "https://www.prisma.io/docs/orm"
+          },
+          {
+            "kind": "guide",
+            "title": "Prisma with PostgreSQL",
+            "url": "https://www.prisma.io/docs/getting-started"
+          }
+        ]
+      },
+      {
+        "id": "vitest",
+        "name": "Testing with Vitest",
+        "short": "Vitest",
+        "category": "Testing",
+        "tier": 2,
+        "hours": 4,
+        "target": 3,
+        "base": 0,
+        "needs": ["express"],
+        "home": null,
+        "carry": {
+          "from": "Django TestCase",
+          "to": "Vitest",
+          "text": "Test files, assertions and fixtures map over; supertest plays the test client."
+        },
+        "newConcept": null,
+        "why": "Test what you have built so far; Django TestCase carries over.",
+        "transfer": "describe and it are your TestCase class and test methods; supertest calls the app like Django's test client.",
+        "template": "Vitest runs test files with describe, it and expect.",
+        "code": null,
+        "exercise": {
+          "prompt": "Write tests for the posts endpoint: one success, one 404.",
+          "items": [
+            "npm test runs the suite",
+            "The 200 and 404 cases pass",
+            "Tests run in CI mode without watch"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Vitest guide",
+            "url": "https://vitest.dev/guide/"
+          }
+        ]
+      }
+    ],
+    "extras": [
+      {
+        "id": "node-ws",
+        "name": "WebSockets with ws",
+        "hours": 4,
+        "resource": {
+          "kind": "docs",
+          "title": "ws on GitHub",
+          "url": "https://github.com/websockets/ws"
+        }
+      },
+      {
+        "id": "node-graphql",
+        "name": "GraphQL with Apollo Server",
+        "hours": 6,
+        "resource": {
+          "kind": "docs",
+          "title": "Apollo Server",
+          "url": "https://www.apollographql.com/docs/apollo-server/"
+        }
+      },
+      {
+        "id": "node-jobs",
+        "name": "Background jobs with BullMQ",
+        "hours": 4,
+        "resource": {
+          "kind": "docs",
+          "title": "BullMQ",
+          "url": "https://docs.bullmq.io/"
+        }
+      }
+    ]
+  },
+  "php": {
+    "title": "PHP / Laravel",
+    "target": "Laravel",
+    "tier": "close",
+    "headStart": 70,
+    "badgeNew": {
+      "id": "container",
+      "title": "Container keeper",
+      "description": "Finish the service container, the one truly new idea"
+    },
+    "capstone": {
+      "id": "php-capstone",
+      "name": "Build the Laravel API",
+      "why": "Put it together: a Laravel API with Eloquent and tests, like your Django API.",
+      "exercise": "Ship an orders API with resource routes, validation and Eloquent.",
+      "items": [
+        "Resource routes for orders work",
+        "Validation errors return 422",
+        "A feature test covers create and list"
+      ],
+      "resources": [
+        {
+          "kind": "docs",
+          "title": "Laravel API resources",
+          "url": "https://laravel.com/docs/eloquent-resources"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "id": "php-syntax",
+        "name": "Modern PHP",
+        "short": "PHP",
+        "category": "Language",
+        "tier": 1,
+        "hours": 8,
+        "target": 3,
+        "base": 0,
+        "needs": [],
+        "home": "python",
+        "carry": {
+          "from": "Python",
+          "to": "PHP",
+          "text": "Classes, namespaces and type declarations map over; $ and -> are the new syntax."
+        },
+        "newConcept": null,
+        "why": "Everything else builds on it, and your Python carries over.",
+        "transfer": "Modern PHP has typed properties, enums and readonly classes. Namespaces work like Python packages; arrays double as lists and dicts.",
+        "template": "PHP 8 adds types, enums and attributes; arrays are ordered maps.",
+        "code": {
+          "from": {
+            "label": "Python",
+            "code": "def greet(name: str) -> str:\n    return f\"Hi {name}\""
+          },
+          "to": {
+            "label": "PHP",
+            "code": "function greet(string $name): string {\n    return \"Hi {$name}\";\n}"
+          }
+        },
+        "exercise": {
+          "prompt": "Port a small Python class with type hints to PHP 8.",
+          "items": [
+            "php -l reports no errors",
+            "Every method has typed parameters",
+            "One enum replaces a set of constants"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "PHP language reference",
+            "url": "https://www.php.net/manual/en/langref.php"
+          }
+        ]
+      },
+      {
+        "id": "composer",
+        "name": "Composer",
+        "short": "Composer",
+        "category": "Tooling",
+        "tier": 1,
+        "hours": 2,
+        "target": 2,
+        "base": 0,
+        "needs": [],
+        "home": null,
+        "carry": {
+          "from": "pip / poetry",
+          "to": "Composer",
+          "text": "composer.json is your pyproject.toml; autoloading replaces imports by path."
+        },
+        "newConcept": null,
+        "why": "About 2 hours; pip and poetry carry over.",
+        "transfer": "composer require is poetry add; composer.lock is poetry.lock. PSR-4 autoloading maps namespaces to folders.",
+        "template": "Composer manages dependencies and autoloading through composer.json.",
+        "code": null,
+        "exercise": {
+          "prompt": "Create a Laravel project with Composer and add one package.",
+          "items": [
+            "composer.json lists the package",
+            "composer install works from a clean clone",
+            "vendor/ is ignored by Git"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Composer basic usage",
+            "url": "https://getcomposer.org/doc/01-basic-usage.md"
+          }
+        ]
+      },
+      {
+        "id": "laravel-routing",
+        "name": "Laravel routing & controllers",
+        "short": "Laravel routing",
+        "category": "Framework",
+        "tier": 2,
+        "hours": 8,
+        "target": 3,
+        "base": 0,
+        "needs": ["php-syntax", "composer"],
+        "home": "django",
+        "carry": {
+          "from": "Django views",
+          "to": "Laravel controllers",
+          "text": "routes/web.php is your urls.py; controllers are your views."
+        },
+        "newConcept": null,
+        "why": "Your urls.py and views map straight onto it, and it opens the rest of Tier 2.",
+        "transfer": "Route::get is a path() entry; controllers group views; middleware groups work like Django middleware on a set of URLs.",
+        "template": "Routes map URLs to controller methods; middleware wraps groups of routes.",
+        "code": {
+          "from": {
+            "label": "Django",
+            "code": "path(\"posts/<int:id>/\", views.show)"
+          },
+          "to": {
+            "label": "Laravel",
+            "code": "Route::get('/posts/{id}', [PostController::class, 'show']);"
+          }
+        },
+        "exercise": {
+          "prompt": "Add a JSON endpoint that returns one post by id, with a 404 for a missing post.",
+          "items": [
+            "php artisan route:list shows the route",
+            "GET /posts/{id} returns JSON",
+            "A missing id returns 404"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Routing",
+            "url": "https://laravel.com/docs/routing"
+          },
+          {
+            "kind": "docs",
+            "title": "Controllers",
+            "url": "https://laravel.com/docs/controllers"
+          }
+        ]
+      },
+      {
+        "id": "eloquent",
+        "name": "Eloquent ORM",
+        "short": "Eloquent",
+        "category": "Database",
+        "tier": 2,
+        "hours": 5,
+        "target": 3,
+        "base": 1,
+        "needs": ["php-syntax"],
+        "home": "postgresql",
+        "carry": {
+          "from": "Django ORM",
+          "to": "Eloquent",
+          "text": "Models, migrations and query sets map over almost one to one."
+        },
+        "newConcept": null,
+        "why": "Half known from the Django ORM: a quick win that the capstone needs.",
+        "transfer": "An Eloquent model is a Django model; migrations are classes you write instead of generate. where()->latest()->take(10) reads like a QuerySet.",
+        "template": "Eloquent models map tables to classes and build queries fluently.",
+        "code": {
+          "from": {
+            "label": "Django ORM",
+            "code": "Post.objects.filter(published=True)[:10]"
+          },
+          "to": {
+            "label": "Eloquent",
+            "code": "Post::where('published', true)->latest()->take(10)->get();"
+          }
+        },
+        "exercise": {
+          "prompt": "Create the Post model and migration, then query the 10 newest published posts.",
+          "items": [
+            "The migration runs on PostgreSQL",
+            "The query returns 10 published posts",
+            "A relationship loads the author"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Eloquent",
+            "url": "https://laravel.com/docs/eloquent"
+          }
+        ]
+      },
+      {
+        "id": "container",
+        "name": "Service container",
+        "short": "Service container",
+        "category": "Concept",
+        "tier": 2,
+        "hours": 5,
+        "target": 3,
+        "base": 0,
+        "needs": ["laravel-routing"],
+        "home": null,
+        "carry": null,
+        "newConcept": "New for you: dependency injection by type, instead of importing a module.",
+        "why": "The one truly new idea, easier once routing feels familiar.",
+        "transfer": "Laravel builds your classes for you: type-hint a dependency in a constructor and the container injects it. It replaces the module-level singletons you would use in Django.",
+        "template": "The service container resolves class dependencies through constructor injection.",
+        "code": null,
+        "exercise": {
+          "prompt": "Bind an interface to a class and inject it into a controller.",
+          "items": [
+            "The binding lives in a service provider",
+            "The controller receives the interface",
+            "A test swaps in a fake"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Service container",
+            "url": "https://laravel.com/docs/container"
+          }
+        ]
+      },
+      {
+        "id": "phpunit",
+        "name": "Testing with PHPUnit",
+        "short": "PHPUnit",
+        "category": "Testing",
+        "tier": 2,
+        "hours": 4,
+        "target": 3,
+        "base": 0,
+        "needs": ["laravel-routing"],
+        "home": null,
+        "carry": {
+          "from": "Django TestCase",
+          "to": "PHPUnit",
+          "text": "Feature tests call routes like Django's test client."
+        },
+        "newConcept": null,
+        "why": "Test what you have built so far; Django TestCase carries over.",
+        "transfer": "Laravel feature tests are Django TestCase with a client: $this->getJson() and assertStatus().",
+        "template": "PHPUnit runs unit and feature tests; Laravel adds HTTP helpers.",
+        "code": null,
+        "exercise": {
+          "prompt": "Write feature tests for the posts endpoint: one success, one 404.",
+          "items": [
+            "php artisan test runs the suite",
+            "The 200 and 404 cases pass",
+            "The database resets between tests"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Testing",
+            "url": "https://laravel.com/docs/testing"
+          }
+        ]
+      }
+    ],
+    "extras": [
+      {
+        "id": "php-queues",
+        "name": "Laravel queues",
+        "hours": 4,
+        "resource": {
+          "kind": "docs",
+          "title": "Queues",
+          "url": "https://laravel.com/docs/queues"
+        }
+      },
+      {
+        "id": "php-reverb",
+        "name": "Laravel Reverb (WebSockets)",
+        "hours": 4,
+        "resource": {
+          "kind": "docs",
+          "title": "Reverb",
+          "url": "https://laravel.com/docs/reverb"
+        }
+      },
+      {
+        "id": "php-livewire",
+        "name": "Livewire",
+        "hours": 6,
+        "resource": {
+          "kind": "docs",
+          "title": "Livewire quickstart",
+          "url": "https://livewire.laravel.com/docs/quickstart"
+        }
+      }
+    ]
+  },
+  "go": {
+    "title": "Go / Gin",
+    "target": "Gin",
+    "tier": "medium",
+    "headStart": 52,
+    "badgeNew": {
+      "id": "errors",
+      "title": "Explicit by default",
+      "description": "Finish Go syntax: static types and errors as values"
+    },
+    "capstone": {
+      "id": "ginapi",
+      "name": "Build the Gin API",
+      "why": "Put it together: a Gin API on PostgreSQL with tests, like your Django API.",
+      "exercise": "Ship an orders API with Gin handlers, GORM and table tests.",
+      "items": [
+        "GET and POST /orders work end to end",
+        "Invalid input returns 422",
+        "go test ./... passes"
+      ],
+      "resources": [
+        {
+          "kind": "guide",
+          "title": "Tutorial: a RESTful API with Go and Gin",
+          "url": "https://go.dev/doc/tutorial/web-service-gin"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "id": "gosyntax",
+        "name": "Go syntax & errors",
+        "short": "Go syntax",
+        "category": "Language",
+        "tier": 1,
+        "hours": 10,
+        "target": 3,
+        "base": 0,
+        "needs": [],
+        "home": "python",
+        "carry": {
+          "from": "Python",
+          "to": "Go",
+          "text": "Functions and packages map over; static types and errors as values are new."
+        },
+        "newConcept": "New for you: errors are values you return and check, not exceptions.",
+        "why": "Everything else builds on it, and your Python carries over.",
+        "transfer": "Go reads like a small, strict Python: packages are folders, structs replace classes, and a function returns its error instead of raising it.",
+        "template": "Go has static types, structs and interfaces; functions return errors as values.",
+        "code": {
+          "from": {
+            "label": "Python",
+            "code": "def load(id: int) -> Post:\n    return db.get(id)  # may raise"
+          },
+          "to": {
+            "label": "Go",
+            "code": "func Load(id int) (Post, error) {\n\treturn db.Get(id)\n}"
+          }
+        },
+        "exercise": {
+          "prompt": "Port a small Python module to Go and handle every error.",
+          "items": [
+            "go vet reports nothing",
+            "Every error is checked or returned",
+            "One struct replaces a Python class"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "guide",
+            "title": "A Tour of Go",
+            "url": "https://go.dev/tour/"
+          },
+          {
+            "kind": "docs",
+            "title": "Effective Go",
+            "url": "https://go.dev/doc/effective_go"
+          }
+        ]
+      },
+      {
+        "id": "gomod",
+        "name": "Go modules",
+        "short": "Go modules",
+        "category": "Tooling",
+        "tier": 1,
+        "hours": 2,
+        "target": 2,
+        "base": 0,
+        "needs": [],
+        "home": null,
+        "carry": {
+          "from": "pip / poetry",
+          "to": "go mod",
+          "text": "Dependencies are declared in go.mod, like pyproject.toml."
+        },
+        "newConcept": null,
+        "why": "About 2 hours; pip and poetry carry over.",
+        "transfer": "go.mod is your pyproject.toml and go.sum your lock file. go get adds a dependency; go mod tidy cleans up.",
+        "template": "Go modules declare dependencies in go.mod and pin them in go.sum.",
+        "code": null,
+        "exercise": {
+          "prompt": "Create a module, add Gin, and tidy it.",
+          "items": [
+            "go.mod lists gin",
+            "go mod tidy leaves no changes",
+            "go build works from a clean clone"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Managing dependencies",
+            "url": "https://go.dev/doc/modules/managing-dependencies"
+          }
+        ]
+      },
+      {
+        "id": "gin",
+        "name": "Gin routing",
+        "short": "Gin",
+        "category": "Framework",
+        "tier": 2,
+        "hours": 8,
+        "target": 3,
+        "base": 0,
+        "needs": ["gosyntax", "gomod"],
+        "home": "django",
+        "carry": {
+          "from": "Django views",
+          "to": "Gin handlers",
+          "text": "Routes and views become handlers; middleware works the same way."
+        },
+        "newConcept": null,
+        "why": "Your urls.py and views map straight onto it, and it opens the capstone.",
+        "transfer": "A Gin route is a path() entry plus its view; route groups are include(); middleware wraps handlers like Django middleware.",
+        "template": "Gin maps routes to handler functions and chains middleware.",
+        "code": {
+          "from": {
+            "label": "Django",
+            "code": "path(\"posts/<int:id>/\", views.show)"
+          },
+          "to": {
+            "label": "Gin",
+            "code": "r.GET(\"/posts/:id\", func(c *gin.Context) {\n\tc.JSON(200, findPost(c.Param(\"id\")))\n})"
+          }
+        },
+        "exercise": {
+          "prompt": "Add a JSON endpoint that returns one post by id, with a 404 for a missing post.",
+          "items": [
+            "GET /posts/:id returns JSON",
+            "A missing id returns 404",
+            "A logging middleware runs on every request"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Gin documentation",
+            "url": "https://gin-gonic.com/docs/"
+          }
+        ]
+      },
+      {
+        "id": "gorm",
+        "name": "GORM",
+        "short": "GORM",
+        "category": "Database",
+        "tier": 2,
+        "hours": 6,
+        "target": 3,
+        "base": 1,
+        "needs": ["gosyntax"],
+        "home": "postgresql",
+        "carry": {
+          "from": "Django ORM",
+          "to": "GORM",
+          "text": "Models and queries map over; structs are your models."
+        },
+        "newConcept": null,
+        "why": "Half known from the Django ORM: a quick win that the capstone needs.",
+        "transfer": "A GORM model is a struct with tags; AutoMigrate stands in for migrate. Where().Limit() chains like a QuerySet.",
+        "template": "GORM maps structs to tables and builds queries with chained calls.",
+        "code": {
+          "from": {
+            "label": "Django ORM",
+            "code": "Post.objects.filter(published=True)[:10]"
+          },
+          "to": {
+            "label": "GORM",
+            "code": "db.Where(\"published = ?\", true).\n\tOrder(\"created_at desc\").Limit(10).Find(&posts)"
+          }
+        },
+        "exercise": {
+          "prompt": "Model Post, migrate it, and query the 10 newest published posts.",
+          "items": [
+            "The table is created on PostgreSQL",
+            "The query returns 10 published posts",
+            "Errors from GORM are checked"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "GORM guides",
+            "url": "https://gorm.io/docs/"
+          }
+        ]
+      },
+      {
+        "id": "gotest",
+        "name": "Go testing",
+        "short": "Go testing",
+        "category": "Testing",
+        "tier": 2,
+        "hours": 4,
+        "target": 3,
+        "base": 0,
+        "needs": ["gosyntax"],
+        "home": null,
+        "carry": {
+          "from": "Django TestCase",
+          "to": "go test",
+          "text": "Table tests replace test methods; httptest plays the test client."
+        },
+        "newConcept": null,
+        "why": "Test what you have built so far; Django TestCase carries over.",
+        "transfer": "Tests are functions named TestX in _test.go files. A table of cases replaces many test methods; httptest calls your router like Django's client.",
+        "template": "go test runs TestX functions; table-driven tests cover many cases.",
+        "code": null,
+        "exercise": {
+          "prompt": "Write a table test for the posts endpoint: one success, one 404.",
+          "items": [
+            "go test ./... passes",
+            "Both cases live in one table",
+            "The test uses httptest"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "guide",
+            "title": "Add a test",
+            "url": "https://go.dev/doc/tutorial/add-a-test"
+          }
+        ]
+      }
+    ],
+    "extras": [
+      {
+        "id": "go-concurrency",
+        "name": "Goroutines & channels",
+        "hours": 6,
+        "resource": {
+          "kind": "guide",
+          "title": "A Tour of Go: concurrency",
+          "url": "https://go.dev/tour/concurrency/1"
+        }
+      },
+      {
+        "id": "go-grpc",
+        "name": "gRPC in Go",
+        "hours": 6,
+        "resource": {
+          "kind": "guide",
+          "title": "gRPC Go quick start",
+          "url": "https://grpc.io/docs/languages/go/quickstart/"
+        }
+      },
+      {
+        "id": "go-ws",
+        "name": "WebSockets with gorilla",
+        "hours": 4,
+        "resource": {
+          "kind": "docs",
+          "title": "gorilla/websocket",
+          "url": "https://github.com/gorilla/websocket"
+        }
+      }
+    ]
+  },
+  "kotlin": {
+    "title": "Kotlin / Ktor",
+    "target": "Ktor",
+    "tier": "medium",
+    "headStart": 50,
+    "badgeNew": {
+      "id": "coroutines",
+      "title": "Suspended animation",
+      "description": "Finish coroutines, the one truly new idea"
+    },
+    "capstone": {
+      "id": "kotlin-capstone",
+      "name": "Build the Ktor API",
+      "why": "Put it together: a Ktor API with Exposed and tests, like your Django API.",
+      "exercise": "Ship an orders API with Ktor routes, Exposed and testApplication.",
+      "items": [
+        "GET and POST /orders work end to end",
+        "Invalid input returns 422",
+        "./gradlew test passes"
+      ],
+      "resources": [
+        {
+          "kind": "guide",
+          "title": "Create a RESTful API with Ktor",
+          "url": "https://ktor.io/docs/server-create-restful-apis.html"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "id": "kotlin-syntax",
+        "name": "Kotlin essentials",
+        "short": "Kotlin",
+        "category": "Language",
+        "tier": 1,
+        "hours": 10,
+        "target": 3,
+        "base": 0,
+        "needs": [],
+        "home": "python",
+        "carry": {
+          "from": "Python",
+          "to": "Kotlin",
+          "text": "Data classes, lambdas and collections feel familiar; null safety is checked."
+        },
+        "newConcept": null,
+        "why": "Everything else builds on it, and your Python carries over.",
+        "transfer": "A Kotlin data class is a Python dataclass; list operations like map and filter read the same. Types are checked, and null is only allowed where you say so.",
+        "template": "Kotlin has static types, data classes and null safety.",
+        "code": {
+          "from": {
+            "label": "Python",
+            "code": "@dataclass\nclass Post:\n    title: str\n    body: str | None = None"
+          },
+          "to": {
+            "label": "Kotlin",
+            "code": "data class Post(\n    val title: String,\n    val body: String? = null,\n)"
+          }
+        },
+        "exercise": {
+          "prompt": "Port a small Python module with dataclasses to Kotlin.",
+          "items": [
+            "The project compiles with no warnings",
+            "Nullable values are explicit",
+            "One data class replaces a dataclass"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Basic syntax",
+            "url": "https://kotlinlang.org/docs/basic-syntax.html"
+          }
+        ]
+      },
+      {
+        "id": "gradle",
+        "name": "Gradle for Kotlin",
+        "short": "Gradle",
+        "category": "Tooling",
+        "tier": 1,
+        "hours": 3,
+        "target": 2,
+        "base": 0,
+        "needs": [],
+        "home": null,
+        "carry": {
+          "from": "pip / poetry",
+          "to": "Gradle",
+          "text": "build.gradle.kts declares dependencies and tasks, like pyproject.toml plus a Makefile."
+        },
+        "newConcept": null,
+        "why": "About 3 hours; pip and poetry carry over.",
+        "transfer": "build.gradle.kts lists dependencies like pyproject.toml; ./gradlew run and test are your scripts.",
+        "template": "Gradle builds Kotlin projects from build.gradle.kts.",
+        "code": null,
+        "exercise": {
+          "prompt": "Create a Ktor project and add one dependency in build.gradle.kts.",
+          "items": [
+            "./gradlew build succeeds",
+            "The dependency resolves",
+            "The wrapper is committed"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Gradle and Kotlin",
+            "url": "https://kotlinlang.org/docs/gradle.html"
+          }
+        ]
+      },
+      {
+        "id": "ktor",
+        "name": "Ktor routing",
+        "short": "Ktor",
+        "category": "Framework",
+        "tier": 2,
+        "hours": 8,
+        "target": 3,
+        "base": 0,
+        "needs": ["kotlin-syntax", "gradle"],
+        "home": "django",
+        "carry": {
+          "from": "Django views",
+          "to": "Ktor routes",
+          "text": "Routes and views become route blocks; plugins work like middleware."
+        },
+        "newConcept": null,
+        "why": "Your urls.py and views map straight onto it, and it opens the capstone.",
+        "transfer": "A Ktor routing block is your urls.py with the view inline; plugins such as ContentNegotiation are middleware.",
+        "template": "Ktor defines routes in a DSL and adds features through plugins.",
+        "code": {
+          "from": {
+            "label": "Django",
+            "code": "path(\"posts/<int:id>/\", views.show)"
+          },
+          "to": {
+            "label": "Ktor",
+            "code": "get(\"/posts/{id}\") {\n    call.respond(findPost(call.parameters[\"id\"]!!.toInt()))\n}"
+          }
+        },
+        "exercise": {
+          "prompt": "Add a JSON endpoint that returns one post by id, with a 404 for a missing post.",
+          "items": [
+            "GET /posts/{id} returns JSON",
+            "A missing id returns 404",
+            "ContentNegotiation is installed"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Routing",
+            "url": "https://ktor.io/docs/server-routing.html"
+          }
+        ]
+      },
+      {
+        "id": "exposed",
+        "name": "Exposed",
+        "short": "Exposed",
+        "category": "Database",
+        "tier": 2,
+        "hours": 6,
+        "target": 3,
+        "base": 1,
+        "needs": ["kotlin-syntax"],
+        "home": "postgresql",
+        "carry": {
+          "from": "Django ORM",
+          "to": "Exposed",
+          "text": "Tables and queries map over; you declare tables in Kotlin."
+        },
+        "newConcept": null,
+        "why": "Half known from the Django ORM: a quick win that the capstone needs.",
+        "transfer": "An Exposed Table object is your model; selectAll().where {} reads like filter(). Transactions are explicit blocks.",
+        "template": "Exposed defines tables in Kotlin and queries them with a typed DSL.",
+        "code": null,
+        "exercise": {
+          "prompt": "Define a Posts table and query the 10 newest published posts.",
+          "items": [
+            "The table is created on PostgreSQL",
+            "The query returns 10 published posts",
+            "Queries run inside transaction {}"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Exposed",
+            "url": "https://jetbrains.github.io/Exposed/home.html"
+          }
+        ]
+      },
+      {
+        "id": "coroutines",
+        "name": "Coroutines",
+        "short": "Coroutines",
+        "category": "Concept",
+        "tier": 2,
+        "hours": 8,
+        "target": 3,
+        "base": 0,
+        "needs": ["kotlin-syntax"],
+        "home": null,
+        "carry": null,
+        "newConcept": "New for you: structured concurrency. Child coroutines end with their parent.",
+        "why": "The one truly new idea, easier once the rest feels familiar.",
+        "transfer": "A suspend function is an async def that the compiler tracks. Ktor handlers already run in coroutines, so you call suspend functions directly.",
+        "template": "Coroutines run asynchronous code sequentially with suspend functions.",
+        "code": {
+          "from": {
+            "label": "Python (asyncio)",
+            "code": "async def load(id):\n    return await repo.get(id)"
+          },
+          "to": {
+            "label": "Kotlin",
+            "code": "suspend fun load(id: Int): Post =\n    repo.get(id)"
+          }
+        },
+        "exercise": {
+          "prompt": "Load three resources concurrently with async and awaitAll.",
+          "items": [
+            "The three calls run concurrently",
+            "A failure cancels the others",
+            "No blocking call runs on the event thread"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Coroutines",
+            "url": "https://kotlinlang.org/docs/coroutines-overview.html"
+          }
+        ]
+      }
+    ],
+    "extras": [
+      {
+        "id": "kotlin-ws",
+        "name": "Ktor WebSockets",
+        "hours": 4,
+        "resource": {
+          "kind": "docs",
+          "title": "Ktor WebSockets",
+          "url": "https://ktor.io/docs/server-websockets.html"
+        }
+      },
+      {
+        "id": "kotlin-flow",
+        "name": "Kotlin Flow",
+        "hours": 5,
+        "resource": {
+          "kind": "docs",
+          "title": "Asynchronous Flow",
+          "url": "https://kotlinlang.org/docs/flow.html"
+        }
+      },
+      {
+        "id": "kotlin-koin",
+        "name": "Dependency injection with Koin",
+        "hours": 3,
+        "resource": {
+          "kind": "guide",
+          "title": "Koin for Ktor",
+          "url": "https://insert-koin.io/docs/quickstart/ktor/"
+        }
+      }
+    ]
+  },
+  "java": {
+    "title": "Java / Spring",
+    "target": "Spring Boot",
+    "tier": "medium",
+    "headStart": 50,
+    "badgeNew": {
+      "id": "beans",
+      "title": "Bean counter",
+      "description": "Finish dependency injection, the one truly new idea"
+    },
+    "capstone": {
+      "id": "java-capstone",
+      "name": "Build the Spring Boot API",
+      "why": "Put it together: a Spring Boot API with JPA and tests, like your Django API.",
+      "exercise": "Ship an orders API with controllers, JPA repositories and MockMvc tests.",
+      "items": [
+        "GET and POST /orders work end to end",
+        "Invalid input returns 422",
+        "mvn test passes"
+      ],
+      "resources": [
+        {
+          "kind": "guide",
+          "title": "Building a RESTful web service",
+          "url": "https://spring.io/guides/gs/rest-service/"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "id": "java-syntax",
+        "name": "Modern Java",
+        "short": "Java",
+        "category": "Language",
+        "tier": 1,
+        "hours": 10,
+        "target": 3,
+        "base": 0,
+        "needs": [],
+        "home": "python",
+        "carry": {
+          "from": "Python",
+          "to": "Java",
+          "text": "Classes and packages map over; records replace dataclasses."
+        },
+        "newConcept": null,
+        "why": "Everything else builds on it, and your Python carries over.",
+        "transfer": "A Java record is a frozen dataclass; packages are folders like Python packages. Every type is declared, and var keeps local code short.",
+        "template": "Java 21 has records, var and pattern matching on top of static types.",
+        "code": {
+          "from": {
+            "label": "Python",
+            "code": "@dataclass(frozen=True)\nclass Post:\n    title: str"
+          },
+          "to": {
+            "label": "Java",
+            "code": "public record Post(String title) {}"
+          }
+        },
+        "exercise": {
+          "prompt": "Port a small Python module to Java 21 with records.",
+          "items": [
+            "mvn compile succeeds",
+            "One record replaces a dataclass",
+            "No raw types are used"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "guide",
+            "title": "Learn Java",
+            "url": "https://dev.java/learn/"
+          }
+        ]
+      },
+      {
+        "id": "maven",
+        "name": "Maven",
+        "short": "Maven",
+        "category": "Tooling",
+        "tier": 1,
+        "hours": 3,
+        "target": 2,
+        "base": 0,
+        "needs": [],
+        "home": null,
+        "carry": {
+          "from": "pip / poetry",
+          "to": "Maven",
+          "text": "pom.xml declares dependencies, like pyproject.toml."
+        },
+        "newConcept": null,
+        "why": "About 3 hours; pip and poetry carry over.",
+        "transfer": "pom.xml lists dependencies and plugins; mvn test and mvn package are your scripts.",
+        "template": "Maven builds Java projects from pom.xml.",
+        "code": null,
+        "exercise": {
+          "prompt": "Create a Spring Boot project and add one dependency.",
+          "items": ["mvn package succeeds", "The dependency resolves", "target/ is ignored by Git"]
+        },
+        "resources": [
+          {
+            "kind": "guide",
+            "title": "Maven in 5 minutes",
+            "url": "https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html"
+          }
+        ]
+      },
+      {
+        "id": "spring-web",
+        "name": "Spring Boot web",
+        "short": "Spring Boot",
+        "category": "Framework",
+        "tier": 2,
+        "hours": 10,
+        "target": 3,
+        "base": 0,
+        "needs": ["java-syntax", "maven"],
+        "home": "django",
+        "carry": {
+          "from": "Django views",
+          "to": "Spring controllers",
+          "text": "Views become controller methods; filters work like middleware."
+        },
+        "newConcept": null,
+        "why": "Your urls.py and views map straight onto it, and it opens the rest of Tier 2.",
+        "transfer": "A @GetMapping method is a path() entry with its view; @RestController returns JSON like a DRF view.",
+        "template": "Spring Boot maps requests to controller methods with annotations.",
+        "code": {
+          "from": {
+            "label": "Django",
+            "code": "path(\"posts/<int:id>/\", views.show)"
+          },
+          "to": {
+            "label": "Spring",
+            "code": "@GetMapping(\"/posts/{id}\")\nPost show(@PathVariable long id) {\n    return posts.find(id);\n}"
+          }
+        },
+        "exercise": {
+          "prompt": "Add a JSON endpoint that returns one post by id, with a 404 for a missing post.",
+          "items": [
+            "GET /posts/{id} returns JSON",
+            "A missing id returns 404",
+            "The controller has no business logic"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "guide",
+            "title": "Building a RESTful web service",
+            "url": "https://spring.io/guides/gs/rest-service/"
+          }
+        ]
+      },
+      {
+        "id": "jpa",
+        "name": "Spring Data JPA",
+        "short": "JPA",
+        "category": "Database",
+        "tier": 2,
+        "hours": 6,
+        "target": 3,
+        "base": 1,
+        "needs": ["java-syntax"],
+        "home": "postgresql",
+        "carry": {
+          "from": "Django ORM",
+          "to": "Spring Data JPA",
+          "text": "Entities and repositories map over; query methods read like filters."
+        },
+        "newConcept": null,
+        "why": "Half known from the Django ORM: a quick win that the capstone needs.",
+        "transfer": "An @Entity is a Django model; a repository interface gives you objects.filter as method names like findTop10ByPublishedTrue.",
+        "template": "Spring Data JPA maps entities to tables and derives queries from method names.",
+        "code": null,
+        "exercise": {
+          "prompt": "Create a Post entity and query the 10 newest published posts.",
+          "items": [
+            "The table is created on PostgreSQL",
+            "The query returns 10 published posts",
+            "The repository is an interface"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "guide",
+            "title": "Accessing data with JPA",
+            "url": "https://spring.io/guides/gs/accessing-data-jpa/"
+          }
+        ]
+      },
+      {
+        "id": "spring-di",
+        "name": "Dependency injection",
+        "short": "Dependency injection",
+        "category": "Concept",
+        "tier": 2,
+        "hours": 6,
+        "target": 3,
+        "base": 0,
+        "needs": ["spring-web"],
+        "home": null,
+        "carry": null,
+        "newConcept": "New for you: the framework builds your objects and wires them together.",
+        "why": "The one truly new idea, easier once controllers feel familiar.",
+        "transfer": "Spring creates your services and passes them into constructors. It replaces the modules you would import in Django, and makes swapping a fake in tests easy.",
+        "template": "Spring manages beans and injects them through constructors.",
+        "code": null,
+        "exercise": {
+          "prompt": "Move post logic into a service and inject it into the controller.",
+          "items": [
+            "The service is a @Service bean",
+            "The controller receives it in its constructor",
+            "A test replaces it with a mock"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "The IoC container",
+            "url": "https://docs.spring.io/spring-framework/reference/core/beans.html"
+          }
+        ]
+      },
+      {
+        "id": "junit",
+        "name": "JUnit & MockMvc",
+        "short": "JUnit",
+        "category": "Testing",
+        "tier": 2,
+        "hours": 4,
+        "target": 3,
+        "base": 0,
+        "needs": ["spring-web"],
+        "home": null,
+        "carry": {
+          "from": "Django TestCase",
+          "to": "JUnit",
+          "text": "Test classes and assertions map over; MockMvc is the test client."
+        },
+        "newConcept": null,
+        "why": "Test what you have built so far; Django TestCase carries over.",
+        "transfer": "A JUnit test class is a TestCase; MockMvc calls your controllers like Django's client.",
+        "template": "JUnit 5 runs tests; Spring adds MockMvc for HTTP calls.",
+        "code": null,
+        "exercise": {
+          "prompt": "Write tests for the posts endpoint: one success, one 404.",
+          "items": ["mvn test passes", "The 200 and 404 cases pass", "Tests use MockMvc"]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "JUnit 5 user guide",
+            "url": "https://junit.org/junit5/docs/current/user-guide/"
+          }
+        ]
+      }
+    ],
+    "extras": [
+      {
+        "id": "java-security",
+        "name": "Spring Security",
+        "hours": 6,
+        "resource": {
+          "kind": "guide",
+          "title": "Securing a web application",
+          "url": "https://spring.io/guides/gs/securing-web/"
+        }
+      },
+      {
+        "id": "java-ws",
+        "name": "Spring WebSockets",
+        "hours": 4,
+        "resource": {
+          "kind": "guide",
+          "title": "Messaging with STOMP over WebSocket",
+          "url": "https://spring.io/guides/gs/messaging-stomp-websocket/"
+        }
+      },
+      {
+        "id": "java-kafka",
+        "name": "Spring for Apache Kafka",
+        "hours": 6,
+        "resource": {
+          "kind": "docs",
+          "title": "Spring for Apache Kafka",
+          "url": "https://spring.io/projects/spring-kafka"
+        }
+      }
+    ]
+  },
+  "csharp": {
+    "title": "C# / ASP.NET",
+    "target": "ASP.NET Core",
+    "tier": "far",
+    "headStart": 45,
+    "badgeNew": {
+      "id": "linq",
+      "title": "Query whisperer",
+      "description": "Finish LINQ, the one truly new idea"
+    },
+    "capstone": {
+      "id": "csharp-capstone",
+      "name": "Build the ASP.NET Core API",
+      "why": "Put it together: a minimal API with EF Core and tests, like your Django API.",
+      "exercise": "Ship an orders API with minimal APIs, EF Core and xUnit.",
+      "items": [
+        "GET and POST /orders work end to end",
+        "Invalid input returns 422",
+        "dotnet test passes"
+      ],
+      "resources": [
+        {
+          "kind": "guide",
+          "title": "Tutorial: create a minimal API",
+          "url": "https://learn.microsoft.com/en-us/aspnet/core/tutorials/min-web-api"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "id": "csharp-syntax",
+        "name": "C# essentials",
+        "short": "C#",
+        "category": "Language",
+        "tier": 1,
+        "hours": 10,
+        "target": 3,
+        "base": 0,
+        "needs": [],
+        "home": "python",
+        "carry": {
+          "from": "Python",
+          "to": "C#",
+          "text": "Classes, properties and async map over; records replace dataclasses."
+        },
+        "newConcept": null,
+        "why": "Everything else builds on it, and your Python carries over.",
+        "transfer": "A C# record is a dataclass; properties replace getters; async and await work like asyncio. Types are checked, including nullability.",
+        "template": "C# has static types, records, properties and async / await.",
+        "code": {
+          "from": {
+            "label": "Python",
+            "code": "@dataclass\nclass Post:\n    title: str"
+          },
+          "to": {
+            "label": "C#",
+            "code": "public record Post(string Title);"
+          }
+        },
+        "exercise": {
+          "prompt": "Port a small Python module to C# with records.",
+          "items": [
+            "dotnet build has no warnings",
+            "Nullable reference types are on",
+            "One record replaces a dataclass"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "A tour of C#",
+            "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/"
+          }
+        ]
+      },
+      {
+        "id": "dotnet-cli",
+        "name": ".NET CLI & NuGet",
+        "short": ".NET CLI",
+        "category": "Tooling",
+        "tier": 1,
+        "hours": 2,
+        "target": 2,
+        "base": 0,
+        "needs": [],
+        "home": null,
+        "carry": {
+          "from": "pip / poetry",
+          "to": "dotnet / NuGet",
+          "text": "The .csproj file lists packages, like pyproject.toml."
+        },
+        "newConcept": null,
+        "why": "About 2 hours; pip and poetry carry over.",
+        "transfer": "dotnet add package is poetry add; the .csproj file is your pyproject.toml.",
+        "template": "The dotnet CLI creates, builds and tests projects; NuGet supplies packages.",
+        "code": null,
+        "exercise": {
+          "prompt": "Create a web project with dotnet new and add one package.",
+          "items": [
+            "dotnet run starts the app",
+            "The package is in the .csproj",
+            "bin/ and obj/ are ignored by Git"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": ".NET CLI overview",
+            "url": "https://learn.microsoft.com/en-us/dotnet/core/tools/"
+          }
+        ]
+      },
+      {
+        "id": "aspnet",
+        "name": "ASP.NET Core minimal APIs",
+        "short": "ASP.NET Core",
+        "category": "Framework",
+        "tier": 2,
+        "hours": 10,
+        "target": 3,
+        "base": 0,
+        "needs": ["csharp-syntax", "dotnet-cli"],
+        "home": "django",
+        "carry": {
+          "from": "Django views",
+          "to": "Minimal API handlers",
+          "text": "Routes and views become MapGet handlers; middleware works the same way."
+        },
+        "newConcept": null,
+        "why": "Your urls.py and views map straight onto it, and it opens the rest of Tier 2.",
+        "transfer": "app.MapGet is a path() entry with its view; route groups are include(); middleware runs in order like Django's.",
+        "template": "Minimal APIs map routes to handler lambdas; middleware forms the pipeline.",
+        "code": {
+          "from": {
+            "label": "Django",
+            "code": "path(\"posts/<int:id>/\", views.show)"
+          },
+          "to": {
+            "label": "ASP.NET Core",
+            "code": "app.MapGet(\"/posts/{id:int}\", (int id) =>\n    Results.Ok(FindPost(id)));"
+          }
+        },
+        "exercise": {
+          "prompt": "Add a JSON endpoint that returns one post by id, with a 404 for a missing post.",
+          "items": [
+            "GET /posts/{id} returns JSON",
+            "A missing id returns 404",
+            "A middleware logs every request"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Minimal APIs overview",
+            "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis"
+          }
+        ]
+      },
+      {
+        "id": "efcore",
+        "name": "Entity Framework Core",
+        "short": "EF Core",
+        "category": "Database",
+        "tier": 2,
+        "hours": 6,
+        "target": 3,
+        "base": 1,
+        "needs": ["csharp-syntax"],
+        "home": "postgresql",
+        "carry": {
+          "from": "Django ORM",
+          "to": "EF Core",
+          "text": "Models, migrations and queries map over closely."
+        },
+        "newConcept": null,
+        "why": "Half known from the Django ORM: a quick win that the capstone needs.",
+        "transfer": "A DbContext is your models module plus the connection; dotnet ef migrations add is makemigrations.",
+        "template": "EF Core maps classes to tables, generates migrations and queries with LINQ.",
+        "code": null,
+        "exercise": {
+          "prompt": "Create a Post model, migrate it, and query the 10 newest published posts.",
+          "items": [
+            "The migration runs on PostgreSQL",
+            "The query returns 10 published posts",
+            "The DbContext is injected"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Entity Framework Core",
+            "url": "https://learn.microsoft.com/en-us/ef/core/"
+          }
+        ]
+      },
+      {
+        "id": "linq",
+        "name": "LINQ",
+        "short": "LINQ",
+        "category": "Concept",
+        "tier": 2,
+        "hours": 5,
+        "target": 3,
+        "base": 0,
+        "needs": ["csharp-syntax"],
+        "home": null,
+        "carry": null,
+        "newConcept": "New for you: one query language for lists and databases, translated by the compiler.",
+        "why": "The one truly new idea, easier once the rest feels familiar.",
+        "transfer": "LINQ is a list comprehension that also becomes SQL: the same Where and Select run in memory or in the database through EF Core.",
+        "template": "LINQ queries collections and databases with the same operators.",
+        "code": {
+          "from": {
+            "label": "Python",
+            "code": "[p.title for p in posts if p.published][:10]"
+          },
+          "to": {
+            "label": "C#",
+            "code": "posts.Where(p => p.Published)\n     .Select(p => p.Title)\n     .Take(10);"
+          }
+        },
+        "exercise": {
+          "prompt": "Rewrite three loops as LINQ queries, one of them against EF Core.",
+          "items": [
+            "The three loops are replaced",
+            "One query runs in the database",
+            "Results match the loop versions"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "LINQ overview",
+            "url": "https://learn.microsoft.com/en-us/dotnet/csharp/linq/"
+          }
+        ]
+      },
+      {
+        "id": "xunit",
+        "name": "Testing with xUnit",
+        "short": "xUnit",
+        "category": "Testing",
+        "tier": 2,
+        "hours": 4,
+        "target": 3,
+        "base": 0,
+        "needs": ["aspnet"],
+        "home": null,
+        "carry": {
+          "from": "Django TestCase",
+          "to": "xUnit",
+          "text": "Test classes map over; WebApplicationFactory is the test client."
+        },
+        "newConcept": null,
+        "why": "Test what you have built so far; Django TestCase carries over.",
+        "transfer": "[Fact] methods are your test methods; WebApplicationFactory hosts the app like Django's test client.",
+        "template": "xUnit runs [Fact] and [Theory] tests.",
+        "code": null,
+        "exercise": {
+          "prompt": "Write tests for the posts endpoint: one success, one 404.",
+          "items": ["dotnet test passes", "The 200 and 404 cases pass", "The app runs in memory"]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Unit testing with dotnet test",
+            "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-with-dotnet-test"
+          }
+        ]
+      }
+    ],
+    "extras": [
+      {
+        "id": "cs-signalr",
+        "name": "SignalR",
+        "hours": 4,
+        "resource": {
+          "kind": "docs",
+          "title": "Introduction to SignalR",
+          "url": "https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction"
+        }
+      },
+      {
+        "id": "cs-identity",
+        "name": "ASP.NET Core Identity",
+        "hours": 5,
+        "resource": {
+          "kind": "docs",
+          "title": "Identity on ASP.NET Core",
+          "url": "https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity"
+        }
+      },
+      {
+        "id": "cs-workers",
+        "name": "Background services",
+        "hours": 4,
+        "resource": {
+          "kind": "docs",
+          "title": "Hosted services",
+          "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/hosted-services"
+        }
+      }
+    ]
+  },
+  "rust": {
+    "title": "Rust / Axum",
+    "target": "Axum",
+    "tier": "far",
+    "headStart": 35,
+    "badgeNew": {
+      "id": "borrow",
+      "title": "Borrow checker tamer",
+      "description": "Finish ownership & borrowing, the one truly new idea"
+    },
+    "capstone": {
+      "id": "rust-capstone",
+      "name": "Build the Axum API",
+      "why": "Put it together: an Axum API on PostgreSQL with sqlx and tests.",
+      "exercise": "Ship an orders API with Axum handlers, sqlx and integration tests.",
+      "items": [
+        "GET and POST /orders work end to end",
+        "Invalid input returns 422",
+        "cargo test passes"
+      ],
+      "resources": [
+        {
+          "kind": "docs",
+          "title": "axum examples",
+          "url": "https://github.com/tokio-rs/axum/tree/main/examples"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "id": "rust-syntax",
+        "name": "Rust essentials",
+        "short": "Rust",
+        "category": "Language",
+        "tier": 1,
+        "hours": 12,
+        "target": 3,
+        "base": 0,
+        "needs": [],
+        "home": "python",
+        "carry": {
+          "from": "Python",
+          "to": "Rust",
+          "text": "Structs, enums and modules map over; errors are Result values."
+        },
+        "newConcept": null,
+        "why": "Everything else builds on it, and your Python carries over.",
+        "transfer": "Structs and impl blocks replace classes; enums carry data; a function returns Result instead of raising. match is a stricter match statement.",
+        "template": "Rust has structs, enums, traits and Result-based error handling.",
+        "code": {
+          "from": {
+            "label": "Python",
+            "code": "def parse(s: str) -> int:\n    return int(s)  # may raise"
+          },
+          "to": {
+            "label": "Rust",
+            "code": "fn parse(s: &str) -> Result<i32, ParseIntError> {\n    s.parse()\n}"
+          }
+        },
+        "exercise": {
+          "prompt": "Port a small Python module to Rust with Result-based errors.",
+          "items": [
+            "cargo clippy reports nothing",
+            "No unwrap() outside tests",
+            "One enum replaces a set of constants"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "guide",
+            "title": "The Rust book",
+            "url": "https://doc.rust-lang.org/book/"
+          }
+        ]
+      },
+      {
+        "id": "cargo",
+        "name": "Cargo",
+        "short": "Cargo",
+        "category": "Tooling",
+        "tier": 1,
+        "hours": 2,
+        "target": 2,
+        "base": 0,
+        "needs": [],
+        "home": null,
+        "carry": {
+          "from": "pip / poetry",
+          "to": "Cargo",
+          "text": "Cargo.toml is your pyproject.toml; cargo add is poetry add."
+        },
+        "newConcept": null,
+        "why": "About 2 hours; pip and poetry carry over.",
+        "transfer": "Cargo builds, tests and adds crates: cargo add, cargo test and cargo run cover your daily scripts.",
+        "template": "Cargo manages crates, builds and tests through Cargo.toml.",
+        "code": null,
+        "exercise": {
+          "prompt": "Create a binary crate and add axum and tokio.",
+          "items": ["cargo build succeeds", "Cargo.lock is committed", "target/ is ignored by Git"]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "The Cargo book",
+            "url": "https://doc.rust-lang.org/cargo/"
+          }
+        ]
+      },
+      {
+        "id": "ownership",
+        "name": "Ownership & borrowing",
+        "short": "Ownership",
+        "category": "Concept",
+        "tier": 1,
+        "hours": 12,
+        "target": 3,
+        "base": 0,
+        "needs": ["rust-syntax"],
+        "home": null,
+        "carry": null,
+        "newConcept": "New for you: the compiler tracks who owns each value and who may change it.",
+        "why": "The one truly new idea; the rest of Rust depends on it.",
+        "transfer": "Every value has one owner; you lend it with & or &mut. The compiler checks this, so there is no garbage collector and no data race.",
+        "template": "Ownership rules decide when values are freed; borrows are checked at compile time.",
+        "code": null,
+        "exercise": {
+          "prompt": "Fix five borrow checker errors in a prepared exercise without cloning.",
+          "items": [
+            "All five errors are fixed",
+            "No .clone() was added",
+            "You can explain each fix in one sentence"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "guide",
+            "title": "Understanding ownership",
+            "url": "https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html"
+          }
+        ]
+      },
+      {
+        "id": "axum",
+        "name": "Axum",
+        "short": "Axum",
+        "category": "Framework",
+        "tier": 2,
+        "hours": 10,
+        "target": 3,
+        "base": 0,
+        "needs": ["ownership", "cargo"],
+        "home": "django",
+        "carry": {
+          "from": "Django views",
+          "to": "Axum handlers",
+          "text": "Routes and views become handlers; extractors replace request parsing."
+        },
+        "newConcept": null,
+        "why": "Your urls.py and views map straight onto it, and it opens the capstone.",
+        "transfer": "A Router::route is a path() entry; extractors like Path and Json parse the request for you; tower layers are middleware.",
+        "template": "Axum routes requests to async handlers and parses input with extractors.",
+        "code": {
+          "from": {
+            "label": "Django",
+            "code": "path(\"posts/<int:id>/\", views.show)"
+          },
+          "to": {
+            "label": "Axum",
+            "code": "Router::new().route(\"/posts/{id}\", get(show));\n\nasync fn show(Path(id): Path<i64>) -> Json<Post> { … }"
+          }
+        },
+        "exercise": {
+          "prompt": "Add a JSON endpoint that returns one post by id, with a 404 for a missing post.",
+          "items": [
+            "GET /posts/{id} returns JSON",
+            "A missing id returns 404",
+            "A tower layer logs every request"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "axum on docs.rs",
+            "url": "https://docs.rs/axum/latest/axum/"
+          }
+        ]
+      },
+      {
+        "id": "sqlx",
+        "name": "sqlx",
+        "short": "sqlx",
+        "category": "Database",
+        "tier": 2,
+        "hours": 6,
+        "target": 3,
+        "base": 1,
+        "needs": ["rust-syntax"],
+        "home": "postgresql",
+        "carry": {
+          "from": "Django ORM",
+          "to": "sqlx",
+          "text": "You write SQL; sqlx checks it against the database at compile time."
+        },
+        "newConcept": null,
+        "why": "Your PostgreSQL carries over: you write the SQL yourself.",
+        "transfer": "sqlx is not an ORM: you write SQL with bound parameters, and query! checks it against your schema at compile time. Migrations are plain SQL files.",
+        "template": "sqlx runs SQL with bound parameters and checks queries at compile time.",
+        "code": null,
+        "exercise": {
+          "prompt": "Query the 10 newest published posts with query_as!.",
+          "items": [
+            "The migration runs on PostgreSQL",
+            "The query is checked at compile time",
+            "Parameters are bound, never formatted"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "sqlx on docs.rs",
+            "url": "https://docs.rs/sqlx/latest/sqlx/"
+          }
+        ]
+      },
+      {
+        "id": "rust-tests",
+        "name": "Testing in Rust",
+        "short": "Rust tests",
+        "category": "Testing",
+        "tier": 2,
+        "hours": 4,
+        "target": 3,
+        "base": 0,
+        "needs": ["axum"],
+        "home": null,
+        "carry": {
+          "from": "Django TestCase",
+          "to": "cargo test",
+          "text": "Unit tests live next to the code; integration tests call the router."
+        },
+        "newConcept": null,
+        "why": "Test what you have built so far; Django TestCase carries over.",
+        "transfer": "#[test] functions are your test methods; tower's oneshot calls the router like Django's client.",
+        "template": "cargo test runs unit tests in modules and integration tests in tests/.",
+        "code": null,
+        "exercise": {
+          "prompt": "Write tests for the posts endpoint: one success, one 404.",
+          "items": [
+            "cargo test passes",
+            "The 200 and 404 cases pass",
+            "The router is called in memory"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "guide",
+            "title": "Writing automated tests",
+            "url": "https://doc.rust-lang.org/book/ch11-00-testing.html"
+          }
+        ]
+      }
+    ],
+    "extras": [
+      {
+        "id": "rust-tokio",
+        "name": "Tokio tasks",
+        "hours": 5,
+        "resource": {
+          "kind": "guide",
+          "title": "Tokio tutorial: spawning",
+          "url": "https://tokio.rs/tokio/tutorial/spawning"
+        }
+      },
+      {
+        "id": "rust-serde",
+        "name": "Serde",
+        "hours": 3,
+        "resource": {
+          "kind": "docs",
+          "title": "Serde",
+          "url": "https://serde.rs/"
+        }
+      },
+      {
+        "id": "rust-tracing",
+        "name": "Tracing",
+        "hours": 3,
+        "resource": {
+          "kind": "docs",
+          "title": "tracing on docs.rs",
+          "url": "https://docs.rs/tracing/latest/tracing/"
+        }
+      }
+    ]
+  },
+  "clojure": {
+    "title": "Clojure / Ring",
+    "target": "Ring",
+    "tier": "far",
+    "headStart": 30,
+    "badgeNew": {
+      "id": "immutable",
+      "title": "Immutable mind",
+      "description": "Finish immutable data, the one truly new idea"
+    },
+    "capstone": {
+      "id": "clojure-capstone",
+      "name": "Build the Ring API",
+      "why": "Put it together: a Ring API with next.jdbc and tests.",
+      "exercise": "Ship an orders API with Ring handlers, Reitit routes and next.jdbc.",
+      "items": [
+        "GET and POST /orders work end to end",
+        "Invalid input returns 422",
+        "clojure -X:test passes"
+      ],
+      "resources": [
+        {
+          "kind": "docs",
+          "title": "Reitit",
+          "url": "https://cljdoc.org/d/metosin/reitit"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "id": "clojure-syntax",
+        "name": "Clojure essentials",
+        "short": "Clojure",
+        "category": "Language",
+        "tier": 1,
+        "hours": 10,
+        "target": 3,
+        "base": 0,
+        "needs": [],
+        "home": "python",
+        "carry": {
+          "from": "Python",
+          "to": "Clojure",
+          "text": "Functions, dicts and lists carry over; the syntax is all parentheses."
+        },
+        "newConcept": null,
+        "why": "Everything else builds on it, and your Python carries over.",
+        "transfer": "Clojure code is data: (f x y) calls f. Maps are your dicts and vectors your lists, and the REPL is a Python shell wired into your editor.",
+        "template": "Clojure is a Lisp on the JVM with maps, vectors and functions at its core.",
+        "code": {
+          "from": {
+            "label": "Python",
+            "code": "{\"title\": \"Hi\", \"tags\": [\"a\"]}"
+          },
+          "to": {
+            "label": "Clojure",
+            "code": "{:title \"Hi\" :tags [\"a\"]}"
+          }
+        },
+        "exercise": {
+          "prompt": "Port three small Python functions to Clojure and run them in the REPL.",
+          "items": [
+            "All three run in the REPL",
+            "No mutable state is used",
+            "Each function has a docstring"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "guide",
+            "title": "Learn Clojure: syntax",
+            "url": "https://clojure.org/guides/learn/syntax"
+          }
+        ]
+      },
+      {
+        "id": "clj-deps",
+        "name": "deps.edn & the CLI",
+        "short": "deps.edn",
+        "category": "Tooling",
+        "tier": 1,
+        "hours": 2,
+        "target": 2,
+        "base": 0,
+        "needs": [],
+        "home": null,
+        "carry": {
+          "from": "pip / poetry",
+          "to": "deps.edn",
+          "text": "deps.edn lists libraries and aliases, like pyproject.toml."
+        },
+        "newConcept": null,
+        "why": "About 2 hours; pip and poetry carry over.",
+        "transfer": "deps.edn is your pyproject.toml; aliases are your scripts.",
+        "template": "The Clojure CLI resolves libraries from deps.edn and runs aliases.",
+        "code": null,
+        "exercise": {
+          "prompt": "Create a project with deps.edn, add Ring and a :run alias.",
+          "items": [
+            "clojure -M:run starts the server",
+            "The library resolves",
+            ".cpcache is ignored by Git"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "guide",
+            "title": "Deps and CLI",
+            "url": "https://clojure.org/guides/deps_and_cli"
+          }
+        ]
+      },
+      {
+        "id": "immutable",
+        "name": "Immutable data",
+        "short": "Immutable data",
+        "category": "Concept",
+        "tier": 1,
+        "hours": 8,
+        "target": 3,
+        "base": 0,
+        "needs": ["clojure-syntax"],
+        "home": null,
+        "carry": null,
+        "newConcept": "New for you: values never change; you make new ones and keep state in one place.",
+        "why": "The one truly new idea; Clojure programs are built on it.",
+        "transfer": "Nothing changes in place: assoc returns a new map that shares structure with the old one. State lives in an atom you swap! on purpose.",
+        "template": "Clojure collections are persistent and immutable; atoms hold changing state.",
+        "code": null,
+        "exercise": {
+          "prompt": "Rewrite a stateful Python class as pure functions plus one atom.",
+          "items": [
+            "Only the atom changes",
+            "Every function returns new data",
+            "A test shows the old value is unchanged"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Data structures",
+            "url": "https://clojure.org/reference/data_structures"
+          }
+        ]
+      },
+      {
+        "id": "ring",
+        "name": "Ring & Reitit",
+        "short": "Ring",
+        "category": "Framework",
+        "tier": 2,
+        "hours": 8,
+        "target": 3,
+        "base": 0,
+        "needs": ["immutable", "clj-deps"],
+        "home": "django",
+        "carry": {
+          "from": "Django views",
+          "to": "Ring handlers",
+          "text": "A request is a map in, a response a map out; middleware wraps handlers."
+        },
+        "newConcept": null,
+        "why": "Your urls.py and views map straight onto it, and it opens the capstone.",
+        "transfer": "A Ring handler is a view that takes a request map and returns a response map; Reitit routes are your urls.py as data.",
+        "template": "Ring models HTTP as maps; middleware are functions that wrap handlers.",
+        "code": {
+          "from": {
+            "label": "Django",
+            "code": "path(\"posts/<int:id>/\", views.show)"
+          },
+          "to": {
+            "label": "Reitit",
+            "code": "[\"/posts/:id\" {:get show-post}]"
+          }
+        },
+        "exercise": {
+          "prompt": "Add a JSON endpoint that returns one post by id, with a 404 for a missing post.",
+          "items": [
+            "GET /posts/:id returns JSON",
+            "A missing id returns 404",
+            "A middleware logs every request"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "Ring wiki",
+            "url": "https://github.com/ring-clojure/ring/wiki"
+          }
+        ]
+      },
+      {
+        "id": "next-jdbc",
+        "name": "next.jdbc",
+        "short": "next.jdbc",
+        "category": "Database",
+        "tier": 2,
+        "hours": 5,
+        "target": 3,
+        "base": 1,
+        "needs": ["clojure-syntax"],
+        "home": "postgresql",
+        "carry": {
+          "from": "Django ORM",
+          "to": "next.jdbc",
+          "text": "You write SQL; rows come back as maps."
+        },
+        "newConcept": null,
+        "why": "Your PostgreSQL carries over: you write the SQL yourself.",
+        "transfer": "next.jdbc runs SQL with parameters and returns plain maps, so no model classes are needed.",
+        "template": "next.jdbc executes SQL and returns rows as Clojure maps.",
+        "code": null,
+        "exercise": {
+          "prompt": "Query the 10 newest published posts with next.jdbc.",
+          "items": [
+            "The query runs on PostgreSQL",
+            "Parameters are bound",
+            "Rows come back as maps"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "next.jdbc",
+            "url": "https://cljdoc.org/d/com.github.seancorfield/next.jdbc"
+          }
+        ]
+      },
+      {
+        "id": "clj-test",
+        "name": "clojure.test",
+        "short": "clojure.test",
+        "category": "Testing",
+        "tier": 2,
+        "hours": 3,
+        "target": 3,
+        "base": 0,
+        "needs": ["ring"],
+        "home": null,
+        "carry": {
+          "from": "Django TestCase",
+          "to": "clojure.test",
+          "text": "deftest replaces test methods; handlers are plain functions to call."
+        },
+        "newConcept": null,
+        "why": "Test what you have built so far; Django TestCase carries over.",
+        "transfer": "deftest and is are your test methods and assertions; since a handler is a function, you call it with a request map.",
+        "template": "clojure.test defines tests with deftest and checks them with is.",
+        "code": null,
+        "exercise": {
+          "prompt": "Write tests for the posts handler: one success, one 404.",
+          "items": [
+            "The test alias runs the suite",
+            "The 200 and 404 cases pass",
+            "Handlers are called directly"
+          ]
+        },
+        "resources": [
+          {
+            "kind": "docs",
+            "title": "clojure.test API",
+            "url": "https://clojure.github.io/clojure/clojure.test-api.html"
+          }
+        ]
+      }
+    ],
+    "extras": [
+      {
+        "id": "clj-async",
+        "name": "core.async",
+        "hours": 5,
+        "resource": {
+          "kind": "docs",
+          "title": "core.async",
+          "url": "https://github.com/clojure/core.async"
+        }
+      },
+      {
+        "id": "clj-malli",
+        "name": "Malli schemas",
+        "hours": 3,
+        "resource": {
+          "kind": "docs",
+          "title": "Malli",
+          "url": "https://github.com/metosin/malli"
+        }
+      },
+      {
+        "id": "clj-integrant",
+        "name": "Integrant",
+        "hours": 3,
+        "resource": {
+          "kind": "docs",
+          "title": "Integrant",
+          "url": "https://github.com/weavejester/integrant"
+        }
+      }
+    ]
+  }
+}

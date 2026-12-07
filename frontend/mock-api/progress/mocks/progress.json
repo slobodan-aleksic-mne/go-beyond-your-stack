@@ -1,0 +1,5724 @@
+{
+  "snapshots": {
+    "v2:0|pending": {
+      "versionNumber": 2,
+      "next": {
+        "skillId": "ecto",
+        "name": "Ecto: schemas, migrations, queries",
+        "meta": "Tier 2 · Core · 6 h · +60 XP · Lv 2 → 3",
+        "pill": "In progress",
+        "why": "Needed for the Phoenix API. You already know half of it from the Django ORM.",
+        "action": "Continue this step"
+      },
+      "after": [
+        {
+          "skillId": "routing",
+          "name": "Phoenix routing & controllers",
+          "note": "Ready now · 10 h",
+          "locked": false
+        },
+        {
+          "skillId": "exunit",
+          "name": "ExUnit testing",
+          "note": "Unlocks after Phoenix routing · 5 h",
+          "locked": true
+        },
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Unlocks after Phoenix routing · 10 h",
+          "locked": true
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 2,
+        "proposal": {
+          "proposalId": "requirement",
+          "text": "The AI coach proposed version 3 for “a realtime order dashboard”: +2 skills, +12 h."
+        },
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3 (proposal)",
+            "title": "Version 2 → 3 (proposal)",
+            "meta": "proposed by the AI coach · not applied yet",
+            "impact": {
+              "title": "If you apply it",
+              "lines": [
+                "Your 2 finished steps stay done, with their XP",
+                "+12 h on the path (46 → 58 h)",
+                "Ticks on your current exercise and your skill levels stay as they are"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "Phoenix LiveView",
+                "reason": "Added for “a realtime order dashboard”: the UI stays live",
+                "hours": "+8 h"
+              },
+              {
+                "kind": "add",
+                "names": "Phoenix PubSub",
+                "reason": "Added: pushes new orders to every open dashboard",
+                "hours": "+4 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP, ExUnit",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v1-v2"
+      },
+      "stats": {
+        "stepsDone": 2,
+        "stepsTotal": 7,
+        "stepsPercent": 29,
+        "hoursText": "15 of 46 h",
+        "xpEarned": 150,
+        "xpTotal": 460,
+        "xpPercent": 33
+      },
+      "badges": {
+        "earned": 0,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "2/3",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": null
+    },
+    "v2:0|discarded": {
+      "versionNumber": 2,
+      "next": {
+        "skillId": "ecto",
+        "name": "Ecto: schemas, migrations, queries",
+        "meta": "Tier 2 · Core · 6 h · +60 XP · Lv 2 → 3",
+        "pill": "In progress",
+        "why": "Needed for the Phoenix API. You already know half of it from the Django ORM.",
+        "action": "Continue this step"
+      },
+      "after": [
+        {
+          "skillId": "routing",
+          "name": "Phoenix routing & controllers",
+          "note": "Ready now · 10 h",
+          "locked": false
+        },
+        {
+          "skillId": "exunit",
+          "name": "ExUnit testing",
+          "note": "Unlocks after Phoenix routing · 5 h",
+          "locked": true
+        },
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Unlocks after Phoenix routing · 10 h",
+          "locked": true
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 2,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v1-v2"
+      },
+      "stats": {
+        "stepsDone": 2,
+        "stepsTotal": 7,
+        "stepsPercent": 29,
+        "hoursText": "15 of 46 h",
+        "xpEarned": 150,
+        "xpTotal": 460,
+        "xpPercent": 33
+      },
+      "badges": {
+        "earned": 0,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "2/3",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": null
+    },
+    "v2:1|pending": {
+      "versionNumber": 2,
+      "next": {
+        "skillId": "routing",
+        "name": "Phoenix routing & controllers",
+        "meta": "Tier 2 · Core · 10 h · +100 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "Its prerequisites (Elixir syntax, Mix & Hex) are done, and your Django urls.py and views map straight onto the router and controllers.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "exunit",
+          "name": "ExUnit testing",
+          "note": "Unlocks after Phoenix routing · 5 h",
+          "locked": true
+        },
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Unlocks after Phoenix routing · 10 h",
+          "locked": true
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 2,
+        "proposal": {
+          "proposalId": "requirement",
+          "text": "The AI coach proposed version 3 for “a realtime order dashboard”: +2 skills, +12 h."
+        },
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3 (proposal)",
+            "title": "Version 2 → 3 (proposal)",
+            "meta": "proposed by the AI coach · not applied yet",
+            "impact": {
+              "title": "If you apply it",
+              "lines": [
+                "Your 3 finished steps stay done, with their XP",
+                "+12 h on the path (46 → 58 h)",
+                "Ticks on your current exercise and your skill levels stay as they are"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "Phoenix LiveView",
+                "reason": "Added for “a realtime order dashboard”: the UI stays live",
+                "hours": "+8 h"
+              },
+              {
+                "kind": "add",
+                "names": "Phoenix PubSub",
+                "reason": "Added: pushes new orders to every open dashboard",
+                "hours": "+4 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Phoenix routing, OTP, ExUnit",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v1-v2"
+      },
+      "stats": {
+        "stepsDone": 3,
+        "stepsTotal": 7,
+        "stepsPercent": 43,
+        "hoursText": "21 of 46 h",
+        "xpEarned": 210,
+        "xpTotal": 460,
+        "xpPercent": 46
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": true
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "askLevel": true,
+        "xp": 60,
+        "baseLevel": 2,
+        "targetLevel": 3,
+        "stepsText": "That makes 3 of 7 steps; your next step is unlocked.",
+        "badge": "Badge earned: Bridge builder"
+      }
+    },
+    "v2:1|discarded": {
+      "versionNumber": 2,
+      "next": {
+        "skillId": "routing",
+        "name": "Phoenix routing & controllers",
+        "meta": "Tier 2 · Core · 10 h · +100 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "Its prerequisites (Elixir syntax, Mix & Hex) are done, and your Django urls.py and views map straight onto the router and controllers.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "exunit",
+          "name": "ExUnit testing",
+          "note": "Unlocks after Phoenix routing · 5 h",
+          "locked": true
+        },
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Unlocks after Phoenix routing · 10 h",
+          "locked": true
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 2,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v1-v2"
+      },
+      "stats": {
+        "stepsDone": 3,
+        "stepsTotal": 7,
+        "stepsPercent": 43,
+        "hoursText": "21 of 46 h",
+        "xpEarned": 210,
+        "xpTotal": 460,
+        "xpPercent": 46
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": true
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "askLevel": true,
+        "xp": 60,
+        "baseLevel": 2,
+        "targetLevel": 3,
+        "stepsText": "That makes 3 of 7 steps; your next step is unlocked.",
+        "badge": "Badge earned: Bridge builder"
+      }
+    },
+    "v2:2|pending": {
+      "versionNumber": 2,
+      "next": {
+        "skillId": "exunit",
+        "name": "ExUnit testing",
+        "meta": "Tier 2 · Core · 5 h · +50 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "The capstone API needs tests; Django TestCase carries over.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Ready now · 10 h",
+          "locked": false
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 2,
+        "proposal": {
+          "proposalId": "requirement",
+          "text": "The AI coach proposed version 3 for “a realtime order dashboard”: +2 skills, +12 h."
+        },
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3 (proposal)",
+            "title": "Version 2 → 3 (proposal)",
+            "meta": "proposed by the AI coach · not applied yet",
+            "impact": {
+              "title": "If you apply it",
+              "lines": [
+                "Your 4 finished steps stay done, with their XP",
+                "+12 h on the path (46 → 58 h)",
+                "Ticks on your current exercise and your skill levels stay as they are"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "Phoenix LiveView",
+                "reason": "Added for “a realtime order dashboard”: the UI stays live",
+                "hours": "+8 h"
+              },
+              {
+                "kind": "add",
+                "names": "Phoenix PubSub",
+                "reason": "Added: pushes new orders to every open dashboard",
+                "hours": "+4 h"
+              },
+              {
+                "kind": "keep",
+                "names": "OTP, ExUnit",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v1-v2"
+      },
+      "stats": {
+        "stepsDone": 4,
+        "stepsTotal": 7,
+        "stepsPercent": 57,
+        "hoursText": "31 of 46 h",
+        "xpEarned": 310,
+        "xpTotal": 460,
+        "xpPercent": 67
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "askLevel": true,
+        "xp": 100,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 4 of 7 steps; your next step is unlocked.",
+        "badge": null
+      }
+    },
+    "v2:2|discarded": {
+      "versionNumber": 2,
+      "next": {
+        "skillId": "exunit",
+        "name": "ExUnit testing",
+        "meta": "Tier 2 · Core · 5 h · +50 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "The capstone API needs tests; Django TestCase carries over.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Ready now · 10 h",
+          "locked": false
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 2,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v1-v2"
+      },
+      "stats": {
+        "stepsDone": 4,
+        "stepsTotal": 7,
+        "stepsPercent": 57,
+        "hoursText": "31 of 46 h",
+        "xpEarned": 310,
+        "xpTotal": 460,
+        "xpPercent": 67
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "askLevel": true,
+        "xp": 100,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 4 of 7 steps; your next step is unlocked.",
+        "badge": null
+      }
+    },
+    "v2:3|pending": {
+      "versionNumber": 2,
+      "next": {
+        "skillId": "otp",
+        "name": "OTP & GenServer",
+        "meta": "Tier 2 · Core · 10 h · +100 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "Processes and supervisors are what make Phoenix fast and resilient; this is the one truly new idea.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 2,
+        "proposal": {
+          "proposalId": "requirement",
+          "text": "The AI coach proposed version 3 for “a realtime order dashboard”: +2 skills, +12 h."
+        },
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3 (proposal)",
+            "title": "Version 2 → 3 (proposal)",
+            "meta": "proposed by the AI coach · not applied yet",
+            "impact": {
+              "title": "If you apply it",
+              "lines": [
+                "Your 5 finished steps stay done, with their XP",
+                "+12 h on the path (46 → 58 h)",
+                "Ticks on your current exercise and your skill levels stay as they are"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "Phoenix LiveView",
+                "reason": "Added for “a realtime order dashboard”: the UI stays live",
+                "hours": "+8 h"
+              },
+              {
+                "kind": "add",
+                "names": "Phoenix PubSub",
+                "reason": "Added: pushes new orders to every open dashboard",
+                "hours": "+4 h"
+              },
+              {
+                "kind": "keep",
+                "names": "OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing, ExUnit",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v1-v2"
+      },
+      "stats": {
+        "stepsDone": 5,
+        "stepsTotal": 7,
+        "stepsPercent": 71,
+        "hoursText": "36 of 46 h",
+        "xpEarned": 360,
+        "xpTotal": 460,
+        "xpPercent": 78
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "exunit",
+        "name": "ExUnit",
+        "askLevel": true,
+        "xp": 50,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 5 of 7 steps; your next step is unlocked.",
+        "badge": null
+      }
+    },
+    "v2:3|discarded": {
+      "versionNumber": 2,
+      "next": {
+        "skillId": "otp",
+        "name": "OTP & GenServer",
+        "meta": "Tier 2 · Core · 10 h · +100 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "Processes and supervisors are what make Phoenix fast and resilient; this is the one truly new idea.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 2,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v1-v2"
+      },
+      "stats": {
+        "stepsDone": 5,
+        "stepsTotal": 7,
+        "stepsPercent": 71,
+        "hoursText": "36 of 46 h",
+        "xpEarned": 360,
+        "xpTotal": 460,
+        "xpPercent": 78
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "exunit",
+        "name": "ExUnit",
+        "askLevel": true,
+        "xp": 50,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 5 of 7 steps; your next step is unlocked.",
+        "badge": null
+      }
+    },
+    "v2:4|pending": {
+      "versionNumber": 2,
+      "next": {
+        "skillId": "capstone",
+        "name": "Build the Phoenix API",
+        "meta": "Capstone · uses every Tier 2 skill",
+        "pill": "Ready now",
+        "why": "The goal: an API that uses every Tier 2 skill.",
+        "action": "Start this step"
+      },
+      "after": [],
+      "changes": {
+        "currentVersion": 2,
+        "proposal": {
+          "proposalId": "requirement",
+          "text": "The AI coach proposed version 3 for “a realtime order dashboard”: +2 skills, +12 h."
+        },
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3 (proposal)",
+            "title": "Version 2 → 3 (proposal)",
+            "meta": "proposed by the AI coach · not applied yet",
+            "impact": {
+              "title": "If you apply it",
+              "lines": [
+                "Your 6 finished steps stay done, with their XP",
+                "+12 h on the path (46 → 58 h)",
+                "Ticks on your current exercise and your skill levels stay as they are"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "Phoenix LiveView",
+                "reason": "Added for “a realtime order dashboard”: the UI stays live",
+                "hours": "+8 h"
+              },
+              {
+                "kind": "add",
+                "names": "Phoenix PubSub",
+                "reason": "Added: pushes new orders to every open dashboard",
+                "hours": "+4 h"
+              },
+              {
+                "kind": "keep",
+                "names": "",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing, ExUnit, OTP",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v1-v2"
+      },
+      "stats": {
+        "stepsDone": 6,
+        "stepsTotal": 7,
+        "stepsPercent": 86,
+        "hoursText": "46 of 46 h",
+        "xpEarned": 460,
+        "xpTotal": 460,
+        "xpPercent": 100
+      },
+      "badges": {
+        "earned": 2,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": true
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "otp",
+        "name": "OTP",
+        "askLevel": true,
+        "xp": 100,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 6 of 7 steps; your next step is unlocked.",
+        "badge": "Badge earned: Into the BEAM"
+      }
+    },
+    "v2:4|discarded": {
+      "versionNumber": 2,
+      "next": {
+        "skillId": "capstone",
+        "name": "Build the Phoenix API",
+        "meta": "Capstone · uses every Tier 2 skill",
+        "pill": "Ready now",
+        "why": "The goal: an API that uses every Tier 2 skill.",
+        "action": "Start this step"
+      },
+      "after": [],
+      "changes": {
+        "currentVersion": 2,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v1-v2"
+      },
+      "stats": {
+        "stepsDone": 6,
+        "stepsTotal": 7,
+        "stepsPercent": 86,
+        "hoursText": "46 of 46 h",
+        "xpEarned": 460,
+        "xpTotal": 460,
+        "xpPercent": 100
+      },
+      "badges": {
+        "earned": 2,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": true
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "otp",
+        "name": "OTP",
+        "askLevel": true,
+        "xp": 100,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 6 of 7 steps; your next step is unlocked.",
+        "badge": "Badge earned: Into the BEAM"
+      }
+    },
+    "v2:5|pending": {
+      "versionNumber": 2,
+      "next": null,
+      "after": [],
+      "changes": {
+        "currentVersion": 2,
+        "proposal": {
+          "proposalId": "requirement",
+          "text": "The AI coach proposed version 3 for “a realtime order dashboard”: +2 skills, +12 h."
+        },
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3 (proposal)",
+            "title": "Version 2 → 3 (proposal)",
+            "meta": "proposed by the AI coach · not applied yet",
+            "impact": {
+              "title": "If you apply it",
+              "lines": [
+                "Your 7 finished steps stay done, with their XP",
+                "+12 h on the path (46 → 58 h)",
+                "Ticks on your current exercise and your skill levels stay as they are"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "Phoenix LiveView",
+                "reason": "Added for “a realtime order dashboard”: the UI stays live",
+                "hours": "+8 h"
+              },
+              {
+                "kind": "add",
+                "names": "Phoenix PubSub",
+                "reason": "Added: pushes new orders to every open dashboard",
+                "hours": "+4 h"
+              },
+              {
+                "kind": "keep",
+                "names": "",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing, ExUnit, OTP, Phoenix API",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v1-v2"
+      },
+      "stats": {
+        "stepsDone": 7,
+        "stepsTotal": 7,
+        "stepsPercent": 100,
+        "hoursText": "46 of 46 h",
+        "xpEarned": 460,
+        "xpTotal": 460,
+        "xpPercent": 100
+      },
+      "badges": {
+        "earned": 3,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": true
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "capstone",
+        "name": "The Phoenix API",
+        "askLevel": false,
+        "xp": 0,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 7 of 7 steps; every step is done.",
+        "badge": "Badge earned: Boss: Phoenix API"
+      }
+    },
+    "v2:5|discarded": {
+      "versionNumber": 2,
+      "next": null,
+      "after": [],
+      "changes": {
+        "currentVersion": 2,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v1-v2"
+      },
+      "stats": {
+        "stepsDone": 7,
+        "stepsTotal": 7,
+        "stepsPercent": 100,
+        "hoursText": "46 of 46 h",
+        "xpEarned": 460,
+        "xpTotal": 460,
+        "xpPercent": 100
+      },
+      "badges": {
+        "earned": 3,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": true
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "capstone",
+        "name": "The Phoenix API",
+        "askLevel": false,
+        "xp": 0,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 7 of 7 steps; every step is done.",
+        "badge": "Badge earned: Boss: Phoenix API"
+      }
+    },
+    "v3-realtime:0|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "ecto",
+        "name": "Ecto: schemas, migrations, queries",
+        "meta": "Tier 2 · Core · 6 h · +60 XP · Lv 2 → 3",
+        "pill": "In progress",
+        "why": "Needed for the Phoenix API. You already know half of it from the Django ORM.",
+        "action": "Continue this step"
+      },
+      "after": [
+        {
+          "skillId": "routing",
+          "name": "Phoenix routing & controllers",
+          "note": "Ready now · 10 h",
+          "locked": false
+        },
+        {
+          "skillId": "liveview",
+          "name": "Phoenix LiveView",
+          "note": "Unlocks after Phoenix routing · 8 h",
+          "locked": true
+        },
+        {
+          "skillId": "pubsub",
+          "name": "Phoenix PubSub",
+          "note": "Unlocks after Phoenix routing · 4 h",
+          "locked": true
+        },
+        {
+          "skillId": "exunit",
+          "name": "ExUnit testing",
+          "note": "Unlocks after Phoenix routing · 5 h",
+          "locked": true
+        },
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Unlocks after Phoenix routing · 10 h",
+          "locked": true
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+12 h on the path (46 → 58 h)",
+                "Next step: Ecto: schemas, migrations, queries",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "Phoenix LiveView",
+                "reason": "Added for “a realtime order dashboard”: the UI stays live",
+                "hours": "+8 h"
+              },
+              {
+                "kind": "add",
+                "names": "Phoenix PubSub",
+                "reason": "Added: pushes new orders to every open dashboard",
+                "hours": "+4 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP, ExUnit",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 2,
+        "stepsTotal": 9,
+        "stepsPercent": 22,
+        "hoursText": "15 of 58 h",
+        "xpEarned": 150,
+        "xpTotal": 580,
+        "xpPercent": 26
+      },
+      "badges": {
+        "earned": 0,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "2/3",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": null
+    },
+    "v3-realtime:1|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "routing",
+        "name": "Phoenix routing & controllers",
+        "meta": "Tier 2 · Core · 10 h · +100 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "Its prerequisites (Elixir syntax, Mix & Hex) are done, and your Django urls.py and views map straight onto the router and controllers.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "liveview",
+          "name": "Phoenix LiveView",
+          "note": "Unlocks after Phoenix routing · 8 h",
+          "locked": true
+        },
+        {
+          "skillId": "pubsub",
+          "name": "Phoenix PubSub",
+          "note": "Unlocks after Phoenix routing · 4 h",
+          "locked": true
+        },
+        {
+          "skillId": "exunit",
+          "name": "ExUnit testing",
+          "note": "Unlocks after Phoenix routing · 5 h",
+          "locked": true
+        },
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Unlocks after Phoenix routing · 10 h",
+          "locked": true
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 3 finished steps stayed done, with their XP",
+                "+12 h on the path (46 → 58 h)",
+                "Next step: Phoenix routing & controllers",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "Phoenix LiveView",
+                "reason": "Added for “a realtime order dashboard”: the UI stays live",
+                "hours": "+8 h"
+              },
+              {
+                "kind": "add",
+                "names": "Phoenix PubSub",
+                "reason": "Added: pushes new orders to every open dashboard",
+                "hours": "+4 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Phoenix routing, OTP, ExUnit",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 3,
+        "stepsTotal": 9,
+        "stepsPercent": 33,
+        "hoursText": "21 of 58 h",
+        "xpEarned": 210,
+        "xpTotal": 580,
+        "xpPercent": 36
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": true
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "askLevel": true,
+        "xp": 60,
+        "baseLevel": 2,
+        "targetLevel": 3,
+        "stepsText": "That makes 3 of 9 steps; your next step is unlocked.",
+        "badge": "Badge earned: Bridge builder"
+      }
+    },
+    "v3-realtime:2|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "liveview",
+        "name": "Phoenix LiveView",
+        "meta": "Tier 2 · Core · 8 h · +80 XP · Lv 0 → 2",
+        "pill": "Ready now",
+        "why": "The realtime order dashboard renders with LiveView.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "pubsub",
+          "name": "Phoenix PubSub",
+          "note": "Ready now · 4 h",
+          "locked": false
+        },
+        {
+          "skillId": "exunit",
+          "name": "ExUnit testing",
+          "note": "Ready now · 5 h",
+          "locked": false
+        },
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Ready now · 10 h",
+          "locked": false
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 4 finished steps stayed done, with their XP",
+                "+12 h on the path (46 → 58 h)",
+                "Next step: Phoenix LiveView",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "Phoenix LiveView",
+                "reason": "Added for “a realtime order dashboard”: the UI stays live",
+                "hours": "+8 h"
+              },
+              {
+                "kind": "add",
+                "names": "Phoenix PubSub",
+                "reason": "Added: pushes new orders to every open dashboard",
+                "hours": "+4 h"
+              },
+              {
+                "kind": "keep",
+                "names": "OTP, ExUnit",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 4,
+        "stepsTotal": 9,
+        "stepsPercent": 44,
+        "hoursText": "31 of 58 h",
+        "xpEarned": 310,
+        "xpTotal": 580,
+        "xpPercent": 53
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "askLevel": true,
+        "xp": 100,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 4 of 9 steps; your next step is unlocked.",
+        "badge": null
+      }
+    },
+    "v3-realtime:3|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "pubsub",
+        "name": "Phoenix PubSub",
+        "meta": "Tier 2 · Core · 4 h · +40 XP · Lv 0 → 2",
+        "pill": "Ready now",
+        "why": "Pushes each new order to every open dashboard.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "exunit",
+          "name": "ExUnit testing",
+          "note": "Ready now · 5 h",
+          "locked": false
+        },
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Ready now · 10 h",
+          "locked": false
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 5 finished steps stayed done, with their XP",
+                "+12 h on the path (46 → 58 h)",
+                "Next step: Phoenix PubSub",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "Phoenix LiveView",
+                "reason": "Added for “a realtime order dashboard”: the UI stays live",
+                "hours": "+8 h"
+              },
+              {
+                "kind": "add",
+                "names": "Phoenix PubSub",
+                "reason": "Added: pushes new orders to every open dashboard",
+                "hours": "+4 h"
+              },
+              {
+                "kind": "keep",
+                "names": "OTP, ExUnit",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing, Phoenix LiveView",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 5,
+        "stepsTotal": 9,
+        "stepsPercent": 56,
+        "hoursText": "39 of 58 h",
+        "xpEarned": 390,
+        "xpTotal": 580,
+        "xpPercent": 67
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "liveview",
+        "name": "Phoenix LiveView",
+        "askLevel": true,
+        "xp": 80,
+        "baseLevel": 0,
+        "targetLevel": 2,
+        "stepsText": "That makes 5 of 9 steps; your next step is unlocked.",
+        "badge": null
+      }
+    },
+    "v3-realtime:4|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "exunit",
+        "name": "ExUnit testing",
+        "meta": "Tier 2 · Core · 5 h · +50 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "The capstone API needs tests; Django TestCase carries over.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Ready now · 10 h",
+          "locked": false
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 6 finished steps stayed done, with their XP",
+                "+12 h on the path (46 → 58 h)",
+                "Next step: ExUnit testing",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "Phoenix LiveView",
+                "reason": "Added for “a realtime order dashboard”: the UI stays live",
+                "hours": "+8 h"
+              },
+              {
+                "kind": "add",
+                "names": "Phoenix PubSub",
+                "reason": "Added: pushes new orders to every open dashboard",
+                "hours": "+4 h"
+              },
+              {
+                "kind": "keep",
+                "names": "OTP, ExUnit",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing, Phoenix LiveView, Phoenix PubSub",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 6,
+        "stepsTotal": 9,
+        "stepsPercent": 67,
+        "hoursText": "43 of 58 h",
+        "xpEarned": 430,
+        "xpTotal": 580,
+        "xpPercent": 74
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "pubsub",
+        "name": "Phoenix PubSub",
+        "askLevel": true,
+        "xp": 40,
+        "baseLevel": 0,
+        "targetLevel": 2,
+        "stepsText": "That makes 6 of 9 steps; your next step is unlocked.",
+        "badge": null
+      }
+    },
+    "v3-realtime:5|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "otp",
+        "name": "OTP & GenServer",
+        "meta": "Tier 2 · Core · 10 h · +100 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "Processes and supervisors are what make Phoenix fast and resilient; this is the one truly new idea.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 7 finished steps stayed done, with their XP",
+                "+12 h on the path (46 → 58 h)",
+                "Next step: OTP & GenServer",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "Phoenix LiveView",
+                "reason": "Added for “a realtime order dashboard”: the UI stays live",
+                "hours": "+8 h"
+              },
+              {
+                "kind": "add",
+                "names": "Phoenix PubSub",
+                "reason": "Added: pushes new orders to every open dashboard",
+                "hours": "+4 h"
+              },
+              {
+                "kind": "keep",
+                "names": "OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing, Phoenix LiveView, Phoenix PubSub, ExUnit",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 7,
+        "stepsTotal": 9,
+        "stepsPercent": 78,
+        "hoursText": "48 of 58 h",
+        "xpEarned": 480,
+        "xpTotal": 580,
+        "xpPercent": 83
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "exunit",
+        "name": "ExUnit",
+        "askLevel": true,
+        "xp": 50,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 7 of 9 steps; your next step is unlocked.",
+        "badge": null
+      }
+    },
+    "v3-realtime:6|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "capstone",
+        "name": "Build the Phoenix API",
+        "meta": "Capstone · uses every Tier 2 skill",
+        "pill": "Ready now",
+        "why": "The goal: an API that uses every Tier 2 skill.",
+        "action": "Start this step"
+      },
+      "after": [],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 8 finished steps stayed done, with their XP",
+                "+12 h on the path (46 → 58 h)",
+                "Next step: Build the Phoenix API",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "Phoenix LiveView",
+                "reason": "Added for “a realtime order dashboard”: the UI stays live",
+                "hours": "+8 h"
+              },
+              {
+                "kind": "add",
+                "names": "Phoenix PubSub",
+                "reason": "Added: pushes new orders to every open dashboard",
+                "hours": "+4 h"
+              },
+              {
+                "kind": "keep",
+                "names": "",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing, Phoenix LiveView, Phoenix PubSub, ExUnit, OTP",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 8,
+        "stepsTotal": 9,
+        "stepsPercent": 89,
+        "hoursText": "58 of 58 h",
+        "xpEarned": 580,
+        "xpTotal": 580,
+        "xpPercent": 100
+      },
+      "badges": {
+        "earned": 2,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": true
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "otp",
+        "name": "OTP",
+        "askLevel": true,
+        "xp": 100,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 8 of 9 steps; your next step is unlocked.",
+        "badge": "Badge earned: Into the BEAM"
+      }
+    },
+    "v3-realtime:7|applied": {
+      "versionNumber": 3,
+      "next": null,
+      "after": [],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 9 finished steps stayed done, with their XP",
+                "+12 h on the path (46 → 58 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "Phoenix LiveView",
+                "reason": "Added for “a realtime order dashboard”: the UI stays live",
+                "hours": "+8 h"
+              },
+              {
+                "kind": "add",
+                "names": "Phoenix PubSub",
+                "reason": "Added: pushes new orders to every open dashboard",
+                "hours": "+4 h"
+              },
+              {
+                "kind": "keep",
+                "names": "",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing, Phoenix LiveView, Phoenix PubSub, ExUnit, OTP, Phoenix API",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 9,
+        "stepsTotal": 9,
+        "stepsPercent": 100,
+        "hoursText": "58 of 58 h",
+        "xpEarned": 580,
+        "xpTotal": 580,
+        "xpPercent": 100
+      },
+      "badges": {
+        "earned": 3,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": true
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "capstone",
+        "name": "The Phoenix API",
+        "askLevel": false,
+        "xp": 0,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 9 of 9 steps; every step is done.",
+        "badge": "Badge earned: Boss: Phoenix API"
+      }
+    },
+    "v3-know-exunit:0|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "ecto",
+        "name": "Ecto: schemas, migrations, queries",
+        "meta": "Tier 2 · Core · 6 h · +60 XP · Lv 2 → 3",
+        "pill": "In progress",
+        "why": "Needed for the Phoenix API. You already know half of it from the Django ORM.",
+        "action": "Continue this step"
+      },
+      "after": [
+        {
+          "skillId": "routing",
+          "name": "Phoenix routing & controllers",
+          "note": "Ready now · 10 h",
+          "locked": false
+        },
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Unlocks after Phoenix routing · 10 h",
+          "locked": true
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "−5 h on the path (46 → 41 h)",
+                "Next step: Ecto: schemas, migrations, queries",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "ExUnit testing",
+                "reason": "Removed: you already know it",
+                "hours": "−5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 2,
+        "stepsTotal": 6,
+        "stepsPercent": 33,
+        "hoursText": "15 of 41 h",
+        "xpEarned": 150,
+        "xpTotal": 410,
+        "xpPercent": 37
+      },
+      "badges": {
+        "earned": 0,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "2/3",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": null
+    },
+    "v3-know-exunit:1|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "routing",
+        "name": "Phoenix routing & controllers",
+        "meta": "Tier 2 · Core · 10 h · +100 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "Its prerequisites (Elixir syntax, Mix & Hex) are done, and your Django urls.py and views map straight onto the router and controllers.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Unlocks after Phoenix routing · 10 h",
+          "locked": true
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 3 finished steps stayed done, with their XP",
+                "−5 h on the path (46 → 41 h)",
+                "Next step: Phoenix routing & controllers",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "ExUnit testing",
+                "reason": "Removed: you already know it",
+                "hours": "−5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 3,
+        "stepsTotal": 6,
+        "stepsPercent": 50,
+        "hoursText": "21 of 41 h",
+        "xpEarned": 210,
+        "xpTotal": 410,
+        "xpPercent": 51
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": true
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "askLevel": true,
+        "xp": 60,
+        "baseLevel": 2,
+        "targetLevel": 3,
+        "stepsText": "That makes 3 of 6 steps; your next step is unlocked.",
+        "badge": "Badge earned: Bridge builder"
+      }
+    },
+    "v3-know-exunit:2|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "otp",
+        "name": "OTP & GenServer",
+        "meta": "Tier 2 · Core · 10 h · +100 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "Processes and supervisors are what make Phoenix fast and resilient; this is the one truly new idea.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 4 finished steps stayed done, with their XP",
+                "−5 h on the path (46 → 41 h)",
+                "Next step: OTP & GenServer",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "ExUnit testing",
+                "reason": "Removed: you already know it",
+                "hours": "−5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 4,
+        "stepsTotal": 6,
+        "stepsPercent": 67,
+        "hoursText": "31 of 41 h",
+        "xpEarned": 310,
+        "xpTotal": 410,
+        "xpPercent": 76
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "askLevel": true,
+        "xp": 100,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 4 of 6 steps; your next step is unlocked.",
+        "badge": null
+      }
+    },
+    "v3-know-exunit:3|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "capstone",
+        "name": "Build the Phoenix API",
+        "meta": "Capstone · uses every Tier 2 skill",
+        "pill": "Ready now",
+        "why": "The goal: an API that uses every Tier 2 skill.",
+        "action": "Start this step"
+      },
+      "after": [],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 5 finished steps stayed done, with their XP",
+                "−5 h on the path (46 → 41 h)",
+                "Next step: Build the Phoenix API",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "ExUnit testing",
+                "reason": "Removed: you already know it",
+                "hours": "−5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing, OTP",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 5,
+        "stepsTotal": 6,
+        "stepsPercent": 83,
+        "hoursText": "41 of 41 h",
+        "xpEarned": 410,
+        "xpTotal": 410,
+        "xpPercent": 100
+      },
+      "badges": {
+        "earned": 2,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": true
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "otp",
+        "name": "OTP",
+        "askLevel": true,
+        "xp": 100,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 5 of 6 steps; your next step is unlocked.",
+        "badge": "Badge earned: Into the BEAM"
+      }
+    },
+    "v3-know-exunit:4|applied": {
+      "versionNumber": 3,
+      "next": null,
+      "after": [],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 6 finished steps stayed done, with their XP",
+                "−5 h on the path (46 → 41 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "ExUnit testing",
+                "reason": "Removed: you already know it",
+                "hours": "−5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing, OTP, Phoenix API",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 6,
+        "stepsTotal": 6,
+        "stepsPercent": 100,
+        "hoursText": "41 of 41 h",
+        "xpEarned": 410,
+        "xpTotal": 410,
+        "xpPercent": 100
+      },
+      "badges": {
+        "earned": 3,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": true
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "capstone",
+        "name": "The Phoenix API",
+        "askLevel": false,
+        "xp": 0,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 6 of 6 steps; every step is done.",
+        "badge": "Badge earned: Boss: Phoenix API"
+      }
+    },
+    "v3-know-otp:0|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "ecto",
+        "name": "Ecto: schemas, migrations, queries",
+        "meta": "Tier 2 · Core · 6 h · +60 XP · Lv 2 → 3",
+        "pill": "In progress",
+        "why": "Needed for the Phoenix API. You already know half of it from the Django ORM.",
+        "action": "Continue this step"
+      },
+      "after": [
+        {
+          "skillId": "routing",
+          "name": "Phoenix routing & controllers",
+          "note": "Ready now · 10 h",
+          "locked": false
+        },
+        {
+          "skillId": "exunit",
+          "name": "ExUnit testing",
+          "note": "Unlocks after Phoenix routing · 5 h",
+          "locked": true
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "−10 h on the path (46 → 36 h)",
+                "Next step: Ecto: schemas, migrations, queries",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "OTP & GenServer",
+                "reason": "Removed: you already know it",
+                "hours": "−10 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, ExUnit",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 2,
+        "stepsTotal": 6,
+        "stepsPercent": 33,
+        "hoursText": "15 of 36 h",
+        "xpEarned": 150,
+        "xpTotal": 360,
+        "xpPercent": 42
+      },
+      "badges": {
+        "earned": 0,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "2/3",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": null
+    },
+    "v3-know-otp:1|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "routing",
+        "name": "Phoenix routing & controllers",
+        "meta": "Tier 2 · Core · 10 h · +100 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "Its prerequisites (Elixir syntax, Mix & Hex) are done, and your Django urls.py and views map straight onto the router and controllers.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "exunit",
+          "name": "ExUnit testing",
+          "note": "Unlocks after Phoenix routing · 5 h",
+          "locked": true
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 3 finished steps stayed done, with their XP",
+                "−10 h on the path (46 → 36 h)",
+                "Next step: Phoenix routing & controllers",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "OTP & GenServer",
+                "reason": "Removed: you already know it",
+                "hours": "−10 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Phoenix routing, ExUnit",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 3,
+        "stepsTotal": 6,
+        "stepsPercent": 50,
+        "hoursText": "21 of 36 h",
+        "xpEarned": 210,
+        "xpTotal": 360,
+        "xpPercent": 58
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": true
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "askLevel": true,
+        "xp": 60,
+        "baseLevel": 2,
+        "targetLevel": 3,
+        "stepsText": "That makes 3 of 6 steps; your next step is unlocked.",
+        "badge": "Badge earned: Bridge builder"
+      }
+    },
+    "v3-know-otp:2|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "exunit",
+        "name": "ExUnit testing",
+        "meta": "Tier 2 · Core · 5 h · +50 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "The capstone API needs tests; Django TestCase carries over.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 4 finished steps stayed done, with their XP",
+                "−10 h on the path (46 → 36 h)",
+                "Next step: ExUnit testing",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "OTP & GenServer",
+                "reason": "Removed: you already know it",
+                "hours": "−10 h"
+              },
+              {
+                "kind": "keep",
+                "names": "ExUnit",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 4,
+        "stepsTotal": 6,
+        "stepsPercent": 67,
+        "hoursText": "31 of 36 h",
+        "xpEarned": 310,
+        "xpTotal": 360,
+        "xpPercent": 86
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "askLevel": true,
+        "xp": 100,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 4 of 6 steps; your next step is unlocked.",
+        "badge": null
+      }
+    },
+    "v3-know-otp:3|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "capstone",
+        "name": "Build the Phoenix API",
+        "meta": "Capstone · uses every Tier 2 skill",
+        "pill": "Ready now",
+        "why": "The goal: an API that uses every Tier 2 skill.",
+        "action": "Start this step"
+      },
+      "after": [],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 5 finished steps stayed done, with their XP",
+                "−10 h on the path (46 → 36 h)",
+                "Next step: Build the Phoenix API",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "OTP & GenServer",
+                "reason": "Removed: you already know it",
+                "hours": "−10 h"
+              },
+              {
+                "kind": "keep",
+                "names": "",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing, ExUnit",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 5,
+        "stepsTotal": 6,
+        "stepsPercent": 83,
+        "hoursText": "36 of 36 h",
+        "xpEarned": 360,
+        "xpTotal": 360,
+        "xpPercent": 100
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "exunit",
+        "name": "ExUnit",
+        "askLevel": true,
+        "xp": 50,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 5 of 6 steps; your next step is unlocked.",
+        "badge": null
+      }
+    },
+    "v3-know-otp:4|applied": {
+      "versionNumber": 3,
+      "next": null,
+      "after": [],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 6 finished steps stayed done, with their XP",
+                "−10 h on the path (46 → 36 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "OTP & GenServer",
+                "reason": "Removed: you already know it",
+                "hours": "−10 h"
+              },
+              {
+                "kind": "keep",
+                "names": "",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing, ExUnit, Phoenix API",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 6,
+        "stepsTotal": 6,
+        "stepsPercent": 100,
+        "hoursText": "36 of 36 h",
+        "xpEarned": 360,
+        "xpTotal": 360,
+        "xpPercent": 100
+      },
+      "badges": {
+        "earned": 2,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": true
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "capstone",
+        "name": "The Phoenix API",
+        "askLevel": false,
+        "xp": 0,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 6 of 6 steps; every step is done.",
+        "badge": "Badge earned: Boss: Phoenix API"
+      }
+    },
+    "v3-less-4:0|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "ecto",
+        "name": "Ecto: schemas, migrations, queries",
+        "meta": "Tier 2 · Core · 6 h · +60 XP · Lv 2 → 3",
+        "pill": "In progress",
+        "why": "Needed for the Phoenix API. You already know half of it from the Django ORM.",
+        "action": "Continue this step"
+      },
+      "after": [
+        {
+          "skillId": "routing",
+          "name": "Phoenix routing & controllers",
+          "note": "Ready now · 10 h",
+          "locked": false
+        },
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Unlocks after Phoenix routing · 10 h",
+          "locked": true
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "−5 h on the path (46 → 41 h)",
+                "Next step: Ecto: schemas, migrations, queries",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "ExUnit testing",
+                "reason": "Removed for now: keeps the capstone in reach at 4 h a week",
+                "hours": "−5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 2,
+        "stepsTotal": 6,
+        "stepsPercent": 33,
+        "hoursText": "15 of 41 h",
+        "xpEarned": 150,
+        "xpTotal": 410,
+        "xpPercent": 37
+      },
+      "badges": {
+        "earned": 0,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "2/3",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": null
+    },
+    "v3-less-4:1|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "routing",
+        "name": "Phoenix routing & controllers",
+        "meta": "Tier 2 · Core · 10 h · +100 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "Its prerequisites (Elixir syntax, Mix & Hex) are done, and your Django urls.py and views map straight onto the router and controllers.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Unlocks after Phoenix routing · 10 h",
+          "locked": true
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 3 finished steps stayed done, with their XP",
+                "−5 h on the path (46 → 41 h)",
+                "Next step: Phoenix routing & controllers",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "ExUnit testing",
+                "reason": "Removed for now: keeps the capstone in reach at 4 h a week",
+                "hours": "−5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 3,
+        "stepsTotal": 6,
+        "stepsPercent": 50,
+        "hoursText": "21 of 41 h",
+        "xpEarned": 210,
+        "xpTotal": 410,
+        "xpPercent": 51
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": true
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "askLevel": true,
+        "xp": 60,
+        "baseLevel": 2,
+        "targetLevel": 3,
+        "stepsText": "That makes 3 of 6 steps; your next step is unlocked.",
+        "badge": "Badge earned: Bridge builder"
+      }
+    },
+    "v3-less-4:2|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "otp",
+        "name": "OTP & GenServer",
+        "meta": "Tier 2 · Core · 10 h · +100 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "Processes and supervisors are what make Phoenix fast and resilient; this is the one truly new idea.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 4 finished steps stayed done, with their XP",
+                "−5 h on the path (46 → 41 h)",
+                "Next step: OTP & GenServer",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "ExUnit testing",
+                "reason": "Removed for now: keeps the capstone in reach at 4 h a week",
+                "hours": "−5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 4,
+        "stepsTotal": 6,
+        "stepsPercent": 67,
+        "hoursText": "31 of 41 h",
+        "xpEarned": 310,
+        "xpTotal": 410,
+        "xpPercent": 76
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "askLevel": true,
+        "xp": 100,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 4 of 6 steps; your next step is unlocked.",
+        "badge": null
+      }
+    },
+    "v3-less-4:3|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "capstone",
+        "name": "Build the Phoenix API",
+        "meta": "Capstone · uses every Tier 2 skill",
+        "pill": "Ready now",
+        "why": "The goal: an API that uses every Tier 2 skill.",
+        "action": "Start this step"
+      },
+      "after": [],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 5 finished steps stayed done, with their XP",
+                "−5 h on the path (46 → 41 h)",
+                "Next step: Build the Phoenix API",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "ExUnit testing",
+                "reason": "Removed for now: keeps the capstone in reach at 4 h a week",
+                "hours": "−5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing, OTP",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 5,
+        "stepsTotal": 6,
+        "stepsPercent": 83,
+        "hoursText": "41 of 41 h",
+        "xpEarned": 410,
+        "xpTotal": 410,
+        "xpPercent": 100
+      },
+      "badges": {
+        "earned": 2,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": true
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "otp",
+        "name": "OTP",
+        "askLevel": true,
+        "xp": 100,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 5 of 6 steps; your next step is unlocked.",
+        "badge": "Badge earned: Into the BEAM"
+      }
+    },
+    "v3-less-4:4|applied": {
+      "versionNumber": 3,
+      "next": null,
+      "after": [],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 6 finished steps stayed done, with their XP",
+                "−5 h on the path (46 → 41 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "ExUnit testing",
+                "reason": "Removed for now: keeps the capstone in reach at 4 h a week",
+                "hours": "−5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing, OTP, Phoenix API",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 6,
+        "stepsTotal": 6,
+        "stepsPercent": 100,
+        "hoursText": "41 of 41 h",
+        "xpEarned": 410,
+        "xpTotal": 410,
+        "xpPercent": 100
+      },
+      "badges": {
+        "earned": 3,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": true
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "capstone",
+        "name": "The Phoenix API",
+        "askLevel": false,
+        "xp": 0,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 6 of 6 steps; every step is done.",
+        "badge": "Badge earned: Boss: Phoenix API"
+      }
+    },
+    "v3-less-6:0|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "ecto",
+        "name": "Ecto: schemas, migrations, queries",
+        "meta": "Tier 2 · Core · 6 h · +60 XP · Lv 2 → 3",
+        "pill": "In progress",
+        "why": "Needed for the Phoenix API. You already know half of it from the Django ORM.",
+        "action": "Continue this step"
+      },
+      "after": [
+        {
+          "skillId": "routing",
+          "name": "Phoenix routing & controllers",
+          "note": "Ready now · 10 h",
+          "locked": false
+        },
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Unlocks after Phoenix routing · 10 h",
+          "locked": true
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "−5 h on the path (46 → 41 h)",
+                "Next step: Ecto: schemas, migrations, queries",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "ExUnit testing",
+                "reason": "Removed for now: keeps the capstone in reach at 6 h a week",
+                "hours": "−5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 2,
+        "stepsTotal": 6,
+        "stepsPercent": 33,
+        "hoursText": "15 of 41 h",
+        "xpEarned": 150,
+        "xpTotal": 410,
+        "xpPercent": 37
+      },
+      "badges": {
+        "earned": 0,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "2/3",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": null
+    },
+    "v3-less-6:1|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "routing",
+        "name": "Phoenix routing & controllers",
+        "meta": "Tier 2 · Core · 10 h · +100 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "Its prerequisites (Elixir syntax, Mix & Hex) are done, and your Django urls.py and views map straight onto the router and controllers.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "otp",
+          "name": "OTP & GenServer",
+          "note": "Unlocks after Phoenix routing · 10 h",
+          "locked": true
+        },
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 3 finished steps stayed done, with their XP",
+                "−5 h on the path (46 → 41 h)",
+                "Next step: Phoenix routing & controllers",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "ExUnit testing",
+                "reason": "Removed for now: keeps the capstone in reach at 6 h a week",
+                "hours": "−5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 3,
+        "stepsTotal": 6,
+        "stepsPercent": 50,
+        "hoursText": "21 of 41 h",
+        "xpEarned": 210,
+        "xpTotal": 410,
+        "xpPercent": 51
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": true
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "askLevel": true,
+        "xp": 60,
+        "baseLevel": 2,
+        "targetLevel": 3,
+        "stepsText": "That makes 3 of 6 steps; your next step is unlocked.",
+        "badge": "Badge earned: Bridge builder"
+      }
+    },
+    "v3-less-6:2|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "otp",
+        "name": "OTP & GenServer",
+        "meta": "Tier 2 · Core · 10 h · +100 XP · Lv 0 → 3",
+        "pill": "Ready now",
+        "why": "Processes and supervisors are what make Phoenix fast and resilient; this is the one truly new idea.",
+        "action": "Start this step"
+      },
+      "after": [
+        {
+          "skillId": "capstone",
+          "name": "Build the Phoenix API",
+          "note": "Capstone · unlocks after all Tier 2 steps",
+          "locked": true
+        }
+      ],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 4 finished steps stayed done, with their XP",
+                "−5 h on the path (46 → 41 h)",
+                "Next step: OTP & GenServer",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "ExUnit testing",
+                "reason": "Removed for now: keeps the capstone in reach at 6 h a week",
+                "hours": "−5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 4,
+        "stepsTotal": 6,
+        "stepsPercent": 67,
+        "hoursText": "31 of 41 h",
+        "xpEarned": 310,
+        "xpTotal": 410,
+        "xpPercent": 76
+      },
+      "badges": {
+        "earned": 1,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "routing",
+        "name": "Phoenix routing",
+        "askLevel": true,
+        "xp": 100,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 4 of 6 steps; your next step is unlocked.",
+        "badge": null
+      }
+    },
+    "v3-less-6:3|applied": {
+      "versionNumber": 3,
+      "next": {
+        "skillId": "capstone",
+        "name": "Build the Phoenix API",
+        "meta": "Capstone · uses every Tier 2 skill",
+        "pill": "Ready now",
+        "why": "The goal: an API that uses every Tier 2 skill.",
+        "action": "Start this step"
+      },
+      "after": [],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 5 finished steps stayed done, with their XP",
+                "−5 h on the path (46 → 41 h)",
+                "Next step: Build the Phoenix API",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "ExUnit testing",
+                "reason": "Removed for now: keeps the capstone in reach at 6 h a week",
+                "hours": "−5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing, OTP",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 5,
+        "stepsTotal": 6,
+        "stepsPercent": 83,
+        "hoursText": "41 of 41 h",
+        "xpEarned": 410,
+        "xpTotal": 410,
+        "xpPercent": 100
+      },
+      "badges": {
+        "earned": 2,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": true
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "0/1",
+            "earned": false,
+            "isNew": false
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "otp",
+        "name": "OTP",
+        "askLevel": true,
+        "xp": 100,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 5 of 6 steps; your next step is unlocked.",
+        "badge": "Badge earned: Into the BEAM"
+      }
+    },
+    "v3-less-6:4|applied": {
+      "versionNumber": 3,
+      "next": null,
+      "after": [],
+      "changes": {
+        "currentVersion": 3,
+        "proposal": null,
+        "diffs": [
+          {
+            "id": "v1-v2",
+            "tab": "v1 → v2",
+            "title": "Version 1 → 2",
+            "meta": "yesterday · you approved an AI suggestion",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 2 finished steps stayed done, with their XP",
+                "+5 h on the path (41 → 46 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "add",
+                "names": "ExUnit testing",
+                "reason": "Added: AI suggestion you approved; Django TestCase carries over",
+                "hours": "+5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "Ecto, Phoenix routing, OTP",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          },
+          {
+            "id": "v2-v3",
+            "tab": "v2 → v3",
+            "title": "Version 2 → 3",
+            "meta": "just now · you applied an AI coach proposal",
+            "impact": {
+              "title": "What this meant for you",
+              "lines": [
+                "Your 6 finished steps stayed done, with their XP",
+                "−5 h on the path (46 → 41 h)",
+                "Your next step did not change",
+                "Your skill levels did not change; only you set them"
+              ]
+            },
+            "rows": [
+              {
+                "kind": "remove",
+                "names": "ExUnit testing",
+                "reason": "Removed for now: keeps the capstone in reach at 6 h a week",
+                "hours": "−5 h"
+              },
+              {
+                "kind": "keep",
+                "names": "",
+                "reason": "Kept: still needed, order unchanged",
+                "hours": null
+              },
+              {
+                "kind": "done",
+                "names": "Elixir syntax, Mix & Hex, Ecto, Phoenix routing, OTP, Phoenix API",
+                "reason": "Kept: finished work is never removed",
+                "hours": null
+              }
+            ]
+          }
+        ],
+        "openDiffId": "v2-v3"
+      },
+      "stats": {
+        "stepsDone": 6,
+        "stepsTotal": 6,
+        "stepsPercent": 100,
+        "hoursText": "41 of 41 h",
+        "xpEarned": 410,
+        "xpTotal": 410,
+        "xpPercent": 100
+      },
+      "badges": {
+        "earned": 3,
+        "total": 3,
+        "items": [
+          {
+            "id": "bridge",
+            "title": "Bridge builder",
+            "description": "Finished 3 skills that carry over from Django",
+            "progress": "3/3",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "beam",
+            "title": "Into the BEAM",
+            "description": "Finish OTP & GenServer, the one truly new idea",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": false
+          },
+          {
+            "id": "boss",
+            "title": "Boss: Phoenix API",
+            "description": "Ship the capstone API",
+            "progress": "1/1",
+            "earned": true,
+            "isNew": true
+          }
+        ]
+      },
+      "lastDone": {
+        "skillId": "capstone",
+        "name": "The Phoenix API",
+        "askLevel": false,
+        "xp": 0,
+        "baseLevel": 0,
+        "targetLevel": 3,
+        "stepsText": "That makes 6 of 6 steps; every step is done.",
+        "badge": "Badge earned: Boss: Phoenix API"
+      }
+    }
+  },
+  "skills": {
+    "elixir": { "name": "Elixir syntax", "baseLevel": 3 },
+    "mix": { "name": "Mix & Hex", "baseLevel": 2 },
+    "ecto": { "name": "Ecto", "baseLevel": 2 },
+    "routing": { "name": "Phoenix routing", "baseLevel": 0 },
+    "otp": { "name": "OTP", "baseLevel": 0 },
+    "exunit": { "name": "ExUnit", "baseLevel": 0 },
+    "liveview": { "name": "Phoenix LiveView", "baseLevel": 0 },
+    "pubsub": { "name": "Phoenix PubSub", "baseLevel": 0 }
+  }
+}

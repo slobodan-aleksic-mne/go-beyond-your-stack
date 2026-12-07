@@ -1,0 +1,1466 @@
+{
+  "ok": {
+    "mode": "review",
+    "goalType": "project",
+    "quest": {
+      "chip": "Project goal",
+      "text": "The AI read your description and proposed these skills, each checked against the skill graph. Nothing counts until you approve it."
+    },
+    "notice": null,
+    "listTitle": "Skills this project needs",
+    "items": [
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax & pattern matching",
+        "hours": 12,
+        "note": "Everything else builds on it; your Python carries over",
+        "source": "ai",
+        "kind": "suggestion"
+      },
+      {
+        "skillId": "liveview",
+        "name": "Phoenix LiveView",
+        "hours": 8,
+        "note": "The dashboard UI; feels like Django templates that stay live",
+        "source": "ai",
+        "kind": "suggestion"
+      },
+      {
+        "skillId": "pubsub",
+        "name": "Phoenix PubSub",
+        "hours": 4,
+        "note": "Pushes new orders to every open dashboard",
+        "source": "ai",
+        "kind": "suggestion"
+      },
+      {
+        "skillId": "ecto",
+        "name": "Ecto",
+        "hours": 6,
+        "note": "Reads orders from PostgreSQL; close to the Django ORM",
+        "source": "ai",
+        "kind": "suggestion"
+      },
+      {
+        "skillId": "otp",
+        "name": "OTP & GenServer",
+        "hours": 10,
+        "note": "Keeps live counters per dashboard; new concept",
+        "source": "ai",
+        "kind": "suggestion"
+      },
+      {
+        "skillId": "kubernetes",
+        "name": "Kubernetes",
+        "hours": 12,
+        "note": "Not needed for a first version of this project",
+        "source": "ai",
+        "kind": "suggestion",
+        "extra": "Extra · not part of Elixir / Phoenix"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing & controllers",
+        "hours": 10,
+        "note": "Added by you from the skill graph",
+        "source": "user",
+        "kind": "addable"
+      },
+      {
+        "skillId": "exunit",
+        "name": "ExUnit testing",
+        "hours": 5,
+        "note": "Added by you from the skill graph",
+        "source": "user",
+        "kind": "addable"
+      }
+    ],
+    "initial": "SSSSSSNN",
+    "tree": {
+      "columns": [
+        {
+          "id": "stack",
+          "title": "Your stack"
+        },
+        {
+          "id": "tier1",
+          "title": "Foundations"
+        },
+        {
+          "id": "tier2",
+          "title": "Core"
+        },
+        {
+          "id": "goal",
+          "title": "Goal"
+        }
+      ],
+      "rows": 6,
+      "base": [
+        {
+          "id": "python",
+          "name": "Python",
+          "caption": "Lv 4 · carries over",
+          "state": "have",
+          "column": 0,
+          "row": 0
+        },
+        {
+          "id": "django",
+          "name": "Django",
+          "caption": "Lv 4 · carries over",
+          "state": "have",
+          "column": 0,
+          "row": 1
+        },
+        {
+          "id": "postgresql",
+          "name": "PostgreSQL",
+          "caption": "Lv 3 · carries over",
+          "state": "have",
+          "column": 0,
+          "row": 3
+        },
+        {
+          "id": "goal",
+          "name": "Your project",
+          "caption": "Project goal",
+          "state": "goal",
+          "column": 3,
+          "row": 1
+        }
+      ],
+      "variants": {
+        "elixir": {
+          "in_gap": {
+            "id": "elixir",
+            "name": "Elixir syntax",
+            "column": 1,
+            "row": 0,
+            "state": "in_gap",
+            "caption": "In the gap · 12 h"
+          },
+          "suggested": {
+            "id": "elixir",
+            "name": "Elixir syntax",
+            "column": 1,
+            "row": 0,
+            "state": "suggested",
+            "caption": "Suggested · review · 12 h"
+          }
+        },
+        "liveview": {
+          "in_gap": {
+            "id": "liveview",
+            "name": "Phoenix LiveView",
+            "column": 2,
+            "row": 1,
+            "state": "in_gap",
+            "caption": "In the gap · 8 h"
+          },
+          "suggested": {
+            "id": "liveview",
+            "name": "Phoenix LiveView",
+            "column": 2,
+            "row": 1,
+            "state": "suggested",
+            "caption": "Suggested · review · 8 h"
+          }
+        },
+        "pubsub": {
+          "in_gap": {
+            "id": "pubsub",
+            "name": "Phoenix PubSub",
+            "column": 2,
+            "row": 2,
+            "state": "in_gap",
+            "caption": "In the gap · 4 h"
+          },
+          "suggested": {
+            "id": "pubsub",
+            "name": "Phoenix PubSub",
+            "column": 2,
+            "row": 2,
+            "state": "suggested",
+            "caption": "Suggested · review · 4 h"
+          }
+        },
+        "ecto": {
+          "in_gap": {
+            "id": "ecto",
+            "name": "Ecto",
+            "column": 2,
+            "row": 3,
+            "state": "in_gap",
+            "caption": "In the gap · 6 h"
+          },
+          "suggested": {
+            "id": "ecto",
+            "name": "Ecto",
+            "column": 2,
+            "row": 3,
+            "state": "suggested",
+            "caption": "Suggested · review · 6 h"
+          }
+        },
+        "otp": {
+          "in_gap": {
+            "id": "otp",
+            "name": "OTP / GenServer",
+            "column": 2,
+            "row": 0,
+            "state": "in_gap",
+            "caption": "In the gap · 10 h"
+          },
+          "suggested": {
+            "id": "otp",
+            "name": "OTP / GenServer",
+            "column": 2,
+            "row": 0,
+            "state": "suggested",
+            "caption": "Suggested · review · 10 h"
+          }
+        },
+        "kubernetes": {
+          "in_gap": {
+            "id": "kubernetes",
+            "name": "Kubernetes",
+            "column": 2,
+            "row": 4,
+            "state": "in_gap",
+            "caption": "In the gap · 12 h"
+          },
+          "suggested": {
+            "id": "kubernetes",
+            "name": "Kubernetes",
+            "column": 2,
+            "row": 4,
+            "state": "suggested",
+            "caption": "Suggested · review · 12 h"
+          }
+        },
+        "routing": {
+          "in_gap": {
+            "id": "routing",
+            "name": "Phoenix routing",
+            "column": 1,
+            "row": 1,
+            "state": "in_gap",
+            "caption": "In the gap · 10 h"
+          },
+          "suggested": {
+            "id": "routing",
+            "name": "Phoenix routing",
+            "column": 1,
+            "row": 1,
+            "state": "suggested",
+            "caption": "Suggested · review · 10 h"
+          }
+        },
+        "exunit": {
+          "in_gap": {
+            "id": "exunit",
+            "name": "ExUnit",
+            "column": 2,
+            "row": 5,
+            "state": "in_gap",
+            "caption": "In the gap · 5 h"
+          },
+          "suggested": {
+            "id": "exunit",
+            "name": "ExUnit",
+            "column": 2,
+            "row": 5,
+            "state": "suggested",
+            "caption": "Suggested · review · 5 h"
+          }
+        }
+      },
+      "edges": [
+        {
+          "from": "python",
+          "to": "elixir",
+          "kind": "carries_over"
+        },
+        {
+          "from": "django",
+          "to": "liveview",
+          "kind": "carries_over"
+        },
+        {
+          "from": "postgresql",
+          "to": "ecto",
+          "kind": "carries_over"
+        },
+        {
+          "from": "django",
+          "to": "routing",
+          "kind": "carries_over"
+        },
+        {
+          "from": "routing",
+          "to": "liveview",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "routing",
+          "to": "pubsub",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "elixir",
+          "to": "ecto",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "elixir",
+          "to": "otp",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "routing",
+          "to": "otp",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "elixir",
+          "to": "routing",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "routing",
+          "to": "exunit",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "liveview",
+          "to": "goal",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "pubsub",
+          "to": "goal",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "ecto",
+          "to": "goal",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "otp",
+          "to": "goal",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "kubernetes",
+          "to": "goal",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "exunit",
+          "to": "goal",
+          "kind": "prerequisite"
+        }
+      ]
+    },
+    "priority": {
+      "orders": {
+        "": [],
+        "elixir": ["elixir"],
+        "liveview": ["liveview"],
+        "pubsub": ["pubsub"],
+        "ecto": ["ecto"],
+        "otp": ["otp"],
+        "kubernetes": ["kubernetes"],
+        "routing": ["routing"],
+        "exunit": ["exunit"],
+        "elixir,liveview": ["elixir", "liveview"],
+        "elixir,pubsub": ["elixir", "pubsub"],
+        "elixir,ecto": ["elixir", "ecto"],
+        "elixir,otp": ["elixir", "otp"],
+        "elixir,kubernetes": ["elixir", "kubernetes"],
+        "elixir,routing": ["elixir", "routing"],
+        "elixir,exunit": ["elixir", "exunit"],
+        "liveview,pubsub": ["liveview", "pubsub"],
+        "liveview,ecto": ["liveview", "ecto"],
+        "liveview,otp": ["liveview", "otp"],
+        "liveview,kubernetes": ["liveview", "kubernetes"],
+        "liveview,routing": ["routing", "liveview"],
+        "liveview,exunit": ["liveview", "exunit"],
+        "pubsub,ecto": ["pubsub", "ecto"],
+        "pubsub,otp": ["pubsub", "otp"],
+        "pubsub,kubernetes": ["pubsub", "kubernetes"],
+        "pubsub,routing": ["routing", "pubsub"],
+        "pubsub,exunit": ["pubsub", "exunit"],
+        "ecto,otp": ["ecto", "otp"],
+        "ecto,kubernetes": ["ecto", "kubernetes"],
+        "ecto,routing": ["routing", "ecto"],
+        "ecto,exunit": ["ecto", "exunit"],
+        "otp,kubernetes": ["otp", "kubernetes"],
+        "otp,routing": ["routing", "otp"],
+        "otp,exunit": ["otp", "exunit"],
+        "kubernetes,routing": ["routing", "kubernetes"],
+        "kubernetes,exunit": ["exunit", "kubernetes"],
+        "routing,exunit": ["routing", "exunit"],
+        "elixir,liveview,pubsub": ["elixir", "liveview", "pubsub"],
+        "elixir,liveview,ecto": ["elixir", "liveview", "ecto"],
+        "elixir,liveview,otp": ["elixir", "liveview", "otp"],
+        "elixir,liveview,kubernetes": ["elixir", "liveview", "kubernetes"],
+        "elixir,liveview,routing": ["elixir", "routing", "liveview"],
+        "elixir,liveview,exunit": ["elixir", "liveview", "exunit"],
+        "elixir,pubsub,ecto": ["elixir", "pubsub", "ecto"],
+        "elixir,pubsub,otp": ["elixir", "pubsub", "otp"],
+        "elixir,pubsub,kubernetes": ["elixir", "pubsub", "kubernetes"],
+        "elixir,pubsub,routing": ["elixir", "routing", "pubsub"],
+        "elixir,pubsub,exunit": ["elixir", "pubsub", "exunit"],
+        "elixir,ecto,otp": ["elixir", "ecto", "otp"],
+        "elixir,ecto,kubernetes": ["elixir", "ecto", "kubernetes"],
+        "elixir,ecto,routing": ["elixir", "routing", "ecto"],
+        "elixir,ecto,exunit": ["elixir", "ecto", "exunit"],
+        "elixir,otp,kubernetes": ["elixir", "otp", "kubernetes"],
+        "elixir,otp,routing": ["elixir", "routing", "otp"],
+        "elixir,otp,exunit": ["elixir", "otp", "exunit"],
+        "elixir,kubernetes,routing": ["elixir", "routing", "kubernetes"],
+        "elixir,kubernetes,exunit": ["elixir", "exunit", "kubernetes"],
+        "elixir,routing,exunit": ["elixir", "routing", "exunit"],
+        "liveview,pubsub,ecto": ["liveview", "pubsub", "ecto"],
+        "liveview,pubsub,otp": ["liveview", "pubsub", "otp"],
+        "liveview,pubsub,kubernetes": ["liveview", "pubsub", "kubernetes"],
+        "liveview,pubsub,routing": ["routing", "liveview", "pubsub"],
+        "liveview,pubsub,exunit": ["liveview", "pubsub", "exunit"],
+        "liveview,ecto,otp": ["liveview", "ecto", "otp"],
+        "liveview,ecto,kubernetes": ["liveview", "ecto", "kubernetes"],
+        "liveview,ecto,routing": ["routing", "liveview", "ecto"],
+        "liveview,ecto,exunit": ["liveview", "ecto", "exunit"],
+        "liveview,otp,kubernetes": ["liveview", "otp", "kubernetes"],
+        "liveview,otp,routing": ["routing", "liveview", "otp"],
+        "liveview,otp,exunit": ["liveview", "otp", "exunit"],
+        "liveview,kubernetes,routing": ["routing", "liveview", "kubernetes"],
+        "liveview,kubernetes,exunit": ["liveview", "exunit", "kubernetes"],
+        "liveview,routing,exunit": ["routing", "liveview", "exunit"],
+        "pubsub,ecto,otp": ["pubsub", "ecto", "otp"],
+        "pubsub,ecto,kubernetes": ["pubsub", "ecto", "kubernetes"],
+        "pubsub,ecto,routing": ["routing", "pubsub", "ecto"],
+        "pubsub,ecto,exunit": ["pubsub", "ecto", "exunit"],
+        "pubsub,otp,kubernetes": ["pubsub", "otp", "kubernetes"],
+        "pubsub,otp,routing": ["routing", "pubsub", "otp"],
+        "pubsub,otp,exunit": ["pubsub", "otp", "exunit"],
+        "pubsub,kubernetes,routing": ["routing", "pubsub", "kubernetes"],
+        "pubsub,kubernetes,exunit": ["pubsub", "exunit", "kubernetes"],
+        "pubsub,routing,exunit": ["routing", "pubsub", "exunit"],
+        "ecto,otp,kubernetes": ["ecto", "otp", "kubernetes"],
+        "ecto,otp,routing": ["routing", "ecto", "otp"],
+        "ecto,otp,exunit": ["ecto", "otp", "exunit"],
+        "ecto,kubernetes,routing": ["routing", "ecto", "kubernetes"],
+        "ecto,kubernetes,exunit": ["ecto", "exunit", "kubernetes"],
+        "ecto,routing,exunit": ["routing", "ecto", "exunit"],
+        "otp,kubernetes,routing": ["routing", "otp", "kubernetes"],
+        "otp,kubernetes,exunit": ["otp", "exunit", "kubernetes"],
+        "otp,routing,exunit": ["routing", "otp", "exunit"],
+        "kubernetes,routing,exunit": ["routing", "exunit", "kubernetes"],
+        "elixir,liveview,pubsub,ecto": ["elixir", "liveview", "pubsub", "ecto"],
+        "elixir,liveview,pubsub,otp": ["elixir", "liveview", "pubsub", "otp"],
+        "elixir,liveview,pubsub,kubernetes": ["elixir", "liveview", "pubsub", "kubernetes"],
+        "elixir,liveview,pubsub,routing": ["elixir", "routing", "liveview", "pubsub"],
+        "elixir,liveview,pubsub,exunit": ["elixir", "liveview", "pubsub", "exunit"],
+        "elixir,liveview,ecto,otp": ["elixir", "liveview", "ecto", "otp"],
+        "elixir,liveview,ecto,kubernetes": ["elixir", "liveview", "ecto", "kubernetes"],
+        "elixir,liveview,ecto,routing": ["elixir", "routing", "liveview", "ecto"],
+        "elixir,liveview,ecto,exunit": ["elixir", "liveview", "ecto", "exunit"],
+        "elixir,liveview,otp,kubernetes": ["elixir", "liveview", "otp", "kubernetes"],
+        "elixir,liveview,otp,routing": ["elixir", "routing", "liveview", "otp"],
+        "elixir,liveview,otp,exunit": ["elixir", "liveview", "otp", "exunit"],
+        "elixir,liveview,kubernetes,routing": ["elixir", "routing", "liveview", "kubernetes"],
+        "elixir,liveview,kubernetes,exunit": ["elixir", "liveview", "exunit", "kubernetes"],
+        "elixir,liveview,routing,exunit": ["elixir", "routing", "liveview", "exunit"],
+        "elixir,pubsub,ecto,otp": ["elixir", "pubsub", "ecto", "otp"],
+        "elixir,pubsub,ecto,kubernetes": ["elixir", "pubsub", "ecto", "kubernetes"],
+        "elixir,pubsub,ecto,routing": ["elixir", "routing", "pubsub", "ecto"],
+        "elixir,pubsub,ecto,exunit": ["elixir", "pubsub", "ecto", "exunit"],
+        "elixir,pubsub,otp,kubernetes": ["elixir", "pubsub", "otp", "kubernetes"],
+        "elixir,pubsub,otp,routing": ["elixir", "routing", "pubsub", "otp"],
+        "elixir,pubsub,otp,exunit": ["elixir", "pubsub", "otp", "exunit"],
+        "elixir,pubsub,kubernetes,routing": ["elixir", "routing", "pubsub", "kubernetes"],
+        "elixir,pubsub,kubernetes,exunit": ["elixir", "pubsub", "exunit", "kubernetes"],
+        "elixir,pubsub,routing,exunit": ["elixir", "routing", "pubsub", "exunit"],
+        "elixir,ecto,otp,kubernetes": ["elixir", "ecto", "otp", "kubernetes"],
+        "elixir,ecto,otp,routing": ["elixir", "routing", "ecto", "otp"],
+        "elixir,ecto,otp,exunit": ["elixir", "ecto", "otp", "exunit"],
+        "elixir,ecto,kubernetes,routing": ["elixir", "routing", "ecto", "kubernetes"],
+        "elixir,ecto,kubernetes,exunit": ["elixir", "ecto", "exunit", "kubernetes"],
+        "elixir,ecto,routing,exunit": ["elixir", "routing", "ecto", "exunit"],
+        "elixir,otp,kubernetes,routing": ["elixir", "routing", "otp", "kubernetes"],
+        "elixir,otp,kubernetes,exunit": ["elixir", "otp", "exunit", "kubernetes"],
+        "elixir,otp,routing,exunit": ["elixir", "routing", "otp", "exunit"],
+        "elixir,kubernetes,routing,exunit": ["elixir", "routing", "exunit", "kubernetes"],
+        "liveview,pubsub,ecto,otp": ["liveview", "pubsub", "ecto", "otp"],
+        "liveview,pubsub,ecto,kubernetes": ["liveview", "pubsub", "ecto", "kubernetes"],
+        "liveview,pubsub,ecto,routing": ["routing", "liveview", "pubsub", "ecto"],
+        "liveview,pubsub,ecto,exunit": ["liveview", "pubsub", "ecto", "exunit"],
+        "liveview,pubsub,otp,kubernetes": ["liveview", "pubsub", "otp", "kubernetes"],
+        "liveview,pubsub,otp,routing": ["routing", "liveview", "pubsub", "otp"],
+        "liveview,pubsub,otp,exunit": ["liveview", "pubsub", "otp", "exunit"],
+        "liveview,pubsub,kubernetes,routing": ["routing", "liveview", "pubsub", "kubernetes"],
+        "liveview,pubsub,kubernetes,exunit": ["liveview", "pubsub", "exunit", "kubernetes"],
+        "liveview,pubsub,routing,exunit": ["routing", "liveview", "pubsub", "exunit"],
+        "liveview,ecto,otp,kubernetes": ["liveview", "ecto", "otp", "kubernetes"],
+        "liveview,ecto,otp,routing": ["routing", "liveview", "ecto", "otp"],
+        "liveview,ecto,otp,exunit": ["liveview", "ecto", "otp", "exunit"],
+        "liveview,ecto,kubernetes,routing": ["routing", "liveview", "ecto", "kubernetes"],
+        "liveview,ecto,kubernetes,exunit": ["liveview", "ecto", "exunit", "kubernetes"],
+        "liveview,ecto,routing,exunit": ["routing", "liveview", "ecto", "exunit"],
+        "liveview,otp,kubernetes,routing": ["routing", "liveview", "otp", "kubernetes"],
+        "liveview,otp,kubernetes,exunit": ["liveview", "otp", "exunit", "kubernetes"],
+        "liveview,otp,routing,exunit": ["routing", "liveview", "otp", "exunit"],
+        "liveview,kubernetes,routing,exunit": ["routing", "liveview", "exunit", "kubernetes"],
+        "pubsub,ecto,otp,kubernetes": ["pubsub", "ecto", "otp", "kubernetes"],
+        "pubsub,ecto,otp,routing": ["routing", "pubsub", "ecto", "otp"],
+        "pubsub,ecto,otp,exunit": ["pubsub", "ecto", "otp", "exunit"],
+        "pubsub,ecto,kubernetes,routing": ["routing", "pubsub", "ecto", "kubernetes"],
+        "pubsub,ecto,kubernetes,exunit": ["pubsub", "ecto", "exunit", "kubernetes"],
+        "pubsub,ecto,routing,exunit": ["routing", "pubsub", "ecto", "exunit"],
+        "pubsub,otp,kubernetes,routing": ["routing", "pubsub", "otp", "kubernetes"],
+        "pubsub,otp,kubernetes,exunit": ["pubsub", "otp", "exunit", "kubernetes"],
+        "pubsub,otp,routing,exunit": ["routing", "pubsub", "otp", "exunit"],
+        "pubsub,kubernetes,routing,exunit": ["routing", "pubsub", "exunit", "kubernetes"],
+        "ecto,otp,kubernetes,routing": ["routing", "ecto", "otp", "kubernetes"],
+        "ecto,otp,kubernetes,exunit": ["ecto", "otp", "exunit", "kubernetes"],
+        "ecto,otp,routing,exunit": ["routing", "ecto", "otp", "exunit"],
+        "ecto,kubernetes,routing,exunit": ["routing", "ecto", "exunit", "kubernetes"],
+        "otp,kubernetes,routing,exunit": ["routing", "otp", "exunit", "kubernetes"],
+        "elixir,liveview,pubsub,ecto,otp": ["elixir", "liveview", "pubsub", "ecto", "otp"],
+        "elixir,liveview,pubsub,ecto,kubernetes": [
+          "elixir",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "kubernetes"
+        ],
+        "elixir,liveview,pubsub,ecto,routing": ["elixir", "routing", "liveview", "pubsub", "ecto"],
+        "elixir,liveview,pubsub,ecto,exunit": ["elixir", "liveview", "pubsub", "ecto", "exunit"],
+        "elixir,liveview,pubsub,otp,kubernetes": [
+          "elixir",
+          "liveview",
+          "pubsub",
+          "otp",
+          "kubernetes"
+        ],
+        "elixir,liveview,pubsub,otp,routing": ["elixir", "routing", "liveview", "pubsub", "otp"],
+        "elixir,liveview,pubsub,otp,exunit": ["elixir", "liveview", "pubsub", "otp", "exunit"],
+        "elixir,liveview,pubsub,kubernetes,routing": [
+          "elixir",
+          "routing",
+          "liveview",
+          "pubsub",
+          "kubernetes"
+        ],
+        "elixir,liveview,pubsub,kubernetes,exunit": [
+          "elixir",
+          "liveview",
+          "pubsub",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,liveview,pubsub,routing,exunit": [
+          "elixir",
+          "routing",
+          "liveview",
+          "pubsub",
+          "exunit"
+        ],
+        "elixir,liveview,ecto,otp,kubernetes": ["elixir", "liveview", "ecto", "otp", "kubernetes"],
+        "elixir,liveview,ecto,otp,routing": ["elixir", "routing", "liveview", "ecto", "otp"],
+        "elixir,liveview,ecto,otp,exunit": ["elixir", "liveview", "ecto", "otp", "exunit"],
+        "elixir,liveview,ecto,kubernetes,routing": [
+          "elixir",
+          "routing",
+          "liveview",
+          "ecto",
+          "kubernetes"
+        ],
+        "elixir,liveview,ecto,kubernetes,exunit": [
+          "elixir",
+          "liveview",
+          "ecto",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,liveview,ecto,routing,exunit": ["elixir", "routing", "liveview", "ecto", "exunit"],
+        "elixir,liveview,otp,kubernetes,routing": [
+          "elixir",
+          "routing",
+          "liveview",
+          "otp",
+          "kubernetes"
+        ],
+        "elixir,liveview,otp,kubernetes,exunit": [
+          "elixir",
+          "liveview",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,liveview,otp,routing,exunit": ["elixir", "routing", "liveview", "otp", "exunit"],
+        "elixir,liveview,kubernetes,routing,exunit": [
+          "elixir",
+          "routing",
+          "liveview",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,pubsub,ecto,otp,kubernetes": ["elixir", "pubsub", "ecto", "otp", "kubernetes"],
+        "elixir,pubsub,ecto,otp,routing": ["elixir", "routing", "pubsub", "ecto", "otp"],
+        "elixir,pubsub,ecto,otp,exunit": ["elixir", "pubsub", "ecto", "otp", "exunit"],
+        "elixir,pubsub,ecto,kubernetes,routing": [
+          "elixir",
+          "routing",
+          "pubsub",
+          "ecto",
+          "kubernetes"
+        ],
+        "elixir,pubsub,ecto,kubernetes,exunit": [
+          "elixir",
+          "pubsub",
+          "ecto",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,pubsub,ecto,routing,exunit": ["elixir", "routing", "pubsub", "ecto", "exunit"],
+        "elixir,pubsub,otp,kubernetes,routing": [
+          "elixir",
+          "routing",
+          "pubsub",
+          "otp",
+          "kubernetes"
+        ],
+        "elixir,pubsub,otp,kubernetes,exunit": ["elixir", "pubsub", "otp", "exunit", "kubernetes"],
+        "elixir,pubsub,otp,routing,exunit": ["elixir", "routing", "pubsub", "otp", "exunit"],
+        "elixir,pubsub,kubernetes,routing,exunit": [
+          "elixir",
+          "routing",
+          "pubsub",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,ecto,otp,kubernetes,routing": ["elixir", "routing", "ecto", "otp", "kubernetes"],
+        "elixir,ecto,otp,kubernetes,exunit": ["elixir", "ecto", "otp", "exunit", "kubernetes"],
+        "elixir,ecto,otp,routing,exunit": ["elixir", "routing", "ecto", "otp", "exunit"],
+        "elixir,ecto,kubernetes,routing,exunit": [
+          "elixir",
+          "routing",
+          "ecto",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,otp,kubernetes,routing,exunit": [
+          "elixir",
+          "routing",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "liveview,pubsub,ecto,otp,kubernetes": ["liveview", "pubsub", "ecto", "otp", "kubernetes"],
+        "liveview,pubsub,ecto,otp,routing": ["routing", "liveview", "pubsub", "ecto", "otp"],
+        "liveview,pubsub,ecto,otp,exunit": ["liveview", "pubsub", "ecto", "otp", "exunit"],
+        "liveview,pubsub,ecto,kubernetes,routing": [
+          "routing",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "kubernetes"
+        ],
+        "liveview,pubsub,ecto,kubernetes,exunit": [
+          "liveview",
+          "pubsub",
+          "ecto",
+          "exunit",
+          "kubernetes"
+        ],
+        "liveview,pubsub,ecto,routing,exunit": ["routing", "liveview", "pubsub", "ecto", "exunit"],
+        "liveview,pubsub,otp,kubernetes,routing": [
+          "routing",
+          "liveview",
+          "pubsub",
+          "otp",
+          "kubernetes"
+        ],
+        "liveview,pubsub,otp,kubernetes,exunit": [
+          "liveview",
+          "pubsub",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "liveview,pubsub,otp,routing,exunit": ["routing", "liveview", "pubsub", "otp", "exunit"],
+        "liveview,pubsub,kubernetes,routing,exunit": [
+          "routing",
+          "liveview",
+          "pubsub",
+          "exunit",
+          "kubernetes"
+        ],
+        "liveview,ecto,otp,kubernetes,routing": [
+          "routing",
+          "liveview",
+          "ecto",
+          "otp",
+          "kubernetes"
+        ],
+        "liveview,ecto,otp,kubernetes,exunit": ["liveview", "ecto", "otp", "exunit", "kubernetes"],
+        "liveview,ecto,otp,routing,exunit": ["routing", "liveview", "ecto", "otp", "exunit"],
+        "liveview,ecto,kubernetes,routing,exunit": [
+          "routing",
+          "liveview",
+          "ecto",
+          "exunit",
+          "kubernetes"
+        ],
+        "liveview,otp,kubernetes,routing,exunit": [
+          "routing",
+          "liveview",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "pubsub,ecto,otp,kubernetes,routing": ["routing", "pubsub", "ecto", "otp", "kubernetes"],
+        "pubsub,ecto,otp,kubernetes,exunit": ["pubsub", "ecto", "otp", "exunit", "kubernetes"],
+        "pubsub,ecto,otp,routing,exunit": ["routing", "pubsub", "ecto", "otp", "exunit"],
+        "pubsub,ecto,kubernetes,routing,exunit": [
+          "routing",
+          "pubsub",
+          "ecto",
+          "exunit",
+          "kubernetes"
+        ],
+        "pubsub,otp,kubernetes,routing,exunit": [
+          "routing",
+          "pubsub",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "ecto,otp,kubernetes,routing,exunit": ["routing", "ecto", "otp", "exunit", "kubernetes"],
+        "elixir,liveview,pubsub,ecto,otp,kubernetes": [
+          "elixir",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "otp",
+          "kubernetes"
+        ],
+        "elixir,liveview,pubsub,ecto,otp,routing": [
+          "elixir",
+          "routing",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "otp"
+        ],
+        "elixir,liveview,pubsub,ecto,otp,exunit": [
+          "elixir",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "otp",
+          "exunit"
+        ],
+        "elixir,liveview,pubsub,ecto,kubernetes,routing": [
+          "elixir",
+          "routing",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "kubernetes"
+        ],
+        "elixir,liveview,pubsub,ecto,kubernetes,exunit": [
+          "elixir",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,liveview,pubsub,ecto,routing,exunit": [
+          "elixir",
+          "routing",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "exunit"
+        ],
+        "elixir,liveview,pubsub,otp,kubernetes,routing": [
+          "elixir",
+          "routing",
+          "liveview",
+          "pubsub",
+          "otp",
+          "kubernetes"
+        ],
+        "elixir,liveview,pubsub,otp,kubernetes,exunit": [
+          "elixir",
+          "liveview",
+          "pubsub",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,liveview,pubsub,otp,routing,exunit": [
+          "elixir",
+          "routing",
+          "liveview",
+          "pubsub",
+          "otp",
+          "exunit"
+        ],
+        "elixir,liveview,pubsub,kubernetes,routing,exunit": [
+          "elixir",
+          "routing",
+          "liveview",
+          "pubsub",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,liveview,ecto,otp,kubernetes,routing": [
+          "elixir",
+          "routing",
+          "liveview",
+          "ecto",
+          "otp",
+          "kubernetes"
+        ],
+        "elixir,liveview,ecto,otp,kubernetes,exunit": [
+          "elixir",
+          "liveview",
+          "ecto",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,liveview,ecto,otp,routing,exunit": [
+          "elixir",
+          "routing",
+          "liveview",
+          "ecto",
+          "otp",
+          "exunit"
+        ],
+        "elixir,liveview,ecto,kubernetes,routing,exunit": [
+          "elixir",
+          "routing",
+          "liveview",
+          "ecto",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,liveview,otp,kubernetes,routing,exunit": [
+          "elixir",
+          "routing",
+          "liveview",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,pubsub,ecto,otp,kubernetes,routing": [
+          "elixir",
+          "routing",
+          "pubsub",
+          "ecto",
+          "otp",
+          "kubernetes"
+        ],
+        "elixir,pubsub,ecto,otp,kubernetes,exunit": [
+          "elixir",
+          "pubsub",
+          "ecto",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,pubsub,ecto,otp,routing,exunit": [
+          "elixir",
+          "routing",
+          "pubsub",
+          "ecto",
+          "otp",
+          "exunit"
+        ],
+        "elixir,pubsub,ecto,kubernetes,routing,exunit": [
+          "elixir",
+          "routing",
+          "pubsub",
+          "ecto",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,pubsub,otp,kubernetes,routing,exunit": [
+          "elixir",
+          "routing",
+          "pubsub",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,ecto,otp,kubernetes,routing,exunit": [
+          "elixir",
+          "routing",
+          "ecto",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "liveview,pubsub,ecto,otp,kubernetes,routing": [
+          "routing",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "otp",
+          "kubernetes"
+        ],
+        "liveview,pubsub,ecto,otp,kubernetes,exunit": [
+          "liveview",
+          "pubsub",
+          "ecto",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "liveview,pubsub,ecto,otp,routing,exunit": [
+          "routing",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "otp",
+          "exunit"
+        ],
+        "liveview,pubsub,ecto,kubernetes,routing,exunit": [
+          "routing",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "exunit",
+          "kubernetes"
+        ],
+        "liveview,pubsub,otp,kubernetes,routing,exunit": [
+          "routing",
+          "liveview",
+          "pubsub",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "liveview,ecto,otp,kubernetes,routing,exunit": [
+          "routing",
+          "liveview",
+          "ecto",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "pubsub,ecto,otp,kubernetes,routing,exunit": [
+          "routing",
+          "pubsub",
+          "ecto",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,liveview,pubsub,ecto,otp,kubernetes,routing": [
+          "elixir",
+          "routing",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "otp",
+          "kubernetes"
+        ],
+        "elixir,liveview,pubsub,ecto,otp,kubernetes,exunit": [
+          "elixir",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,liveview,pubsub,ecto,otp,routing,exunit": [
+          "elixir",
+          "routing",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "otp",
+          "exunit"
+        ],
+        "elixir,liveview,pubsub,ecto,kubernetes,routing,exunit": [
+          "elixir",
+          "routing",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,liveview,pubsub,otp,kubernetes,routing,exunit": [
+          "elixir",
+          "routing",
+          "liveview",
+          "pubsub",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,liveview,ecto,otp,kubernetes,routing,exunit": [
+          "elixir",
+          "routing",
+          "liveview",
+          "ecto",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,pubsub,ecto,otp,kubernetes,routing,exunit": [
+          "elixir",
+          "routing",
+          "pubsub",
+          "ecto",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "liveview,pubsub,ecto,otp,kubernetes,routing,exunit": [
+          "routing",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ],
+        "elixir,liveview,pubsub,ecto,otp,kubernetes,routing,exunit": [
+          "elixir",
+          "routing",
+          "liveview",
+          "pubsub",
+          "ecto",
+          "otp",
+          "exunit",
+          "kubernetes"
+        ]
+      },
+      "reasons": {
+        "elixir": "Nothing else starts without it, so it goes first.",
+        "routing": "LiveView needs it, so it comes before.",
+        "liveview": "The dashboard itself: learning it early gives you a visible result.",
+        "pubsub": "Small once LiveView works, and it makes the dashboard live.",
+        "ecto": "Half known from the Django ORM, so it can wait until the UI runs.",
+        "otp": "The newest idea; easier once the basics feel familiar.",
+        "exunit": "Tests are worth it once the dashboard works end to end.",
+        "kubernetes": "Not needed for a first version, so it comes last."
+      },
+      "short": {
+        "elixir": "Elixir syntax",
+        "liveview": "LiveView",
+        "pubsub": "PubSub",
+        "ecto": "Ecto",
+        "otp": "OTP",
+        "kubernetes": "Kubernetes",
+        "routing": "Phoenix routing",
+        "exunit": "ExUnit"
+      },
+      "labels": ["Start here", "Next", "Next", "Later", "Later", "Later", "Later", "Later"],
+      "source": "ai",
+      "note": "Suggested by AI for your goal, checked against the skill graph: prerequisites always come first."
+    },
+    "wording": ["approved", "Approve at least one skill to build a path."]
+  },
+  "failing": {
+    "mode": "review",
+    "goalType": "project",
+    "quest": {
+      "chip": "Project goal",
+      "text": "Without the AI, skills come from a keyword match against the skill graph. Nothing counts until you approve it."
+    },
+    "notice": {
+      "text": "AI unavailable. We matched your description to the skill graph by keywords: realtime, dashboard, Phoenix, LiveView. Check the list, or pick a stack goal instead.",
+      "pickStack": true
+    },
+    "listTitle": "Skills this project needs",
+    "items": [
+      {
+        "skillId": "liveview",
+        "name": "Phoenix LiveView",
+        "hours": 8,
+        "note": "Keyword “LiveView” matches the graph",
+        "source": "graph",
+        "kind": "suggestion"
+      },
+      {
+        "skillId": "pubsub",
+        "name": "Phoenix PubSub",
+        "hours": 4,
+        "note": "Related to realtime in the graph",
+        "source": "graph",
+        "kind": "suggestion"
+      },
+      {
+        "skillId": "routing",
+        "name": "Phoenix routing & controllers",
+        "hours": 10,
+        "note": "Prerequisite of LiveView",
+        "source": "graph",
+        "kind": "suggestion"
+      },
+      {
+        "skillId": "elixir",
+        "name": "Elixir syntax & pattern matching",
+        "hours": 12,
+        "note": "Prerequisite of Phoenix",
+        "source": "graph",
+        "kind": "suggestion"
+      },
+      {
+        "skillId": "otp",
+        "name": "OTP & GenServer",
+        "hours": 10,
+        "note": "Added by you from the skill graph",
+        "source": "user",
+        "kind": "addable"
+      },
+      {
+        "skillId": "exunit",
+        "name": "ExUnit testing",
+        "hours": 5,
+        "note": "Added by you from the skill graph",
+        "source": "user",
+        "kind": "addable"
+      }
+    ],
+    "initial": "SSSSNN",
+    "tree": {
+      "columns": [
+        {
+          "id": "stack",
+          "title": "Your stack"
+        },
+        {
+          "id": "tier1",
+          "title": "Foundations"
+        },
+        {
+          "id": "tier2",
+          "title": "Core"
+        },
+        {
+          "id": "goal",
+          "title": "Goal"
+        }
+      ],
+      "rows": 4,
+      "base": [
+        {
+          "id": "python",
+          "name": "Python",
+          "caption": "Lv 4 · carries over",
+          "state": "have",
+          "column": 0,
+          "row": 0
+        },
+        {
+          "id": "django",
+          "name": "Django",
+          "caption": "Lv 4 · carries over",
+          "state": "have",
+          "column": 0,
+          "row": 1
+        },
+        {
+          "id": "goal",
+          "name": "Your project",
+          "caption": "Project goal",
+          "state": "goal",
+          "column": 3,
+          "row": 0
+        }
+      ],
+      "variants": {
+        "liveview": {
+          "in_gap": {
+            "id": "liveview",
+            "name": "Phoenix LiveView",
+            "column": 2,
+            "row": 0,
+            "state": "in_gap",
+            "caption": "In the gap · 8 h"
+          },
+          "suggested": {
+            "id": "liveview",
+            "name": "Phoenix LiveView",
+            "column": 2,
+            "row": 0,
+            "state": "suggested",
+            "caption": "Suggested · review · 8 h"
+          }
+        },
+        "pubsub": {
+          "in_gap": {
+            "id": "pubsub",
+            "name": "Phoenix PubSub",
+            "column": 2,
+            "row": 1,
+            "state": "in_gap",
+            "caption": "In the gap · 4 h"
+          },
+          "suggested": {
+            "id": "pubsub",
+            "name": "Phoenix PubSub",
+            "column": 2,
+            "row": 1,
+            "state": "suggested",
+            "caption": "Suggested · review · 4 h"
+          }
+        },
+        "routing": {
+          "in_gap": {
+            "id": "routing",
+            "name": "Phoenix routing",
+            "column": 1,
+            "row": 1,
+            "state": "in_gap",
+            "caption": "In the gap · 10 h"
+          },
+          "suggested": {
+            "id": "routing",
+            "name": "Phoenix routing",
+            "column": 1,
+            "row": 1,
+            "state": "suggested",
+            "caption": "Suggested · review · 10 h"
+          }
+        },
+        "elixir": {
+          "in_gap": {
+            "id": "elixir",
+            "name": "Elixir syntax",
+            "column": 1,
+            "row": 0,
+            "state": "in_gap",
+            "caption": "In the gap · 12 h"
+          },
+          "suggested": {
+            "id": "elixir",
+            "name": "Elixir syntax",
+            "column": 1,
+            "row": 0,
+            "state": "suggested",
+            "caption": "Suggested · review · 12 h"
+          }
+        },
+        "otp": {
+          "in_gap": {
+            "id": "otp",
+            "name": "OTP / GenServer",
+            "column": 2,
+            "row": 2,
+            "state": "in_gap",
+            "caption": "In the gap · 10 h"
+          },
+          "suggested": {
+            "id": "otp",
+            "name": "OTP / GenServer",
+            "column": 2,
+            "row": 2,
+            "state": "suggested",
+            "caption": "Suggested · review · 10 h"
+          }
+        },
+        "exunit": {
+          "in_gap": {
+            "id": "exunit",
+            "name": "ExUnit",
+            "column": 2,
+            "row": 3,
+            "state": "in_gap",
+            "caption": "In the gap · 5 h"
+          },
+          "suggested": {
+            "id": "exunit",
+            "name": "ExUnit",
+            "column": 2,
+            "row": 3,
+            "state": "suggested",
+            "caption": "Suggested · review · 5 h"
+          }
+        }
+      },
+      "edges": [
+        {
+          "from": "django",
+          "to": "liveview",
+          "kind": "carries_over"
+        },
+        {
+          "from": "django",
+          "to": "routing",
+          "kind": "carries_over"
+        },
+        {
+          "from": "python",
+          "to": "elixir",
+          "kind": "carries_over"
+        },
+        {
+          "from": "routing",
+          "to": "liveview",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "routing",
+          "to": "pubsub",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "elixir",
+          "to": "routing",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "elixir",
+          "to": "otp",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "routing",
+          "to": "otp",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "routing",
+          "to": "exunit",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "liveview",
+          "to": "goal",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "pubsub",
+          "to": "goal",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "otp",
+          "to": "goal",
+          "kind": "prerequisite"
+        },
+        {
+          "from": "exunit",
+          "to": "goal",
+          "kind": "prerequisite"
+        }
+      ]
+    },
+    "priority": {
+      "orders": {
+        "": [],
+        "liveview": ["liveview"],
+        "pubsub": ["pubsub"],
+        "routing": ["routing"],
+        "elixir": ["elixir"],
+        "otp": ["otp"],
+        "exunit": ["exunit"],
+        "liveview,pubsub": ["pubsub", "liveview"],
+        "liveview,routing": ["routing", "liveview"],
+        "liveview,elixir": ["liveview", "elixir"],
+        "liveview,otp": ["liveview", "otp"],
+        "liveview,exunit": ["exunit", "liveview"],
+        "pubsub,routing": ["routing", "pubsub"],
+        "pubsub,elixir": ["pubsub", "elixir"],
+        "pubsub,otp": ["pubsub", "otp"],
+        "pubsub,exunit": ["pubsub", "exunit"],
+        "routing,elixir": ["elixir", "routing"],
+        "routing,otp": ["routing", "otp"],
+        "routing,exunit": ["routing", "exunit"],
+        "elixir,otp": ["elixir", "otp"],
+        "elixir,exunit": ["exunit", "elixir"],
+        "otp,exunit": ["exunit", "otp"],
+        "liveview,pubsub,routing": ["routing", "pubsub", "liveview"],
+        "liveview,pubsub,elixir": ["pubsub", "liveview", "elixir"],
+        "liveview,pubsub,otp": ["pubsub", "liveview", "otp"],
+        "liveview,pubsub,exunit": ["pubsub", "exunit", "liveview"],
+        "liveview,routing,elixir": ["elixir", "routing", "liveview"],
+        "liveview,routing,otp": ["routing", "liveview", "otp"],
+        "liveview,routing,exunit": ["routing", "exunit", "liveview"],
+        "liveview,elixir,otp": ["elixir", "liveview", "otp"],
+        "liveview,elixir,exunit": ["exunit", "liveview", "elixir"],
+        "liveview,otp,exunit": ["exunit", "liveview", "otp"],
+        "pubsub,routing,elixir": ["elixir", "routing", "pubsub"],
+        "pubsub,routing,otp": ["routing", "pubsub", "otp"],
+        "pubsub,routing,exunit": ["routing", "pubsub", "exunit"],
+        "pubsub,elixir,otp": ["elixir", "pubsub", "otp"],
+        "pubsub,elixir,exunit": ["pubsub", "exunit", "elixir"],
+        "pubsub,otp,exunit": ["pubsub", "exunit", "otp"],
+        "routing,elixir,otp": ["elixir", "routing", "otp"],
+        "routing,elixir,exunit": ["elixir", "routing", "exunit"],
+        "routing,otp,exunit": ["routing", "exunit", "otp"],
+        "elixir,otp,exunit": ["elixir", "exunit", "otp"],
+        "liveview,pubsub,routing,elixir": ["elixir", "routing", "pubsub", "liveview"],
+        "liveview,pubsub,routing,otp": ["routing", "pubsub", "liveview", "otp"],
+        "liveview,pubsub,routing,exunit": ["routing", "pubsub", "exunit", "liveview"],
+        "liveview,pubsub,elixir,otp": ["elixir", "pubsub", "liveview", "otp"],
+        "liveview,pubsub,elixir,exunit": ["pubsub", "exunit", "liveview", "elixir"],
+        "liveview,pubsub,otp,exunit": ["pubsub", "exunit", "liveview", "otp"],
+        "liveview,routing,elixir,otp": ["elixir", "routing", "liveview", "otp"],
+        "liveview,routing,elixir,exunit": ["elixir", "routing", "exunit", "liveview"],
+        "liveview,routing,otp,exunit": ["routing", "exunit", "liveview", "otp"],
+        "liveview,elixir,otp,exunit": ["elixir", "exunit", "liveview", "otp"],
+        "pubsub,routing,elixir,otp": ["elixir", "routing", "pubsub", "otp"],
+        "pubsub,routing,elixir,exunit": ["elixir", "routing", "pubsub", "exunit"],
+        "pubsub,routing,otp,exunit": ["routing", "pubsub", "exunit", "otp"],
+        "pubsub,elixir,otp,exunit": ["elixir", "pubsub", "exunit", "otp"],
+        "routing,elixir,otp,exunit": ["elixir", "routing", "exunit", "otp"],
+        "liveview,pubsub,routing,elixir,otp": ["elixir", "routing", "pubsub", "liveview", "otp"],
+        "liveview,pubsub,routing,elixir,exunit": [
+          "elixir",
+          "routing",
+          "pubsub",
+          "exunit",
+          "liveview"
+        ],
+        "liveview,pubsub,routing,otp,exunit": ["routing", "pubsub", "exunit", "liveview", "otp"],
+        "liveview,pubsub,elixir,otp,exunit": ["elixir", "pubsub", "exunit", "liveview", "otp"],
+        "liveview,routing,elixir,otp,exunit": ["elixir", "routing", "exunit", "liveview", "otp"],
+        "pubsub,routing,elixir,otp,exunit": ["elixir", "routing", "pubsub", "exunit", "otp"],
+        "liveview,pubsub,routing,elixir,otp,exunit": [
+          "elixir",
+          "routing",
+          "pubsub",
+          "exunit",
+          "liveview",
+          "otp"
+        ]
+      },
+      "reasons": {
+        "elixir": "Unlocks 5 other skills in your gap.",
+        "routing": "Unlocks 4 other skills in your gap.",
+        "pubsub": "Carries over from Django signals; 4 h.",
+        "exunit": "Carries over from Django TestCase; 5 h.",
+        "liveview": "Carries over from Django templates; 8 h.",
+        "otp": "Nothing waits on it; 10 h."
+      },
+      "short": {
+        "liveview": "LiveView",
+        "pubsub": "PubSub",
+        "routing": "Phoenix routing",
+        "elixir": "Elixir syntax",
+        "otp": "OTP",
+        "exunit": "ExUnit"
+      },
+      "labels": ["Start here", "Next", "Next", "Later", "Later", "Later"],
+      "source": "fallback",
+      "note": "AI unavailable: ordered by the skill graph (what unlocks most, then carry-over, then hours)."
+    },
+    "wording": ["approved", "Approve at least one skill to build a path."]
+  }
+}
