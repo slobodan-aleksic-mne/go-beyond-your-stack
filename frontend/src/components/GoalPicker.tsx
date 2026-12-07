@@ -33,7 +33,7 @@ export function GoalPicker(props: GoalPickerProps) {
         <>
           <p className="text-xs text-muted-foreground">
             {homeStack
-              ? `Sorted by distance from ${homeStack} (the challenge's stack tiers). `
+              ? `Sorted by distance from ${homeStack}. `
               : "No home stack yet, so there is no distance to show. "}
             Pick a language on its own, or a framework under it. The head start is the share your
             skills already cover.

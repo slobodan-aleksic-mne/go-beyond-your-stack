@@ -150,7 +150,12 @@ async fn stack_suggestions_fall_back_to_the_labelled_keyword_match(pool: PgPool)
         (&s["source"], &s["stacks"][0]["stackId"]),
         (&json!("fallback"), &json!("elixir"))
     );
-    assert!(s["notice"].as_str().unwrap().starts_with("AI unavailable"));
+    assert!(
+        s["notice"]
+            .as_str()
+            .unwrap()
+            .starts_with("Matched without the AI")
+    );
 }
 
 #[sqlx::test(migrations = false)]

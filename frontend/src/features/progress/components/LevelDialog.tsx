@@ -50,9 +50,11 @@ export function LevelDialog({ check, onClose }: { check: LevelCheck; onClose: ()
             How well do you know {check.name} now?
           </DialogTitle>
           <DialogDescription className="leading-relaxed">
-            {quizFirst
-              ? `Finishing a step is not the same as mastering it. ${check.quiz.text}`
-              : `Finishing a step is not the same as mastering it, so your level only changes if you say so. This step aimed for level ${check.targetLevel}.`}
+            {quizFirst && scored
+              ? "Save the level your answers gave you, or try again."
+              : quizFirst
+                ? `Finishing a step is not the same as mastering it. ${check.quiz.text}`
+                : `Finishing a step is not the same as mastering it, so your level only changes if you say so. This step aimed for level ${check.targetLevel}.`}
           </DialogDescription>
         </DialogHeader>
         {check.quiz.available && !failed ? (
@@ -89,7 +91,7 @@ export function LevelDialog({ check, onClose }: { check: LevelCheck; onClose: ()
           </>
         )}
         {/* Stacked full width, so a long skill name has the whole row before it wraps. */}
-        <DialogFooter className="flex flex-col gap-2 sm:flex-col sm:justify-start">
+        <DialogFooter className="sticky -bottom-6 z-10 -mx-6 -mb-6 flex flex-col gap-2 border-t bg-card px-6 py-4 sm:flex-col sm:justify-start">
           {(!quizFirst || scored) && option && option.action !== keep && (
             <Button
               className="h-auto min-h-10 w-full py-2 text-center whitespace-normal"

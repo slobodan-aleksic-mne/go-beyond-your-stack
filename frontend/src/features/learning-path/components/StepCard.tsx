@@ -29,7 +29,7 @@ export function StepCard({ userId, step, open, onToggle }: StepCardProps) {
     <li
       id={`step-${step.skillId}`}
       className={cn(
-        "scroll-mt-20 rounded-xl border bg-card",
+        "scroll-mt-32 rounded-xl border bg-card",
         open && current && "border-primary ring-1 ring-primary/40",
       )}
     >

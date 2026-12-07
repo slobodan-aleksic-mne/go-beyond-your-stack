@@ -46,7 +46,7 @@ export function StepSkills({
         </span>
       </div>
       <SkillSearchBox
-        placeholder="Search the skill graph, e.g. Celery, Redis, pytest"
+        placeholder="Search the skill graph, e.g. Redis, Docker, PostgreSQL"
         results={search.data}
         onQuery={setQuery}
         onPick={add}

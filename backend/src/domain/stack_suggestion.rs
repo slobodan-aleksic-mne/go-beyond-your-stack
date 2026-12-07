@@ -12,8 +12,8 @@ use super::StackDistance;
 use super::stack_catalog::{StackCatalog, StackChoice};
 
 /// The label on the keyword match.
-pub const NOTICE: &str = "AI unavailable. These stacks were matched to the words in your \
-description by the skill graph.";
+pub const NOTICE: &str = "Matched without the AI: the words in your description, looked up in the \
+skill graph.";
 /// The most stacks suggested.
 pub const PICKS_MAX: usize = 3;
 

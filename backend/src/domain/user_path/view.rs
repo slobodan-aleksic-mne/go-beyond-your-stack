@@ -59,6 +59,13 @@ pub fn path_step(x: &StepState) -> PathStep {
         StepStatus::Done => "Done".to_owned(),
         StepStatus::InProgress => format!("In progress{cost}{level}"),
         StepStatus::UpNext => format!("Up next{cost}{level}"),
+        StepStatus::Locked if x.is_waiting() => {
+            format!(
+                "{} · {} h · +{xp} XP",
+                x.lock_note.as_deref().unwrap_or_default(),
+                step.hours
+            )
+        }
         StepStatus::Locked if xp > 0 => format!("Locked · {} h · +{xp} XP", step.hours),
         StepStatus::Locked => "Locked".to_owned(),
     };
@@ -74,7 +81,7 @@ pub fn path_step(x: &StepState) -> PathStep {
         name: step.name.clone(),
         status: x.status,
         status_line: line,
-        lock_note: x.lock_note.clone(),
+        lock_note: x.lock_note.clone().filter(|_| !x.is_waiting()),
         by_user: step.skill.as_ref().is_some_and(|s| s.added),
         xp,
         can_mark_done: current,

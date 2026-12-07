@@ -122,7 +122,7 @@ mod tests {
                 "Unlocks after a · 8 h",
                 "Unlocks after b · 8 h",
                 "Capstone · unlocks after all tier 2 steps",
-                "Unlocks after a · 8 h",
+                "Waiting · step 5 · 8 h",
             ]
         );
         assert_eq!(after_steps(&states_of(&steps, 5, false), 5), []);

@@ -12,7 +12,7 @@ type PathChangesProps = {
 /** What happens when the path changes: the latest change and the diffs between versions. */
 export function PathChanges({ changes, lastChange }: PathChangesProps) {
   return (
-    <section id="versions" aria-labelledby="changes-title" className="scroll-mt-20 space-y-2">
+    <section id="versions" aria-labelledby="changes-title" className="scroll-mt-32 space-y-2">
       <div className="flex items-baseline justify-between">
         <h2 id="changes-title" className="text-sm font-semibold">
           When the path changes

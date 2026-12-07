@@ -27,6 +27,14 @@ pub struct StepState {
     pub lock_note: Option<String>,
 }
 
+impl StepState {
+    /// Locked only because its turn has not come: everything it needs is done.
+    #[must_use]
+    pub fn is_waiting(&self) -> bool {
+        (self.lock_note.as_deref()).is_some_and(|note| note.starts_with("Waiting"))
+    }
+}
+
 /// Done before `done`, the current one at `done`, the rest locked with what unlocks them.
 #[must_use]
 pub fn states_of(steps: &[Step], done: usize, started: bool) -> Vec<StepState> {
@@ -48,10 +56,12 @@ pub fn states_of(steps: &[Step], done: usize, started: bool) -> Vec<StepState> {
                         .iter()
                         .filter_map(|n| steps.iter().position(|x| &x.id == n))
                         .find(|j| *j >= done);
-                    let after = steps
-                        .get(open.unwrap_or(done))
-                        .map_or("the step before", |s| s.short.as_str());
-                    (StepStatus::Locked, Some(format!("Unlocks after {after}")))
+                    let note = match open.and_then(|j| steps.get(j)) {
+                        Some(need) => format!("Unlocks after {}", need.short),
+                        // Nothing it needs is open: only its turn has not come.
+                        None => format!("Waiting · step {}", i + 1),
+                    };
+                    (StepStatus::Locked, Some(note))
                 }
             };
             StepState {
@@ -90,8 +100,8 @@ mod tests {
         );
         assert_eq!(
             states[4].lock_note.as_deref(),
-            Some("Unlocks after b"),
-            "no open need: the current step"
+            Some("Waiting · step 5"),
+            "no open need: only its turn"
         );
         assert_eq!(states_of(&steps, 1, true)[1].status, StepStatus::InProgress);
     }

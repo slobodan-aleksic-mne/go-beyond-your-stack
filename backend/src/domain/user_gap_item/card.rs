@@ -73,18 +73,7 @@ fn state(x: &StepState, all: &[StepState], built: bool) -> (String, Tone) {
         StepStatus::Locked if !open.is_empty() => {
             (format!("Locked · needs {}", names(&open)), Tone::Locked)
         }
-        StepStatus::Locked => {
-            let note = x
-                .lock_note
-                .as_deref()
-                .unwrap_or("After the steps before it");
-            let mut chars = note.chars();
-            let lowered: String = chars
-                .next()
-                .map(|c| c.to_lowercase().chain(chars).collect())
-                .unwrap_or_default();
-            (format!("Locked · {lowered}"), Tone::Locked)
-        }
+        StepStatus::Locked => (x.lock_note.clone().unwrap_or_default(), Tone::Locked),
         StepStatus::InProgress => ("In progress".into(), Tone::Progress),
         StepStatus::UpNext => ("Up next".into(), Tone::Ready),
     }

@@ -21,12 +21,12 @@ pub fn switch_change(
         title: "Approve the new goal?".into(),
         reason: if target.version > 0 {
             format!(
-                "Your {} path comes back where you left it; your current path is saved.",
+                "Your path for “{}” comes back where you left it; your current path is saved.",
                 target.title
             )
         } else {
             format!(
-                "A new {} path starts; your current path is saved and comes back if you switch back.",
+                "A new path starts for “{}”. Your current path is saved and comes back if you switch back.",
                 target.title
             )
         },

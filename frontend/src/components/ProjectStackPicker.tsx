@@ -1,8 +1,10 @@
 import { Sparkles } from "lucide-react";
 
+import { API, query } from "@/api/client";
 import { useStackSuggestions } from "@/api/useStackSuggestions";
 import { DistanceBadge } from "@/components/DistanceBadge";
 import { FallbackBanner } from "@/components/FallbackBanner";
+import { SearchSelect } from "@/components/SearchSelect";
 import { SourceBadge } from "@/components/SourceBadge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -101,22 +103,14 @@ export function ProjectStackPicker({ description, homeStack, userId, value, onCh
               </span>
             </button>
           ))}
-          {data.others.length > 0 && (
-            <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-              Other stacks:
-              {data.others.map((o) => (
-                <button
-                  key={o.stackId}
-                  type="button"
-                  aria-pressed={value === o.stackId}
-                  onClick={() => onChange(o.stackId)}
-                  className="rounded-full border bg-card px-2 py-0.5 font-mono text-[11px] text-foreground hover:bg-surface-low focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-pressed:border-primary aria-pressed:bg-primary-soft"
-                >
-                  {o.label}
-                </button>
-              ))}
-            </p>
-          )}
+          <SearchSelect
+            id="project-other-stack"
+            url={`${API}/goal-stacks${query({ home: homeStack || undefined })}`}
+            value={data.others.some((o) => o.stackId === value) ? (value ?? "") : ""}
+            selectedLabel={data.others.find((o) => o.stackId === value)?.label}
+            placeholder="Or search another stack"
+            onChange={onChange}
+          />
           <p className="text-xs text-muted-foreground">
             Your gap starts with that stack's skills. The extra skills your project needs are
             suggested there, and you approve each one.

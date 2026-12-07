@@ -53,7 +53,7 @@ pub fn badges(plan: &StackPlan, steps: &[Step], done: usize) -> Vec<Badge> {
         rules.push(Rule {
             id: "bridge".into(),
             title: "Bridge builder".into(),
-            description: format!("Finished {carries} {skills} over from your stack"),
+            description: format!("Finish {carries} {skills} over from your stack"),
             need: carries,
             got: Box::new(move |n| bridged(n).min(carries)),
         });
@@ -132,7 +132,7 @@ mod tests {
         assert_eq!(ids, ["bridge", "new", "boss"]);
         assert_eq!(
             at(0)[0].description,
-            "Finished 3 skills that carry over from your stack"
+            "Finish 3 skills that carry over from your stack"
         );
         let one = at(1);
         assert_eq!(
@@ -159,7 +159,7 @@ mod tests {
         let steps = steps_of(&p);
         assert_eq!(
             badges(&p, &steps, 0)[0].description,
-            "Finished 1 skill that carries over from your stack"
+            "Finish 1 skill that carries over from your stack"
         );
     }
 }

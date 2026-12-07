@@ -82,7 +82,10 @@ pub fn goal_preview(
         );
         rows.push((
             RowKind::Add,
-            format!("Your {} path comes back where you left it.", target.title),
+            format!(
+                "Your path for “{}” comes back where you left it.",
+                target.title
+            ),
         ));
         format!("comes back at version {}", target.version)
     } else if built.is_none() {

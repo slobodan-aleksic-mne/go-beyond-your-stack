@@ -6,8 +6,8 @@ use crate::domain::stack_plan::fit::Have;
 use crate::domain::stack_suggestion::SuggestionSource;
 
 /// The label on suggestions the fallback made.
-const NOTICE: &str = "AI unavailable. These skills were matched to the words in your \
-description; approve the ones that fit.";
+const NOTICE: &str = "Matched without the AI, from the words in your description. Approve the \
+ones that fit.";
 /// What to do with the suggestions.
 const TEXT: &str = "What this project needs next to its stack. Only approved skills join your \
 gap and path.";

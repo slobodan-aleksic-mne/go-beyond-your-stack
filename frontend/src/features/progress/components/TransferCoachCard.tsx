@@ -1,5 +1,6 @@
 import { Sparkles } from "lucide-react";
 
+import { settingOf, useSettings } from "@/api/useSettings";
 import { ErrorState } from "@/components/ErrorState";
 import { FallbackBanner } from "@/components/FallbackBanner";
 import { ResourceLinks } from "@/components/ResourceLinks";
@@ -18,6 +19,7 @@ type TransferCoachCardProps = { userId: string; skillId: string };
  * labelled, when the AI is off or down. */
 export function TransferCoachCard({ userId, skillId }: TransferCoachCardProps) {
   const { data, error, isPending, refetch, isFetching } = useStepTransfer(userId, skillId);
+  const aiOn = settingOf(useSettings(userId).data, "ai-assistance")?.value ?? true;
   return (
     <section aria-labelledby="coach-title" className="space-y-2">
       <h2 id="coach-title" className="flex items-center gap-2 text-sm font-medium">
@@ -37,7 +39,8 @@ export function TransferCoachCard({ userId, skillId }: TransferCoachCardProps) {
           {data.notice && (
             <FallbackBanner
               message={data.notice}
-              onRetry={() => void refetch()}
+              // Switched off by the user: trying again changes nothing.
+              onRetry={aiOn ? () => void refetch() : undefined}
               retrying={isFetching}
             />
           )}

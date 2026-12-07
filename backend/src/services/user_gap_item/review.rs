@@ -52,6 +52,9 @@ impl UserGapItemService {
         let (goal, version) = (journey.goal.id, journey.version());
         let items = &self.journeys.gap_items;
         items.save(user, goal, &edits, None, version).await?;
-        Ok(format!("{} is {}", item.name, to.as_str()))
+        Ok(match to {
+            ReviewStatus::Suggested => format!("{} is back for review", item.name),
+            _ => format!("{} is {}", item.name, to.as_str()),
+        })
     }
 }

@@ -66,6 +66,9 @@ async fn only_approved_suggestions_join_the_gap_and_keep_their_reason(pool: PgPo
     assert_eq!(again.json()["message"], "Redis is already approved");
     let rejected = review(&app, &user, &jwt, "rejected").await;
     assert_eq!(rejected.json()["message"], "JWT is rejected");
+    let undone = review(&app, &user, &jwt, "suggested").await;
+    assert_eq!(undone.json()["message"], "JWT is back for review");
+    review(&app, &user, &jwt, "rejected").await;
     let names = card_names(&gap(&app, &user).await);
     assert!(names.contains(&"Redis".to_owned()) && !names.contains(&"JWT".to_owned()));
     let status = |name: &str, status: &str| (name.to_owned(), status.to_owned());
@@ -133,7 +136,7 @@ async fn without_the_ai_each_project_gets_skills_from_its_own_words(pool: PgPool
     let view = gap(&app, &user).await;
     assert_eq!(view["review"]["items"][0]["source"], "fallback");
     let notice = view["review"]["notice"].as_str().unwrap();
-    assert!(notice.starts_with("AI unavailable"));
+    assert!(notice.starts_with("Matched without the AI"));
     project(&app, &user, "A shop with orders, payments and GraphQL").await;
     assert_eq!(
         suggested(&app, &user).await,

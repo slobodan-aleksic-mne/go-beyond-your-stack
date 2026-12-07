@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from "react-router";
+import { NavLink, Outlet, ScrollRestoration } from "react-router";
 
 import { BrandMark } from "@/components/BrandMark";
 import { ErrorState } from "@/components/ErrorState";
@@ -28,6 +28,8 @@ export function AppLayout() {
   const active = journey.data?.active === true;
   return (
     <>
+      {/* Every navigation starts at the top; Back returns to where the page was. */}
+      <ScrollRestoration />
       <header className="sticky top-0 z-30 border-b bg-card shadow-[0_1px_3px_rgb(0_0_0/0.04)]">
         {/* Top row: the product mark, then AI status and the user (portal look). */}
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6">

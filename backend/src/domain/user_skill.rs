@@ -72,10 +72,14 @@ pub fn remove_warning(names: &[&str]) -> Option<String> {
     Some(format!("{joined} {verb} on it and will be removed too."))
 }
 
-/// The skill the user knows best: highest level, then most years; `None` for no skills.
+/// The skill the user knows best: highest level, then most years, then the one
+/// added first; `None` for no skills.
 #[must_use]
 pub fn strongest(skills: &[UserSkill]) -> Option<&UserSkill> {
-    skills.iter().max_by_key(|skill| (skill.level, skill.years))
+    skills
+        .iter()
+        .rev()
+        .max_by_key(|skill| (skill.level, skill.years))
 }
 
 #[cfg(test)]

@@ -2799,7 +2799,7 @@
             "text": "Routes, controllers and plugs follow the request flow you know."
           },
           "newConcept": null,
-          "why": "Its prerequisites are done, and your Django urls.py and views map straight onto the router and controllers.",
+          "why": "Your Django urls.py and views map straight onto the router and controllers.",
           "transfer": "The Phoenix router is your urls.py with pipelines: each pipeline is a stack of plugs, like Django middleware scoped to a group of routes. Controllers are your views.",
           "template": "The router matches requests to controller actions through pipelines of plugs; controllers render JSON or HTML.",
           "code": {

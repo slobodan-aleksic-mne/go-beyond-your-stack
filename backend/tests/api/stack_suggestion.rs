@@ -84,7 +84,12 @@ async fn without_the_ai_the_words_are_matched_and_labelled() {
         let body = json!({"description": "Realtime dashboards with Phoenix LiveView", "homeStack": "Python / Django"});
         let s = suggest(&app, body).await;
         assert_eq!(s["source"], "fallback");
-        assert!(s["notice"].as_str().unwrap().starts_with("AI unavailable"));
+        assert!(
+            s["notice"]
+                .as_str()
+                .unwrap()
+                .starts_with("Matched without the AI")
+        );
         assert_eq!(keys(&s)[0], "elixir");
         assert_eq!(s["stacks"][0]["reason"], "Matches “Phoenix” (its name).");
     }

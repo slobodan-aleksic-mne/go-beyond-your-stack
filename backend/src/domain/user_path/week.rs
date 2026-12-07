@@ -51,7 +51,8 @@ pub fn week_plan(open: &[StepState], per_week: f32) -> Option<WeekPlan> {
             let text = match (spent == 0.0, (take - hours).abs() < f32::EPSILON) {
                 (true, true) => format!("Start and finish · {} h", tenth(take)),
                 (true, false) => format!("Start · {} of {hours} h", tenth(take)),
-                _ => format!("Finish · {} h", tenth(take)),
+                _ if spent + take >= hours - f32::EPSILON => format!("Finish · {} h", tenth(take)),
+                _ => format!("Continue · {} h", tenth(take)),
             };
             items.push(WeekItem {
                 skill_id: next.step.skill_id,
@@ -104,6 +105,8 @@ mod tests {
         assert_eq!(plan.weeks.len(), 2);
         assert_eq!(plan.weeks[0].2[0].text, "Start · 5 of 8 h");
         assert_eq!(plan.weeks[1].2[0].text, "Finish · 3 h");
+        let slow = week_plan(&states, 3.0).unwrap();
+        assert_eq!(slow.weeks[1].2[0].text, "Continue · 3 h", "2 h are left");
         assert!(plan.later.starts_with("Then: "), "{}", plan.later);
         assert!(plan.later.contains("h more"));
     }
