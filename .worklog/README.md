@@ -191,7 +191,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** `cargo llvm-cov --fail-under-lines 100 --fail-under-functions 100` before a task is done; `//!` on every file, `///` on every item; edge cases (limits ±1, unknown ids, conflicts, AI off) tested. The startup test runs the real binary so `main` counts.
 - **Why:** every branch is seen run at least once, including failure paths. Trade-offs: some code is shaped for coverage (one-line log calls, no unpolled async blocks), and tests take longer.
 - **Agent's role:** I asked for full coverage and comments everywhere; the agent added the gate, the startup test and the coverage notes in `backend/CLAUDE.md`, and split files that grew past 150 lines.
-- **Commits:** filled in after commit · **Looking back:** TBD
+- **Commits:** `121c73a`, `db1e7b8` · **Looking back:** TBD
 
 ## Anything else
 
