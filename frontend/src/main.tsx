@@ -5,9 +5,9 @@ import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router";
 import { Toaster } from "sonner";
 
+import { sendDemoSwitches } from "@/api/demoSwitches";
+import { followSystemTheme } from "@/lib/theme";
 import { router } from "@/router";
-
-import "@fontsource-variable/instrument-sans";
 
 import "./index.css";
 
@@ -15,18 +15,20 @@ const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } },
 });
 
+followSystemTheme();
+
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing #root element");
 
-createRoot(root).render(
-  <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-      <Toaster richColors position="top-right" />
-      {/* Off by default so it never shows in a recording; set VITE_QUERY_DEVTOOLS=true to use it. */}
-      {import.meta.env.VITE_QUERY_DEVTOOLS === "true" && (
-        <ReactQueryDevtools initialIsOpen={false} />
-      )}
-    </QueryClientProvider>
-  </StrictMode>,
+const app = createRoot(root);
+void sendDemoSwitches().finally(() =>
+  app.render(
+    <StrictMode>
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+        <Toaster position="top-right" closeButton />
+        <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />
+      </QueryClientProvider>
+    </StrictMode>,
+  ),
 );
