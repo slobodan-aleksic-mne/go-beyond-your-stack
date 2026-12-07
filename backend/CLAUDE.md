@@ -47,6 +47,13 @@ Every folder has a sibling file with only `mod` / `pub use` lines (`domain.rs`, 
 `ports/repositories.rs`, `services.rs`, `repositories.rs`, `repositories/postgres.rs`, `llm.rs`,
 `api.rs`, `api/handlers.rs`, `api/dto.rs`).
 
+## Route files
+
+`api/routes/`, `api/handlers/` and `api/dto/` have one file per root entity, named in the
+singular: every path family that starts with that entity lives there (`goal.rs` holds
+`/v1/goal-stacks`, `/v1/goal-roles`, `…/goals`, `…/goal-options`, `…/goal-previews`). Never group
+routes by "public" or "catalog" (the user rejected it).
+
 ## Layer rules (enforced by tests/architecture.rs)
 
 - `domain/`: no axum, sqlx, reqwest, tokio, and no other crate modules.
