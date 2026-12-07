@@ -45,8 +45,7 @@ The first command should list the commits for that decision. The second should s
 
 ### D1. Rust JSON API with a display-only React client
 
-- **When:** day 1
-- **Area:** architecture, interface
+- **When:** day 1 · **Area:** architecture, interface
 - **Context:** the challenge accepts an API, CLI or UI, the demo must show all five capabilities on screen, and the organizers require the core to be in Rust.
 - **Options considered:** API only; command line; web UI over a JSON API.
 - **Choice:** Axum JSON API holding all business logic, with a React client that only displays what the API returns.
@@ -56,8 +55,7 @@ The first command should list the commits for that decision. The second should s
 
 ### D2. One crate, hexagonal through modules, checked by a test
 
-- **When:** day 1
-- **Area:** architecture
+- **When:** day 1 · **Area:** architecture
 - **Context:** the code is judged on how idiomatic it is, but the build window is five days.
 - **Options considered:** a multi-crate workspace (listed as out of scope); one crate with domain, ports, services and adapters as modules.
 - **Choice:** one crate; `tests/architecture.rs` fails the build when a layer imports what it must not.
@@ -67,8 +65,7 @@ The first command should list the commits for that decision. The second should s
 
 ### D3. Per-user row lock and version check instead of stricter isolation
 
-- **When:** day 1
-- **Area:** data
+- **When:** day 1 · **Area:** data
 - **Context:** replans, goal switches and "mark done" can race for the same user in PostgreSQL.
 - **Options considered:** raise the transaction isolation level; keep READ COMMITTED with a per-user row lock, an optimistic path version check and database constraints.
 - **Choice:** the second: lock the user row first in every write transaction; a stale path version returns 409 Conflict.
@@ -78,8 +75,7 @@ The first command should list the commits for that decision. The second should s
 
 ### D4. Keep the skill graph read-only; missing skills come from custom and AI suggestions
 
-- **When:** day 1
-- **Area:** data
+- **When:** day 1 · **Area:** data
 - **Context:** the challenge's skill graph has no Elixir or other far-stack skills, but goals need them.
 - **Options considered:** add the missing skills to `skills.json`; keep it read-only and store custom and approved AI-suggested skills in the database.
 - **Choice:** read-only graph seeded with UUID v5 IDs (idempotent reseeding); app data uses UUID v7. AI or fallback suggestions start as `suggested` and count only once approved.
@@ -89,8 +85,7 @@ The first command should list the commits for that decision. The second should s
 
 ### D5. Every LLM call is bounded and has a labelled fallback
 
-- **When:** day 1
-- **Area:** architecture
+- **When:** day 1 · **Area:** architecture
 - **Context:** the agent feature is judged, including when an LLM call fails.
 - **Options considered:** call the provider directly and surface errors; wrap every client in limits and fall back to fixed data.
 - **Choice:** one OpenAI-compatible client plus fake and failing clients (chosen by `LLM_PROVIDER`), all wrapped in `ResilientLlm`: 4 concurrent calls, 10 s per attempt, one retry. Failures use the fallback catalog, labelled `fallback`.
@@ -100,8 +95,7 @@ The first command should list the commits for that decision. The second should s
 
 ### D6. Generate step content once and cache it
 
-- **When:** day 1
-- **Area:** architecture
+- **When:** day 1 · **Area:** architecture
 - **Context:** each step needs objectives, an exercise and a transfer note, and LLM calls are slow and cost money.
 - **Options considered:** generate content on every request; generate once per skill and target level, validate and cache.
 - **Choice:** at most one LLM call per HTTP request; content is cached per skill + level, with a template as the fallback.
@@ -111,8 +105,7 @@ The first command should list the commits for that decision. The second should s
 
 ### D7. One demo user, no authentication, everything else hardened
 
-- **When:** day 1
-- **Area:** security, product
+- **When:** day 1 · **Area:** security, product
 - **Context:** the judged scope is the five capabilities; accounts are not one of them.
 - **Options considered:** add authentication; run with one demo user and harden input, SQL, HTTP headers, errors and LLM handling.
 - **Choice:** no authentication, as a deliberate scope cut; input validation, bound SQL parameters, body and time limits, strict headers and generic 5xx messages.
@@ -122,8 +115,7 @@ The first command should list the commits for that decision. The second should s
 
 ### D8. One Docker image serves the API and the built UI
 
-- **When:** day 1
-- **Area:** tooling
+- **When:** day 1 · **Area:** tooling
 - **Context:** judges must run the service locally from the README.
 - **Options considered:** separate containers for UI and API; one image where the API serves the built React app, next to PostgreSQL in Docker Compose.
 - **Choice:** a multi-stage Dockerfile and `docker compose up --build`; CORS only for the Vite dev server.
@@ -133,8 +125,7 @@ The first command should list the commits for that decision. The second should s
 
 ### D9. Enforce agent rules with hooks, tests and skills
 
-- **When:** day 1
-- **Area:** agent setup
+- **When:** day 1 · **Area:** agent setup
 - **Context:** the coding agent writes most of the code, and written rules alone can be missed.
 - **Options considered:** instructions in `AGENTS.md` only; instructions plus Claude Code hooks, git hooks, an architecture test, skills and reviewer agents.
 - **Choice:** the second, plus a "never say it twice" rule: each correction becomes a written rule, committed as `Learn: …`.
@@ -191,6 +182,16 @@ The first command should list the commits for that decision. The second should s
 - **Why:** a name found in one layer finds the code in every other, with no collisions as the API grows. Trade-offs: longer names (`UserCustomSkillDraftService`), and the mock's DTO names change when ts-rs types replace the handwritten ones.
 - **Agent's role:** the agent proposed per-entity route files and argued against a base repository and a JSONB column; I insisted on counting the user as a parent and on one name in every layer, tables and tests included. The agent found the `UserPath` extractor clash and renamed it `UserParam`.
 - **Commits:** `ff01f4b`, `81f1ee3` · **Looking back:** TBD
+
+### D15. 100 % test coverage and doc comments as gates
+
+- **When:** day 5 · **Area:** testing, tooling
+- **Context:** judges read the Rust; untested branches and undocumented items are where a hackathon backend usually goes wrong.
+- **Options considered:** test the domain only; a coverage target like 80 %; 100 % line and function coverage with `cargo-llvm-cov`, plus `missing_docs` on every item.
+- **Choice:** `cargo llvm-cov --fail-under-lines 100 --fail-under-functions 100` before a task is done; `//!` on every file, `///` on every item; edge cases (limits ±1, unknown ids, conflicts, AI off) tested. The startup test runs the real binary so `main` counts.
+- **Why:** every branch is seen run at least once, including failure paths. Trade-offs: some code is shaped for coverage (one-line log calls, no unpolled async blocks), and tests take longer.
+- **Agent's role:** I asked for full coverage and comments everywhere; the agent added the gate, the startup test and the coverage notes in `backend/CLAUDE.md`, and split files that grew past 150 lines.
+- **Commits:** filled in after commit · **Looking back:** TBD
 
 ## Anything else
 

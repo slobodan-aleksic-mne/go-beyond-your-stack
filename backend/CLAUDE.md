@@ -9,7 +9,8 @@ Code shapes for every layer: the `rust-axum-patterns` skill.
 src/
   main.rs            start server, graceful shutdown
   lib.rs             module declarations + app(state) -> Router
-  config.rs          typed Config::from_env(); fails fast with a clear message
+  config.rs          typed Config::from_env() (Secret hides values from Debug); fails fast
+    llm.rs           LlmProvider, LlmConfig (LLM_*)
   telemetry.rs       tracing subscriber setup
   state.rs           AppState (services only) + AppState::build(): the composition root
   error.rs           ApiError: ServiceError → HTTP status + JSON body
@@ -17,7 +18,8 @@ src/
     entity types, <parent>_<entity> like every layer: ids skill user user_skill user_role
     user_project user_goal user_gap_item user_path skill_completion skill_checklist_item
     skill_content skill_explanation skill_quiz; cross-entity rules keep rule names:
-    graph replan paging validation
+    graph replan paging validation stack_tier
+    graph/           check.rs (GraphError, cycles) combine.rs (skills + kinds → Graph) kinds.rs
   ports/             contracts the services need
     repositories/    one file per repository (see "Naming across layers") + RepoError
     llm.rs           trait LlmClient, LlmError, LlmRequest/LlmResponse
@@ -29,7 +31,8 @@ src/
   repositories/
     postgres/        Pg<Name>Repository, one per port, sqlx only here (+ shared helpers
                      in postgres.rs: begin_write, From<sqlx::Error>, paging, search)
-    seed.rs          idempotent graph upsert from seed/
+    seed.rs          idempotent upsert from seed/: files.rs (read + cross-check) ordered.rs
+                     (JSON objects in file order) stacks.rs (stack tiers, job titles) upsert.rs
   llm/
     resilient.rs     ResilientLlm<C>: concurrency cap, timeout, retry around any LlmClient
     json.rs          extract_json(): JSON out of fenced or chatty model replies
@@ -37,10 +40,12 @@ src/
     fake.rs failing.rs
     fallback.rs      FileFallbackCatalog: implements FallbackCatalog from seed/stacks.json + templates
   api/
-    hardening.rs     harden(): body limit, timeout, security headers, dev-only CORS
+    hardening.rs     harden(): body limit, timeout, panic → 500, JSON errors, headers, dev CORS
+    testing.rs       #[cfg(test)] call()/request() helpers for router tests
     extract.rs       UserParam (later AuthUser): the one guard for /v1/users/{user_id}/…
     paging.rs        PageQuery + Page<T>
     routes.rs        merges the resource routers; Axum 0.8 {param} syntax
+    dto/error.rs     ErrorBody, ErrorCode (filled by src/error.rs)
     routes/ handlers/ dto/   the same 35 files (see "Naming across layers"); services/
                      and tests/api/ have them too. Every route and its file: ROUTES.md.
                      Every DTO and status code: DTOS.md.
