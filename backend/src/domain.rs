@@ -22,6 +22,7 @@ pub mod stack_catalog;
 pub mod stack_plan;
 pub mod stack_tier;
 pub mod user;
+pub mod user_custom_skill_draft;
 pub mod user_gap_item;
 pub mod user_gap_preview;
 pub mod user_goal;
@@ -34,7 +35,10 @@ pub mod user_skill;
 pub mod validation;
 
 pub use experience::{LinkedSkill, SkillLink, SkillMerge};
-pub use ids::{SkillId, SkillQuizId, UserGoalId, UserId, UserPathId, UserProjectId, UserRoleId};
+pub use ids::{
+    SkillId, SkillQuizId, UserCustomSkillDraftId, UserGoalId, UserId, UserPathId, UserProjectId,
+    UserRoleId,
+};
 pub use paging::{Page, PageRequest};
 pub use skill::{RelationKind, SkillKind, SkillSource};
 pub use span::Span;

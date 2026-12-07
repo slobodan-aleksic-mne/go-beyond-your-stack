@@ -11,6 +11,12 @@ pub const LEVELS: std::ops::RangeInclusive<u8> = 1..=5;
 /// Years of experience a skill may have.
 pub const YEARS: std::ops::RangeInclusive<u8> = 0..=60;
 
+/// `text` on one line: trimmed, every run of whitespace one space (how names are stored).
+#[must_use]
+pub fn one_line(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
 /// One message per invalid field, in a stable order. Empty means valid.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct FieldErrors(BTreeMap<String, String>);
@@ -126,6 +132,11 @@ mod tests {
             (errors.get("goal"), errors.get("name")),
             (Some("first"), Some("named"))
         );
+    }
+
+    #[test]
+    fn a_name_is_kept_on_one_line() {
+        assert_eq!(one_line("  Oban \n  Pro "), "Oban Pro");
     }
 
     #[test]

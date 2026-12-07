@@ -34,6 +34,13 @@ fn reply(task: LlmTask) -> &'static str {
 ]}"#
         }
         LlmTask::ProjectSkills => r#"{"skills": []}"#,
+        LlmTask::CustomSkillDraft => {
+            r#"{"description": "A library that fits your goal's stack; learn the part your project needs.",
+"prerequisites": [{"name": "Elixir", "reason": "It is written in the language, so the basics come first."}],
+"hours": 5,
+"transferNote": "Start from the part that matches what you already do in your home stack, then learn where it differs.",
+"checklist": ["Set it up in your project", "Build one small feature with it", "Write one test that covers it"]}"#
+        }
     }
 }
 
@@ -59,6 +66,7 @@ mod tests {
             LlmTask::Explanation,
             LlmTask::Quiz,
             LlmTask::ProjectSkills,
+            LlmTask::CustomSkillDraft,
         ] {
             let request = LlmRequest {
                 task,

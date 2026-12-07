@@ -5,6 +5,10 @@
 use crate::domain::skill_content::ExplainKind;
 use crate::ports::{LlmRequest, LlmTask};
 
+mod custom_skill;
+
+pub use custom_skill::{DraftFacts, custom_skill_draft};
+
 /// The longest piece of user text sent to the model.
 const FIELD_MAX: usize = 600;
 /// The most known skills listed.

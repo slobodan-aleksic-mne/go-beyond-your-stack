@@ -12,6 +12,7 @@ use super::owned::{with_known, without_owned};
 use super::{PlanSkill, StackPlan};
 use crate::domain::SkillId;
 use crate::domain::graph::SkillGraph;
+use crate::domain::user_custom_skill_draft::CustomDraft;
 
 /// A skill the user added to the gap.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -22,6 +23,8 @@ pub struct AddedSkill {
     pub name: String,
     /// Added after the path was finished: it follows the capstone.
     pub after_capstone: bool,
+    /// A custom skill's draft; its step is built from it.
+    pub custom: Option<CustomDraft>,
 }
 
 /// One gap edit.
@@ -123,7 +126,7 @@ pub fn edited(
         in_plan.insert(added.skill_id, id);
     }
     let placed = to_learn.iter().map(|added| {
-        let (tier, needs) = place(graph, added.skill_id, &in_plan, have, &basics);
+        let (tier, needs) = place(graph, added, &in_plan, have, &basics);
         PlanSkill {
             tier,
             needs,
@@ -162,6 +165,7 @@ mod tests {
             skill_id: id,
             name: name.into(),
             after_capstone: false,
+            custom: None,
         }
     }
 
@@ -265,6 +269,83 @@ mod tests {
         assert_eq!(
             (custom.hours, custom.why.as_str()),
             (4, "You added it to this goal.")
+        );
+    }
+
+    /// A custom skill `name` added with a draft that builds on `on`.
+    fn drafted(id: &impl Fn(&str) -> SkillId, name: &str, on: &[&str]) -> AddedSkill {
+        use crate::domain::UserCustomSkillDraftId;
+        use crate::domain::user_custom_skill_draft::*;
+        let prerequisites = (on.iter())
+            .map(|n| DraftPrerequisite {
+                skill_id: id(n),
+                name: (*n).into(),
+                reason: "first".into(),
+            })
+            .collect();
+        AddedSkill {
+            custom: Some(CustomDraft {
+                id: UserCustomSkillDraftId::new(),
+                name: name.into(),
+                source: DraftSource::Ai,
+                details: CustomDetails {
+                    description: format!("{name} for jobs."),
+                    prerequisites,
+                    hours: 6,
+                    transfer_note: "Like Celery.".into(),
+                    checklist: vec!["Set up".into(), "One job runs".into()],
+                },
+            }),
+            ..added(id(name), name)
+        }
+    }
+
+    #[test]
+    fn a_custom_skill_builds_on_its_drafts_prerequisites() {
+        let (g, id) = graph();
+        let edits = GapEdits {
+            removed: Vec::new(),
+            added: vec![
+                drafted(&id, "Queue", &["Node.js", "Git"]),
+                drafted(&id, "Styles", &["CSS"]),
+                drafted(&id, "Hooks", &["Git"]),
+                drafted(&id, "Notes", &[]),
+            ],
+        };
+        let have = Have::from([id("CSS")]);
+        let plan = edited(&base(&id), &have, &edits, &g, None);
+        let queue = find(&plan, "Queue");
+        assert_eq!(
+            (queue.tier, queue.needs.clone()),
+            (2, vec!["node".to_owned()])
+        );
+        assert_eq!((queue.hours, queue.why.as_str()), (6, "Queue for jobs."));
+        assert_eq!(queue.exercise.items, ["Set up", "One job runs"]);
+        assert_eq!(
+            (queue.transfer.as_str(), queue.template.as_str()),
+            ("Like Celery.", "Like Celery.")
+        );
+        assert!(
+            queue
+                .new_concept
+                .as_deref()
+                .unwrap()
+                .contains("what its draft builds on")
+        );
+        assert_eq!(
+            find(&plan, "Styles").needs,
+            Vec::<String>::new(),
+            "the user has CSS"
+        );
+        assert_eq!(
+            find(&plan, "Hooks").needs,
+            ["js"],
+            "nothing of it in the plan or held"
+        );
+        assert_eq!(
+            find(&plan, "Notes").needs,
+            ["js"],
+            "no prerequisites: after the basics"
         );
     }
 

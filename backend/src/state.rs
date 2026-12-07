@@ -7,8 +7,8 @@ use crate::services::{
     OnboardingCheckService, OnboardingOptionService, PathBadgeService, PathProgressReportService,
     QuizAttemptService, SessionService, SkillChecklistItemService, SkillCompletionService,
     SkillContentService, SkillExplanationService, SkillQuizService, SkillService,
-    UserGapItemService, UserGapPreviewService, UserGoalOptionService, UserGoalPreviewService,
-    UserGoalService, UserPathService, UserProjectService, UserRoleService,
+    UserCustomSkillDraftService, UserGapItemService, UserGapPreviewService, UserGoalOptionService,
+    UserGoalPreviewService, UserGoalService, UserPathService, UserProjectService, UserRoleService,
     UserScheduleRestartService, UserService, UserSettingService, UserSkillOptionService,
     UserSkillService,
 };
@@ -68,6 +68,8 @@ pub struct AppState {
     pub user_goal_preview: Arc<UserGoalPreviewService>,
     /// `/api/v1/users/{user_id}/gap-items`.
     pub user_gap_item: Arc<UserGapItemService>,
+    /// `/api/v1/users/{user_id}/custom-skill-drafts`.
+    pub user_custom_skill_draft: Arc<UserCustomSkillDraftService>,
     /// `/api/v1/users/{user_id}/gap-previews`.
     pub user_gap_preview: Arc<UserGapPreviewService>,
     /// `/api/v1/users/{user_id}/paths`.

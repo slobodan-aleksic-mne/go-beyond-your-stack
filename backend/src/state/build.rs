@@ -9,8 +9,8 @@ use crate::config::Config;
 use crate::domain::stack_catalog::StackCatalog;
 use crate::services::journey::Journeys;
 use crate::services::{
-    SkillContentService, SkillExplanationService, SkillQuizService, UserProjectService,
-    UserRoleService,
+    SkillContentService, SkillExplanationService, SkillQuizService, UserCustomSkillDraftService,
+    UserProjectService, UserRoleService,
 };
 use crate::state::llm::llm_client;
 use crate::state::{AppState, Repositories};
@@ -47,6 +47,12 @@ impl Repositories {
     #[must_use]
     pub fn skill_content(&self, journeys: Arc<Journeys>) -> SkillContentService {
         SkillContentService::new(journeys, self.llm.clone(), self.skill_contents.clone())
+    }
+
+    /// The custom skill draft service: the journeys (drafts included) and the model.
+    #[must_use]
+    pub fn user_custom_skill_draft(&self, journeys: Arc<Journeys>) -> UserCustomSkillDraftService {
+        UserCustomSkillDraftService::new(journeys, self.llm.clone())
     }
 
     /// The "explain more" service: the journeys, the model and its cache.

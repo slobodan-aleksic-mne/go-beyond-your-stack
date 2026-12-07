@@ -263,6 +263,7 @@ async fn the_next_goal_after_a_finished_one_loads(pool: PgPool) {
         skill_id: git,
         name: "Git".into(),
         after_capstone: false,
+        custom: None,
     })];
     let gap = PgUserGapItemRepository::new(pool.clone());
     gap.save(user_id, goal_id, &added, None, 0).await.unwrap();

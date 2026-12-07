@@ -4,9 +4,10 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 use uuid::Uuid;
 
-use crate::domain::SkillId;
+use crate::domain::user_custom_skill_draft::CustomInput;
 use crate::domain::validation::FieldErrors;
-use crate::services::user_gap_item::GapAdd;
+use crate::domain::{SkillId, UserCustomSkillDraftId};
+use crate::services::user_gap_item::{CustomAdd, GapAdd};
 
 /// A skill to add (`GapSkillAdd` in the client): a graph skill by id, or a custom one by name.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, TS)]
@@ -22,6 +23,15 @@ pub struct UserGapItemCreate {
     /// A custom skill the user typed.
     #[serde(default)]
     pub custom: Option<bool>,
+    /// The custom skill's draft (route 26) it is added with.
+    #[serde(default)]
+    pub draft_id: Option<String>,
+    /// The custom skill's description, as kept or written.
+    #[serde(default)]
+    pub description: Option<String>,
+    /// The custom skill's 2–5 checks, as kept or written.
+    #[serde(default)]
+    pub checklist: Option<Vec<String>>,
     /// The path version the client looked at (409 when another was saved since).
     #[serde(default)]
     pub expected_version: Option<u32>,
@@ -35,7 +45,7 @@ impl UserGapItemCreate {
             .as_deref()
             .filter(|id| !id.is_empty() && self.custom != Some(true))
         {
-            None => Ok(GapAdd::Custom(self.name.clone())),
+            None => Ok(GapAdd::Custom(self.name.clone(), self.custom_add()?)),
             Some(id) => id
                 .parse::<Uuid>()
                 .map(|id| GapAdd::Skill(SkillId(id)))
@@ -45,6 +55,30 @@ impl UserGapItemCreate {
                     errors
                 }),
         }
+    }
+}
+
+impl UserGapItemCreate {
+    /// The custom part: the draft (422 for an id that is no UUID) and the user's words.
+    fn custom_add(&self) -> Result<CustomAdd, FieldErrors> {
+        let draft = match self.draft_id.as_deref().filter(|id| !id.is_empty()) {
+            None => None,
+            Some(id) => Some(
+                id.parse::<Uuid>()
+                    .map(UserCustomSkillDraftId)
+                    .map_err(|_| {
+                        let mut errors = FieldErrors::default();
+                        errors.add("draftId", "Not a valid draft id.");
+                        errors
+                    })?,
+            ),
+        };
+        let words = self.description.is_some() || self.checklist.is_some();
+        let input = words.then(|| CustomInput {
+            description: self.description.clone().unwrap_or_default(),
+            checklist: self.checklist.clone().unwrap_or_default(),
+        });
+        Ok(CustomAdd { draft, input })
     }
 }
 

@@ -118,3 +118,23 @@ async fn explain_more_answers_503_with_a_plain_reason(pool: PgPool) {
     let reason = reply.json()["error"].as_str().unwrap().to_owned();
     assert!(reason.starts_with("The AI could not answer"), "{reason}");
 }
+
+#[sqlx::test(migrations = false)]
+async fn a_custom_skill_draft_falls_back_to_the_labelled_template(pool: PgPool) {
+    let (app, user, _) = ana(&pool).await;
+    let reply = post(
+        &app,
+        format!("{user}/custom-skill-drafts"),
+        json!({"name": "Oban"}),
+    )
+    .await;
+    assert_eq!(reply.status, StatusCode::OK);
+    let draft = reply.json();
+    assert_eq!(draft["source"], "fallback");
+    assert!(
+        draft["notice"]
+            .as_str()
+            .unwrap()
+            .starts_with("AI coach unavailable")
+    );
+}

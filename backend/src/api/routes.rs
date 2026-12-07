@@ -18,6 +18,7 @@ pub mod skill_content;
 pub mod skill_explanation;
 pub mod skill_quiz;
 pub mod user;
+pub mod user_custom_skill_draft;
 pub mod user_gap_item;
 pub mod user_gap_preview;
 pub mod user_goal;
@@ -49,6 +50,7 @@ pub fn router() -> Router<AppState> {
         .merge(onboarding_check::router())
         .merge(user::router())
         .merge(session::router())
+        .merge(user_custom_skill_draft::router())
         .merge(user_gap_item::router())
         .merge(user_gap_preview::router())
         .merge(user_goal::router())

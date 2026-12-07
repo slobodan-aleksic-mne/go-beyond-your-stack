@@ -12,9 +12,11 @@ use crate::services::journey::Journeys;
 use crate::services::{ServiceError, ServiceResult, UserPathService};
 
 mod adding;
+mod custom;
 mod view;
 
 pub use adding::Adding;
+pub use custom::CustomAdd;
 
 pub use view::gap_of;
 
@@ -23,8 +25,8 @@ pub use view::gap_of;
 pub enum GapAdd {
     /// A stored skill.
     Skill(SkillId),
-    /// A custom skill, created when missing.
-    Custom(String),
+    /// A custom skill by name, created when missing, with the draft it is added with.
+    Custom(String, CustomAdd),
 }
 
 /// The gap use cases.

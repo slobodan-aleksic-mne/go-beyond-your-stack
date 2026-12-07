@@ -15,6 +15,8 @@ pub enum LlmTask {
     Quiz,
     /// Skills for a project goal.
     ProjectSkills,
+    /// A custom skill's draft.
+    CustomSkillDraft,
 }
 
 impl LlmTask {
@@ -26,6 +28,7 @@ impl LlmTask {
             Self::Explanation => "explanation",
             Self::Quiz => "quiz",
             Self::ProjectSkills => "project_skills",
+            Self::CustomSkillDraft => "custom_skill_draft",
         }
     }
 }
@@ -96,11 +99,18 @@ mod tests {
             LlmTask::Explanation,
             LlmTask::Quiz,
             LlmTask::ProjectSkills,
+            LlmTask::CustomSkillDraft,
         ]
         .map(LlmTask::as_str);
         assert_eq!(
             names,
-            ["step_content", "explanation", "quiz", "project_skills"]
+            [
+                "step_content",
+                "explanation",
+                "quiz",
+                "project_skills",
+                "custom_skill_draft"
+            ]
         );
     }
 }

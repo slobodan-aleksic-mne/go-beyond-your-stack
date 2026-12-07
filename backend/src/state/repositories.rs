@@ -8,15 +8,16 @@ use crate::domain::stack_catalog::StackCatalog;
 use crate::ports::{
     Clock, JobTitleRepository, LlmClient, SessionRepository, SkillCompletionRepository,
     SkillContentRepository, SkillExplanationRepository, SkillQuizRepository, SkillRepository,
-    UserGapItemRepository, UserGoalRepository, UserPathRepository, UserProjectRepository,
-    UserRepository, UserRoleRepository, UserSettingRepository, UserSkillRepository,
+    UserCustomSkillDraftRepository, UserGapItemRepository, UserGoalRepository, UserPathRepository,
+    UserProjectRepository, UserRepository, UserRoleRepository, UserSettingRepository,
+    UserSkillRepository,
 };
 use crate::repositories::postgres::{
     PgJobTitleRepository, PgSessionRepository, PgSkillCompletionRepository,
     PgSkillContentRepository, PgSkillExplanationRepository, PgSkillQuizRepository,
-    PgSkillRepository, PgUserGapItemRepository, PgUserGoalRepository, PgUserPathRepository,
-    PgUserProjectRepository, PgUserRepository, PgUserRoleRepository, PgUserSettingRepository,
-    PgUserSkillRepository,
+    PgSkillRepository, PgUserCustomSkillDraftRepository, PgUserGapItemRepository,
+    PgUserGoalRepository, PgUserPathRepository, PgUserProjectRepository, PgUserRepository,
+    PgUserRoleRepository, PgUserSettingRepository, PgUserSkillRepository,
 };
 use crate::services::journey::Journeys;
 
@@ -53,6 +54,8 @@ pub struct Repositories {
     pub skill_explanations: Arc<dyn SkillExplanationRepository>,
     /// `skill_quizzes`: the AI's level quizzes.
     pub skill_quizzes: Arc<dyn SkillQuizRepository>,
+    /// `user_custom_skill_drafts`: custom skill drafts.
+    pub user_custom_skill_drafts: Arc<dyn UserCustomSkillDraftRepository>,
     /// The date (tests fix it).
     pub clock: Arc<dyn Clock>,
     /// The stack catalog, read from the seed files at startup.
@@ -86,6 +89,7 @@ impl Repositories {
             skill_contents: Arc::new(PgSkillContentRepository::new(pool.clone())),
             skill_explanations: Arc::new(PgSkillExplanationRepository::new(pool.clone())),
             skill_quizzes: Arc::new(PgSkillQuizRepository::new(pool.clone())),
+            user_custom_skill_drafts: Arc::new(PgUserCustomSkillDraftRepository::new(pool.clone())),
             clock,
             catalog,
             llm,
@@ -102,6 +106,7 @@ impl Repositories {
             skills: self.skills.clone(),
             goals: self.user_goals.clone(),
             gap_items: self.user_gap_items.clone(),
+            drafts: self.user_custom_skill_drafts.clone(),
             paths: self.user_paths.clone(),
             completions: self.skill_completions.clone(),
             catalog: self.catalog.clone(),

@@ -11,9 +11,9 @@ use crate::domain::stack_plan::fit::Have;
 use crate::domain::stack_plan::steps::{done_count, steps_of};
 use crate::domain::{StackDistance, User, UserGoal, UserId};
 use crate::ports::{
-    RepoError, SkillCompletionRepository, SkillRepository, UserGapItemRepository,
-    UserGoalRepository, UserPathRepository, UserRepository, UserSettingRepository,
-    UserSkillRepository,
+    RepoError, SkillCompletionRepository, SkillRepository, UserCustomSkillDraftRepository,
+    UserGapItemRepository, UserGoalRepository, UserPathRepository, UserRepository,
+    UserSettingRepository, UserSkillRepository,
 };
 use crate::services::{ServiceError, ServiceResult};
 
@@ -36,6 +36,8 @@ pub struct Journeys {
     pub goals: Arc<dyn UserGoalRepository>,
     /// Gap edits.
     pub gap_items: Arc<dyn UserGapItemRepository>,
+    /// Custom skill drafts.
+    pub drafts: Arc<dyn UserCustomSkillDraftRepository>,
     /// Path versions.
     pub paths: Arc<dyn UserPathRepository>,
     /// Progress.

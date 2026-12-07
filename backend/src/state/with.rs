@@ -38,6 +38,7 @@ impl AppState {
         Self {
             skill_content: Arc::new(r.skill_content(journeys.clone())),
             skill_explanation: Arc::new(r.skill_explanation(journeys.clone())),
+            user_custom_skill_draft: Arc::new(r.user_custom_skill_draft(journeys.clone())),
             quiz_attempt: Arc::new(QuizAttemptService::new(quizzes.clone())),
             skill_quiz: quizzes,
             path_badge: Arc::new(PathBadgeService::new(journeys.clone())),

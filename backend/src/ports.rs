@@ -10,7 +10,7 @@ pub use llm::{LlmClient, LlmError, LlmRequest, LlmTask};
 pub use repositories::{
     ContentKey, JobTitleRepository, RepoError, SessionRepository, SkillCompletionRepository,
     SkillContentRepository, SkillExplanationRepository, SkillQuizRepository, SkillRepository,
-    StoredQuiz, UserGapItemRepository, UserGoalRepository, UserPathRepository,
-    UserProjectRepository, UserRepository, UserRoleRepository, UserSettingRepository,
-    UserSkillRepository,
+    StoredQuiz, UserCustomSkillDraftRepository, UserGapItemRepository, UserGoalRepository,
+    UserPathRepository, UserProjectRepository, UserRepository, UserRoleRepository,
+    UserSettingRepository, UserSkillRepository,
 };

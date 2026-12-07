@@ -2,9 +2,9 @@
 //! skill removed before the path was built comes back as it was.
 
 use super::{GapAdd, UserGapItemService, refused};
-use crate::domain::SkillId;
 use crate::domain::stack_plan::edits::{AddedSkill, GapEdit};
-use crate::domain::validation::{FieldErrors, NAME_MAX};
+use crate::domain::validation::{FieldErrors, NAME_MAX, one_line};
+use crate::domain::{SkillId, SkillSource};
 use crate::services::journey::Journey;
 use crate::services::{ServiceError, ServiceResult};
 
@@ -21,7 +21,7 @@ pub struct Adding {
 
 impl UserGapItemService {
     /// The edits that add `add` (its missing parents first) to the open goal's gap. A dry run
-    /// (`dry`) never stores a new custom skill.
+    /// (`dry`) never stores a new custom skill; its draft is stored only with the edits.
     pub async fn adding(
         &self,
         journey: &Journey,
@@ -29,17 +29,23 @@ impl UserGapItemService {
         dry: bool,
     ) -> ServiceResult<Adding> {
         let graph = &journey.graph;
-        let (skill, name) = match add {
+        let (skill, name, custom) = match add {
             GapAdd::Skill(id) => {
                 let node = graph.get(*id).ok_or(ServiceError::NotFound("skill"))?;
-                (*id, node.name.clone())
+                (*id, node.name.clone(), None)
             }
-            GapAdd::Custom(name) => {
+            GapAdd::Custom(name, custom) => {
                 let mut errors = FieldErrors::default();
                 errors.text("name", name, NAME_MAX);
                 errors.finish()?;
-                let name = name.trim().to_owned();
-                let id = match graph.named(&name) {
+                let name = one_line(name);
+                let node = graph.named(&name);
+                // A name the graph knows is that skill; only a custom one keeps a draft.
+                let custom = match node.filter(|n| n.source != SkillSource::Custom) {
+                    Some(_) => None,
+                    None => self.custom_draft(journey, &name, custom).await?,
+                };
+                let id = match node {
                     Some(node) => node.id,
                     None if dry => SkillId::new_custom(),
                     None => {
@@ -47,7 +53,7 @@ impl UserGapItemService {
                         skills.find_or_create_custom(&name, journey.user.id).await?
                     }
                 };
-                (id, name)
+                (id, name, custom)
             }
         };
         let state = journey.gap_state();
@@ -74,6 +80,7 @@ impl UserGapItemService {
                 skill_id: id,
                 name: label,
                 after_capstone,
+                custom: if id == skill { custom.clone() } else { None },
             }));
         }
         Ok(Adding { edits, skill, name })

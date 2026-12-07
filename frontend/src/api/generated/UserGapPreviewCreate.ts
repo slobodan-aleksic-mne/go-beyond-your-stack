@@ -21,6 +21,18 @@ name: string,
  */
 custom: boolean | null, 
 /**
+ * The custom skill's draft (route 26) it is added with.
+ */
+draftId: string | null, 
+/**
+ * The custom skill's description, as kept or written.
+ */
+description: string | null, 
+/**
+ * The custom skill's 2–5 checks, as kept or written.
+ */
+checklist: Array<string> | null, 
+/**
  * The path version the client looked at (409 when another was saved since).
  */
 expectedVersion: number | null, };

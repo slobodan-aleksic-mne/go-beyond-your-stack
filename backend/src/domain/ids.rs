@@ -78,6 +78,10 @@ app_id!(
     /// A stored level quiz.
     SkillQuizId
 );
+app_id!(
+    /// A custom skill's draft (AI, fallback or the user's own words).
+    UserCustomSkillDraftId
+);
 
 #[cfg(test)]
 mod tests {
@@ -91,6 +95,10 @@ mod tests {
         assert_eq!(UserRoleId::default().0.get_version_num(), 7);
         assert_ne!(UserProjectId::default(), UserProjectId::new());
         assert_ne!(SkillQuizId::default(), SkillQuizId::new());
+        assert_ne!(
+            UserCustomSkillDraftId::default(),
+            UserCustomSkillDraftId::new()
+        );
     }
 
     #[test]

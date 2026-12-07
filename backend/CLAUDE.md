@@ -19,7 +19,8 @@ src/
   domain/            pure rules and types; unit tests at the bottom of each file
     entity types, <parent>_<entity> like every layer: ids skill user user_skill user_role
     user_project user_goal user_gap_item user_path skill_completion skill_checklist_item
-    skill_content skill_explanation skill_quiz; cross-entity rules keep rule names:
+    skill_content skill_explanation skill_quiz user_custom_skill_draft onboarding_check;
+    cross-entity rules keep rule names:
     graph replan paging validation stack_tier demo (Ana, the one demo source), span (role and
     project years), experience (skill links, profile merge), skill_use (derived skill years),
     schedule (the study plan's finish date and missed days)
@@ -134,6 +135,7 @@ included**; a resource with no id before it has a bare name. Every layer has the
 | `UserProjectRepository` | user_projects, user_project_skills |
 | `UserGoalRepository` | user_goals |
 | `UserGapItemRepository` | user_gap_items |
+| `UserCustomSkillDraftRepository` | user_custom_skill_drafts |
 | `UserPathRepository` | user_paths, user_path_steps |
 | `SkillCompletionRepository` | skill_completions |
 | `SkillChecklistItemRepository` | skill_checklist_items |

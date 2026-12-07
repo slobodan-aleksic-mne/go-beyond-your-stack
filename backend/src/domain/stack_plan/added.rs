@@ -8,16 +8,30 @@ use super::fit::Have;
 use super::graph_step::step;
 use super::{PlanSkill, StackPlan};
 use crate::domain::graph::{Category, SkillGraph};
+use crate::domain::user_custom_skill_draft::CustomDetails;
 use crate::domain::{SkillId, SkillKind, SkillSource};
 
 /// Where an added skill goes: its tier and the plan ids it needs.
 pub(super) fn place(
     graph: &SkillGraph,
-    id: SkillId,
+    added: &AddedSkill,
     in_plan: &HashMap<SkillId, String>,
     have: &Have,
     basics: &[String],
 ) -> (u8, Vec<String>) {
+    let id = added.skill_id;
+    // A custom skill builds on its draft's prerequisites: those in the plan come first, and
+    // one the user has needs nothing.
+    let prerequisites = added.custom.as_ref().map(|d| &d.details.prerequisites);
+    if let Some(prerequisites) = prerequisites.filter(|p| !p.is_empty()) {
+        let needs: Vec<String> = (prerequisites.iter())
+            .filter_map(|p| in_plan.get(&p.skill_id).cloned())
+            .collect();
+        let owned = prerequisites.iter().any(|p| have.contains(&p.skill_id));
+        if !needs.is_empty() || owned {
+            return (2, needs);
+        }
+    }
     let node = graph.get(id);
     if node.is_some_and(|n| n.kind == SkillKind::Language) {
         return (1, Vec::new());
@@ -48,6 +62,9 @@ pub(super) fn added_step(base: &StackPlan, graph: &SkillGraph, added: &AddedSkil
         &added.name,
         category,
     );
+    if let Some(custom) = &added.custom {
+        return custom_step(skill, &added.name, &custom.details);
+    }
     skill.hours = 4;
     skill.why = "You added it to this goal.".into();
     let target = &base.target;
@@ -74,5 +91,20 @@ pub(super) fn added_step(base: &StackPlan, graph: &SkillGraph, added: &AddedSkil
         skill.hours = extra.hours;
         skill.resources.extend(extra.resource.clone());
     }
+    skill
+}
+
+/// The step of a custom skill, built from its draft: hours, notes and the checklist as the
+/// exercise.
+fn custom_step(mut skill: PlanSkill, name: &str, custom: &CustomDetails) -> PlanSkill {
+    skill.hours = u16::from(custom.hours);
+    skill.why.clone_from(&custom.description);
+    skill.transfer.clone_from(&custom.transfer_note);
+    skill.template.clone_from(&custom.transfer_note);
+    skill.exercise.prompt = format!("Work through the checklist for {name}.");
+    skill.exercise.items.clone_from(&custom.checklist);
+    skill.new_concept = Some(
+        "A custom skill: saved to your graph and placed after what its draft builds on.".into(),
+    );
     skill
 }
