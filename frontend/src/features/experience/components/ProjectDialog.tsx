@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { ApiError, userUrl } from "@/api/client";
+import { ApiError } from "@/api/client";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { SearchSelect } from "@/components/SearchSelect";
+import { SearchSelect, type SearchSource } from "@/components/SearchSelect";
 import type { ExperienceProject, ExperienceRole } from "@/types";
 
 import { useAddProject, useUpdateProject } from "../api";
@@ -26,16 +26,25 @@ type ProjectDialogProps = {
 };
 
 const SIDE = "side";
+const SIDE_LABEL = "A side project (no role)";
+const labelOf = (r: ExperienceRole) => (r.company ? `${r.title} · ${r.company}` : r.title);
 
 /** Add or edit a project: the role it was built in (or a side project) and the skills it used. */
 export function ProjectDialog({ userId, roles, editing, onClose }: ProjectDialogProps) {
   const [project, setProject] = useState(editing ? draftOf(editing) : emptyProject);
   const [roleId, setRoleId] = useState(editing ? (editing.roleId ?? SIDE) : (roles[0]?.id ?? SIDE));
   const role = roles.find((r) => r.id === roleId);
-  const roleLabel =
-    roleId === SIDE
-      ? "A side project (no role)"
-      : role && (role.company ? `${role.title} · ${role.company}` : role.title);
+  const roleLabel = roleId === SIDE ? SIDE_LABEL : role && labelOf(role);
+  // The user's roles in the API's order (GET …/roles), then "a side project".
+  const roleOptions: SearchSource = {
+    items: [
+      ...roles.map((r) => ({ value: r.id, label: labelOf(r) })),
+      { value: SIDE, label: SIDE_LABEL },
+    ],
+    pending: false,
+    error: null,
+    onSearch: () => undefined,
+  };
   const create = useAddProject(userId);
   const update = useUpdateProject(userId);
   const add = editing ? update : create;
@@ -67,7 +76,7 @@ export function ProjectDialog({ userId, roles, editing, onClose }: ProjectDialog
               <Label htmlFor="project-role">Built in</Label>
               <SearchSelect
                 id="project-role"
-                url={userUrl(userId, "/experience/role-options")}
+                source={roleOptions}
                 value={roleId}
                 selectedLabel={roleLabel}
                 placeholder="Pick a role"

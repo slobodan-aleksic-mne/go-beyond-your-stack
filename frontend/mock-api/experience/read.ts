@@ -50,7 +50,7 @@ const projectView = (
   learning: learningOf("project", p.id),
 });
 
-/** GET /api/users/{id}/experience: roles newest first (current first), then projects. */
+/** GET /api/v1/users/{user_id}/roles and …/projects: roles newest first (current first), then projects. */
 export function fetchExperience(): Promise<Experience> {
   return mockRead(() => {
     // Mock catch-up: paths finished before goals joined experience on the last step.

@@ -1,4 +1,4 @@
-// Mock only. GET /api/users/{id}/path for a stack goal: version 1, built from the skill graph.
+// Mock only. GET …/paths/{path_id} for a stack goal: version 1, built from the skill graph.
 import type { PathStep, PathView, WeekPlan } from "@/types";
 
 import { perWeek, statesOf, weeksText, type StackSpec, type StepState } from "./spec";

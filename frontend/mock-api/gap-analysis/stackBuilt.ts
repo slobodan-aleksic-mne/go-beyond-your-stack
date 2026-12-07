@@ -23,7 +23,7 @@ const open = (key: string) => {
   return e && scenario().variant === "v2" && scenario().done <= e.maxDone ? e : undefined;
 };
 
-/** POST or DELETE …/gap/items/{skill} once the path exists: a replan to version 3. */
+/** POST or DELETE …/gap-items/{item_id} once the path exists: a replan to version 3. */
 export function changeBuiltElixir(skillId: string, action: string): string {
   const s = scenario();
   if (s.variant !== "v2") throw new ApiError(422, DEMO_END);

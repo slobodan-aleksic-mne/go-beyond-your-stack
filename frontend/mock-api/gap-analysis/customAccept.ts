@@ -1,4 +1,4 @@
-// Mock only, deleted with mock-api/. The custom skill part of POST …/gap/items: validate the
+// Mock only, deleted with mock-api/. The custom skill part of POST …/gap-items: validate the
 // description and 2–5 checklist items, then store them as the skill's draft. Starting from an AI
 // draft keeps its placement and notes; written from scratch, the graph template fills them in.
 import { ApiError } from "@/api/client";

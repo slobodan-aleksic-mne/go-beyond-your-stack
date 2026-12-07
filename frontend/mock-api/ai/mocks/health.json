@@ -1,4 +1,0 @@
-{
-  "ok": { "status": "online", "label": "AI online" },
-  "failing": { "status": "unavailable", "label": "AI unavailable" }
-}

@@ -52,7 +52,7 @@ function save(
   return `${name} ${verb} your gap · saved as path version ${versionOf(goal)}; finished steps stay done`;
 }
 
-/** DELETE or POST …/gap/items/{skill} on a stack goal. */
+/** DELETE or POST …/gap-items/{item_id} on a stack goal. */
 export function changeGraphStack(
   goal: string,
   skillId: string,
@@ -96,7 +96,7 @@ export function changeGraphStack(
   return save(goal, { ...e, added }, "add", name, extendDone);
 }
 
-/** POST …/gap/items with a custom skill: saved to the graph and added as approved. */
+/** POST …/gap-items with a custom skill: saved to the graph and added as approved. */
 /** The id a custom skill gets on a stack path. */
 export const stackCustomId = (name: string) =>
   `custom-${name

@@ -18,7 +18,9 @@ src/
                         fetch helper
     useJourneyPost.ts   bodyless POST that refreshes every journey query
     cvForm.ts           the CV upload as multipart FormData
-    demoSwitches.ts     dev only: posts ?llm= / ?conflict= / ?fail= to the mock API
+    demoSwitches.ts     dev only: posts ?llm= / ?conflict= / ?fail= / ?missed= to the mock API
+    useGoals.ts useSettings.ts progressReport.ts stepContent.ts   shared queries (goals and
+                        the active path id, settings, progress report, step content)
     keys.ts             query key factory
     generated/          ts-rs output; never edit by hand
   types/                handwritten types, one file per entity + index.ts (replaced by generated/)

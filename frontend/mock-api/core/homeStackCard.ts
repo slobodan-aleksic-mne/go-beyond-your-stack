@@ -1,4 +1,4 @@
-// Mock only. GET /api/home-stacks/card?stack=: the chosen home stack's card, shown under the
+// Mock only. GET /api/v1/home-stacks/{stack_id}: the chosen home stack's card, shown under the
 // picker like the chosen goal stack's: what it is, its language's distances, its skills.
 import { ApiError } from "@/api/client";
 import type { Distance, HomeStackCard } from "@/types";

@@ -1,4 +1,4 @@
-// Mock only. GET /api/users/{id}/skills?sort=: the order of skills inside each group.
+// Mock only. GET /api/v1/users/{user_id}/skills?sort=: the order of skills inside each group.
 // "recent": the last year a role or project used it (a path skill: this year), then the newest
 // added; "years": most years first; "level": best known first, then most years.
 import type { SkillSort, UserSkill } from "@/types";

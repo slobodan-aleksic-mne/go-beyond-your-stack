@@ -9,7 +9,7 @@ import { ApiError } from "@/api/client";
 const flags = new Map<string, string>();
 let failUntil = 0;
 
-/** POST /api/demo/switches: the page's URL switches. */
+/** POST /api/demo/switches (dev only, not in the contract): the page's URL switches. */
 export function setSwitches(params: Record<string, string | undefined>): void {
   if (params.llm === "ok" || params.llm === "failing") flags.set("llm", params.llm);
   if (params.conflict === "once") flags.set("conflict", "once");
@@ -19,13 +19,16 @@ export function setSwitches(params: Record<string, string | undefined>): void {
 
 const flag = (name: string): string | null => flags.get(name) ?? null;
 
+/** The provider alone (health): ?llm=failing, whatever the user's AI assistance setting says. */
+export const providerMode = (): "ok" | "failing" => (flag("llm") === "failing" ? "failing" : "ok");
+
 export function llmMode(): "ok" | "failing" {
   return flag("llm") === "failing" || aiOff() ? "failing" : "ok";
 }
 
-/** PUT /api/ai: the "AI assistance" switch in the header's AI menu. Off, every LLM call fails as in an
- * outage, so each AI spot shows its labelled fallback (the Rust API: a runtime switch on
- * ResilientLlm, offered only when demo switches are on). */
+/** The ai-assistance setting (PATCH …/settings/ai-assistance). Off, every LLM call fails as in an
+ * outage, so each AI spot shows its labelled fallback (the Rust API: the service reads the
+ * setting and goes straight to the fallback). */
 export const setAiOff = (off: boolean) => (off ? flags.set("aiOff", "1") : flags.delete("aiOff"));
 export const aiOff = () => flags.has("aiOff");
 

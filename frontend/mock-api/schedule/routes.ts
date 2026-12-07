@@ -1,25 +1,14 @@
-// Mock only. The study plan: GET …/schedule, PUT …/schedule (hours a day and study days),
-// POST …/schedule/recalculate (accept the later finish date after missed days).
+// Mock only. The user's settings (GET …/settings, PATCH …/settings/{setting_id}: ai-assistance,
+// study-hours, study-days) and POST …/schedule-restarts (accept the later finish date).
 import { ApiError } from "@/api/client";
-import type { ScheduleUpdate, ScheduleView } from "@/types";
+import type { Setting, ScheduleStatus, SettingList } from "@/types";
 
-import { mockRead, mockWrite, takeMissed } from "../core/mode";
+import { aiOff, mockRead, mockWrite, setAiOff, takeMissed } from "../core/mode";
 import { scenario, updateScenario } from "../core/scenario";
-import { route } from "../route";
+import { created, route } from "../route";
 import { isoDay, studyDaysBack, today } from "./dates";
 import { hoursLeftNow, planBasis } from "./left";
-import { DEFAULT_PLAN, HOUR_CHOICES, currentPlan, scheduleView } from "./view";
-
-/** 422 unless hours are one of the choices and the days are 1–7 distinct weekdays. */
-function validate(u: ScheduleUpdate): void {
-  const fields: Record<string, string> = {};
-  if (!HOUR_CHOICES.includes(u.hoursPerDay)) fields.hoursPerDay = "Pick one of the hour choices.";
-  const days = Array.isArray(u.days) ? u.days : [];
-  const valid = days.every((d) => Number.isInteger(d) && d >= 0 && d <= 6);
-  if (!days.length || !valid || new Set(days).size !== days.length)
-    fields.days = "Pick at least one study day.";
-  if (Object.keys(fields).length) throw new ApiError(422, "Check your study plan.", fields);
-}
+import { DEFAULT_PLAN, HOUR_CHOICES, currentPlan, planSettings, scheduleView } from "./view";
 
 /** The plan from today, with the hours left now: setting it or recalculating starts it again. */
 function startPlan(hoursPerDay: number, days: number[]): void {
@@ -38,23 +27,50 @@ function applyMissed(): void {
   updateScenario({ schedule: { ...st, since, leftAtStart, basis: planBasis() } });
 }
 
-const fetchSchedule = (): Promise<ScheduleView> =>
-  mockRead(() => {
-    applyMissed();
-    return scheduleView();
-  }, 120);
+/** The plan's outcome, for each progress report (sync: called inside its read). */
+export function scheduleStatus(): ScheduleStatus {
+  applyMissed();
+  return scheduleView();
+}
 
-const saveSchedule = (u: ScheduleUpdate): Promise<ScheduleView> =>
-  mockWrite(() => {
-    validate(u);
-    startPlan(
-      u.hoursPerDay,
-      [...u.days].sort((a, b) => a - b),
-    );
-    return scheduleView();
+const settings = (): Setting[] => [
+  { id: "ai-assistance", value: !aiOff(), choices: [] },
+  ...planSettings(),
+];
+
+const invalid = (field: string, text: string) =>
+  new ApiError(422, "Check your study plan.", { value: text, [field]: text });
+
+/** PATCH …/settings/{setting_id} { value }: one setting; a study setting starts the plan again. */
+function updateSetting(id: string, value: unknown): Promise<Setting> {
+  return mockWrite(() => {
+    const plan = currentPlan() ?? DEFAULT_PLAN;
+    if (id === "ai-assistance") {
+      if (typeof value !== "boolean") throw new ApiError(422, "Send true or false.");
+      setAiOff(!value);
+    } else if (id === "study-hours") {
+      if (typeof value !== "number" || !HOUR_CHOICES.includes(value))
+        throw invalid("hoursPerDay", "Pick one of the hour choices.");
+      startPlan(value, plan.days);
+    } else if (id === "study-days") {
+      const days = Array.isArray(value) ? (value as unknown[]) : [];
+      const valid = days.every(
+        (d) => Number.isInteger(d) && (d as number) >= 0 && (d as number) <= 6,
+      );
+      if (!days.length || !valid || new Set(days).size !== days.length)
+        throw invalid("days", "Pick at least one study day.");
+      startPlan(
+        plan.hoursPerDay,
+        [...(days as number[])].sort((a, b) => a - b),
+      );
+    } else throw new ApiError(404, "There is no such setting.");
+    const saved = settings().find((s) => s.id === id);
+    if (!saved) throw new ApiError(404, "There is no such setting.");
+    return saved;
   }, 150);
+}
 
-const recalculate = (): Promise<ScheduleView> =>
+const recalculate = (): Promise<ScheduleStatus> =>
   mockWrite(() => {
     const st = scenario().schedule ?? { ...DEFAULT_PLAN, since: isoDay(today()) };
     // Keeps the hours and days; only the start moves to today (finished work stays counted).
@@ -63,7 +79,11 @@ const recalculate = (): Promise<ScheduleView> =>
   }, 150);
 
 export const scheduleRoutes = [
-  route("get", "/users/:id/schedule", () => fetchSchedule()),
-  route("put", "/users/:id/schedule", ({ body }) => saveSchedule(body as ScheduleUpdate)),
-  route("post", "/users/:id/schedule/recalculate", () => recalculate()),
+  route("get", "/v1/users/:id/settings", () =>
+    mockRead((): SettingList => ({ items: settings() }), 80),
+  ),
+  route("patch", "/v1/users/:id/settings/:setting", ({ params, body }) =>
+    updateSetting(params.setting ?? "", (body as { value?: unknown } | null)?.value),
+  ),
+  created("/v1/users/:id/schedule-restarts", () => recalculate()),
 ];

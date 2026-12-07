@@ -6,12 +6,14 @@ import { mockRead, mockWrite } from "../core/mode";
 import { searchAllSkills } from "../core/skillSearch";
 import { scenario, updateScenario } from "../core/scenario";
 import { experienceYears } from "../core/skillYears";
-import { route } from "../route";
+import { created, route } from "../route";
+import { onePage } from "../optionPage";
+import { searchGapSkills } from "../gap-analysis/search";
 import { withParents, descendantsIn } from "../core/parents";
 import { fetchUserSkills } from "./read";
 import { sortOf } from "./sort";
 
-/** GET …/skills/search?q=: the shared skill search, minus what the user has. */
+/** GET …/skill-options?q=: the shared skill search, minus what the user has. */
 function searchSkills(query: string): Promise<SkillOption[]> {
   return mockRead(() => {
     const owned = new Set(scenario().skills.map((s) => s.skillId));
@@ -30,7 +32,7 @@ function validate(edit: SkillEdit): void {
   if (Object.keys(fields).length) throw new ApiError(422, "Check the highlighted fields.", fields);
 }
 
-/** POST /api/users/{id}/skills: a graph skill or a custom one, with level and years (422). */
+/** POST /api/v1/users/{user_id}/skills: a graph skill or a custom one, with level and years (422). */
 function addSkill(skill: SkillCreate): Promise<void> {
   return mockWrite(() => {
     validate(skill);
@@ -53,7 +55,7 @@ function addSkill(skill: SkillCreate): Promise<void> {
   });
 }
 
-/** PUT /api/users/{id}/skills/{skill}: level, and years unless roles or projects give them. */
+/** PATCH /api/v1/users/{user_id}/skills/{skill_id}: level, and years unless roles or projects give them. */
 function updateSkill(edit: SkillEdit): Promise<void> {
   return mockWrite(() => {
     validate(edit);
@@ -74,7 +76,7 @@ function updateSkill(edit: SkillEdit): Promise<void> {
   });
 }
 
-/** DELETE /api/users/{id}/skills/{skill}: the skill and every skill that builds on it. */
+/** DELETE /api/v1/users/{user_id}/skills/{skill_id}: the skill and every skill that builds on it. */
 function removeSkill(skillId: string): Promise<void> {
   return mockWrite(() => {
     const skills = scenario().skills;
@@ -89,16 +91,42 @@ function removeSkill(skillId: string): Promise<void> {
   });
 }
 
+/** A learned skill's level from the level dialog: a separate, optional write; never lower. */
+function setLevel(skillId: string, level: number): Promise<void> {
+  return mockWrite(() => {
+    const s = scenario();
+    if (!Number.isInteger(level) || level < 1 || level > 5)
+      throw new ApiError(422, "Pick a level from 1 to 5.", { level: "Pick a level from 1 to 5." });
+    if (level <= (s.learnedLevels[skillId] ?? 0)) return;
+    updateScenario({ learnedLevels: { ...s.learnedLevels, [skillId]: level } });
+  });
+}
+
 const skill = (params: Record<string, string>) => params.skill ?? "";
+/** Every skill write answers with the updated list (removing one can remove its children). */
+const list = () => fetchUserSkills("all", sortOf(undefined));
 
 export const skillRoutes = [
-  route("get", "/users/:id/skills", ({ query }) =>
+  route("get", "/v1/users/:id/skills", ({ query }) =>
     fetchUserSkills((query.filter ?? "all") as SkillFilter, sortOf(query.sort)),
   ),
-  route("get", "/users/:id/skills/search", ({ query }) => searchSkills(query.q ?? "")),
-  route("post", "/users/:id/skills", ({ body }) => addSkill(body as SkillCreate)),
-  route("put", "/users/:id/skills/:skill", ({ params, body }) =>
-    updateSkill({ ...(body as SkillEdit), skillId: skill(params) }),
+  // The skills the user can add, searched (graph and custom, with their parent chains).
+  route("get", "/v1/users/:id/skill-options", ({ query }) =>
+    query.for
+      ? searchGapSkills(query.q ?? "").then(onePage)
+      : searchSkills(query.q ?? "").then(onePage),
   ),
-  route("delete", "/users/:id/skills/:skill", ({ params }) => removeSkill(skill(params))),
+  created("/v1/users/:id/skills", ({ body }) => addSkill(body as SkillCreate).then(list)),
+  // Years and level from Profile ({ years, level }), or a learned skill's level ({ level }).
+  route("patch", "/v1/users/:id/skills/:skill", ({ params, body }) => {
+    const edit = body as Partial<SkillEdit>;
+    const write =
+      edit.years === undefined
+        ? setLevel(skill(params), edit.level as number)
+        : updateSkill({ ...(edit as SkillEdit), skillId: skill(params) });
+    return write.then(list);
+  }),
+  route("delete", "/v1/users/:id/skills/:skill", ({ params }) =>
+    removeSkill(skill(params)).then(list),
+  ),
 ];

@@ -20,3 +20,6 @@ export function optionPage(
   const next = from + items.length;
   return { items, nextCursor: next < hits.length ? String(next) : null, total: hits.length };
 }
+
+/** A search answered in one page (`{ items, nextCursor, total }`), as every paged list is. */
+export const onePage = <T>(items: T[]) => ({ items, nextCursor: null, total: items.length });

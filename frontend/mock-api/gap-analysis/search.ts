@@ -1,4 +1,4 @@
-// Mock only. GET …/gap/addable?q=: the skills "Add skill to gap" can offer for the active goal.
+// Mock only. GET …/skill-options?for=gap&q=: the skills "Add skill to gap" can offer for the active goal.
 // The goal's few suggestions; typing searches the whole graph. Each shows its missing parents,
 // which the add puts in first.
 import type { SkillOption } from "@/types";
@@ -24,7 +24,7 @@ function goalAddable(goal: string) {
   return stackGapNow(goal)?.addable.length ? (stackGapNow(goal)?.addable ?? []) : addableOf(goal);
 }
 
-/** GET …/gap/addable?q=: the goal's suggestions, graph matches for typed text ("Python / Django"),
+/** GET …/skill-options?for=gap&q=: the goal's suggestions, graph matches for typed text ("Python / Django"),
  * then "add as custom". */
 export function searchGapSkills(query: string): Promise<SkillOption[]> {
   return mockRead(() => {

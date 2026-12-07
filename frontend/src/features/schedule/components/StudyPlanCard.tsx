@@ -6,9 +6,9 @@ import { toast } from "sonner";
 import { ErrorState } from "@/components/ErrorState";
 import { LoadingState } from "@/components/LoadingState";
 import { cn } from "@/lib/utils";
-import type { ScheduleUpdate } from "@/types";
+import type { Setting } from "@/types";
 
-import { useSaveSchedule, useSchedule } from "../api";
+import { useSaveStudyPlan, useScheduleStatus, useStudyPlan } from "../api";
 import { BehindNotice } from "./BehindNotice";
 
 const chip = (on: boolean) =>
@@ -20,8 +20,9 @@ const chip = (on: boolean) =>
 /** Path's study plan: finish date and hours a week over hours a day and study
  * days (each change saves and starts the plan again today); it can fold to one line, and is always open when behind. */
 export function StudyPlanCard({ userId }: { userId: string }) {
-  const q = useSchedule(userId);
-  const save = useSaveSchedule(userId);
+  const q = useStudyPlan(userId);
+  const status = useScheduleStatus(userId);
+  const save = useSaveStudyPlan(userId);
   const { hash } = useLocation();
   const [expanded, setExpanded] = useState(true);
   // "Raise my hours" in the bell links here: scroll once the card has loaded.
@@ -31,14 +32,14 @@ export function StudyPlanCard({ userId }: { userId: string }) {
   }, [hash, q.data]);
   if (q.isPending) return <LoadingState label="Loading your study plan" />;
   if (q.error) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
-  const plan = q.data;
-  const open = expanded || !!plan.behind;
-  const on = plan.days.filter((d) => d.on).map((d) => d.id);
-  const update = (u: Partial<ScheduleUpdate>) =>
-    save.mutate(
-      { hoursPerDay: plan.hoursPerDay, days: on, ...u },
-      { onError: (e) => toast.error(e.message) },
-    );
+  const { hours, days } = q;
+  if (!hours || !days) return null;
+  const finish = status.data?.finish ?? null;
+  const behind = status.data?.behind ?? null;
+  const open = expanded || !!behind;
+  const on = days.value;
+  const update = (setting: Pick<Setting, "id" | "value">) =>
+    save.mutate(setting, { onError: (e) => toast.error(e.message) });
   return (
     <section
       id="study-plan"
@@ -54,10 +55,10 @@ export function StudyPlanCard({ userId }: { userId: string }) {
       >
         <h2 id="study-plan-title" className="flex items-center gap-2 text-sm font-semibold">
           <Clock aria-hidden className="size-4 text-brand" />
-          {plan.finish ? `Finishes ${plan.finish.date}` : "Your study plan"}
+          {finish ? `Finishes ${finish.date}` : "Your study plan"}
         </h2>
         <span className="flex-1 font-mono text-[11px] whitespace-nowrap text-muted-foreground">
-          {open ? "" : plan.perWeek}
+          {open ? "" : status.data?.perWeek}
         </span>
         <span className="flex items-center gap-1 text-xs font-medium text-brand">
           {open ? "Close" : "Change"}
@@ -70,14 +71,14 @@ export function StudyPlanCard({ userId }: { userId: string }) {
             <fieldset className="space-y-2">
               <legend className="text-xs text-muted-foreground">Hours a day</legend>
               <div className="flex flex-wrap gap-1">
-                {plan.choices.map((c) => (
+                {hours.choices.map((c) => (
                   <button
                     key={c.value}
                     type="button"
-                    aria-pressed={c.value === plan.hoursPerDay}
+                    aria-pressed={c.value === hours.value}
                     disabled={save.isPending}
-                    className={chip(c.value === plan.hoursPerDay)}
-                    onClick={() => update({ hoursPerDay: c.value })}
+                    className={chip(c.value === hours.value)}
+                    onClick={() => update({ id: "study-hours", value: c.value })}
                   >
                     {c.label}
                   </button>
@@ -87,30 +88,36 @@ export function StudyPlanCard({ userId }: { userId: string }) {
             <fieldset className="space-y-2">
               <legend className="text-xs text-muted-foreground">Study days</legend>
               <div className="flex flex-wrap gap-1">
-                {plan.days.map((d) => (
-                  <button
-                    key={d.id}
-                    type="button"
-                    aria-pressed={d.on}
-                    disabled={save.isPending}
-                    className={chip(d.on)}
-                    onClick={() =>
-                      update({ days: d.on ? on.filter((x) => x !== d.id) : [...on, d.id] })
-                    }
-                  >
-                    {d.label}
-                  </button>
-                ))}
+                {days.choices.map((d) => {
+                  const picked = on.includes(d.value);
+                  return (
+                    <button
+                      key={d.value}
+                      type="button"
+                      aria-pressed={picked}
+                      disabled={save.isPending}
+                      className={chip(picked)}
+                      onClick={() =>
+                        update({
+                          id: "study-days",
+                          value: picked ? on.filter((x) => x !== d.value) : [...on, d.value],
+                        })
+                      }
+                    >
+                      {d.label}
+                    </button>
+                  );
+                })}
               </div>
             </fieldset>
           </div>
-          {plan.finish && (
+          {finish && (
             <p className="flex items-center gap-2 rounded-lg bg-primary-soft/60 px-3 py-2 text-xs text-muted-foreground">
               <CalendarCheck aria-hidden className="size-4 text-brand" />
-              {plan.finish.text}
+              {finish.text}
             </p>
           )}
-          {plan.behind && <BehindNotice userId={userId} behind={plan.behind} />}
+          {behind && <BehindNotice userId={userId} behind={behind} />}
         </div>
       )}
     </section>

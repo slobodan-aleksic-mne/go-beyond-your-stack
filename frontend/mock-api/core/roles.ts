@@ -1,4 +1,4 @@
-// Mock only, deleted with mock-api/. The roles a goal can aim for (GET /api/goal-roles): general
+// Mock only, deleted with mock-api/. The roles a goal can aim for (GET /api/v1/goal-roles): general
 // titles only ("Backend Engineer"), the same names as job titles. The user picks the stack to do
 // the role in, so "Backend Engineer" + Django is a role goal on the Python / Django graph.
 import raw from "./roles.json";

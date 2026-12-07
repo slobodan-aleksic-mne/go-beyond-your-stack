@@ -1,7 +1,7 @@
 import { ApiError } from "@/api/client";
 import { mockRead, mockWrite } from "../core/mode";
 import { searchAllSkills } from "../core/skillSearch";
-import { emptyScenario, replaceScenario, scenario, switchUser } from "../core/scenario";
+import { emptyScenario, replaceScenario, switchUser } from "../core/scenario";
 import type {
   CurrentUser,
   OnboardingCheck,
@@ -14,7 +14,6 @@ import type {
 import options from "./mocks/options.json";
 import { cvSummary, draftExperience } from "./cv";
 import { validateDraft } from "./mocks/validate";
-import { signedInId } from "./session";
 import { goalOf } from "../core/goalOf";
 import { stackOptionsFor } from "../core/goalStacks";
 import { goalStackLabel, homeStackOf } from "../core/homeStack";
@@ -25,18 +24,7 @@ const catalog: SkillOption[] = options.catalog;
 const byId = new Map(catalog.map((s) => [s.skillId, s]));
 const stacksByHome = options.goalStacksByHome as Partial<Record<string, StackOption[]>>;
 
-/** GET /api/me: the demo user, or null on a first visit. */
-export function fetchMe(): Promise<CurrentUser | null> {
-  return mockRead(() => {
-    const id = signedInId();
-    const u = scenario().user;
-    return id && u
-      ? { userId: id, displayName: u.name, homeStack: homeStackOf(u.homeStack) }
-      : null;
-  }, 80);
-}
-
-/** GET /api/onboarding/options */
+/** GET /api/v1/onboarding-options */
 export function fetchOptions(): Promise<OnboardingOptions> {
   const { projectExamples, minSkills } = options;
   return mockRead(() => ({ projectExamples, minSkills }));
@@ -50,7 +38,7 @@ function goalSummary(draft: OnboardingDraft): string {
   return `Project · ${g.description.trim()}`;
 }
 
-/** POST /api/onboarding/check: the API's validation of the draft, step by step. */
+/** POST /api/v1/onboarding-checks: the API's validation of the draft, step by step. */
 export function checkDraft(draft: OnboardingDraft): Promise<OnboardingCheck> {
   return mockRead(() => {
     const goalStacks = stackOptionsFor(homeStackOf(draft.homeStack), stacksByHome);
@@ -101,12 +89,12 @@ export function checkDraft(draft: OnboardingDraft): Promise<OnboardingCheck> {
   }, 60);
 }
 
-/** GET /api/onboarding/skills?q=&exclude=: the shared skill search, minus the skills picked. */
+/** GET /api/v1/skills?q=&exclude=: the shared skill search, minus the skills picked. */
 export function searchSkills(query: string, exclude: string[]): Promise<SkillOption[]> {
   return mockRead(() => searchAllSkills(query, { exclude: new Set(exclude) }), 120);
 }
 
-/** POST /api/users: user, skills and goal in one transaction. */
+/** POST /api/v1/users: user, skills and goal in one transaction. */
 export function createUser(draft: OnboardingDraft): Promise<CurrentUser> {
   return mockWrite(() => {
     const errors = validateDraft(draft, options.minSkills);

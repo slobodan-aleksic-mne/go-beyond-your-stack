@@ -13,6 +13,16 @@ import { bindStore } from "./core/store";
 import { readForm } from "./multipart";
 import { routes } from "./routes";
 
+/** ErrorBody.code for a status (backend/DTOS.md). */
+const codeOf = (status: number) =>
+  ({
+    400: "bad_request",
+    404: "not_found",
+    409: "conflict",
+    422: "invalid",
+    503: "ai_unavailable",
+  })[status] ?? "internal";
+
 const PORT = Number(process.env.MOCK_API_PORT ?? 3001);
 const DB = fileURLToPath(new URL("./db.json", import.meta.url));
 if (!existsSync(DB)) writeFileSync(DB, JSON.stringify({ scenario: {} }, null, 2));
@@ -35,20 +45,24 @@ for (const r of routes) {
       const query = req.query as Record<string, string | undefined>;
       const out = await r.handler({ params: req.params, query, body: req.body, form });
       if (out === undefined) res.status(204).end();
-      else res.json(out);
+      else res.status(r.status ?? 200).json(out);
     } catch (e) {
       if (e instanceof ApiError) {
-        res.status(e.status).json({ error: e.message, fields: e.fields });
+        res
+          .status(e.status)
+          .json({ error: e.message, code: e.code || codeOf(e.status), fields: e.fields });
         return;
       }
       console.error(e);
-      res.status(500).json({ error: "Something went wrong on our side." });
+      res.status(500).json({ error: "Something went wrong on our side.", code: "internal" });
     }
   });
 }
 
 server.use("/api", (req, res) => {
-  res.status(404).json({ error: `No mock endpoint for ${req.method} /api${req.path}` });
+  res
+    .status(404)
+    .json({ error: `No mock endpoint for ${req.method} /api${req.path}`, code: "not_found" });
 });
 // The raw demo state, for debugging: GET http://localhost:3001/db/scenario
 server.use("/db", router);

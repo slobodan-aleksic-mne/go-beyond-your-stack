@@ -15,7 +15,7 @@ const ALL = 7;
 
 const maskOf = (skillId: string) => scenario().checklist[skillId] ?? 0;
 
-/** GET …/progress/steps/{skill}/checklist: ticked items, and whether Mark as done unlocks. */
+/** GET …/skills/{skill_id}/checklist-items: ticked items, and whether Mark as done unlocks. */
 export function fetchChecklist(skillId: string): Promise<Checklist> {
   return mockRead(() => {
     const mask = maskOf(skillId);
@@ -26,22 +26,26 @@ export function fetchChecklist(skillId: string): Promise<Checklist> {
   }, 80);
 }
 
-/** PUT …/progress/steps/{skill}/checklist/{item}: tick or untick one item. */
-export function toggleItem({ skillId, index }: { skillId: string; index: number }): Promise<void> {
+/** PUT …/skills/{skill_id}/checklist-items/{item_id} { isDone }: tick or untick one item. */
+export function setItem(skillId: string, index: number, isDone: boolean): Promise<void> {
   return mockWrite(() => {
+    if (!Number.isInteger(index) || index < 0 || index > 2)
+      throw new ApiError(404, "There is no such checklist item.");
+    if (typeof isDone !== "boolean") throw new ApiError(422, "Send isDone: true or false.");
     const s = scenario();
-    updateScenario({ checklist: { ...s.checklist, [skillId]: maskOf(skillId) ^ (1 << index) } });
+    const mask = isDone ? maskOf(skillId) | (1 << index) : maskOf(skillId) & ~(1 << index);
+    updateScenario({ checklist: { ...s.checklist, [skillId]: mask } });
   }, 80);
 }
 
-/** POST …/progress/path-change/seen: the user read what the new version means; idempotent. */
+/** PATCH …/paths/{path_id} { isChangeSeen: true }: the user read what the new version means; idempotent. */
 export function seePathChange(): Promise<void> {
   return mockWrite(() => {
     updateScenario({ pathChangeUnseen: false });
   }, 80);
 }
 
-/** POST …/progress/steps/{skill}/done: only the current step; changes progress, never the level. */
+/** POST …/skills/{skill_id}/completions: only the current step; changes progress, never the level. */
 export function markDone(skillId: string): Promise<void> {
   return mockWrite(() => {
     if (stored().next?.skillId !== skillId)

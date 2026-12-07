@@ -79,7 +79,7 @@ export type Scenario = {
   savedPaths: Partial<Record<string, SavedPath>>;
   /** Gap edits per stack goal: graph skills removed, graph or custom skills added (approved). */
   stackGaps: Partial<Record<string, StackGapEdits>>;
-  /** Custom skill drafts by id (POST …/gap/custom-skills/drafts), kept once added. */
+  /** Custom skill drafts by id (POST …/custom-skill-drafts), kept once added. */
   customDrafts: Partial<Record<string, CustomSkillDraft>>;
   /** Skills being learned for a role or project: linked to it when their step is done. */
   /** Stack goals whose path was finished once: "Stacks learned" keeps them while they grow. */

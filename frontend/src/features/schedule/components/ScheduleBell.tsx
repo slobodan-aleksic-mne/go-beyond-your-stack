@@ -5,13 +5,13 @@ import { Link } from "react-router";
 
 import { Button } from "@/components/ui/button";
 
-import { useSchedule } from "../api";
+import { useScheduleStatus } from "../api";
 import { BehindNotice } from "./BehindNotice";
 
 /** Header bell: a dot when the API says you're behind your study plan; opens the notice. */
 export function ScheduleBell({ userId }: { userId: string }) {
   const [open, setOpen] = useState(false);
-  const q = useSchedule(userId);
+  const q = useScheduleStatus(userId);
   const behind = q.data?.behind ?? null;
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>

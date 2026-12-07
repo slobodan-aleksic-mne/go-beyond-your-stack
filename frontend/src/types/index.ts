@@ -19,3 +19,4 @@ export type * from "./learned";
 export type * from "./home-stack";
 export type * from "./journey";
 export * from "./schedule";
+export type * from "./setting";

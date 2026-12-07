@@ -9,7 +9,7 @@ import { stackCarryOver, stackGoalProgress } from "../core/stacks/profile";
 import { activeStack } from "../core/stacks/session";
 import { specOf } from "../core/stacks/edits";
 import { stackKeyOf } from "../core/stacks/languageSpec";
-import type { GoalCard, GoalChoice, GoalPreview } from "@/types";
+import type { Goal, GoalCard, GoalChoice, GoalList, GoalPreview } from "@/types";
 
 import data from "./mocks/profile.json";
 import { tierDistance } from "../core/homeStack";
@@ -34,12 +34,24 @@ const FIRST: Omit<GoalPreview, "isCurrent"> = {
 const titleOf = (goal: string) =>
   specOf(goal)?.title ?? cards[stackKeyOf(familyOf(goal))]?.title ?? "your old";
 
-/** GET /api/users/{id}/goal-card: a finished goal says so ("Finished goal · New stack"). */
-export function fetchGoalCard(): Promise<GoalCard> {
+/** GET /api/v1/users/{user_id}/goals: a finished goal says so ("Finished goal · New stack"). */
+/** GET /api/v1/users/{user_id}/goals: the current goal (active, or just finished) with its card. */
+export function fetchGoals(): Promise<GoalList> {
   return mockRead(() => {
+    const s = scenario();
+    const j = journeyState();
+    if (!s.goal) return { items: [], homeStackOffer: null };
     const card = goalCard();
-    if (journeyState().active) return card;
-    return { ...card, typeLabel: card.typeLabel.replace("Your goal", "Finished goal") };
+    const goal: Goal = {
+      ...(j.active
+        ? card
+        : { ...card, typeLabel: card.typeLabel.replace("Your goal", "Finished goal") }),
+      id: String(s.goal),
+      isActive: j.active,
+      pathId: s.pathGenerated ? s.variant : null,
+      finished: j.finished,
+    };
+    return { items: [goal], homeStackOffer: j.homeStackOffer };
   });
 }
 
@@ -74,7 +86,7 @@ function goalCard(): GoalCard {
 const previewOf = (goal: string, at: string) =>
   graphPreview(goal) ?? snapshot(previews, `${stackKeyOf(goal)}|${at}`);
 
-/** POST /api/users/{id}/goal/preview: a dry run, no writes and no lock. */
+/** POST /api/v1/users/{user_id}/goal-previews: a dry run, no writes and no lock. */
 export function previewGoal(choice: GoalChoice): Promise<GoalPreview> {
   return mockRead(() => {
     const s = scenario();
@@ -128,7 +140,7 @@ export function previewGoal(choice: GoalChoice): Promise<GoalPreview> {
   }, 200);
 }
 
-/** PUT /api/users/{id}/goal: deactivate the old goal and insert the new one in one transaction. */
+/** POST /api/v1/users/{user_id}/goals: deactivate the old goal and insert the new one in one transaction. */
 export function switchGoal(choice: GoalChoice): Promise<void> {
   return mockWrite(() => {
     if (choice.type === "project" && !choice.description.trim())

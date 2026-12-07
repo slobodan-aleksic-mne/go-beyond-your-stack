@@ -14,17 +14,24 @@ const profiles = () =>
     return u ? [{ userId, name: u.name, homeStack: homeStackOf(u.homeStack) }] : [];
   });
 
-/** GET /api/session: whether someone is signed in, and the saved profiles to sign in as. */
+/** GET /api/v1/sessions/current: who is signed in (null on a first visit), and the saved profiles
+ * to sign in as. */
 export function fetchSession(): Promise<SessionView> {
-  return mockRead(() => ({ signedIn: !!scenario().user, profiles: profiles() }), 80);
+  return mockRead(() => {
+    const u = scenario().user;
+    const id = signedInId();
+    const user =
+      id && u ? { userId: id, displayName: u.name, homeStack: homeStackOf(u.homeStack) } : null;
+    return { signedIn: !!u, user, profiles: profiles() };
+  }, 80);
 }
 
-/** POST /api/session/sign-out: ends the session and keeps the profile; idempotent. */
+/** DELETE /api/v1/sessions/current: ends the session and keeps the profile; idempotent. */
 export function signOut(): Promise<void> {
   return mockWrite(() => switchUser(null));
 }
 
-/** POST /api/session/sign-in { userId }: back in as a saved profile. */
+/** POST /api/v1/sessions { userId }: back in as a saved profile. */
 export function signIn(body: { userId?: string }): Promise<void> {
   return mockWrite(() => {
     const id = body.userId ?? "";

@@ -20,6 +20,7 @@ export function GoalCard({ userId, changeTo }: { userId: string; changeTo?: Goal
   if (isPending)
     return <Skeleton role="status" aria-label="Loading your goal" className="h-44 rounded-xl" />;
   if (error) return <ErrorState error={error} onRetry={() => refetch()} />;
+  if (!data) return null;
   return (
     <div className="space-y-4">
       <section

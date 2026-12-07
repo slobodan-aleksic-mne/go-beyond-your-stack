@@ -21,7 +21,7 @@ export type StackOption = GoalOption & {
   depth?: number;
 };
 
-/** GET /api/onboarding/options: stacks from STACK_TIERS, roles and quick-add skills. */
+/** GET /api/v1/onboarding-options: stacks from STACK_TIERS, roles and quick-add skills. */
 export type OnboardingOptions = {
   /** Example descriptions that fill the project box. */
   projectExamples: string[];
@@ -43,7 +43,7 @@ export type DraftCv = {
   projectIds: string[];
 };
 
-/** What the wizard has collected; sent once as POST /api/users. */
+/** What the wizard has collected; sent once as POST /api/v1/users. */
 export type OnboardingDraft = {
   name: string;
   homeStack: string;
@@ -56,7 +56,7 @@ export type OnboardingDraft = {
 
 export type WizardStepId = "name" | "home" | "skills" | "goal";
 
-/** POST /api/onboarding/check → per-step status and summaries, from the API's validation. */
+/** POST /api/v1/onboarding-checks → per-step status and summaries, from the API's validation. */
 export type OnboardingCheck = {
   steps: { id: WizardStepId; done: boolean; summary: string }[];
   doneCount: number;

@@ -119,6 +119,22 @@ Supporting types keep their names: `ContentSource`, `GoalType`, `PathStepStatus`
 `SkillTreeNode`, `CodeSample`, `Resource`, `LessonSection`, `ExplainKind`, `Badge`, `CarryOver`,
 `DiffRow`, `VersionDiff`, `LevelCheck`, `HomeStackOffer` and the `Cv…` parts.
 
+Shapes the frontend already reads (mock and `src/types/`):
+- `Session { signedIn, user: User | null, profiles }`; `SessionCreate { userId } | { demo: true }`.
+- `Health { status: "ok", ai: "online" | "unavailable" }`; the chip's "AI off" comes from the
+  `ai-assistance` setting.
+- `Setting { id, value, choices }`: `ai-assistance` (bool), `study-hours` (number, hour choices),
+  `study-days` (weekday numbers, 0 = Sunday, choices Monday first). `SettingList { items }`.
+- `ProgressReport` (`ProgressView`) carries `schedule: { perWeek, finish, behind }`.
+- `GoalList { items: Goal[], homeStackOffer }`, newest first; `Goal` = the goal card plus
+  `id`, `isActive`, `pathId` and `finished`.
+- `Path` = the path view plus `id`; `PathList { items: { id, versionNumber, isActive }[] }`;
+  `PathUpdate { isChangeSeen: true }`.
+- `RoleList { items, importNote }`, `ProjectList { items, stacks }`.
+- `ContentList`, `QuizList`, `ProgressReportList`: `{ items }` with one item; `Quiz` has an `id`.
+- `ChecklistItemUpdate { isDone }`; user-skill writes return `UserSkillList`; `UserSkillUpdate`
+  is `{ years, level }` from Profile or `{ level }` from the level dialog.
+
 Merged or moved: `Profile` and `CurrentUser` → `User`; `GoalCard` and `JourneyState` → `Goal` in
 `GoalList`; `AiStatus` and `ScheduleView` → settings (`ai-assistance`, `study-hours`,
 `study-days`), with the finish date and behind state in `ProgressReport`; Mark as done's next step

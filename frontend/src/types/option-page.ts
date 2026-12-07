@@ -15,3 +15,6 @@ export type SelectOption = {
 
 /** One page of a dropdown's options (GET …?q=&cursor=&limit=); `nextCursor` is null on the last. */
 export type OptionPage = { items: SelectOption[]; nextCursor: string | null; total: number };
+
+/** A paged list of any item: `{ items, nextCursor, total }` (backend/DTOS.md `<Entity>Page`). */
+export type OptionPageOf<T> = { items: T[]; nextCursor: string | null; total: number };

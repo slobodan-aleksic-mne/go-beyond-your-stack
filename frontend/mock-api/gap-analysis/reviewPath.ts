@@ -23,7 +23,7 @@ export function reviewSelection(kind: Kind): StackGapEdits {
   };
 }
 
-/** POST /api/users/{id}/path: builds the path from the approved gap (at most one LLM call). */
+/** POST /api/v1/users/{user_id}/paths: builds the path from the approved gap (at most one LLM call). */
 export function generatePath(): Promise<void> {
   return mockWrite(() => {
     const variant = pathVariantOf(scenario().goal);

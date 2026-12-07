@@ -1,5 +1,5 @@
 // Mock only. Learning a skill for a role or project goes through the gap's own "Add skill to gap"
-// (GET …/gap?for=project:<id>, POST …/gap/items with learnFor): the skill joins the path, and is
+// (GET …/gap-items?for=project:<id>, POST …/gap-items with learnFor): the skill joins the path, and is
 // linked to that role or project when its step is done.
 import { ApiError } from "@/api/client";
 import type { LearnForView, LearningSkill, LearnTarget } from "@/types";
@@ -25,7 +25,7 @@ function nameOf(kind: Kind, id: string): string {
   return name;
 }
 
-/** "project:<id>" or "role:<id>" from GET …/gap?for=; null when absent. */
+/** "project:<id>" or "role:<id>" from GET …/gap-items?for=; null when absent. */
 export function targetOf(raw: string | undefined): LearnTarget | null {
   if (!raw) return null;
   const [kind, ...rest] = raw.split(":");

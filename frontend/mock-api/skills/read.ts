@@ -81,7 +81,7 @@ const withGraphCategory = <T extends UserSkill>(x: T): T =>
     ? { ...x, category: stackSkillInfo(x.skillId)?.category ?? x.category }
     : x;
 
-/** GET /api/users/{id}/skills?filter=&sort=: rows grouped by category, sorted inside each group. */
+/** GET /api/v1/users/{user_id}/skills?filter=&sort=: rows grouped by category, sorted inside each group. */
 export function fetchUserSkills(filter: SkillFilter, sort: SkillSort): Promise<UserSkills> {
   return mockRead(() => {
     const s = scenario();

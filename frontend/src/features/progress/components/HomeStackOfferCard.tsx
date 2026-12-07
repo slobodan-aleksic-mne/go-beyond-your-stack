@@ -29,7 +29,7 @@ export function HomeStackOfferCard({ offer }: { offer: HomeStackOffer }) {
             disabled={set.isPending}
             onClick={() =>
               set.mutate(offer.stack, {
-                onSuccess: (r) => toast.success(r.message),
+                onSuccess: () => toast.success(`${offer.stack} is now your home stack`),
                 onError: (e) => toast.error(e.message),
               })
             }

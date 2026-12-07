@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 
+import { API } from "@/api/client";
 import { useHomeStackCard } from "@/api/useHomeStackCard";
 import { HomeStackCardView } from "@/components/HomeStackCardView";
 import { SearchSelect } from "@/components/SearchSelect";
@@ -48,7 +49,7 @@ export function StepHomeStack(props: StepHomeStackProps) {
         <div className="min-w-0 flex-1">
           <SearchSelect
             id="onboarding-home-stack"
-            url="/api/home-stacks"
+            url={`${API}/home-stacks`}
             value={value}
             selectedLabel={value || undefined}
             placeholder="Search a language or framework"

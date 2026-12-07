@@ -17,6 +17,7 @@ import type {
   GapSkillAdd,
   GapView,
   LearnTarget,
+  OptionPageOf,
   PathChange,
   SkillOption,
 } from "@/types";
@@ -25,9 +26,10 @@ import { useApproval } from "./components/GapApproval";
 
 export type GapAction = "approve" | "reject" | "undo" | "remove" | "add";
 
-/** GET /api/users/{id}/gap: tree, cards and quest for a stack goal; a review list for a role or project. */
+/** GET /api/v1/users/{user_id}/gap-items: tree, cards and quest for a stack goal; a review list
+ * for a role or project. */
 const fetchGap = (userId: string, target: string | undefined) =>
-  request<GapView>(`${userUrl(userId)}/gap${query({ for: target })}`);
+  request<GapView>(userUrl(userId, `/gap-items${query({ for: target })}`));
 
 /** "/gap?for=project:<id>": the role or project Experience → "Learn a skill" opened the gap for. */
 export function useLearnTarget(): LearnTarget | null {
@@ -39,32 +41,37 @@ export function useLearnTarget(): LearnTarget | null {
 
 const targetParam = (t: LearnTarget | null) => (t ? `${t.kind}:${t.id}` : undefined);
 
-/** POST …/gap/suggestions/{skill}/approve|reject|undo, POST …/gap/items, DELETE …/gap/items/{skill}.
+/** The review actions as the status each sets (PATCH …/gap-items/{item_id} { status }). */
+const STATUS = { approve: "approved", reject: "rejected", undo: "suggested" } as const;
+
+/** POST …/gap-items, DELETE …/gap-items/{item_id}, PATCH …/gap-items/{item_id} { status }.
  * A change that saves a new path version answers with its confirmation text. */
 function change(userId: string, { skillId, action }: { skillId: string; action: GapAction }) {
-  const skill = encodeURIComponent(skillId);
+  const item = userUrl(userId, `/gap-items/${encodeURIComponent(skillId)}`);
   const [url, init] =
     action === "add"
-      ? [userUrl(userId, "/gap/items"), send("POST", { skillId })]
+      ? [userUrl(userId, "/gap-items"), send("POST", { skillId })]
       : action === "remove"
-        ? [userUrl(userId, `/gap/items/${skill}`), send("DELETE")]
-        : [userUrl(userId, `/gap/suggestions/${skill}/${action}`), send("POST")];
-  return request<{ message: string } | undefined>(url, init).then((r) => r?.message);
+        ? [item, send("DELETE")]
+        : [item, send("PATCH", { status: STATUS[action] })];
+  return request<{ message?: string } | undefined>(url, init).then((r) => r?.message);
 }
 
-/** POST …/gap/items with a graph skill, or a custom one with the draft the user accepted. */
+/** POST …/gap-items with a graph skill, or a custom one with the draft the user accepted. */
 const addSkill = (userId: string, skill: GapSkillAdd) =>
-  request<{ message: string }>(`${userUrl(userId)}/gap/items`, send("POST", skill)).then(
+  request<{ message: string }>(userUrl(userId, "/gap-items"), send("POST", skill)).then(
     (r) => r.message,
   );
 
-/** GET …/gap/addable?q=: graph skills that can join this gap, then "add as custom". */
+/** GET …/skill-options?for=gap&q=: graph skills that can join this gap, then "add as custom". */
 const searchGapSkills = (userId: string, q: string) =>
-  request<SkillOption[]>(userUrl(userId, `/gap/addable${query({ q })}`));
+  request<OptionPageOf<SkillOption>>(
+    userUrl(userId, `/skill-options${query({ for: "gap", q })}`),
+  ).then((p) => p.items);
 
-/** POST …/gap/custom-skills/drafts: the AI drafts a custom skill (fallback labelled); no gap change. */
+/** POST …/custom-skill-drafts: the AI drafts a custom skill (fallback labelled); no gap change. */
 const draftCustomSkill = (userId: string, body: CustomSkillDraftRequest) =>
-  request<CustomSkillDraft>(userUrl(userId, "/gap/custom-skills/drafts"), send("POST", body));
+  request<CustomSkillDraft>(userUrl(userId, "/custom-skill-drafts"), send("POST", body));
 
 export function useDraftCustomSkill() {
   const { userId } = usePageUser();
@@ -103,10 +110,10 @@ function useGapWrite<T, R>(fn: (userId: string, input: T) => Promise<R>) {
 type PreviewRequest =
   ({ action: "add" } & GapSkillAdd) | { action: "add" | "remove"; skillId: string; name?: string };
 
-/** POST …/gap/preview: what an add or remove would do to the built path (no writes); null when
+/** POST …/gap-previews: what an add or remove would do to the built path (no writes); null when
  * no path is built yet, so the edit needs no approval. */
 const previewChange = (userId: string, body: PreviewRequest) =>
-  request<PathChange | null>(userUrl(userId, "/gap/preview"), send("POST", body));
+  request<PathChange | null>(userUrl(userId, "/gap-previews"), send("POST", body));
 
 /** On the Gap page, an add or remove on a built path is shown first and saved only once the
  * user approves it. If the preview fails, the write runs and reports its own error. */
@@ -143,6 +150,11 @@ export function useAddGapSkill() {
     ...(target ? { ...skill, learnFor: target } : skill),
   }));
 }
-export const useApproveAll = () => useJourneyPost("/gap/suggestions/approve-all");
-/** POST /api/users/{id}/path: builds the path from the approved gap (at most one LLM call). */
-export const useGeneratePath = () => useJourneyPost("/path");
+/** "Approve all": one PATCH …/gap-items/{item_id} { status: "approved" } per suggestion (each is
+ * idempotent; the path is not built yet, so no replans). */
+export const useApproveAll = () =>
+  useGapWrite((userId: string, skillIds: string[]) =>
+    Promise.all(skillIds.map((skillId) => change(userId, { skillId, action: "approve" }))),
+  );
+/** POST /api/v1/users/{user_id}/paths: builds the path from the approved gap (at most one LLM call). */
+export const useGeneratePath = () => useJourneyPost("/paths");

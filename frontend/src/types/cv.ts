@@ -27,7 +27,7 @@ type Reviewed = { status: "new" | "on_profile"; selected: boolean };
 export type CvRole = Omit<ExperienceRole, "projects"> & Reviewed;
 export type CvProject = ExperienceProject & Reviewed;
 
-/** POST /api/cv/parse → what the CV shows, ready to review. Nothing is saved yet. */
+/** POST /api/v1/cv-analyses → what the CV shows, ready to review. Nothing is saved yet. */
 export type CvImport = {
   importId: string;
   fileName: string;

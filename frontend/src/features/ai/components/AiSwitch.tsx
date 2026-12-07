@@ -7,9 +7,9 @@ import { useAiStatus, useSetAi } from "../api";
 
 /** "AI assistance" on or off. Off shows what every AI spot does when the LLM fails: the
  * labelled template or skill-graph answer, never a broken page. */
-export function AiSwitch() {
-  const status = useAiStatus();
-  const set = useSetAi();
+export function AiSwitch({ userId }: { userId: string }) {
+  const status = useAiStatus(userId);
+  const set = useSetAi(userId);
   const on = status.data?.enabled ?? true;
   return (
     <div className="flex items-start gap-3 rounded-lg border bg-surface-low p-3">
@@ -35,7 +35,7 @@ export function AiSwitch() {
         disabled={!status.data || set.isPending}
         onClick={() =>
           set.mutate(!on, {
-            onSuccess: (s) => toast(s.enabled ? "AI assistance is on" : "AI assistance is off"),
+            onSuccess: (s) => toast(s.value ? "AI assistance is on" : "AI assistance is off"),
             onError: (e) => toast.error(e.message),
           })
         }

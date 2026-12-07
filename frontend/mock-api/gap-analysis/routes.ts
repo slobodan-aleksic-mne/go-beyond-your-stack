@@ -1,40 +1,46 @@
-// Mock only. The gap routes; an action on one skill maps to the URL the API will have.
-import { previewGapChange, type GapPreviewRequest } from "./preview";
+// Mock only. The gap routes (gap-items, gap-previews, custom-skill-drafts) and building the path.
+import { ApiError } from "@/api/client";
 import type { GapSkillAdd } from "@/types";
 
-import { route } from "../route";
+import { previewGapChange, type GapPreviewRequest } from "./preview";
+import { created, route } from "../route";
 import { draftCustomSkill } from "./customDraft";
-import { addSkill, approveAllSuggestions, change, fetchGap, type GapAction } from "./handlers";
-import { searchGapSkills } from "./search";
+import { addSkill, change, fetchGap, type GapAction } from "./handlers";
 import { generatePath } from "./reviewPath";
 
-const act = (action: GapAction) =>
-  route("post", `/users/:id/gap/suggestions/:skill/${action}`, ({ params }) =>
-    change({ skillId: params.skill ?? "", action }),
-  );
+/** PATCH …/gap-items/{item_id} { status }: approve, reject, or back to suggested (undo). */
+const ACTIONS: Partial<Record<string, GapAction>> = {
+  approved: "approve",
+  rejected: "reject",
+  suggested: "undo",
+};
+
+function setStatus(skillId: string, body: unknown) {
+  const action = ACTIONS[(body as { status?: string } | null)?.status ?? ""];
+  if (!action) throw new ApiError(422, "Set status to approved, rejected or suggested.");
+  return change({ skillId, action });
+}
 
 export const gapRoutes = [
-  route("get", "/users/:id/gap", ({ query }) => fetchGap(query.for)),
-  route("get", "/users/:id/gap/addable", ({ query }) => searchGapSkills(query.q ?? "")),
-  act("approve"),
-  act("reject"),
-  act("undo"),
-  route("post", "/users/:id/gap/suggestions/approve-all", () => approveAllSuggestions()),
-  route("post", "/users/:id/gap/items", ({ body }) => {
+  route("get", "/v1/users/:id/gap-items", ({ query }) => fetchGap(query.for)),
+  created("/v1/users/:id/gap-items", ({ body }) => {
     const skill = body as Partial<GapSkillAdd> & { skillId: string };
     return skill.name
       ? addSkill(skill as GapSkillAdd)
       : change({ skillId: skill.skillId, action: "add" });
   }),
+  route("patch", "/v1/users/:id/gap-items/:item", ({ params, body }) =>
+    setStatus(params.item ?? "", body),
+  ),
+  route("delete", "/v1/users/:id/gap-items/:item", ({ params }) =>
+    change({ skillId: params.item ?? "", action: "remove" }),
+  ),
   // A dry run: what a gap edit would do to the built path, approved before it is saved.
-  route("post", "/users/:id/gap/preview", ({ body }) =>
+  route("post", "/v1/users/:id/gap-previews", ({ body }) =>
     previewGapChange(body as GapPreviewRequest),
   ),
-  route("post", "/users/:id/gap/custom-skills/drafts", ({ body }) =>
+  route("post", "/v1/users/:id/custom-skill-drafts", ({ body }) =>
     draftCustomSkill(body as Record<string, string>),
   ),
-  route("delete", "/users/:id/gap/items/:skill", ({ params }) =>
-    change({ skillId: params.skill ?? "", action: "remove" }),
-  ),
-  route("post", "/users/:id/path", () => generatePath()),
+  created("/v1/users/:id/paths", () => generatePath()),
 ];

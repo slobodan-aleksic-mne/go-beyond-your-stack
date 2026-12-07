@@ -33,7 +33,7 @@ export function ExerciseChecklist({ userId, skillId, prompt, items }: ExerciseCh
                 id={id}
                 checked={checked}
                 disabled={!data || toggle.isPending}
-                onCheckedChange={() => toggle.mutate({ skillId, index: i })}
+                onCheckedChange={() => toggle.mutate({ skillId, index: i, isDone: !checked })}
               />
               <label
                 htmlFor={id}

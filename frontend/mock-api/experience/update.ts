@@ -11,7 +11,7 @@ import { checkProject, checkRole, fail, links, projectRow } from "./validate";
 
 const GONE = "This was removed in another tab. Close the dialog to see the latest list.";
 
-/** PUT /api/users/{id}/experience/roles/{role}: fields, skills and projects, in one transaction. */
+/** PUT /api/v1/users/{user_id}/roles/{role_id}: fields, skills and projects, in one transaction. */
 export function updateRole(role: RoleUpdate): Promise<ExperienceSaved> {
   return mockWrite(() => {
     const e = scenario().experience;
@@ -51,7 +51,7 @@ export function updateRole(role: RoleUpdate): Promise<ExperienceSaved> {
   });
 }
 
-/** PUT /api/users/{id}/experience/projects/{project}: fields, role and skill links. */
+/** PUT /api/v1/users/{user_id}/projects/{project_id}: fields, role and skill links. */
 export function updateProject(project: ProjectUpdate): Promise<ExperienceSaved> {
   return mockWrite(() => {
     const e = scenario().experience;

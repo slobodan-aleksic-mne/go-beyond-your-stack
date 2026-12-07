@@ -15,7 +15,7 @@ export type LessonSection = { title: string; text: string };
 export type ExplainKind = "home" | "example" | "mistakes";
 export type ExplainAction = { kind: ExplainKind; label: string };
 
-/** POST …/path/steps/{skill}/explain: the AI's answer, cached per step and kind. */
+/** POST …/skills/{skill_id}/explanations: the AI's answer, cached per step and kind. */
 export type ExplainAnswer = {
   kind: ExplainKind;
   title: string;

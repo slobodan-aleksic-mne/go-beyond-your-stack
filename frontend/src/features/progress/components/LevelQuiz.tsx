@@ -53,7 +53,7 @@ export function LevelQuiz({ skillId, onScored, onFail }: LevelQuizProps) {
   const last = at === qs.length - 1;
   const submit = () =>
     check.mutate(
-      { answers },
+      { quizId: quiz.data.id, answers },
       {
         onSuccess: (r) => {
           setResult(r);

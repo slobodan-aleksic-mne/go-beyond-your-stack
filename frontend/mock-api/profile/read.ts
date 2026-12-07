@@ -38,7 +38,7 @@ function tagline(): string {
   return `${aim} Your profile drives the gap, the path and the coach.`;
 }
 
-/** GET /api/users/{id}/profile: header line, badges and the four facts, all from the API. */
+/** GET /api/v1/users/{user_id}: header line, badges and the four facts, all from the API. */
 export function fetchProfile(userId: string): Promise<Profile> {
   return mockRead(() => {
     const s = scenario();

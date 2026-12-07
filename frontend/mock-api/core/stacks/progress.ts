@@ -1,4 +1,4 @@
-// Mock only. GET /api/users/{id}/progress for a stack path, before the user's own level changes
+// Mock only. GET …/paths/{path_id}/progress-reports for a stack path, before the user's own level changes
 // are added (features/progress/api/read.ts adds those the same way for every path).
 import type { ProgressView } from "@/types";
 
@@ -20,6 +20,7 @@ export type StackProgress = Omit<
   | "lastChange"
   | "homeStackOffer"
   | "canChangeGoal"
+  | "schedule"
 > & {
   next: Next | null;
   lastDone: {

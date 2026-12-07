@@ -6,8 +6,8 @@ import type { ExplainKind, QuizAnswers } from "@/types";
 
 import { llmMode, mockRead, mockWrite } from "../core/mode";
 import { explainAnswer } from "../core/stacks/lesson";
-import { quizOf, quizQuestions, scoreQuiz } from "../core/stacks/quiz";
-import { route } from "../route";
+import { QUIZ_ID, quizOf, quizQuestions, scoreQuiz } from "../core/stacks/quiz";
+import { created, route } from "../route";
 
 const OFF = "AI assistance is off, so this part is not available. Everything else works as usual.";
 const KINDS: ExplainKind[] = ["home", "example", "mistakes"];
@@ -50,14 +50,23 @@ function answerQuiz(skillId: string, body: unknown) {
   });
 }
 
+const known = (quizId: string | undefined) => {
+  if (quizId !== QUIZ_ID) throw new ApiError(404, "There is no such quiz.");
+};
+
 export const stepAiRoutes = [
-  route("post", "/users/:id/path/steps/:skill/explain", ({ params, body }) =>
+  created("/v1/users/:id/skills/:skill/explanations", ({ params, body }) =>
     explain(params.skill ?? "", body),
   ),
-  route("get", "/users/:id/path/steps/:skill/quiz", ({ params, query }) =>
-    fetchQuiz(params.skill ?? "", Math.max(1, Number(query.attempt) || 1)),
+  route("get", "/v1/users/:id/skills/:skill/quizzes", ({ params }) =>
+    fetchQuiz(params.skill ?? "", 1).then((q) => ({ items: [q] })),
   ),
-  route("post", "/users/:id/path/steps/:skill/quiz", ({ params, body }) =>
-    answerQuiz(params.skill ?? "", body),
-  ),
+  route("get", "/v1/users/:id/skills/:skill/quizzes/:quiz", ({ params, query }) => {
+    known(params.quiz);
+    return fetchQuiz(params.skill ?? "", Math.max(1, Number(query.attempt) || 1));
+  }),
+  created("/v1/users/:id/skills/:skill/quizzes/:quiz/attempts", ({ params, body }) => {
+    known(params.quiz);
+    return answerQuiz(params.skill ?? "", body);
+  }),
 ];

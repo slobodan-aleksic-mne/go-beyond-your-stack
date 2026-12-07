@@ -1,4 +1,4 @@
-// Mock only. GET /api/users/{id}/journey: a goal is active until its path is finished. A finished
+// Mock only. GET /api/v1/users/{user_id}/goals: a goal is active until its path is finished. A finished
 // path is history: its skills are on Profile → Skills and the stack under Experience → Stacks
 // learned (a role or project under Experience → Projects), so Gap, Path and Progress step aside.
 import type { JourneyState } from "@/types";

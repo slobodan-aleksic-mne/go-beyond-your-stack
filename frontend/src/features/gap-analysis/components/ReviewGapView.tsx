@@ -91,7 +91,11 @@ export function ReviewGapView({
               size="xs"
               variant="outline"
               disabled={approveAll.isPending}
-              onClick={() => approveAll.mutate()}
+              onClick={() =>
+                approveAll.mutate(
+                  gap.items.filter((it) => it.status === "suggested").map((it) => it.skillId),
+                )
+              }
             >
               Approve all
             </Button>

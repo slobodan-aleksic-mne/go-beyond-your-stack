@@ -20,7 +20,7 @@ const kindName = { video: "Video", docs: "Docs", guide: "Guide" };
 const withMeta = (r: Omit<Resource, "meta">[]): Resource[] =>
   r.map((x) => ({ ...x, meta: `${kindName[x.kind]} · ${hostOf(x.url)}` }));
 
-/** GET …/path/steps/{skill}/content for a stack path; null when the step is not a stack step. */
+/** GET …/skills/{skill_id}/contents for a stack path; null when the step is not a stack step. */
 export function stackContent(skillId: string, mode: "ok" | "failing"): StepContent | null {
   const found = findStep(skillId);
   if (!found) return null;

@@ -27,7 +27,7 @@ export function homeStackOffer(): HomeStackOffer | null {
   };
 }
 
-/** PUT /api/users/{id}/home-stack { homeStack }: a stack from the list; the profile keeps it. */
+/** PATCH /api/v1/users/{user_id} { homeStack }: a stack from the list; the profile keeps it. */
 export function setHomeStack(homeStack: string): Promise<{ message: string }> {
   return mockWrite(() => {
     const s = scenario();

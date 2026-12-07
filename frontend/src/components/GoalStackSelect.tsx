@@ -1,4 +1,4 @@
-import { query } from "@/api/client";
+import { API, query } from "@/api/client";
 import { DistanceBadge } from "@/components/DistanceBadge";
 import { GoalOptionList } from "@/components/GoalOptionList";
 import { SearchSelect } from "@/components/SearchSelect";
@@ -21,7 +21,7 @@ export function GoalStackSelect({ id, homeStack, stacks, value, onChange }: Goal
     <>
       <SearchSelect
         id={id}
-        url={`/api/goal-stacks${query({ home: homeStack || undefined })}`}
+        url={`${API}/goal-stacks${query({ home: homeStack || undefined })}`}
         value={value}
         selectedLabel={stack?.label}
         placeholder="Search a language or framework, e.g. Rust or Axum"

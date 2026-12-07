@@ -1,4 +1,4 @@
-// Mock only. GET /api/users/{id}/badges/{path}: the badges of one path the user earned badges on
+// Mock only. GET /api/v1/users/{user_id}/paths/{path_id}/badges: the badges of one path the user earned badges on
 // (the active one or a saved one), as Progress listed them, for the profile's badge dialog.
 import { ApiError } from "@/api/client";
 import type { Badge, PathBadges } from "@/types";

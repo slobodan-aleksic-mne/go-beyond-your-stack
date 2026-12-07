@@ -1,4 +1,4 @@
-import type { PathChange } from "./progress";
+import type { HomeStackOffer, PathChange } from "./progress";
 import type { ContentSource } from "./content-source";
 import type { Distance } from "./onboarding";
 
@@ -23,6 +23,18 @@ export type GoalCard = {
   carryOver: CarryOver;
 };
 
+/** One goal (GET /api/v1/users/{user_id}/goals): its card, whether it is active, its built path
+ * (null before one is generated) and, once finished, where it was saved. */
+export type Goal = GoalCard & {
+  id: string;
+  isActive: boolean;
+  pathId: string | null;
+  finished: { title: string; text: string; savedIn: string } | null;
+};
+
+/** The user's goals, newest first (the active one, or the one just finished). */
+export type GoalList = { items: Goal[]; homeStackOffer: HomeStackOffer | null };
+
 /** What the user's skills cover: "from → to" pairs and the head start, or a sentence. */
 export type CarryOver = {
   headStart: string | null;
@@ -36,7 +48,7 @@ export type GoalChoice =
   | { type: "role"; roleId: string; stackId?: string }
   | { type: "project"; description: string; stackId?: string };
 
-/** POST /api/users/{id}/goal/preview: a dry run of what the next path version keeps and changes. */
+/** POST /api/v1/users/{user_id}/goal-previews: a dry run of what the next path version keeps and changes. */
 export type GoalPreview = {
   isCurrent: boolean;
   versionText: string;
@@ -57,7 +69,7 @@ export type StackSuggestion = {
   best: boolean;
 };
 
-/** POST /api/goal/stack-suggestions: up to three stacks for a project, and every other stack. */
+/** POST /api/v1/stack-suggestions: up to three stacks for a project, and every other stack. */
 export type StackSuggestions = {
   source: ContentSource;
   /** Set when the AI failed and the stacks were matched by keywords. */

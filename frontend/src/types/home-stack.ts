@@ -1,4 +1,4 @@
-/** GET /api/home-stacks/card?stack=: the chosen home stack, shown under the picker. */
+/** GET /api/v1/home-stacks/{stack_id}: the chosen home stack, shown under the picker. */
 export type HomeStackCard = {
   label: string;
   /** "Language", or e.g. "Framework on Python". */

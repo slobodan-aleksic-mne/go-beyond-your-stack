@@ -1,24 +1,33 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
-import { request, send } from "@/api/client";
+import { request } from "@/api/client";
 import { keys } from "@/api/keys";
-import type { AiStatus } from "@/types";
+import { settingOf, useSettings, useUpdateSetting } from "@/api/useSettings";
+import type { AiStatus, Health } from "@/types";
 
-/** GET /api/health: whether the LLM provider answers, for the header chip. */
-export const useAiStatus = () =>
-  useQuery({ queryKey: keys.health, queryFn: () => request<AiStatus>("/api/health") });
-
-/** PUT /api/ai: the AI assistance switch. Every AI result changes (AI or its labelled
- * fallback), so every query refetches. */
-export function useSetAi() {
-  const client = useQueryClient();
-  return useMutation({
-    mutationFn: (enabled: boolean) => request<AiStatus>("/api/ai", send("PUT", { enabled })),
-    // A health read already on its way must not land after the switch with the old state.
-    onMutate: () => client.cancelQueries({ queryKey: keys.health }),
-    onSuccess: (status) => {
-      client.setQueryData(keys.health, status);
-      void client.invalidateQueries({ predicate: (q) => q.queryKey[0] !== keys.health[0] });
-    },
-  });
+/** GET /api/health (whether the LLM provider answers) with the user's ai-assistance setting, as
+ * the header chip shows them. The words are the client's; the states are the API's. */
+export function useAiStatus(userId: string) {
+  const health = useQuery({ queryKey: keys.health, queryFn: () => request<Health>("/api/health") });
+  const settings = useSettings(userId);
+  const enabled = settingOf(settings.data, "ai-assistance")?.value;
+  const data: AiStatus | undefined =
+    !health.data || enabled === undefined
+      ? undefined
+      : !enabled
+        ? { status: "unavailable", label: "AI off", enabled: false }
+        : health.data.ai === "online"
+          ? { status: "online", label: "AI online", enabled: true }
+          : { status: "unavailable", label: "AI unavailable", enabled: true };
+  return { data };
 }
+
+/** The AI assistance switch: PATCH …/settings/ai-assistance. */
+export const useSetAi = (userId: string) => {
+  const update = useUpdateSetting(userId);
+  return {
+    ...update,
+    mutate: (enabled: boolean, options?: Parameters<typeof update.mutate>[1]) =>
+      update.mutate({ id: "ai-assistance", value: enabled }, options),
+  };
+};

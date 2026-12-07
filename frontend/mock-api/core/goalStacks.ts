@@ -88,7 +88,7 @@ export function stackOptionsFor(home: string, byHome: ByHome, have?: Set<string>
   return options.sort((a, b) => rank(a) - rank(b)).map(({ row: _row, ...o }) => o);
 }
 
-/** GET /api/goal-stacks?home=: the goal stacks as dropdown options, nearest first. */
+/** GET /api/v1/goal-stacks?home=: the goal stacks as dropdown options, nearest first. */
 export const goalStackOptions = (
   home: string,
   byHome: ByHome,

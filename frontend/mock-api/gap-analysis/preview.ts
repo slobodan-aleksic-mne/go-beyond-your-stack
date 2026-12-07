@@ -1,4 +1,4 @@
-// Mock only. POST …/gap/preview: what a gap add or remove would do to a built path, before the
+// Mock only. POST …/gap-previews: what a gap add or remove would do to a built path, before the
 // user approves it (no writes, like the goal preview). Null when there is no built path yet: then
 // the edit changes only the gap and needs no approval.
 import type { GapSkillAdd, PathChange } from "@/types";
@@ -23,7 +23,7 @@ export function previewGapChange(input: GapPreviewRequest): Promise<PathChange |
       const was = activeStack();
       if (!was) return null;
       const before = stepsOf(was.spec);
-      // The same call the save makes, as gap/items does it: with a name, or a skill id alone.
+      // The same call the save makes, as gap-items does it: with a name, or a skill id alone.
       if (input.action === "add" && "category" in input) addSkillNow(input);
       else changeNow({ skillId: input.skillId, action: input.action });
       const now = activeStack();

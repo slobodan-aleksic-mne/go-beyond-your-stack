@@ -1,3 +1,4 @@
+import type { ScheduleStatus } from "./schedule";
 export type DiffRow = {
   kind: "add" | "remove" | "keep" | "done";
   names: string;
@@ -51,7 +52,7 @@ export type LevelCheck = {
   quiz: { available: boolean; text: string };
 };
 
-/** GET /api/users/{id}/progress: done banner, next step, path changes, stats and badges. */
+/** One progress report: done banner, next step, path changes, stats and badges. */
 export type ProgressView = {
   doneBanner: { title: string; text: string; badge: string | null } | null;
   /** Once the path is finished and the profile has no home stack: offer the finished one. */
@@ -93,10 +94,15 @@ export type ProgressView = {
   levelChanges: { name: string; change: string; when: string }[];
   badges: { earned: number; total: number; items: Badge[] };
   levelCheck: LevelCheck | null;
+  /** The study plan's finish date and behind notice (the plan is the study settings). */
+  schedule: ScheduleStatus;
 };
 
-/** "Make Go / Gin my home stack": PUT /api/users/{id}/home-stack with `stack`. */
+/** GET /api/v1/users/{user_id}/paths/{path_id}/progress-reports: the path's report. */
+export type ProgressReportList = { items: ProgressView[] };
+
+/** "Make Go / Gin my home stack": PATCH /api/v1/users/{user_id} with `homeStack`. */
 export type HomeStackOffer = { stack: string; title: string; text: string; action: string };
 
-/** GET /api/users/{id}/badges/{path}: one path's badges, as Progress showed them. */
+/** GET /api/v1/users/{user_id}/paths/{path_id}/badges: one path's badges, as Progress showed them. */
 export type PathBadges = { title: string; earned: number; total: number; items: Badge[] };

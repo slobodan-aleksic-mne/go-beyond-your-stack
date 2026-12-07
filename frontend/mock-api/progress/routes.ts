@@ -1,42 +1,38 @@
-// Mock only, deleted with mock-api/. The progress routes, and the level write it owns.
+// Mock only, deleted with mock-api/. The progress routes: the path's progress report, the
+// checklist, completions and the path-change notice.
 import { ApiError } from "@/api/client";
 
-import { mockWrite } from "../core/mode";
-import { scenario, updateScenario } from "../core/scenario";
-import { route } from "../route";
-import { setHomeStack } from "./homeOffer";
-import { fetchJourney } from "./journey";
+import { route, created } from "../route";
 import { fetchProgress } from "./read";
-import { fetchChecklist, markDone, seePathChange, toggleItem } from "./steps";
-
-/** PUT /api/users/{id}/skills/{skill}/level: a separate, optional write; levels never go down. */
-function setLevel(skillId: string, level: number): Promise<void> {
-  return mockWrite(() => {
-    const s = scenario();
-    if (!Number.isInteger(level) || level < 1 || level > 5)
-      throw new ApiError(422, "Pick a level from 1 to 5.");
-    if (level <= (s.learnedLevels[skillId] ?? 0)) return;
-    updateScenario({ learnedLevels: { ...s.learnedLevels, [skillId]: level } });
-  });
-}
+import { fetchChecklist, markDone, seePathChange, setItem } from "./steps";
 
 const skill = (params: Record<string, string>) => params.skill ?? "";
 
+/** PATCH …/paths/{path_id}: the one field a client changes, { isChangeSeen: true }. */
+function updatePath(body: unknown): Promise<void> {
+  if ((body as { isChangeSeen?: unknown } | null)?.isChangeSeen !== true)
+    return Promise.reject(new ApiError(422, "Only isChangeSeen: true can be set."));
+  return seePathChange();
+}
+
 export const progressRoutes = [
-  route("put", "/users/:id/home-stack", ({ body }) =>
-    setHomeStack((body as { homeStack: string }).homeStack ?? ""),
+  route("get", "/v1/users/:id/paths/:path/progress-reports", () =>
+    fetchProgress().then((r) => ({ items: [r] })),
   ),
-  route("get", "/users/:id/progress", () => fetchProgress()),
-  route("get", "/users/:id/journey", () => fetchJourney()),
-  route("put", "/users/:id/skills/:skill/level", ({ params, body }) =>
-    setLevel(skill(params), (body as { level: number }).level),
+  route("patch", "/v1/users/:id/paths/:path", ({ params, body }) =>
+    updatePath(body).then(() => ({ id: params.path ?? "", isChangeSeen: true })),
   ),
-  route("post", "/users/:id/progress/steps/:skill/done", ({ params }) => markDone(skill(params))),
-  route("post", "/users/:id/progress/path-change/seen", () => seePathChange()),
-  route("get", "/users/:id/progress/steps/:skill/checklist", ({ params }) =>
+  created("/v1/users/:id/skills/:skill/completions", ({ params }) =>
+    markDone(skill(params)).then(() => ({ skillId: skill(params) })),
+  ),
+  route("get", "/v1/users/:id/skills/:skill/checklist-items", ({ params }) =>
     fetchChecklist(skill(params)),
   ),
-  route("put", "/users/:id/progress/steps/:skill/checklist/:item", ({ params }) =>
-    toggleItem({ skillId: skill(params), index: Number(params.item) }),
-  ),
+  route("put", "/v1/users/:id/skills/:skill/checklist-items/:item", ({ params, body }) => {
+    const isDone = (body as { isDone: boolean } | null)?.isDone as boolean;
+    return setItem(skill(params), Number(params.item), isDone).then(() => ({
+      id: params.item ?? "",
+      isDone,
+    }));
+  }),
 ];

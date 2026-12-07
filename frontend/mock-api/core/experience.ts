@@ -71,7 +71,7 @@ export const linkedOf = (
     learned: learnedBadge(s.skillId),
   }));
 
-/** POST /api/cv/parse: the extraction, each item marked new or already there, new first. */
+/** POST /api/v1/cv-analyses: the extraction, each item marked new or already there, new first. */
 export function cvImport(
   cv: RawCv,
   mode: "ok" | "failing",

@@ -1,29 +1,15 @@
-// Mock only, deleted with mock-api/. The experience routes: roles, projects, links, CV import.
-import type {
-  CvApply,
-  ProjectCreate,
-  ProjectUpdate,
-  RoleCreate,
-  RoleUpdate,
-  SkillOption,
-} from "@/types";
+// Mock only, deleted with mock-api/. The experience routes: job titles, roles, projects, CV import.
+import type { CvApply, ProjectCreate, ProjectUpdate, RoleCreate, RoleUpdate } from "@/types";
 
 import type { CvSource } from "../core/experience";
 import { mockRead } from "../core/mode";
-import { searchAllSkills } from "../core/skillSearch";
-import { route, type MockRequest } from "../route";
-import { applyCv, parseCv } from "./cv";
+import { created, route, type MockRequest } from "../route";
+import { applyCv } from "./cv";
 import { optionPage } from "../optionPage";
 import { JOB_TITLES } from "./jobTitles";
-import { roleOptions } from "./roleOptions";
 import { fetchExperience } from "./read";
 import { updateProject, updateRole } from "./update";
 import { addProject, addRole, removeItem } from "./write";
-
-/** GET /api/skills/search?q=&exclude=: the shared skill search, minus the skills already linked. */
-function searchSkills(query: string, exclude: string[]): Promise<SkillOption[]> {
-  return mockRead(() => searchAllSkills(query, { exclude: new Set(exclude) }), 120);
-}
 
 /** The uploaded file (multipart field "file"), or the sample CV when the form says so. */
 export function cvSource(form: MockRequest["form"]): CvSource {
@@ -32,10 +18,9 @@ export function cvSource(form: MockRequest["form"]): CvSource {
 }
 
 const id = (params: Record<string, string>) => params.item ?? "";
-const excluded = (q: MockRequest["query"]) => (q.exclude ? q.exclude.split(",") : []);
 
 export const experienceRoutes = [
-  route("get", "/job-titles", ({ query }) =>
+  route("get", "/v1/job-titles", ({ query }) =>
     mockRead(
       () =>
         optionPage(
@@ -45,25 +30,26 @@ export const experienceRoutes = [
       150,
     ),
   ),
-  route("get", "/users/:id/experience/role-options", ({ query }) =>
-    mockRead(() => optionPage(roleOptions(), query), 150),
+  // Roles newest first (current first), with the CV import note; projects with stacks learned.
+  route("get", "/v1/users/:id/roles", () =>
+    fetchExperience().then((e) => ({ items: e.roles, importNote: e.importNote })),
   ),
-  route("get", "/skills/search", ({ query }) => searchSkills(query.q ?? "", excluded(query))),
-  route("get", "/users/:id/experience", () => fetchExperience()),
-  route("post", "/users/:id/experience/roles", ({ body }) => addRole(body as RoleCreate)),
-  route("post", "/users/:id/experience/projects", ({ body }) => addProject(body as ProjectCreate)),
-  route("put", "/users/:id/experience/roles/:item", ({ params, body }) =>
+  route("get", "/v1/users/:id/projects", () =>
+    fetchExperience().then((e) => ({ items: e.projects, stacks: e.stacks })),
+  ),
+  created("/v1/users/:id/roles", ({ body }) => addRole(body as RoleCreate)),
+  created("/v1/users/:id/projects", ({ body }) => addProject(body as ProjectCreate)),
+  route("put", "/v1/users/:id/roles/:item", ({ params, body }) =>
     updateRole({ ...(body as RoleUpdate), id: id(params) }),
   ),
-  route("put", "/users/:id/experience/projects/:item", ({ params, body }) =>
+  route("put", "/v1/users/:id/projects/:item", ({ params, body }) =>
     updateProject({ ...(body as ProjectUpdate), id: id(params) }),
   ),
-  route("delete", "/users/:id/experience/roles/:item", ({ params }) =>
+  route("delete", "/v1/users/:id/roles/:item", ({ params }) =>
     removeItem({ kind: "role", id: id(params) }),
   ),
-  route("delete", "/users/:id/experience/projects/:item", ({ params }) =>
+  route("delete", "/v1/users/:id/projects/:item", ({ params }) =>
     removeItem({ kind: "project", id: id(params) }),
   ),
-  route("post", "/users/:id/cv/parse", ({ form }) => parseCv(cvSource(form)), true),
-  route("post", "/users/:id/experience/import", ({ body }) => applyCv(body as CvApply)),
+  created("/v1/users/:id/cv-imports", ({ body }) => applyCv(body as CvApply)),
 ];

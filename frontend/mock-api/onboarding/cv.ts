@@ -1,5 +1,5 @@
 // Mock CV import during onboarding, before the user exists: the parse marks what the draft
-// already has, and "apply" returns the new draft. Nothing is stored until POST /api/users.
+// already has, and "apply" returns the new draft. Nothing is stored until POST /api/v1/users.
 import { ApiError } from "@/api/client";
 import { cvFileName, cvImport, type CvSource, type RawCv } from "../core/experience";
 import { llmMode, mockRead, mockWrite } from "../core/mode";
@@ -10,7 +10,7 @@ import data from "./mocks/cv.json";
 
 const cv = data.cv as RawCv;
 
-/** POST /api/cv/parse with the draft's skills, so it can mark what is already added. */
+/** POST /api/v1/cv-analyses with the draft's skills, so it can mark what is already added. */
 export function parseDraftCv(src: CvSource, draft: OnboardingDraft): Promise<CvImport> {
   return mockRead(() => {
     const mine = new Map(draft.skills.map((s) => [s.skillId, s]));
@@ -19,7 +19,7 @@ export function parseDraftCv(src: CvSource, draft: OnboardingDraft): Promise<CvI
   }, 1400);
 }
 
-/** POST /api/onboarding/cv: the ticked items merged into the draft; levels never drop. */
+/** POST /api/v1/cv-applications: the ticked items merged into the draft; levels never drop. */
 export function applyDraftCv({
   draft,
   apply,
@@ -55,7 +55,7 @@ export function applyDraftCv({
   });
 }
 
-/** The roles and projects a draft ticked, as POST /api/users stores them. */
+/** The roles and projects a draft ticked, as POST /api/v1/users stores them. */
 export function draftExperience(draft: OnboardingDraft): {
   roles: StoredRole[];
   projects: StoredProject[];

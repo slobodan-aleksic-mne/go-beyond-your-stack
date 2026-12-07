@@ -34,7 +34,7 @@ export function AppLayout() {
           <BrandMark />
           <div className="flex items-center gap-2 sm:gap-3">
             {user && active && <ScheduleBell userId={user.userId} />}
-            {user && <AiMenu />}
+            {user && <AiMenu userId={user.userId} />}
             {user ? (
               <div className="flex items-center gap-0.5 rounded-full border bg-card py-0.5 pr-0.5 pl-0.5 sm:pl-1">
                 <span

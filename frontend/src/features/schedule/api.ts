@@ -1,42 +1,33 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { request, send, userUrl } from "@/api/client";
-import { journeyKeys, keys } from "@/api/keys";
-import type { ScheduleUpdate, ScheduleView } from "@/types";
+import { journeyKeys } from "@/api/keys";
+import { progressQuery } from "@/api/progressReport";
+import { settingOf, useSettings, useUpdateSetting } from "@/api/useSettings";
+import type { ScheduleStatus } from "@/types";
 
-/** GET /api/users/{id}/schedule: the study plan, finish date and behind notice. */
-export const useSchedule = (userId: string | undefined) =>
-  useQuery({
-    queryKey: keys.schedule(userId ?? ""),
-    queryFn: () => request<ScheduleView>(userUrl(userId ?? "", "/schedule")),
-    enabled: !!userId,
-  });
+/** The study plan's finish date and behind notice, from the active path's progress report. */
+export const useScheduleStatus = (userId: string) =>
+  useQuery({ ...progressQuery(useQueryClient(), userId), select: (r) => r.schedule });
 
-/** Week plans and "about N weeks" use the hours too, so every journey view refreshes. */
-function useScheduleWrite<T>(
-  fn: (userId: string, input: T) => Promise<ScheduleView>,
-  userId: string,
-) {
-  const client = useQueryClient();
-  return useMutation({
-    mutationFn: (input: T) => fn(userId, input),
-    onSuccess: (view) => {
-      client.setQueryData(keys.schedule(userId), view);
-      journeyKeys.forEach((queryKey) => void client.invalidateQueries({ queryKey }));
-    },
-  });
+/** The plan itself: the study-hours and study-days settings, with their choices. */
+export function useStudyPlan(userId: string) {
+  const settings = useSettings(userId);
+  return {
+    ...settings,
+    hours: settingOf(settings.data, "study-hours"),
+    days: settingOf(settings.data, "study-days"),
+  };
 }
 
-/** PUT /api/users/{id}/schedule: hours a day and study days; the plan starts again today. */
-export const useSaveSchedule = (userId: string) =>
-  useScheduleWrite(
-    (id, u: ScheduleUpdate) => request<ScheduleView>(userUrl(id, "/schedule"), send("PUT", u)),
-    userId,
-  );
+/** PATCH …/settings/study-hours or study-days { value }: the plan starts again today. */
+export const useSaveStudyPlan = (userId: string) => useUpdateSetting(userId);
 
-/** POST /api/users/{id}/schedule/recalculate: accept the later finish date after missed days. */
-export const useRecalculate = (userId: string) =>
-  useScheduleWrite(
-    (id, _: undefined) => request<ScheduleView>(userUrl(id, "/schedule/recalculate"), send("POST")),
-    userId,
-  );
+/** POST /api/v1/users/{user_id}/schedule-restarts: accept the later finish date after missed days. */
+export function useRecalculate(userId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: () => request<ScheduleStatus>(userUrl(userId, "/schedule-restarts"), send("POST")),
+    onSuccess: () => journeyKeys.forEach((queryKey) => void client.invalidateQueries({ queryKey })),
+  });
+}

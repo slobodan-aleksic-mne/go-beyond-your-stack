@@ -1,6 +1,6 @@
 // Mock only, deleted with mock-api/. The path endpoints.
 import { ApiError } from "@/api/client";
-import type { PathView, StepContent } from "@/types";
+import type { Path, PathView, StepContent } from "@/types";
 
 import { llmMode, mockRead, snapshot } from "../core/mode";
 import { pathKey, scenario } from "../core/scenario";
@@ -14,8 +14,8 @@ const byPath = paths as unknown as Record<string, Omit<PathView, "timeline">>;
 const byContent = contents as unknown as Record<string, Omit<StepContent, "lesson" | "explain">>;
 const NO_PATH = "No learning path yet. Review your gap, then generate the path.";
 
-/** GET /api/users/{id}/path: the active version (404 before one is generated). */
-function fetchPath(): Promise<PathView> {
+/** GET …/paths/{path_id}: the active version (404 before one is generated). */
+function fetchPath(): Promise<Path> {
   return mockRead(() => {
     if (!scenario().pathGenerated) throw new ApiError(404, NO_PATH);
     const s = scenario();
@@ -27,7 +27,12 @@ function fetchPath(): Promise<PathView> {
     const changeNote = s.pathChangeUnseen
       ? `Your path changed just now: version ${path.versionNumber - 1} → ${path.versionNumber}.`
       : null;
-    return { ...path, changeNote, ...(llmMode() === "failing" && { notesSource: "template" }) };
+    return {
+      ...path,
+      id: s.variant,
+      changeNote,
+      ...(llmMode() === "failing" && { notesSource: "template" }),
+    };
   }, 300);
 }
 
@@ -37,7 +42,7 @@ const hintOf = (text: string) => {
   return first.length > 160 ? `${first.slice(0, 159)}…` : first;
 };
 
-/** GET …/path/steps/{skill}/content: cached AI notes, or the template when the AI fails. */
+/** GET …/skills/{skill_id}/contents (its one item): cached AI notes, or the template when the AI fails. */
 function fetchContent(skillId: string): Promise<StepContent> {
   return mockRead(() => {
     const c = stackContent(skillId, llmMode()) ?? snapshot(byContent, `${skillId}:${llmMode()}`);
@@ -52,8 +57,14 @@ function fetchContent(skillId: string): Promise<StepContent> {
 }
 
 export const pathRoutes = [
-  route("get", "/users/:id/path", () => fetchPath()),
-  route("get", "/users/:id/path/steps/:skill/content", ({ params }) =>
-    fetchContent(params.skill ?? ""),
+  // The mock keeps one path per goal: its id is the active one (badges use the same ids).
+  route("get", "/v1/users/:id/paths", () =>
+    fetchPath()
+      .then((p) => ({ items: [{ id: p.id, versionNumber: p.versionNumber, isActive: true }] }))
+      .catch(() => ({ items: [] })),
+  ),
+  route("get", "/v1/users/:id/paths/:path", () => fetchPath()),
+  route("get", "/v1/users/:id/skills/:skill/contents", ({ params }) =>
+    fetchContent(params.skill ?? "").then((c) => ({ items: [c] })),
   ),
 ];

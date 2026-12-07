@@ -38,7 +38,13 @@ export type TimelineItem = {
   isStep: boolean;
 };
 
-/** GET /api/users/{id}/path: the active version. Every number comes from the API. */
+/** GET /api/v1/users/{user_id}/paths/{path_id}: one path version and its view. */
+export type Path = PathView & { id: string };
+
+/** GET /api/v1/users/{user_id}/paths: every version, the latest active. */
+export type PathList = { items: { id: string; versionNumber: number; isActive: boolean }[] };
+
+/** A path version as the screens show it. Every number comes from the API. */
 export type PathView = {
   versionNumber: number;
   goalTitle: string;

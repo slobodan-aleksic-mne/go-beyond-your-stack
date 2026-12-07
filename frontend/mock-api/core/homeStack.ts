@@ -74,7 +74,7 @@ export function goalStackLabel(id: string): string {
   );
 }
 
-/** GET /api/home-stacks: each language, then the frameworks under it one level in per step, with
+/** GET /api/v1/home-stacks: each language, then the frameworks under it one level in per step, with
  * what it is and the skills it stands for, like the goal stacks. */
 export function homeStackOptions(): SelectOption[] {
   return homeChains().map((c) => {

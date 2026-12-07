@@ -15,7 +15,7 @@ import { CvDropzone } from "./CvDropzone";
 import { CvReview } from "./CvReview";
 
 type CvImportDialogProps = {
-  /** The owning feature's parse mutation (POST /api/cv/parse). */
+  /** The owning feature's parse mutation (POST /api/v1/cv-analyses). */
   parse: UseMutationResult<CvImport, Error, CvSourceFile>;
   applying: boolean;
   onApply: (apply: CvApply) => void;

@@ -37,7 +37,7 @@ export type SkillRowView = {
   removeWarning: string | null;
 };
 
-/** GET /api/users/{id}/skills?filter=: skills grouped by category, filters and quick-add chips. */
+/** GET /api/v1/users/{user_id}/skills?filter=: skills grouped by category, filters and quick-add chips. */
 export type UserSkills = {
   filters: { id: SkillFilter; label: string }[];
   sorts: { id: SkillSort; label: string }[];
@@ -65,7 +65,7 @@ export type SkillOption = {
 
 export type SkillEdit = { skillId: string; years: number | null; level: number };
 
-/** POST /api/users/{id}/skills: the picked skill with the user's level and years. */
+/** POST /api/v1/users/{user_id}/skills: the picked skill with the user's level and years. */
 type Rated = { level: number; years: number };
 /** POST …/skills: the skill and its missing parents, each with its own years and level. */
 export type SkillCreate = Omit<SkillOption, "parents"> &

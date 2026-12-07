@@ -1,7 +1,7 @@
 import type { ContentSource } from "./content-source";
 import type { SkillOption } from "./user-skill";
 
-/** POST /api/users/{id}/gap/custom-skills/drafts: a name, and what the user needs it for. */
+/** POST /api/v1/users/{user_id}/custom-skill-drafts: a name, and what the user needs it for. */
 export type CustomSkillDraftRequest = { name: string; note: string };
 
 /** A skill the draft says to learn first, and why (checked against the skill graph). */
@@ -29,12 +29,12 @@ export type CustomSkillDraft = {
 /** What the user wrote (or kept from the AI draft) for a custom skill: 2–5 checklist items. */
 export type CustomSkillDetails = { description: string; checklist: string[] };
 
-/** POST /api/users/{id}/gap/items: a graph skill, or a custom one with its details and the
+/** POST /api/v1/users/{user_id}/gap-items: a graph skill, or a custom one with its details and the
  * draft they started from, if any. */
 /** The role, project or learned stack a skill is learned for (Experience → "Learn a skill"). */
 export type LearnTarget = { kind: "role" | "project" | "stack"; id: string };
 
-/** POST …/gap/items; with `learnFor`, the skill is linked to that role or project once learned. */
+/** POST …/gap-items; with `learnFor`, the skill is linked to that role or project once learned. */
 export type GapSkillAdd = SkillOption & {
   draftId?: string;
   learnFor?: LearnTarget;

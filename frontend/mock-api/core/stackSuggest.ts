@@ -1,4 +1,4 @@
-// Mock only, deleted with mock-api/. POST /api/goal/stack-suggestions: the AI reads a project
+// Mock only, deleted with mock-api/. POST /api/v1/stack-suggestions: the AI reads a project
 // description and suggests up to three stacks with a reason each (one LLM call in the API). When
 // the LLM fails, the fallback matches the description's words to stacks and labels the result.
 import { ApiError } from "@/api/client";

@@ -1,3 +1,4 @@
+import { API } from "@/api/client";
 import { GoalStackSelect } from "@/components/GoalStackSelect";
 import { GoalTypeTabs } from "@/components/GoalTypeTabs";
 import { ProjectGoalField } from "@/components/ProjectGoalField";
@@ -51,7 +52,7 @@ export function GoalPicker(props: GoalPickerProps) {
           </p>
           <SearchSelect
             id={`${idPrefix}-role`}
-            url="/api/goal-roles"
+            url={`${API}/goal-roles`}
             value={role?.roleId ?? ""}
             selectedLabel={role?.roleId || undefined}
             placeholder="Search a role, e.g. Backend Engineer"

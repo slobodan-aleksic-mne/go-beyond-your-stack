@@ -65,7 +65,7 @@ export type ExperienceProject = {
   origin: LearnedBadge | null;
 };
 
-/** GET /api/users/{id}/experience: roles newest first, projects, and where they came from. */
+/** GET /api/v1/users/{user_id}/roles and …/projects: roles newest first, projects, and where they came from. */
 /** A stack whose learning path is finished: derived from the path, never typed in. */
 export type ExperienceStack = {
   /** The stack's key, e.g. "node". */
@@ -119,7 +119,7 @@ export type RoleCreate = {
 export type RoleProjectInput = Omit<ProjectCreate, "roleId"> & { id?: string };
 
 /**
- * PUT …/experience/roles/{id}: the role, its skill links and its projects in one transaction.
+ * PUT …/roles/{role_id}: the role, its skill links and its projects in one transaction.
  * The role's projects left out of the list are removed.
  */
 export type RoleUpdate = Omit<RoleCreate, "projects"> & {
@@ -127,7 +127,7 @@ export type RoleUpdate = Omit<RoleCreate, "projects"> & {
   projects: RoleProjectInput[];
 };
 
-/** PUT …/experience/projects/{id} */
+/** PUT …/projects/{project_id} */
 export type ProjectUpdate = ProjectCreate & { id: string };
 
 /** A project, in a role or on its own (roleId null). */

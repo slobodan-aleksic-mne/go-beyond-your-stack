@@ -1,4 +1,4 @@
-// Mock only. The job titles a role can have (GET /api/job-titles): general names only, never a
+// Mock only. The job titles a role can have (GET /api/v1/job-titles): general names only, never a
 // stack ("Backend Engineer", not "Backend Engineer, Go"); the linked skills say what it used.
 import raw from "../core/roles.json";
 

@@ -57,7 +57,7 @@ export function current(kind: Kind) {
   return { data, key, letters, custom: scenario().reviewCustom[kind] ?? [] };
 }
 
-/** GET /api/users/{id}/gap for a role or project goal. */
+/** GET /api/v1/users/{user_id}/gap-items for a role or project goal. */
 export function reviewGap(kind: Kind): ReviewGap {
   const { data, letters, custom } = current(kind);
   const p = data.priority;

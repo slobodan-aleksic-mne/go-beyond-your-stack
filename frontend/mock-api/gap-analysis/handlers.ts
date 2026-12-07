@@ -8,7 +8,7 @@ import { activeStack, addableOf, stackGapNow } from "../core/stacks/session";
 import { learnForView, recordLearnFor, targetOf } from "../experience/learn";
 import { acceptCustom } from "./customAccept";
 import { reviewGap } from "./review";
-import { addReviewCustom, approveAll, changeReview } from "./reviewWrite";
+import { addReviewCustom, changeReview } from "./reviewWrite";
 import { addCustom, changeStack, stackGap } from "./stack";
 import { addGraphStackCustom, changeGraphStack, isGraphStack, stackCustomId } from "./stackEdits";
 import { elixirOnEngine, moveElixirToEngine } from "./elixirEngine";
@@ -20,7 +20,7 @@ const others = otherGoals as unknown as Partial<Record<string, GapView>>;
 export type GapAction = "approve" | "reject" | "undo" | "remove" | "add";
 const ONLY_ELIXIR = "The demo data covers changes for the Elixir / Phoenix goal only.";
 
-/** GET /api/users/{id}/gap: tree, cards and quest for a stack goal; a review list for a role or project. */
+/** GET /api/v1/users/{user_id}/gap-items: tree, cards and quest for a stack goal; a review list for a role or project. */
 export function fetchGap(forRaw?: string): Promise<GapView> {
   return mockRead(() => {
     const view = gapNow();
@@ -85,14 +85,7 @@ export function changeNow({
 export const change = (input: { skillId: string; action: GapAction }) =>
   mockWrite(() => changeNow(input));
 
-export function approveAllSuggestions(): Promise<void> {
-  return mockWrite(() => {
-    const goal = scenario().goal;
-    if (goal === "project" || goal === "role") approveAll(goal);
-  });
-}
-
-/** POST …/gap/items with a graph skill or a custom one; returns the API's confirmation text. */
+/** POST …/gap-items with a graph skill or a custom one; returns the API's confirmation text. */
 export function addSkillNow(skill: GapSkillAdd): { message: string } {
   {
     moveElixirToEngine();

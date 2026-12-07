@@ -10,6 +10,7 @@ import { stackExercise, stackSkillInfo } from "../core/stacks/content";
 import { quizOffer } from "../core/stacks/quiz";
 import { stackProgressNow } from "../core/stacks/session";
 import { homeStackOffer } from "./homeOffer";
+import { scheduleStatus } from "../schedule/routes";
 
 import exercises from "./mocks/exercises.json";
 import progress from "./mocks/progress.json";
@@ -35,6 +36,7 @@ type Stored = Omit<
   | "lastChange"
   | "homeStackOffer"
   | "canChangeGoal"
+  | "schedule"
 > & {
   next: Omit<NonNullable<ProgressView["next"]>, "exercise"> | null;
   lastDone: LastDone | null;
@@ -60,7 +62,7 @@ export function stored(): Stored {
   return snapshot(byKey, `${pathKey()}|${proposal}`);
 }
 
-/** GET /api/users/{id}/progress: next step with its exercise, what changed, stats and badges. */
+/** GET …/paths/{path_id}/progress-reports (its one item): next step with its exercise, what changed, stats and badges. */
 export function fetchProgress(): Promise<ProgressView> {
   return mockRead(() => {
     const s = scenario();
@@ -92,6 +94,7 @@ export function fetchProgress(): Promise<ProgressView> {
         : null;
     return {
       ...view,
+      schedule: scheduleStatus(),
       homeStackOffer: next ? null : homeStackOffer(),
       // A finished path has no goal left to change: "Choose your next goal" takes over.
       canChangeGoal: next !== null,

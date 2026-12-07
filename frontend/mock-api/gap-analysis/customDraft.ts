@@ -1,4 +1,4 @@
-// Mock only, deleted with mock-api/. POST …/gap/custom-skills/drafts: the AI's proposal for a
+// Mock only, deleted with mock-api/. POST …/custom-skill-drafts: the AI's proposal for a
 // custom skill (one LLM call in the API), or the labelled fallback from the skill graph and a
 // template. Known names have a precomputed draft; any other name fills the template.
 import { ApiError } from "@/api/client";
@@ -38,7 +38,7 @@ export const fill = <T>(value: T, words: Record<string, string>): T =>
     ),
   ) as T;
 
-/** POST /api/users/{id}/gap/custom-skills/drafts. */
+/** POST /api/v1/users/{user_id}/custom-skill-drafts. */
 export function draftCustomSkill(
   body: Partial<CustomSkillDraftRequest>,
 ): Promise<CustomSkillDraft> {

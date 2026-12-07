@@ -70,5 +70,18 @@ return `{ items, nextCursor, total }`.
 | 58 | POST | `/api/v1/users/{user_id}/skills/{skill_id}/completions` | completion | `complete_skill` |
 | 59 | POST | `/api/v1/users/{user_id}/schedule-restarts` | schedule | `create_schedule_restart` |
 
+Notes the frontend already follows:
+- **Sessions (16–18):** until auth is decided the one session's id is `current`
+  (`GET`/`DELETE /api/v1/sessions/current`); `POST /api/v1/sessions` takes `{ userId }` or
+  `{ demo: true }` ("Skip to demo profile" signs in as the seeded demo user).
+- **Skill search (2)** also takes `exclude=<id,id>` (skills the caller already picked).
+- **Skill options (25)** take `for`: none for Profile (skills the user lacks), `gap` for "Add skill
+  to gap", `role:<id>` or `project:<id>` when learning for one.
+- **Path ids:** the frontend reads the active path's id from `GET …/goals` (`items[0].pathId`).
+- **Gap items (42):** `{ status }` is `approved`, `rejected` or `suggested` (undo); "Approve all"
+  sends one PATCH per suggestion.
+- **`/api/demo/switches`** is a dev-only mock helper (`?llm=`, `?conflict=`, `?fail=`, `?missed=`),
+  not part of the contract.
+
 Request and response types: `DTOS.md`. Settings (19–20) hold `ai-assistance` (the AI on/off switch), `study-hours` and `study-days`.
 Status codes and error bodies: `DTOS.md` ("HTTP status codes").

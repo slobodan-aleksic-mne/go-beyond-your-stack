@@ -1,6 +1,6 @@
-// Mock only. GET …/schedule: the study plan, its finish date, and a notice when the user is
+// Mock only. The study plan settings, and in each progress report its finish date and a notice when the user is
 // behind it (fewer hours done than the plan's study days since it started). Derived, not stored.
-import type { ScheduleView } from "@/types";
+import type { ScheduleStatus } from "@/types";
 
 import { scenario, updateScenario, type StudySchedule } from "../core/scenario";
 import { DAY_LABELS, WEEK_ORDER, addDays, dayText, finishDay, hoursText } from "./dates";
@@ -22,7 +22,7 @@ export function currentPlan(): StudySchedule | null {
   return fresh;
 }
 
-function behindOf(st: StudySchedule, left: number, finish: Date): ScheduleView["behind"] {
+function behindOf(st: StudySchedule, left: number, finish: Date): ScheduleStatus["behind"] {
   const now = today();
   const since = parseDay(st.since);
   const short = studyDays(since, now, st.days) * st.hoursPerDay - (st.leftAtStart - left);
@@ -44,15 +44,28 @@ function behindOf(st: StudySchedule, left: number, finish: Date): ScheduleView["
   };
 }
 
-export function scheduleView(): ScheduleView {
+/** The study-hours and study-days settings, with the choices each offers. */
+export function planSettings() {
+  const { hoursPerDay, days } = currentPlan() ?? DEFAULT_PLAN;
+  return [
+    {
+      id: "study-hours" as const,
+      value: hoursPerDay,
+      choices: HOUR_CHOICES.map((h) => ({ value: h, label: hoursText(h) })),
+    },
+    {
+      id: "study-days" as const,
+      value: days,
+      choices: WEEK_ORDER.map((id) => ({ value: id, label: DAY_LABELS[id] ?? "" })),
+    },
+  ];
+}
+
+/** The plan's outcome for the progress report: hours a week, finish date, behind notice. */
+export function scheduleView(): ScheduleStatus {
   const st = currentPlan();
   const { hoursPerDay, days } = st ?? DEFAULT_PLAN;
-  const base = {
-    hoursPerDay,
-    choices: HOUR_CHOICES.map((h) => ({ value: h, label: hoursText(h) })),
-    days: WEEK_ORDER.map((id) => ({ id, label: DAY_LABELS[id] ?? "", on: days.includes(id) })),
-    perWeek: `${hoursText(hoursPerDay * days.length)} a week`,
-  };
+  const base = { perWeek: `${hoursText(hoursPerDay * days.length)} a week` };
   const left = hoursLeftNow();
   if (left === null) return { ...base, finish: null, behind: null };
   if (left <= 0)

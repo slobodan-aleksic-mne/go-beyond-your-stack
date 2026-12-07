@@ -1,4 +1,4 @@
-/** GET /api/users/{id}/profile: who the user is, what the profile drives, badges and four facts. */
+/** GET /api/v1/users/{user_id}: who the user is, what the profile drives, badges and four facts. */
 export type Profile = {
   userId: string;
   displayName: string;

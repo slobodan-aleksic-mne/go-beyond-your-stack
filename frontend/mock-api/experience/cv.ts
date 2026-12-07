@@ -12,7 +12,7 @@ import data from "./mocks/experience.json";
 
 const cv = data.cv as RawCv;
 
-/** POST /api/cv/parse (multipart): at most one LLM call; nothing is written. */
+/** POST /api/v1/cv-analyses (multipart): at most one LLM call; nothing is written. */
 export function parseCv(src: CvSource): Promise<CvImport> {
   return mockRead(() => {
     const s = scenario();
@@ -22,7 +22,7 @@ export function parseCv(src: CvSource): Promise<CvImport> {
   }, 1400);
 }
 
-/** POST /api/users/{id}/experience/import: the ticked items in one transaction; levels never drop. */
+/** POST /api/v1/users/{user_id}/cv-imports: the ticked items in one transaction; levels never drop. */
 export function applyCv(apply: CvApply): Promise<void> {
   return mockWrite(() => {
     const raw = cv[apply.importId === "cv-failing" ? "failing" : "ok"];

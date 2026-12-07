@@ -1,48 +1,51 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { command, request, send, userUrl } from "@/api/client";
+import { request, send, userUrl } from "@/api/client";
 import { journeyKeys, keys } from "@/api/keys";
-import type { GoalCard, PathBadges, Profile } from "@/types";
+import { goalsQuery } from "@/api/useGoals";
+import type { Goal, PathBadges, Profile } from "@/types";
 
-/** GET /api/users/{id}/profile: header line, badges and the four facts, all from the API. */
+/** GET /api/v1/users/{user_id}: header line, badges and the four facts, all from the API. */
 export const useProfile = (userId: string) =>
   useQuery({
     queryKey: keys.profile(userId),
-    queryFn: () => request<Profile>(userUrl(userId, "/profile")),
+    queryFn: () => request<Profile>(userUrl(userId)),
   });
 
-/** GET /api/users/{id}/goal-card: the goal card with path progress. */
+/** The goal card: the latest goal from GET …/goals (null before one is set). */
 export const useGoalCard = (userId: string) =>
-  useQuery({
-    queryKey: keys.goalCard(userId),
-    queryFn: () => request<GoalCard>(userUrl(userId, "/goal-card")),
-  });
+  useQuery({ ...goalsQuery(userId), select: (list): Goal | null => list.items[0] ?? null });
 
-/** PUT /api/users/{id}: the name, validated by the API (required, up to 60). */
-/** PUT /api/users/{id}/home-stack: a stack from GET /api/home-stacks; every journey view refreshes. */
+/** PATCH /api/v1/users/{user_id} { homeStack }: a stack from GET /api/v1/home-stacks; every
+ * journey view refreshes. */
 export function useSetHomeStack(userId: string) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (homeStack: string) =>
-      request<{ message: string }>(userUrl(userId, "/home-stack"), send("PUT", { homeStack })),
-    onSuccess: () => journeyKeys.forEach((queryKey) => void client.invalidateQueries({ queryKey })),
-  });
-}
-
-export function useRename(userId: string) {
-  const client = useQueryClient();
-  return useMutation({
-    mutationFn: (name: string) => command(userUrl(userId), send("PUT", { name })),
+      request<Profile>(userUrl(userId), send("PATCH", { homeStack })),
     onSuccess: () => {
-      void client.invalidateQueries({ queryKey: keys.profile(userId) });
-      void client.invalidateQueries({ queryKey: keys.me });
+      journeyKeys.forEach((queryKey) => void client.invalidateQueries({ queryKey }));
+      void client.invalidateQueries({ queryKey: keys.session });
     },
   });
 }
 
-/** GET /api/users/{id}/badges/{path}: one path's badges, for the profile's badge dialog. */
+/** PATCH /api/v1/users/{user_id} { name }: validated by the API (required, up to 60). */
+export function useRename(userId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (name: string) => request<Profile>(userUrl(userId), send("PATCH", { name })),
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: keys.profile(userId) });
+      void client.invalidateQueries({ queryKey: keys.session });
+    },
+  });
+}
+
+/** GET …/paths/{path_id}/badges: one path's badges, for the profile's badge dialog. */
 export const usePathBadges = (userId: string, path: string) =>
   useQuery({
     queryKey: [...keys.profile(userId), "badges", path],
-    queryFn: () => request<PathBadges>(userUrl(userId, `/badges/${encodeURIComponent(path)}`)),
+    queryFn: () =>
+      request<PathBadges>(userUrl(userId, `/paths/${encodeURIComponent(path)}/badges`)),
   });

@@ -1,26 +1,15 @@
-// Mock only, deleted with mock-api/. The AI status for the header chip and the AI assistance
-// switch. Off makes every LLM call fail as in an outage, so each AI spot shows its fallback.
-import type { AiStatus } from "@/types";
+// Mock only, deleted with mock-api/. GET /api/health: the API is up, and whether the LLM provider
+// answers (?llm=failing). The AI assistance switch is the user's ai-assistance setting.
+import type { Health } from "@/types";
 
-import { aiOff, llmMode, mockRead, setAiOff } from "../core/mode";
+import { mockRead, providerMode } from "../core/mode";
 import { route } from "../route";
-import health from "./mocks/health.json";
-
-/** GET /api/health */
-function fetchHealth(): Promise<AiStatus> {
-  return mockRead(
-    (): AiStatus =>
-      aiOff()
-        ? { status: "unavailable", label: "AI off", enabled: false }
-        : { ...(health[llmMode()] as Omit<AiStatus, "enabled">), enabled: true },
-    80,
-  );
-}
 
 export const aiRoutes = [
-  route("get", "/health", () => fetchHealth()),
-  route("put", "/ai", ({ body }) => {
-    setAiOff(!(body as { enabled?: boolean }).enabled);
-    return fetchHealth();
-  }),
+  route("get", "/health", () =>
+    mockRead(
+      (): Health => ({ status: "ok", ai: providerMode() === "ok" ? "online" : "unavailable" }),
+      80,
+    ),
+  ),
 ];

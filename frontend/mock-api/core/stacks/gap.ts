@@ -1,4 +1,4 @@
-// Mock only. GET /api/users/{id}/gap for a stack goal: the skills the graph lists for the stack,
+// Mock only. GET /api/v1/users/{user_id}/gap-items for a stack goal: the skills the graph lists for the stack,
 // minus what the user has, as a tree, cards per tier and a learn-first order.
 import type { GapCard, StackGap } from "@/types";
 

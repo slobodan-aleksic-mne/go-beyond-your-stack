@@ -62,7 +62,7 @@ function customCard(c: Scenario["custom"][number], failing: boolean): GapCard {
   };
 }
 
-/** GET /api/users/{id}/gap for the Elixir / Phoenix stack goal. */
+/** GET /api/v1/users/{user_id}/gap-items for the Elixir / Phoenix stack goal. */
 export function stackGap(): StackGap {
   const layout = byKey[layoutKey()];
   if (!layout) throw new ApiError(422, ONE_REMOVAL);
@@ -94,7 +94,7 @@ export function stackGap(): StackGap {
   return withProfile(scenario().pathGenerated ? builtElixirGap(gap) : gap);
 }
 
-/** POST/DELETE …/gap/items and …/gap/suggestions/{sid}/approve|reject: the user's choice, stored. */
+/** POST/DELETE …/gap-items and PATCH …/gap-items/{item_id} { status }: the user's choice, stored. */
 export function changeStack(
   skillId: string,
   action: "approve" | "reject" | "undo" | "remove" | "add",
@@ -136,7 +136,7 @@ export function changeStack(
   }
 }
 
-/** POST …/gap/items with a custom skill: saved as a suggestion until the user approves it. */
+/** POST …/gap-items with a custom skill: saved as a suggestion until the user approves it. */
 export function addCustom(name: string, draftId?: string): void {
   const trimmed = name.trim().slice(0, 80);
   if (scenario().pathGenerated) throw new ApiError(422, CUSTOM_BUILT);

@@ -128,12 +128,16 @@ function shuffled<T>(items: T[], seed: number): T[] {
 }
 
 /** GET …/quiz?attempt=n: the questions without their answers; attempt 1 is the stored order. */
+/** A step has one level quiz; its id is the same for every step. */
+export const QUIZ_ID = "level";
+
 export function quizOf(skillId: string, attempt = 1): Quiz | null {
   const qs = quizQuestions(skillId);
   if (!qs) return null;
   // The questions keep their order (each one level harder); only the options move.
   const order = qs;
   return {
+    id: QUIZ_ID,
     skillId,
     source: "ai",
     questions: order.map(({ id, level, text, options }, i) => ({

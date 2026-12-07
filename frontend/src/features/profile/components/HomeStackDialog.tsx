@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { ApiError } from "@/api/client";
+import { API, ApiError } from "@/api/client";
 import { HomeStackCardView } from "@/components/HomeStackCardView";
 import { SearchSelect } from "@/components/SearchSelect";
 import { Button } from "@/components/ui/button";
@@ -32,8 +32,8 @@ export function HomeStackDialog({ userId, current, onClose }: HomeStackDialogPro
           onSubmit={(e) => {
             e.preventDefault();
             save.mutate(stack, {
-              onSuccess: (r) => {
-                toast.success(r.message);
+              onSuccess: () => {
+                toast.success(`${stack} is now your home stack`);
                 onClose();
               },
             });
@@ -50,7 +50,7 @@ export function HomeStackDialog({ userId, current, onClose }: HomeStackDialogPro
             <Label htmlFor="home-stack">Language or framework</Label>
             <SearchSelect
               id="home-stack"
-              url="/api/home-stacks"
+              url={`${API}/home-stacks`}
               value={stack}
               selectedLabel={stack || undefined}
               placeholder="Search a language or framework"

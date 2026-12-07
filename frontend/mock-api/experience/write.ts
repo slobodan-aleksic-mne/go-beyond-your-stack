@@ -7,7 +7,7 @@ import { datedLinks, mergeSkills, savedMessage } from "./profileSkills";
 import { jobTitleOf } from "./jobTitles";
 import { checkProject, checkRole, fail, links, projectRow } from "./validate";
 
-/** POST /api/users/{id}/experience/roles: the role, its skills and its projects in one transaction. */
+/** POST /api/v1/users/{user_id}/roles: the role, its skills and its projects in one transaction. */
 export function addRole(role: RoleCreate): Promise<ExperienceSaved> {
   return mockWrite(() => {
     const fields: Record<string, string> = {};
@@ -40,7 +40,7 @@ export function addRole(role: RoleCreate): Promise<ExperienceSaved> {
   });
 }
 
-/** POST /api/users/{id}/experience/projects: in a role, or a side project. */
+/** POST /api/v1/users/{user_id}/projects: in a role, or a side project. */
 export function addProject(project: ProjectCreate): Promise<ExperienceSaved> {
   return mockWrite(() => {
     const fields: Record<string, string> = {};
