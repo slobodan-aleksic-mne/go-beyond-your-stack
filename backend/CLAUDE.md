@@ -33,9 +33,15 @@ src/
     fake.rs failing.rs
     fallback.rs      FileFallbackCatalog: implements FallbackCatalog from seed/stacks.json + templates
   api/
-    routes.rs        /api router, Axum 0.8 {param} syntax
-    handlers/        health profiles skills goals gaps paths progress
-    dto/             profile skill goal gap path content — #[derive(TS)] #[ts(export)], camelCase
+    hardening.rs     harden(): body limit, timeout, security headers, dev-only CORS
+    extract.rs       UserPath (later AuthUser): the one guard for /v1/users/{user_id}/…
+    paging.rs        PageQuery + Page<T>
+    routes.rs        merges the resource routers; Axum 0.8 {param} syntax
+    routes/ handlers/ dto/   the same 22 files, one per entity (see "Route files"):
+                     health user session setting onboarding cv skill custom_skill content
+                     explanation quiz checklist_item completion home_stack stack_suggestion
+                     job_title role project goal gap path schedule
+                     Every route: ROUTES.md. Every DTO and status code: DTOS.md.
 tests/
   support/mod.rs     in-memory ports, Ana fixtures, test app builder (the only mod.rs)
   architecture.rs    layer rules; keep it passing
