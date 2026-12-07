@@ -30,15 +30,6 @@ fn kind_of(text: &str) -> Result<SkillKind, RepoError> {
 
 #[async_trait]
 impl SkillRepository for PgSkillRepository {
-    async fn existing(&self, ids: &[SkillId]) -> Result<Vec<SkillId>, RepoError> {
-        let ids: Vec<Uuid> = ids.iter().map(|id| id.0).collect();
-        let found: Vec<Uuid> = sqlx::query_scalar("SELECT id FROM skills WHERE id = ANY($1)")
-            .bind(&ids)
-            .fetch_all(&self.pool)
-            .await?;
-        Ok(found.into_iter().map(SkillId).collect())
-    }
-
     async fn graph(&self) -> Result<Vec<GraphNode>, RepoError> {
         type Row = (Uuid, String, String, Option<Uuid>, String, Option<String>);
         let rows: Vec<Row> =

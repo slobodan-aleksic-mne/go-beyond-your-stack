@@ -399,7 +399,8 @@ pub trait Provider: Send + Sync + std::fmt::Debug {
 Real code: `src/services.rs` (`ServiceError`), `src/error.rs` (`ApiError`), `src/api/dto/error.rs` (`ErrorBody`,
 `ErrorCode`), `src/api/extract.rs` (`Json`, `Query`, `Path`, `UserParam`: rejections become
 `ErrorBody`), `src/api/paging.rs` (`PageQuery`, `Page<T>`). Repositories use a plain `?` on sqlx
-calls: `From<sqlx::Error> for RepoError` and `begin_write` are in `src/repositories/postgres.rs`.
+calls: `From<sqlx::Error> for RepoError` is in `src/repositories/postgres.rs`; `begin_write` (and
+`begin_timed`, for a user not stored yet) in `src/repositories/postgres/write.rs`.
 
 ## 9. State: the composition root (services only)
 

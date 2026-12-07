@@ -13,12 +13,6 @@ pub struct InMemorySkillRepository(pub Store);
 
 #[async_trait]
 impl SkillRepository for InMemorySkillRepository {
-    async fn existing(&self, ids: &[SkillId]) -> Result<Vec<SkillId>, RepoError> {
-        let tables = self.0.lock();
-        let known = tables.skills.iter().map(|node| node.id);
-        Ok(known.filter(|id| ids.contains(id)).collect())
-    }
-
     async fn graph(&self) -> Result<Vec<GraphNode>, RepoError> {
         Ok(self.0.lock().skills.clone())
     }

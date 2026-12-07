@@ -2,7 +2,7 @@
 
 use async_trait::async_trait;
 use backend::domain::demo::{ANA, ANA_HOME_STACK, ANA_NAME, ANA_SKILLS};
-use backend::domain::{User, UserId, UserSettings, UserSkill, UserSkillInput};
+use backend::domain::{NewGoal, User, UserId, UserSettings, UserSkill, UserSkillInput};
 use backend::ports::{RepoError, UserRepository};
 
 use super::Store;
@@ -18,7 +18,12 @@ impl UserRepository for InMemoryUserRepository {
         user: &User,
         settings: &UserSettings,
         skills: &[UserSkillInput],
+        goal: Option<&NewGoal>,
     ) -> Result<(), RepoError> {
+        assert!(
+            goal.is_none(),
+            "goals are stored in Postgres only: use pg_app"
+        );
         let mut tables = self.0.lock();
         for input in skills {
             let skill = UserSkill {

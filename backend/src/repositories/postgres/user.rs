@@ -4,9 +4,12 @@ use async_trait::async_trait;
 use sqlx::PgPool;
 use uuid::Uuid;
 
-use super::begin_write;
-use crate::domain::demo::{ANA, ANA_HOME_STACK, ANA_NAME, ANA_SKILLS};
-use crate::domain::{User, UserId, UserSettings, UserSkillInput};
+use super::{begin_timed, begin_write};
+
+mod demo;
+
+use super::user_goal::insert_goal;
+use crate::domain::{NewGoal, User, UserId, UserSettings, UserSkillInput};
 use crate::ports::{RepoError, UserRepository};
 
 /// Users in Postgres.
@@ -64,8 +67,9 @@ impl UserRepository for PgUserRepository {
         user: &User,
         settings: &UserSettings,
         skills: &[UserSkillInput],
+        goal: Option<&NewGoal>,
     ) -> Result<(), RepoError> {
-        let mut tx = self.pool.begin().await?;
+        let mut tx = begin_timed(&self.pool).await?;
         insert(&mut tx, user, settings).await?;
         let ids: Vec<Uuid> = skills.iter().map(|s| s.skill_id.0).collect();
         let levels: Vec<i16> = skills.iter().map(|s| i16::from(s.level)).collect();
@@ -83,6 +87,9 @@ impl UserRepository for PgUserRepository {
         .bind(&years)
         .execute(&mut *tx)
         .await?;
+        if let Some(goal) = goal {
+            insert_goal(&mut tx, user.id, goal).await?;
+        }
         Ok(tx.commit().await?)
     }
 
@@ -115,35 +122,6 @@ impl UserRepository for PgUserRepository {
     }
 
     async fn reset_demo(&self) -> Result<(), RepoError> {
-        let mut tx = self.pool.begin().await?;
-        // Deleting cascades to everything Ana owns, so the demo always starts the same way.
-        sqlx::query("DELETE FROM users WHERE id = $1")
-            .bind(ANA.0)
-            .execute(&mut *tx)
-            .await?;
-        let ana = User {
-            id: ANA,
-            name: ANA_NAME.into(),
-            home_stack: Some(ANA_HOME_STACK.into()),
-        };
-        insert(&mut tx, &ana, &UserSettings::default()).await?;
-        let names: Vec<&str> = ANA_SKILLS.iter().map(|s| s.0).collect();
-        let levels: Vec<i16> = ANA_SKILLS.iter().map(|s| i16::from(s.1)).collect();
-        let years: Vec<i16> = ANA_SKILLS.iter().map(|s| i16::from(s.2)).collect();
-        sqlx::query(
-            "INSERT INTO user_skills (user_id, skill_id, level, years, added_at)
-             SELECT $1, s.id, d.level, d.years, clock_timestamp()
-             FROM UNNEST($2::text[], $3::smallint[], $4::smallint[]) WITH ORDINALITY
-                  AS d(name, level, years, position)
-             JOIN skills s ON lower(s.name) = lower(d.name)
-             ORDER BY d.position",
-        )
-        .bind(ANA.0)
-        .bind(&names)
-        .bind(&levels)
-        .bind(&years)
-        .execute(&mut *tx)
-        .await?;
-        Ok(tx.commit().await?)
+        demo::reset(&self.pool).await
     }
 }

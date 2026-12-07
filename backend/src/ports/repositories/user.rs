@@ -1,19 +1,22 @@
-//! Saved profiles (`users`). Creating one writes its skills in the same transaction.
+//! Saved profiles (`users`). Creating one writes its skills and first goal in the same
+//! transaction.
 
 use async_trait::async_trait;
 
-use crate::domain::{User, UserId, UserSettings, UserSkillInput};
+use crate::domain::{NewGoal, User, UserId, UserSettings, UserSkillInput};
 use crate::ports::RepoError;
 
 /// Stores users.
 #[async_trait]
 pub trait UserRepository: Send + Sync + std::fmt::Debug {
-    /// Saves a new user, their settings and their skills, all or nothing.
+    /// Saves a new user, their settings, their skills and their first goal (active), all or
+    /// nothing.
     async fn create(
         &self,
         user: &User,
         settings: &UserSettings,
         skills: &[UserSkillInput],
+        goal: Option<&NewGoal>,
     ) -> Result<(), RepoError>;
 
     /// One user; `NotFound("user")` for an unknown id.

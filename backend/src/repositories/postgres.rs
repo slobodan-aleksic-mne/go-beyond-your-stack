@@ -16,6 +16,7 @@ pub mod user_project;
 pub mod user_role;
 pub mod user_setting;
 pub mod user_skill;
+mod write;
 
 pub use job_title::PgJobTitleRepository;
 pub use session::PgSessionRepository;
@@ -32,12 +33,13 @@ pub use user_project::PgUserProjectRepository;
 pub use user_role::PgUserRoleRepository;
 pub use user_setting::PgUserSettingRepository;
 pub use user_skill::PgUserSkillRepository;
+pub use write::{begin_timed, begin_write};
 
 use std::time::Duration;
 
-use sqlx::{PgPool, Postgres, Transaction, postgres::PgPoolOptions};
+use sqlx::{PgPool, postgres::PgPoolOptions};
 
-use crate::domain::{PageRequest, Span, UserId};
+use crate::domain::{PageRequest, Span};
 use crate::ports::RepoError;
 
 /// Every sqlx error becomes a `RepoError`, so repositories can use a plain `?`.
@@ -69,28 +71,6 @@ pub async fn migrate(pool: &PgPool) -> Result<(), RepoError> {
         .run(pool)
         .await
         .map_err(|error| RepoError::Storage(Box::new(error)))
-}
-
-/// Opens a write transaction for one user: timeouts first, then that user's row lock, so
-/// every write for a user runs in the same order (no deadlocks) and one at a time.
-/// An unknown user is `NotFound`. The transaction rolls back if it is dropped uncommitted.
-pub async fn begin_write(
-    pool: &PgPool,
-    user: UserId,
-) -> Result<Transaction<'static, Postgres>, RepoError> {
-    let mut tx = pool.begin().await?;
-    sqlx::query("SET LOCAL lock_timeout = '5s'")
-        .execute(&mut *tx)
-        .await?;
-    sqlx::query("SET LOCAL statement_timeout = '10s'")
-        .execute(&mut *tx)
-        .await?;
-    sqlx::query("SELECT 1 FROM users WHERE id = $1 FOR UPDATE")
-        .bind(user.0)
-        .fetch_optional(&mut *tx)
-        .await?
-        .ok_or(RepoError::NotFound("user"))?;
-    Ok(tx)
 }
 
 /// `LIMIT` and `OFFSET` for a page, as the `bigint`s Postgres binds.
@@ -148,6 +128,7 @@ pub fn contains_pattern(q: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::domain::UserId;
 
     #[test]
     fn search_text_is_never_a_wildcard() {

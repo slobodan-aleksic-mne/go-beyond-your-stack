@@ -1,25 +1,15 @@
-//! `UserService`: create a profile, read it with its header facts, rename it or change its home
-//! stack (routes 13–15).
+//! `UserService`: create a profile from the onboarding draft, read it with its header facts,
+//! rename it or change its home stack (routes 13–15).
 
 use std::sync::Arc;
 
+use crate::domain::graph::SkillGraph;
+use crate::domain::onboarding_check::{Draft, check_draft};
+use crate::domain::stack_catalog::StackCatalog;
 use crate::domain::user::{self, HOME_STACK_MAX};
-use crate::domain::user_skill::check_inputs;
-use crate::domain::validation::NAME_MAX;
-use crate::domain::{FieldErrors, User, UserFact, UserId, UserSettings, UserSkillInput};
-use crate::ports::{SkillRepository, UserRepository, UserSkillRepository};
+use crate::domain::{FieldErrors, User, UserFact, UserId, UserSettings};
+use crate::ports::{JobTitleRepository, SkillRepository, UserRepository, UserSkillRepository};
 use crate::services::{ServiceError, ServiceResult};
-
-/// A new profile as the onboarding wizard sends it.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct UserInput {
-    /// The user's name.
-    pub name: String,
-    /// The home stack chain; empty or `None` for a newcomer.
-    pub home_stack: Option<String>,
-    /// The skills the user already has.
-    pub skills: Vec<UserSkillInput>,
-}
 
 /// A change to the profile header: a new name, or a new home stack (`Some(None)` clears it).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -47,41 +37,51 @@ pub struct UserService {
     users: Arc<dyn UserRepository>,
     user_skills: Arc<dyn UserSkillRepository>,
     skills: Arc<dyn SkillRepository>,
+    titles: Arc<dyn JobTitleRepository>,
+    catalog: Arc<StackCatalog>,
 }
 
 impl UserService {
-    /// A service over the given repositories.
+    /// A service over the given repositories, the role titles and the stack catalog.
     #[must_use]
     pub fn new(
         users: Arc<dyn UserRepository>,
         user_skills: Arc<dyn UserSkillRepository>,
         skills: Arc<dyn SkillRepository>,
+        titles: Arc<dyn JobTitleRepository>,
+        catalog: Arc<StackCatalog>,
     ) -> Self {
         Self {
             users,
             user_skills,
             skills,
+            titles,
+            catalog,
         }
     }
 
-    /// Saves a new profile with its skills; 422 for invalid fields, 404 for an unknown skill.
-    pub async fn create(&self, input: UserInput) -> ServiceResult<UserProfile> {
-        let mut errors = FieldErrors::default();
-        errors.text("name", &input.name, NAME_MAX);
-        let home_stack = home_stack(input.home_stack, &mut errors);
-        check_inputs(&input.skills, &mut errors);
-        errors.finish()?;
-        let ids: Vec<_> = input.skills.iter().map(|s| s.skill_id).collect();
-        if self.skills.existing(&ids).await?.len() < ids.len() {
+    /// Saves the onboarding draft: the profile, its skills and, when one is picked, its first
+    /// goal, under the wizard's own rules (`check_draft`). 404 for a skill the graph lacks, 422
+    /// for invalid fields (the 404 is checked first). The home stack is stored as its chain's
+    /// label.
+    pub async fn create(&self, draft: Draft) -> ServiceResult<UserProfile> {
+        let graph = SkillGraph::new(self.skills.graph().await?);
+        if draft.skills.iter().any(|s| graph.get(s.skill_id).is_none()) {
             return Err(ServiceError::NotFound("skill"));
         }
+        let roles = self.titles.list().await?;
+        let checked = check_draft(&self.catalog, &roles, &graph, &draft);
+        checked.errors.finish()?;
         let user = User {
             id: UserId::new(),
-            name: input.name.trim().to_owned(),
-            home_stack,
+            name: draft.name.trim().to_owned(),
+            home_stack: checked.chain,
         };
         let settings = UserSettings::default();
-        self.users.create(&user, &settings, &input.skills).await?;
+        let goal = checked.goal.as_ref();
+        self.users
+            .create(&user, &settings, &draft.skills, goal)
+            .await?;
         self.get(user.id).await
     }
 
@@ -103,12 +103,26 @@ impl UserService {
             UserChange::Name(name) => user.name = user::checked_name(&name)?,
             UserChange::HomeStack(stack) => {
                 let mut errors = FieldErrors::default();
-                user.home_stack = home_stack(stack, &mut errors);
+                user.home_stack = self.home_stack(stack, &mut errors);
                 errors.finish()?;
             }
         }
         self.users.update(&user).await?;
         self.get(id).await
+    }
+
+    /// A home stack as its chain's label, `None` when blank; too long or not in the list is a
+    /// field error on `homeStack`.
+    fn home_stack(&self, stack: Option<String>, errors: &mut FieldErrors) -> Option<String> {
+        let stack = stack
+            .map(|s| s.trim().to_owned())
+            .filter(|s| !s.is_empty())?;
+        errors.optional_text("homeStack", Some(&stack), HOME_STACK_MAX);
+        let chain = self.catalog.home_chain(&stack).map(|c| c.label.clone());
+        if chain.is_none() {
+            errors.add("homeStack", "Pick your home stack from the list.");
+        }
+        chain
     }
 
     /// Every saved profile, oldest first (to sign back in as one).
@@ -120,11 +134,4 @@ impl UserService {
     pub async fn reset_demo(&self) -> ServiceResult<()> {
         Ok(self.users.reset_demo().await?)
     }
-}
-
-/// A trimmed home stack, `None` when blank; too long is a field error on `homeStack`.
-fn home_stack(stack: Option<String>, errors: &mut FieldErrors) -> Option<String> {
-    let stack = stack.map(|s| s.trim().to_owned()).filter(|s| !s.is_empty());
-    errors.optional_text("homeStack", stack.as_deref(), HOME_STACK_MAX);
-    stack
 }

@@ -112,6 +112,15 @@ async fn a_profile_is_renamed_and_its_home_stack_changed_or_cleared() {
         (&moved["homeStack"], &moved["displayName"]),
         (&json!("Go"), &json!("Ana M."))
     );
+    let short = patch(&app, &uri, json!({"homeStack": "Django"}))
+        .await
+        .json();
+    assert_eq!(short["homeStack"], "Python / Django", "stored as its chain");
+    let unknown = patch(&app, &uri, json!({"homeStack": "Cobol"})).await;
+    assert_eq!(
+        unknown.json()["fields"]["homeStack"],
+        "Pick your home stack from the list."
+    );
     let cleared = patch(&app, &uri, json!({"homeStack": ""})).await;
     assert_eq!(cleared.json()["homeStack"], "");
     let blank = patch(&app, &uri, json!({"name": ""})).await;
@@ -142,4 +151,63 @@ async fn postgres_creates_reads_and_updates_a_profile(pool: PgPool) {
     );
     let rename = patch(&app, &unknown, json!({"name": "Bo"})).await;
     assert_eq!(rename.status, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn the_home_stack_needs_its_skills_like_in_the_wizard() {
+    let store = Store::seeded();
+    let mut draft = ana_draft(&store);
+    draft["skills"] = json!([]);
+    let app = memory_app(&store);
+    let reply = post(&app, USERS, draft).await;
+    assert_eq!(reply.status, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(
+        reply.json()["fields"]["homeStack"],
+        "Enter your years and level for Python and Django."
+    );
+    let mut short = ana_draft(&store);
+    short["homeStack"] = json!("Django");
+    let created = post(&app, USERS, short).await.json();
+    assert_eq!(
+        created["homeStack"], "Python / Django",
+        "stored as its chain"
+    );
+    let mut aiming = ana_draft(&store);
+    aiming["goal"] = json!({"type": "stack", "stackId": "elixir"});
+    let reply = post(&app, USERS, aiming).await;
+    assert_eq!(
+        reply.status,
+        StatusCode::INTERNAL_SERVER_ERROR,
+        "goals need Postgres"
+    );
+}
+
+#[sqlx::test(migrations = false)]
+async fn the_wizards_goal_is_saved_with_the_profile(pool: PgPool) {
+    let app = pg_app(&pool).await;
+    let mut draft = ana_draft(&Store::seeded());
+    draft["goal"] = json!({"type": "role", "roleId": "Wizard", "stackId": "rust"});
+    let refused = post(&app, USERS, draft.clone()).await;
+    assert_eq!(refused.status, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(
+        refused.json()["fields"]["goal"],
+        "Pick a role from the list."
+    );
+    let users: i64 = sqlx::query_scalar("SELECT count(*) FROM users")
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    assert_eq!(users, 0, "nothing is saved");
+    draft["goal"] = json!({"type": "stack", "stackId": "elixir"});
+    let created = post(&app, USERS, draft).await;
+    assert_eq!(created.status, StatusCode::CREATED);
+    let uri = format!("{USERS}/{}", created.json()["userId"].as_str().unwrap());
+    let goals = get(app.clone(), &format!("{uri}/goals")).await.json();
+    assert_eq!(goals["items"].as_array().unwrap().len(), 1);
+    let goal = &goals["items"][0];
+    assert_eq!(goal["isActive"], true);
+    assert_eq!(
+        (&goal["title"], &goal["typeLabel"]),
+        (&json!("Elixir / Phoenix"), &json!("Your goal · New stack"))
+    );
 }

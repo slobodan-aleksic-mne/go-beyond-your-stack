@@ -23,6 +23,8 @@ impl AppState {
             r.users.clone(),
             r.user_skills.clone(),
             r.skills.clone(),
+            r.job_titles.clone(),
+            r.catalog.clone(),
         ));
         let journeys = Arc::new(r.journeys());
         let user_path = Arc::new(UserPathService::new(journeys.clone()));

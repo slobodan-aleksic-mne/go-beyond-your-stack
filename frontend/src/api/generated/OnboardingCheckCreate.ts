@@ -24,7 +24,6 @@ skills: Array<UserCreateSkill>,
  */
 goal: UserGoalCreate | null, 
 /**
- * Steps confirmed with Continue or Done: `name`, `home`, `skills`, `goal`. Read as text so
- * an unknown step is a 422 from the service, not the extractor's 400.
+ * Steps confirmed with Continue or Done; text, so an unknown one is a 422, not a 400.
  */
 confirmed: Array<WizardStepId>, };

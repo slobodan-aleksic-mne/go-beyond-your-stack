@@ -9,11 +9,13 @@ use uuid::Uuid;
 use super::begin_write;
 
 mod guard;
+mod insert;
 
 use crate::domain::user_goal::UnknownGoalKind;
 use crate::domain::{GoalKind, NewGoal, UserGoal, UserGoalId, UserId};
 use crate::ports::{RepoError, UserGoalRepository};
 pub(super) use guard::own_goal;
+pub(super) use insert::insert_goal;
 
 /// Goals in Postgres.
 #[derive(Debug, Clone)]

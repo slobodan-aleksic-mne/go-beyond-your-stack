@@ -9,9 +9,6 @@ use crate::ports::RepoError;
 /// Reads skills and stores custom ones.
 #[async_trait]
 pub trait SkillRepository: Send + Sync + std::fmt::Debug {
-    /// Which of `ids` exist, in any order.
-    async fn existing(&self, ids: &[SkillId]) -> Result<Vec<SkillId>, RepoError>;
-
     /// Every stored skill, graph and custom.
     async fn graph(&self) -> Result<Vec<GraphNode>, RepoError>;
 

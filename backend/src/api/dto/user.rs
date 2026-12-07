@@ -4,8 +4,12 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 use uuid::Uuid;
 
-use crate::domain::{SkillId, UserFact as Fact, UserSkillInput};
-use crate::services::user::{UserChange, UserInput, UserProfile};
+use crate::domain::UserFact as Fact;
+use crate::services::user::{UserChange, UserProfile};
+
+mod create;
+
+pub use create::{UserCreate, UserCreateSkill};
 
 /// A user: who they are, what the profile drives, badges and four facts.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
@@ -58,34 +62,6 @@ pub struct UserFact {
     pub note: String,
 }
 
-/// The onboarding draft, sent once to create the profile.
-#[derive(Debug, Clone, Deserialize, TS)]
-#[serde(rename_all = "camelCase")]
-#[ts(export)]
-pub struct UserCreate {
-    /// The user's name.
-    pub name: String,
-    /// The home stack chain; empty for a newcomer.
-    #[serde(default)]
-    pub home_stack: String,
-    /// The skills the user has.
-    #[serde(default)]
-    pub skills: Vec<UserCreateSkill>,
-}
-
-/// One skill in the draft.
-#[derive(Debug, Clone, Copy, Deserialize, TS)]
-#[serde(rename_all = "camelCase")]
-#[ts(export)]
-pub struct UserCreateSkill {
-    /// The skill.
-    pub skill_id: Uuid,
-    /// Years of experience.
-    pub years: u8,
-    /// 1 to 5.
-    pub level: u8,
-}
-
 /// A rename (`name`) or a new home stack (`homeStack`, empty clears it).
 #[derive(Debug, Clone, Deserialize, TS)]
 #[serde(rename_all = "camelCase", untagged)]
@@ -102,21 +78,6 @@ pub enum UserUpdate {
         /// The new name.
         name: String,
     },
-}
-
-impl From<UserCreate> for UserInput {
-    fn from(body: UserCreate) -> Self {
-        let skills = body.skills.into_iter().map(|skill| UserSkillInput {
-            skill_id: SkillId(skill.skill_id),
-            level: skill.level,
-            years: skill.years,
-        });
-        Self {
-            name: body.name,
-            home_stack: Some(body.home_stack),
-            skills: skills.collect(),
-        }
-    }
 }
 
 impl From<UserUpdate> for UserChange {

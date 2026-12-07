@@ -39,7 +39,7 @@ src/
     experience.rs    what the role and project services share (link input, resolving links)
   repositories/
     postgres/        Pg<Name>Repository, one per port, sqlx only here (+ shared helpers
-                     in postgres.rs: begin_write, From<sqlx::Error>, paging, search)
+                     in postgres.rs: From<sqlx::Error>, paging, search; write.rs: begin_write, begin_timed)
     seed.rs          idempotent upsert from seed/: files.rs (read + cross-check) ordered.rs
                      (JSON objects in file order) stacks.rs (stack tiers, job titles) upsert.rs
   llm/
@@ -77,7 +77,7 @@ Every folder has a sibling file with only `mod` / `pub use` lines (`domain.rs`, 
 `ports/repositories.rs`, `services.rs`, `repositories.rs`, `repositories/postgres.rs`, `llm.rs`,
 `api.rs`, `api/handlers.rs`, `api/dto.rs`). Three of them also hold what their whole layer shares,
 written once: `ports/repositories.rs` (`RepoError`), `services.rs` (`ServiceError`,
-`ServiceResult`) and `repositories/postgres.rs` (`begin_write`, `From<sqlx::Error> for RepoError`,
+`ServiceResult`) and `repositories/postgres.rs` (`begin_write` and `begin_timed` from `write.rs`, `From<sqlx::Error> for RepoError`,
 `limit_offset`, `total`, `contains_pattern`). No generic base repository, base service or extra
 crate: each entity keeps its own short, explicit code.
 
