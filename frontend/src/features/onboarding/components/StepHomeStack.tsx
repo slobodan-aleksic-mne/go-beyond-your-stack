@@ -49,6 +49,7 @@ export function StepHomeStack(props: StepHomeStackProps) {
         <div className="min-w-0 flex-1">
           <SearchSelect
             id="onboarding-home-stack"
+            name="Home stack"
             url={`${API}/home-stacks`}
             value={value}
             selectedLabel={value || undefined}

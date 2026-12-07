@@ -23,12 +23,16 @@ export function PathChangeColumns({ change }: { change: PathChange }) {
       <Column title="What changed" note={change.hoursDelta ?? "Same total time"}>
         {change.added.map((n) => (
           <Chip key={`a-${n}`} className="border-primary/40 bg-card text-brand">
-            <Plus aria-hidden className="size-3" /> {n}
+            <Plus aria-hidden className="size-3" />
+            <span className="sr-only">Added: </span>
+            {n}
           </Chip>
         ))}
         {change.removed.map((n) => (
           <Chip key={`r-${n}`} className="border-danger/40 bg-danger-soft text-danger line-through">
-            <Minus aria-hidden className="size-3" /> {n}
+            <Minus aria-hidden className="size-3" />
+            <span className="sr-only">Removed: </span>
+            {n}
           </Chip>
         ))}
         {!changed && <p className="text-xs text-muted-foreground">Only the order changed.</p>}

@@ -18,6 +18,7 @@ export type SearchSource = {
 
 type SearchSelectProps = {
   id: string;
+  name?: string; // For screen readers, when no visible <Label> names it.
   /** The paged options endpoint, e.g. /api/job-titles; the API searches and pages. */
   url?: string;
   /** Instead of `url`: options from a search the caller runs (no paging). */
@@ -84,6 +85,7 @@ export function SearchSelect(props: SearchSelectProps) {
       <Popover.Trigger asChild disabled={disabled}>
         <SearchSelectTrigger
           id={id}
+          name={props.name}
           label={searchTrigger ? undefined : selectedLabel}
           placeholder={placeholder}
           open={open}
@@ -100,7 +102,7 @@ export function SearchSelect(props: SearchSelectProps) {
         >
           <input
             autoFocus
-            aria-label="Search"
+            aria-label={props.name ? `Search: ${props.name}` : "Search"}
             aria-controls={listId}
             aria-activedescendant={items[active] ? `${listId}-${active}` : undefined}
             value={text}

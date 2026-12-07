@@ -3,7 +3,7 @@
 
 use async_trait::async_trait;
 use backend::domain::project_skill::GoalStart;
-use backend::domain::{UserGoal, UserGoalId, UserId};
+use backend::domain::{UserGoal, UserGoalId, UserId, UserProject};
 use backend::ports::{RepoError, UserGoalRepository};
 
 /// Goals in memory: always none.
@@ -25,7 +25,12 @@ impl UserGoalRepository for InMemoryUserGoalRepository {
         Err(postgres_only())
     }
 
-    async fn finish(&self, _user: UserId, _goal: UserGoalId) -> Result<(), RepoError> {
+    async fn finish(
+        &self,
+        _user: UserId,
+        _goal: UserGoalId,
+        _project: Option<&UserProject>,
+    ) -> Result<(), RepoError> {
         Err(postgres_only())
     }
 }

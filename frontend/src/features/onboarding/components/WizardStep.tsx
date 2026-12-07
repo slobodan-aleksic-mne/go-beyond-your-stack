@@ -38,7 +38,10 @@ export function WizardStep({
       )}
     >
       <AccordionPrimitive.Header className="flex">
-        <AccordionPrimitive.Trigger className="flex min-w-0 flex-1 items-center gap-3 rounded-xl px-4 py-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed">
+        <AccordionPrimitive.Trigger
+          id={`wizard-step-${value}`}
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-xl px-4 py-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed"
+        >
           <span
             aria-hidden
             className={cn(

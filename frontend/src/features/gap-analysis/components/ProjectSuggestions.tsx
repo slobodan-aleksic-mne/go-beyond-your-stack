@@ -1,4 +1,5 @@
 import { Sparkles } from "lucide-react";
+import { useRef } from "react";
 import { toast } from "sonner";
 
 import { FallbackBanner } from "@/components/FallbackBanner";
@@ -37,19 +38,26 @@ export function ProjectSuggestions({ review, editable }: ProjectSuggestionsProps
 
 function Suggestion({ skill, editable }: { skill: GapSuggestion; editable: boolean }) {
   const change = useGapChange();
+  // The clicked button is replaced by the answer; the focus stays on this suggestion.
+  const row = useRef<HTMLLIElement>(null);
   const run = (action: GapAction) =>
     change.mutate(
       { skillId: skill.skillId, action },
       {
-        onSuccess: (message) => message && toast.success(message),
+        onSuccess: (message) => {
+          toast.success(message);
+          row.current?.focus();
+        },
         onError: (e) => toast.error(e.message),
       },
     );
   const off = !editable || change.isPending;
   return (
     <li
+      ref={row}
+      tabIndex={-1}
       className={cn(
-        "flex flex-wrap items-center gap-3 rounded-lg border px-4 py-3",
+        "flex flex-wrap items-center gap-3 rounded-lg border px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-ring",
         skill.status === "approved" && "border-success/60",
         skill.status === "rejected" && "opacity-70",
       )}

@@ -39,7 +39,6 @@ impl AppState {
         ));
         let skill_completion = Arc::new(SkillCompletionService::new(
             journeys.clone(),
-            r.user_projects.clone(),
             r.clock.clone(),
         ));
         let user_role = Arc::new(r.user_role(learned.clone()));

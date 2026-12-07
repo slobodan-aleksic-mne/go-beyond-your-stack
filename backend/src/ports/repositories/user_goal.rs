@@ -3,7 +3,7 @@
 use async_trait::async_trait;
 
 use crate::domain::project_skill::GoalStart;
-use crate::domain::{UserGoal, UserGoalId, UserId};
+use crate::domain::{UserGoal, UserGoalId, UserId, UserProject};
 use crate::ports::RepoError;
 
 /// Reads goals and switches the active one.
@@ -18,6 +18,12 @@ pub trait UserGoalRepository: Send + Sync + std::fmt::Debug {
     /// `start` expects it back and it is gone.
     async fn choose(&self, user: UserId, start: &GoalStart) -> Result<UserGoal, RepoError>;
 
-    /// Marks the goal finished now; a goal already finished keeps its time.
-    async fn finish(&self, user: UserId, goal: UserGoalId) -> Result<(), RepoError>;
+    /// Marks the goal finished now and adds `project` (what a finished role or project goal
+    /// leaves on the profile) in one transaction; a goal already finished changes nothing.
+    async fn finish(
+        &self,
+        user: UserId,
+        goal: UserGoalId,
+        project: Option<&UserProject>,
+    ) -> Result<(), RepoError>;
 }

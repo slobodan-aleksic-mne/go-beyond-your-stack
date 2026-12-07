@@ -42,7 +42,11 @@ export function Wizard({ onCreated }: { onCreated: () => void }) {
     const result = await checkNow(next).catch(() => null);
     if (!result) return; // The check's own error is on screen.
     const nextOpen = ORDER.find((s) => !result.steps.find((x) => x.id === s)?.done);
-    if (result.steps.find((s) => s.id === id)?.done) setOpen(nextOpen ?? "");
+    if (!result.steps.find((s) => s.id === id)?.done) return;
+    setOpen(nextOpen ?? "");
+    // The step just closed held the keyboard focus: move it on, once the next one is unlocked.
+    const target = nextOpen ? `wizard-step-${nextOpen}` : "wizard-analyze";
+    setTimeout(() => document.getElementById(target)?.focus(), 50);
   }
 
   function analyze() {
@@ -136,7 +140,7 @@ export function Wizard({ onCreated }: { onCreated: () => void }) {
       </Accordion>
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
         <p className="text-xs text-muted-foreground">{c.readyText}</p>
-        <Button disabled={!c.canAnalyze || create.isPending} onClick={analyze}>
+        <Button id="wizard-analyze" disabled={!c.canAnalyze || create.isPending} onClick={analyze}>
           {create.isPending ? "Analyzing…" : "Analyze my gap"} <ArrowRight aria-hidden />
         </Button>
       </div>

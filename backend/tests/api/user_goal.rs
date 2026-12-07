@@ -270,7 +270,7 @@ async fn the_next_goal_after_a_finished_one_loads(pool: PgPool) {
     gap.save(user_id, goal_id, &added, None, 0).await.unwrap();
     completions.complete(user_id, git, 3).await.unwrap();
     PgUserGoalRepository::new(pool.clone())
-        .finish(user_id, goal_id)
+        .finish(user_id, goal_id, None)
         .await
         .unwrap();
     let (status, next) = choose(&app, &user, json!({"type": "stack", "stackId": "rust"})).await;

@@ -55,6 +55,7 @@ export function GoalPicker(props: GoalPickerProps) {
           </p>
           <SearchSelect
             id={`${idPrefix}-role`}
+            name="Role"
             url={`${API}/goal-roles`}
             value={role?.roleId ?? ""}
             selectedLabel={role?.roleId || undefined}

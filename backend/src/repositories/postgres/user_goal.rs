@@ -8,12 +8,13 @@ use uuid::Uuid;
 
 use super::begin_write;
 
+mod finish;
 mod guard;
 mod insert;
 
 use crate::domain::project_skill::GoalStart;
 use crate::domain::user_goal::UnknownGoalKind;
-use crate::domain::{GoalKind, NewGoal, UserGoal, UserGoalId, UserId};
+use crate::domain::{GoalKind, NewGoal, UserGoal, UserGoalId, UserId, UserProject};
 use crate::ports::{RepoError, UserGoalRepository};
 pub(super) use guard::own_goal;
 pub(super) use insert::insert_goal;
@@ -132,18 +133,13 @@ impl UserGoalRepository for PgUserGoalRepository {
         goal(row)
     }
 
-    async fn finish(&self, user: UserId, id: UserGoalId) -> Result<(), RepoError> {
-        let mut tx = begin_write(&self.pool, user).await?;
-        sqlx::query(
-            "UPDATE user_goals SET finished_at = now()
-             WHERE id = $1 AND user_id = $2 AND finished_at IS NULL",
-        )
-        .bind(id.0)
-        .bind(user.0)
-        .execute(&mut *tx)
-        .await?;
-        tx.commit().await?;
-        Ok(())
+    async fn finish(
+        &self,
+        user: UserId,
+        goal: UserGoalId,
+        project: Option<&UserProject>,
+    ) -> Result<(), RepoError> {
+        finish::finish(&self.pool, user, goal, project).await
     }
 }
 
@@ -162,9 +158,9 @@ mod tests {
     async fn a_finished_goal_stays_finished_and_a_new_choice_is_a_new_goal(pool: PgPool) {
         let (user, goal, _) = journey(&pool).await;
         let repo = PgUserGoalRepository::new(pool);
-        repo.finish(user, goal).await.unwrap();
+        repo.finish(user, goal, None).await.unwrap();
         let finished = repo.list(user).await.unwrap()[0].finished_at;
-        repo.finish(user, goal).await.unwrap();
+        repo.finish(user, goal, None).await.unwrap();
         assert_eq!(repo.list(user).await.unwrap()[0].finished_at, finished);
         assert!(finished.is_some());
         let again = repo.choose(user, &stack_goal("elixir")).await.unwrap();

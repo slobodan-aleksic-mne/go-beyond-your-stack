@@ -1,6 +1,8 @@
 //! Routes 45–48, `/api/v1/users/{user_id}/paths`: building the path, its versions, the view
 //! and the change note.
 
+mod concurrent;
+
 use axum::http::StatusCode;
 use backend::domain::{SkillId, UserId};
 use backend::ports::SkillCompletionRepository;

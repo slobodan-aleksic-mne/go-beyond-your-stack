@@ -19,6 +19,7 @@ export function GoalStackSelect({ id, homeStack, stacks, value, onChange }: Goal
     <>
       <SearchSelect
         id={id}
+        name="Goal stack"
         url={`${API}/goal-stacks${query({ home: homeStack || undefined })}`}
         value={value}
         selectedLabel={stack?.label}

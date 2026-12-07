@@ -105,6 +105,7 @@ export function ProjectStackPicker({ description, homeStack, userId, value, onCh
           ))}
           <SearchSelect
             id="project-other-stack"
+            name="Another stack"
             url={`${API}/goal-stacks${query({ home: homeStack || undefined })}`}
             value={data.others.some((o) => o.stackId === value) ? (value ?? "") : ""}
             selectedLabel={data.others.find((o) => o.stackId === value)?.label}

@@ -9,7 +9,7 @@ use crate::domain::skill_completion::finished_project;
 use crate::domain::stack_plan::steps::done_count;
 use crate::domain::validation::FieldErrors;
 use crate::domain::{SkillId, UserId};
-use crate::ports::{Clock, UserProjectRepository};
+use crate::ports::Clock;
 use crate::services::journey::Journeys;
 use crate::services::{ServiceError, ServiceResult};
 
@@ -17,23 +17,14 @@ use crate::services::{ServiceError, ServiceResult};
 #[derive(Debug)]
 pub struct SkillCompletionService {
     journeys: Arc<Journeys>,
-    projects: Arc<dyn UserProjectRepository>,
     clock: Arc<dyn Clock>,
 }
 
 impl SkillCompletionService {
-    /// A service over the journeys, the projects and the clock.
+    /// A service over the journeys and the clock.
     #[must_use]
-    pub fn new(
-        journeys: Arc<Journeys>,
-        projects: Arc<dyn UserProjectRepository>,
-        clock: Arc<dyn Clock>,
-    ) -> Self {
-        Self {
-            journeys,
-            projects,
-            clock,
-        }
+    pub fn new(journeys: Arc<Journeys>, clock: Arc<dyn Clock>) -> Self {
+        Self { journeys, clock }
     }
 
     /// Marks `skill`'s step done: 409 unless it is the current step, 422 while exercise items
@@ -71,11 +62,12 @@ impl SkillCompletionService {
         if done_count(&journey.steps, &reached) < journey.steps.len() {
             return Ok(());
         }
-        self.journeys.goals.finish(user, journey.goal.id).await?;
         let year = self.clock.this_year();
-        if let Some(project) = finished_project(&journey.goal.goal, &journey.steps, year) {
-            self.projects.save(user, &project, &[], true).await?;
-        }
+        let project = finished_project(&journey.goal.goal, &journey.steps, year);
+        let goals = &self.journeys.goals;
+        goals
+            .finish(user, journey.goal.id, project.as_ref())
+            .await?;
         Ok(())
     }
 }

@@ -41,7 +41,14 @@ export function LevelDialog({ check, onClose }: { check: LevelCheck; onClose: ()
     );
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-h-[90vh] gap-5 overflow-y-auto bg-card sm:max-w-md">
+      <DialogContent
+        // Start at the question, not at "Decide later".
+        onOpenAutoFocus={(e) => {
+          e.preventDefault();
+          (e.currentTarget as HTMLElement).focus();
+        }}
+        className="max-h-[90vh] gap-5 overflow-y-auto bg-card sm:max-w-md"
+      >
         <DialogHeader className="gap-2">
           <p className="flex w-fit items-center gap-1 rounded-full bg-success/10 px-2.5 py-0.5 text-xs font-medium text-success">
             <Check aria-hidden className="size-3.5" /> Step finished

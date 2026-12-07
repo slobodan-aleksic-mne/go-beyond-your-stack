@@ -1,5 +1,5 @@
 import { ListChecks, Plus, X } from "lucide-react";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -20,18 +20,28 @@ type MissingSkillsProps = {
  * Every value is the API's: level, hours and where the skill comes from. */
 export function MissingSkills({ missing, editable, ...add }: MissingSkillsProps) {
   const change = useGapChange();
-  const remove = (skillId: string, name: string) =>
+  // The removed row held the keyboard focus; it goes back to the list's title.
+  const title = useRef<HTMLHeadingElement>(null);
+  const remove = (skillId: string) =>
     change.mutate(
       { skillId, action: "remove" },
       {
-        onSuccess: (message) => toast.success(message ?? `${name} removed from your gap`),
+        onSuccess: (message) => {
+          toast.success(message);
+          title.current?.focus();
+        },
         onError: (e) => toast.error(e.message),
       },
     );
   return (
     <section aria-labelledby="missing-title" className="space-y-3 rounded-xl border bg-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="missing-title" className="flex items-center gap-2 text-base font-semibold">
+        <h2
+          id="missing-title"
+          ref={title}
+          tabIndex={-1}
+          className="flex items-center gap-2 text-base font-semibold outline-none"
+        >
           <ListChecks aria-hidden className="size-4 shrink-0 text-brand" />
           {missing.title}
         </h2>
@@ -76,7 +86,7 @@ export function MissingSkills({ missing, editable, ...add }: MissingSkillsProps)
                 aria-label={`Remove ${s.name}`}
                 title={`Remove ${s.name}`}
                 disabled={!editable || change.isPending}
-                onClick={() => remove(s.skillId, s.name)}
+                onClick={() => remove(s.skillId)}
               >
                 <X aria-hidden />
               </Button>

@@ -4,6 +4,8 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 type SearchSelectTriggerProps = ComponentProps<"button"> & {
+  /** What it chooses, for screen readers; none when a visible <Label> names it. */
+  name?: string;
   label: string | undefined;
   placeholder: string;
   open: boolean;
@@ -15,7 +17,7 @@ type SearchSelectTriggerProps = ComponentProps<"button"> & {
 
 /** The closed dropdown: the chosen option (or the placeholder) and a chevron or search icon. */
 export function SearchSelectTrigger(props: SearchSelectTriggerProps) {
-  const { label, placeholder, open, listId, invalid, search, className, ...rest } = props;
+  const { name, label, placeholder, open, listId, invalid, search, className, ...rest } = props;
   return (
     <button
       {...rest}
@@ -24,7 +26,7 @@ export function SearchSelectTrigger(props: SearchSelectTriggerProps) {
       aria-expanded={open}
       aria-controls={listId}
       aria-invalid={invalid}
-      aria-label={search ? placeholder : undefined}
+      aria-label={search ? placeholder : name && (label ? `${name}: ${label}` : name)}
       className={cn(
         "flex h-9 w-full items-center gap-2 rounded-md border border-input px-3 py-2 text-left text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive dark:bg-input/30",
         search ? "bg-surface-low" : "justify-between bg-transparent",
