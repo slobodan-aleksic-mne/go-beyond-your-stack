@@ -88,3 +88,14 @@ pub struct HomeStackOffer {
     /// The button.
     pub action: String,
 }
+
+impl From<crate::domain::user_goal::HomeStackOffer> for HomeStackOffer {
+    fn from(o: crate::domain::user_goal::HomeStackOffer) -> Self {
+        Self {
+            stack: o.stack,
+            title: o.title,
+            text: o.text,
+            action: o.action,
+        }
+    }
+}

@@ -17,17 +17,16 @@ use axum::Router;
 use backend::domain::stack_catalog::StackCatalog;
 use backend::ports::Clock;
 use backend::repositories::postgres::{
-    PgSkillCompletionRepository, PgUserGapItemRepository, PgUserGoalRepository,
-    PgUserPathRepository,
+    PgUserGapItemRepository, PgUserGoalRepository, PgUserPathRepository,
 };
 use backend::state::{AppState, Repositories};
 use backend::{app, config::Config};
 use sqlx::PgPool;
 
 use in_memory::{
-    InMemoryJobTitleRepository, InMemorySessionRepository, InMemorySkillRepository,
-    InMemoryUserProjectRepository, InMemoryUserRepository, InMemoryUserRoleRepository,
-    InMemoryUserSettingRepository, InMemoryUserSkillRepository, Store,
+    InMemoryJobTitleRepository, InMemorySessionRepository, InMemorySkillCompletionRepository,
+    InMemorySkillRepository, InMemoryUserProjectRepository, InMemoryUserRepository,
+    InMemoryUserRoleRepository, InMemoryUserSettingRepository, InMemoryUserSkillRepository, Store,
 };
 
 /// The year every test runs in, so year checks and "now" never drift.
@@ -40,6 +39,11 @@ pub struct FixedClock;
 impl Clock for FixedClock {
     fn this_year(&self) -> u16 {
         THIS_YEAR
+    }
+
+    /// The real date: Postgres stamps plan starts and completions with it.
+    fn today(&self) -> chrono::NaiveDate {
+        chrono::Utc::now().date_naive()
     }
 }
 
@@ -94,7 +98,7 @@ pub fn test_state(vars: &[(&str, &str)], store: &Store) -> AppState {
         user_goals: Arc::new(PgUserGoalRepository::new(lazy_pool())),
         user_gap_items: Arc::new(PgUserGapItemRepository::new(lazy_pool())),
         user_paths: Arc::new(PgUserPathRepository::new(lazy_pool())),
-        skill_completions: Arc::new(PgSkillCompletionRepository::new(lazy_pool())),
+        skill_completions: Arc::new(InMemorySkillCompletionRepository),
         clock: Arc::new(FixedClock),
         catalog: catalog(),
     };

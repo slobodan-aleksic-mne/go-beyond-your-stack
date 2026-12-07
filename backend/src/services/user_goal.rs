@@ -3,7 +3,6 @@
 
 use std::sync::Arc;
 
-use crate::domain::stack_catalog::goal_label;
 use crate::domain::user_goal::{CardFacts, GoalCard, GoalChoice, HomeStackOffer, goal_card};
 use crate::domain::{UserGoal, UserId, UserPathId};
 use crate::ports::JobTitleRepository;
@@ -52,7 +51,7 @@ impl UserGoalService {
                 home_stack_offer: None,
             });
         };
-        let home_stack_offer = self.offer(&journey);
+        let home_stack_offer = journey.home_stack_offer(&self.journeys.catalog);
         Ok(GoalList {
             items: vec![self.item(journey)],
             home_stack_offer,
@@ -86,18 +85,5 @@ impl UserGoalService {
             path: journey.versions.last().map(|v| v.id),
             goal: journey.goal,
         }
-    }
-
-    /// The finished goal's stack as a home stack, for a profile without one.
-    fn offer(&self, journey: &Journey) -> Option<HomeStackOffer> {
-        if !journey.is_finished() || journey.user.home_stack.is_some() {
-            return None;
-        }
-        // The finished chain ("Rust / Axum", or "Rust" for the language alone) is a home stack.
-        let label = goal_label(&self.journeys.catalog.plans, &journey.goal.goal.stack);
-        self.journeys
-            .catalog
-            .home_chain(&label)
-            .map(|chain| HomeStackOffer::new(&chain.label))
     }
 }

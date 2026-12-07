@@ -5,12 +5,14 @@ use std::collections::HashSet;
 use super::{UserSkillService, UserSkillView};
 use crate::domain::graph::SkillGraph;
 use crate::domain::{FieldErrors, SkillId, SkillSort, UserId};
+use crate::ports::RepoError;
 use crate::services::{ServiceError, ServiceResult};
 
 impl UserSkillService {
     /// Sets a skill's level, and its years when given and no role or project gives them (those
-    /// years are derived, so sent ones are ignored); 422 for invalid values, 404 when the user
-    /// does not have it.
+    /// years are derived, so sent ones are ignored). A skill a path taught is not a profile
+    /// skill: its level is kept with its progress (years do not apply). 422 for invalid values,
+    /// 404 when the user neither has it nor finished a step of it.
     pub async fn update(
         &self,
         user: UserId,
@@ -29,7 +31,10 @@ impl UserSkillService {
             errors.years("years", years);
         }
         errors.finish()?;
-        self.user_skills.update(user, skill, level, years).await?;
+        match self.user_skills.update(user, skill, level, years).await {
+            Err(RepoError::NotFound(_)) => self.completions.set_level(user, skill, level).await?,
+            other => other?,
+        }
         self.list(user, SkillSort::default()).await
     }
 

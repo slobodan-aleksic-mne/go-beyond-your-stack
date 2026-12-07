@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 
 use async_trait::async_trait;
+use chrono::NaiveDate;
 use sqlx::PgPool;
 use uuid::Uuid;
 
@@ -43,6 +44,39 @@ impl SkillCompletionRepository for PgSkillCompletionRepository {
             .collect()
     }
 
+    async fn levels(&self, user: UserId) -> Result<HashMap<SkillId, u8>, RepoError> {
+        let rows: Vec<(Uuid, i16)> = sqlx::query_as(
+            "SELECT skill_id, level_set FROM skill_completions
+             WHERE user_id = $1 AND level_set IS NOT NULL",
+        )
+        .bind(user.0)
+        .fetch_all(&self.pool)
+        .await?;
+        rows.into_iter()
+            .map(|(skill, level)| Ok((SkillId(skill), small(level)?)))
+            .collect()
+    }
+
+    async fn set_level(&self, user: UserId, skill: SkillId, level: u8) -> Result<(), RepoError> {
+        let mut tx = begin_write(&self.pool, user).await?;
+        let updated = sqlx::query(
+            "UPDATE skill_completions SET level_set = $3
+             WHERE user_id = $1 AND skill_id = $2 AND done_at IS NOT NULL",
+        )
+        .bind(user.0)
+        .bind(skill.0)
+        .bind(i16::from(level))
+        .execute(&mut *tx)
+        .await?
+        .rows_affected();
+        // Nothing to commit when no finished step matched: dropping the transaction ends it.
+        if updated == 0 {
+            return Err(RepoError::NotFound("skill"));
+        }
+        tx.commit().await?;
+        Ok(())
+    }
+
     async fn complete(&self, user: UserId, skill: SkillId, level: u8) -> Result<(), RepoError> {
         let mut tx = begin_write(&self.pool, user).await?;
         sqlx::query(
@@ -59,6 +93,17 @@ impl SkillCompletionRepository for PgSkillCompletionRepository {
         .await?;
         tx.commit().await?;
         Ok(())
+    }
+
+    async fn done_since(&self, user: UserId, since: NaiveDate) -> Result<Vec<SkillId>, RepoError> {
+        let rows: Vec<Uuid> = sqlx::query_scalar(
+            "SELECT skill_id FROM skill_completions WHERE user_id = $1 AND (done_at AT TIME ZONE 'UTC')::date >= $2",
+        )
+        .bind(user.0)
+        .bind(since)
+        .fetch_all(&self.pool)
+        .await?;
+        Ok(rows.into_iter().map(SkillId).collect())
     }
 
     async fn ticked(&self, user: UserId, skill: SkillId) -> Result<Vec<u8>, RepoError> {

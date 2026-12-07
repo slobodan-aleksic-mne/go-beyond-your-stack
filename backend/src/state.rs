@@ -5,9 +5,10 @@ use std::sync::Arc;
 use crate::config::{Config, LlmProvider};
 use crate::services::{
     GoalRoleService, GoalStackService, HealthService, HomeStackService, JobTitleService,
-    SessionService, SkillChecklistItemService, SkillCompletionService, SkillService,
-    UserGapItemService, UserGapPreviewService, UserGoalOptionService, UserGoalPreviewService,
-    UserGoalService, UserPathService, UserProjectService, UserRoleService, UserService,
+    PathBadgeService, PathProgressReportService, SessionService, SkillChecklistItemService,
+    SkillCompletionService, SkillService, UserGapItemService, UserGapPreviewService,
+    UserGoalOptionService, UserGoalPreviewService, UserGoalService, UserPathService,
+    UserProjectService, UserRoleService, UserScheduleRestartService, UserService,
     UserSettingService, UserSkillOptionService, UserSkillService,
 };
 
@@ -61,6 +62,12 @@ pub struct AppState {
     pub user_gap_preview: Arc<UserGapPreviewService>,
     /// `/api/v1/users/{user_id}/paths`.
     pub user_path: Arc<UserPathService>,
+    /// `…/paths/{path_id}/badges`.
+    pub path_badge: Arc<PathBadgeService>,
+    /// `…/paths/{path_id}/progress-reports`.
+    pub path_progress_report: Arc<PathProgressReportService>,
+    /// `/api/v1/users/{user_id}/schedule-restarts`.
+    pub user_schedule_restart: Arc<UserScheduleRestartService>,
 }
 
 impl AppState {
@@ -77,7 +84,17 @@ impl AppState {
         let journeys = Arc::new(r.journeys());
         let user_path = Arc::new(UserPathService::new(journeys.clone()));
         let user_gap_item = Arc::new(UserGapItemService::new(journeys.clone(), user_path.clone()));
+        let reports = Arc::new(PathProgressReportService::new(
+            journeys.clone(),
+            r.clock.clone(),
+        ));
         Self {
+            path_badge: Arc::new(PathBadgeService::new(journeys.clone())),
+            user_schedule_restart: Arc::new(UserScheduleRestartService::new(
+                journeys.clone(),
+                reports.clone(),
+            )),
+            path_progress_report: reports,
             user_gap_preview: Arc::new(UserGapPreviewService::new(user_gap_item.clone())),
             user_gap_item,
             user_path,
@@ -102,23 +119,8 @@ impl AppState {
             goal_stack: Arc::new(GoalStackService::new(r.catalog.clone())),
             goal_role: Arc::new(GoalRoleService::new(job_title.clone())),
             job_title,
-            user_role: Arc::new(UserRoleService::new(
-                r.users.clone(),
-                r.user_roles.clone(),
-                r.user_projects.clone(),
-                r.user_skills.clone(),
-                r.skills.clone(),
-                r.job_titles.clone(),
-                r.clock.clone(),
-            )),
-            user_project: Arc::new(UserProjectService::new(
-                r.users.clone(),
-                r.user_roles.clone(),
-                r.user_projects.clone(),
-                r.user_skills.clone(),
-                r.skills.clone(),
-                r.clock.clone(),
-            )),
+            user_role: Arc::new(r.user_role()),
+            user_project: Arc::new(r.user_project()),
             session: Arc::new(SessionService::new(r.sessions, user.clone())),
             user_setting: Arc::new(UserSettingService::new(r.user_settings)),
             user_skill: Arc::new(UserSkillService::new(
@@ -127,6 +129,7 @@ impl AppState {
                 r.skills.clone(),
                 r.user_roles,
                 r.user_projects,
+                r.skill_completions,
                 r.clock,
             )),
             user_skill_option: Arc::new(UserSkillOptionService::new(

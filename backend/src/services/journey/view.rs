@@ -2,8 +2,10 @@
 //! path got and its versions.
 
 use crate::domain::graph::SkillGraph;
+use crate::domain::stack_catalog::{StackCatalog, goal_label};
 use crate::domain::stack_plan::StackPlan;
 use crate::domain::user_gap_item::GapState;
+use crate::domain::user_goal::HomeStackOffer;
 use std::collections::HashMap;
 
 use crate::domain::stack_plan::edits::{GapEdits, edited};
@@ -90,5 +92,16 @@ impl Journey {
     #[must_use]
     pub fn is_finished(&self) -> bool {
         self.is_built() && self.done >= self.steps.len()
+    }
+
+    /// The finished goal's stack as a home stack, for a profile without one.
+    #[must_use]
+    pub fn home_stack_offer(&self, catalog: &StackCatalog) -> Option<HomeStackOffer> {
+        if !self.is_finished() || self.user.home_stack.is_some() {
+            return None;
+        }
+        // The finished chain ("Rust / Axum", or "Rust" for the language alone) is a home stack.
+        let label = goal_label(&catalog.plans, &self.goal.goal.stack);
+        (catalog.home_chain(&label)).map(|chain| HomeStackOffer::new(&chain.label))
     }
 }

@@ -18,6 +18,7 @@ use crate::repositories::postgres::{
     PgUserRepository, PgUserRoleRepository, PgUserSettingRepository, PgUserSkillRepository,
 };
 use crate::services::journey::Journeys;
+use crate::services::{UserProjectService, UserRoleService};
 use crate::state::AppState;
 
 /// One adapter per port (the repositories and the clock), shared by every service that needs it.
@@ -89,6 +90,33 @@ impl Repositories {
             completions: self.skill_completions.clone(),
             catalog: self.catalog.clone(),
         }
+    }
+
+    /// The job (role) service.
+    #[must_use]
+    pub fn user_role(&self) -> UserRoleService {
+        UserRoleService::new(
+            self.users.clone(),
+            self.user_roles.clone(),
+            self.user_projects.clone(),
+            self.user_skills.clone(),
+            self.skills.clone(),
+            self.job_titles.clone(),
+            self.clock.clone(),
+        )
+    }
+
+    /// The project service.
+    #[must_use]
+    pub fn user_project(&self) -> UserProjectService {
+        UserProjectService::new(
+            self.users.clone(),
+            self.user_roles.clone(),
+            self.user_projects.clone(),
+            self.user_skills.clone(),
+            self.skills.clone(),
+            self.clock.clone(),
+        )
     }
 }
 

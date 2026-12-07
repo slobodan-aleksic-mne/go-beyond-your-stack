@@ -4,4 +4,7 @@
 pub trait Clock: Send + Sync + std::fmt::Debug {
     /// The current calendar year.
     fn this_year(&self) -> u16;
+
+    /// Today's date.
+    fn today(&self) -> chrono::NaiveDate;
 }

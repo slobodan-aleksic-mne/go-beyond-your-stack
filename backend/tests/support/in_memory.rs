@@ -4,6 +4,7 @@
 pub mod job_title;
 pub mod session;
 pub mod skill;
+pub mod skill_completion;
 pub mod user;
 pub mod user_project;
 pub mod user_role;
@@ -22,6 +23,7 @@ use backend::ports::RepoError;
 pub use job_title::InMemoryJobTitleRepository;
 pub use session::InMemorySessionRepository;
 pub use skill::InMemorySkillRepository;
+pub use skill_completion::InMemorySkillCompletionRepository;
 pub use user::InMemoryUserRepository;
 pub use user_project::InMemoryUserProjectRepository;
 pub use user_role::InMemoryUserRoleRepository;

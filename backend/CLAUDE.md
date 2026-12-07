@@ -21,7 +21,8 @@ src/
     user_project user_goal user_gap_item user_path skill_completion skill_checklist_item
     skill_content skill_explanation skill_quiz; cross-entity rules keep rule names:
     graph replan paging validation stack_tier demo (Ana, the one demo source), span (role and
-    project years), experience (skill links, profile merge), skill_use (derived skill years)
+    project years), experience (skill links, profile merge), skill_use (derived skill years),
+    schedule (the study plan's finish date and missed days)
     graph/           check.rs (GraphError, cycles) combine.rs (skills + kinds → Graph) kinds.rs
     stack_plan/      plan types (seed/stack_plans.json), language-only plans, graph-built
                      plans, head start (fit.rs), order reasons (why.rs)

@@ -19,6 +19,14 @@ impl UserSettingRepository for InMemoryUserSettingRepository {
             .ok_or(RepoError::NotFound("user"))
     }
 
+    async fn plan_start(&self, _user: UserId) -> Result<chrono::NaiveDate, RepoError> {
+        Ok(chrono::Utc::now().date_naive())
+    }
+
+    async fn restart_plan(&self, user: UserId) -> Result<(), RepoError> {
+        self.get(user).await.map(|_| ())
+    }
+
     async fn update(
         &self,
         user: UserId,

@@ -77,12 +77,12 @@ pub async fn serve(
     repositories::seed::run(pool, &config.seed_dir).await?;
     let catalog = Arc::new(repositories::seed::catalog(&config.seed_dir)?);
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", config.port)).await?;
-    tracing::info!(address = %listener.local_addr()?, provider = ?config.llm.provider, "listening");
     let app = app(
         AppState::build(config, pool, catalog),
         &config.static_dir,
         config.cors_origin.clone(),
     );
+    tracing::info!(address = %listener.local_addr()?, provider = ?config.llm.provider, "listening");
     axum::serve(listener, app)
         .with_graceful_shutdown(shutdown)
         .await?;
@@ -90,16 +90,19 @@ pub async fn serve(
 }
 
 /// Completes on Ctrl-C or SIGTERM (what `docker compose stop` sends), so open requests finish
-/// before the process exits.
-pub async fn shutdown_signal() {
+/// before the process exits. The handlers are installed when this is called, not when the
+/// future is first polled, so a signal sent right after "listening" is never missed.
+pub fn shutdown_signal() -> impl Future<Output = ()> + Send + 'static {
     use tokio::signal::unix::{SignalKind, signal};
     // If SIGTERM cannot be watched, its branch yields `None` and is disabled; Ctrl-C still works.
     let mut terminate = signal(SignalKind::terminate()).ok();
-    tokio::select! {
-        _ = tokio::signal::ctrl_c() => {},
-        Some(()) = async { terminate.as_mut()?.recv().await } => {},
+    async move {
+        tokio::select! {
+            _ = tokio::signal::ctrl_c() => {},
+            Some(()) = async { terminate.as_mut()?.recv().await } => {},
+        }
+        tracing::info!("shutting down");
     }
-    tracing::info!("shutting down");
 }
 
 #[cfg(test)]

@@ -101,12 +101,7 @@ impl From<GoalList> for UserGoalList {
     fn from(list: GoalList) -> Self {
         Self {
             items: list.items.into_iter().map(UserGoal::from).collect(),
-            home_stack_offer: list.home_stack_offer.map(|o| HomeStackOffer {
-                stack: o.stack,
-                title: o.title,
-                text: o.text,
-                action: o.action,
-            }),
+            home_stack_offer: list.home_stack_offer.map(HomeStackOffer::from),
         }
     }
 }

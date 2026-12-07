@@ -14,8 +14,22 @@ pub trait SkillCompletionRepository: Send + Sync + std::fmt::Debug {
     /// The highest level reached per skill.
     async fn reached(&self, user: UserId) -> Result<HashMap<SkillId, u8>, RepoError>;
 
+    /// The levels the user set for skills a path taught them.
+    async fn levels(&self, user: UserId) -> Result<HashMap<SkillId, u8>, RepoError>;
+
+    /// Sets the user's level for a skill a path taught them; `NotFound` when no step of that
+    /// skill is done.
+    async fn set_level(&self, user: UserId, skill: SkillId, level: u8) -> Result<(), RepoError>;
+
     /// Records the step done at `level` (only ever raised); idempotent.
     async fn complete(&self, user: UserId, skill: SkillId, level: u8) -> Result<(), RepoError>;
+
+    /// The skills finished on or after `since`.
+    async fn done_since(
+        &self,
+        user: UserId,
+        since: chrono::NaiveDate,
+    ) -> Result<Vec<SkillId>, RepoError>;
 
     /// The exercise items ticked for the skill, by index.
     async fn ticked(&self, user: UserId, skill: SkillId) -> Result<Vec<u8>, RepoError>;

@@ -9,6 +9,8 @@ mod api {
     mod health;
     mod home_stack;
     mod job_title;
+    mod path_badge;
+    mod path_progress_report;
     mod session;
     mod skill;
     mod skill_checklist_item;
@@ -22,6 +24,7 @@ mod api {
     mod user_path;
     mod user_project;
     mod user_role;
+    mod user_schedule_restart;
     mod user_setting;
     mod user_skill;
     mod user_skill_option;

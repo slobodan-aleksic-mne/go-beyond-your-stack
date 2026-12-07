@@ -1,6 +1,7 @@
 //! `PgUserSettingRepository`: the settings columns of `users`.
 
 use async_trait::async_trait;
+use chrono::NaiveDate;
 use sqlx::PgPool;
 
 use super::{begin_write, small};
@@ -39,6 +40,27 @@ impl UserSettingRepository for PgUserSettingRepository {
         })
     }
 
+    async fn plan_start(&self, user: UserId) -> Result<NaiveDate, RepoError> {
+        let day: Option<NaiveDate> =
+            sqlx::query_scalar("SELECT plan_started_on FROM users WHERE id = $1")
+                .bind(user.0)
+                .fetch_optional(&self.pool)
+                .await?;
+        day.ok_or(RepoError::NotFound("user"))
+    }
+
+    async fn restart_plan(&self, user: UserId) -> Result<(), RepoError> {
+        let mut tx = begin_write(&self.pool, user).await?;
+        sqlx::query(
+            "UPDATE users SET plan_started_on = (now() AT TIME ZONE 'UTC')::date WHERE id = $1",
+        )
+        .bind(user.0)
+        .execute(&mut *tx)
+        .await?;
+        tx.commit().await?;
+        Ok(())
+    }
+
     async fn update(
         &self,
         user: UserId,
@@ -49,7 +71,7 @@ impl UserSettingRepository for PgUserSettingRepository {
         let days: Vec<i16> = settings.study_days.iter().map(|&d| i16::from(d)).collect();
         sqlx::query(
             "UPDATE users SET ai_assistance = $2, study_hours = $3, study_days = $4,
-                 plan_started_on = CASE WHEN $5 THEN current_date ELSE plan_started_on END
+                 plan_started_on = CASE WHEN $5 THEN (now() AT TIME ZONE 'UTC')::date ELSE plan_started_on END
              WHERE id = $1",
         )
         .bind(user.0)
