@@ -17,5 +17,5 @@ pub use skill::{RelationKind, SkillKind};
 pub use stack_tier::StackDistance;
 pub use user::{User, UserFact};
 pub use user_setting::{SettingId, SettingValue, UserSettings};
-pub use user_skill::{UserSkill, UserSkillInput};
+pub use user_skill::{SkillSort, UserSkill, UserSkillInput};
 pub use validation::FieldErrors;

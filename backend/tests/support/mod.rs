@@ -14,8 +14,8 @@ use std::{
 };
 
 use axum::Router;
-use backend::services::{HealthService, SessionService, UserService, UserSettingService};
-use backend::{app, config::Config, state::AppState};
+use backend::state::{AppState, Repositories};
+use backend::{app, config::Config};
 use sqlx::PgPool;
 
 use in_memory::{
@@ -51,24 +51,14 @@ pub fn static_dir() -> PathBuf {
 
 /// Every service on in-memory repositories over `store`.
 pub fn test_state(vars: &[(&str, &str)], store: &Store) -> AppState {
-    let config = config(vars);
-    let is_ai_configured = config.llm.provider != backend::config::LlmProvider::Failing;
-    let user = Arc::new(UserService::new(
-        Arc::new(InMemoryUserRepository(store.clone())),
-        Arc::new(InMemoryUserSkillRepository(store.clone())),
-        Arc::new(InMemorySkillRepository(store.clone())),
-    ));
-    AppState {
-        health: Arc::new(HealthService::new(is_ai_configured)),
-        session: Arc::new(SessionService::new(
-            Arc::new(InMemorySessionRepository(store.clone())),
-            user.clone(),
-        )),
-        user_setting: Arc::new(UserSettingService::new(Arc::new(
-            InMemoryUserSettingRepository(store.clone()),
-        ))),
-        user,
-    }
+    let repositories = Repositories {
+        users: Arc::new(InMemoryUserRepository(store.clone())),
+        user_settings: Arc::new(InMemoryUserSettingRepository(store.clone())),
+        user_skills: Arc::new(InMemoryUserSkillRepository(store.clone())),
+        sessions: Arc::new(InMemorySessionRepository(store.clone())),
+        skills: Arc::new(InMemorySkillRepository(store.clone())),
+    };
+    AppState::with(&config(vars), repositories)
 }
 
 /// The whole app as Docker serves it, on a fresh in-memory store, from the given variables.

@@ -9,6 +9,7 @@ pub mod user_skill;
 
 use std::sync::{Arc, Mutex, MutexGuard};
 
+use backend::domain::graph::{GraphNode, GraphRow, SkillKinds, combine};
 use backend::domain::{SkillId, User, UserId, UserSettings, UserSkill};
 
 pub use session::InMemorySessionRepository;
@@ -26,8 +27,8 @@ pub struct Tables {
     pub user_skills: Vec<(UserId, UserSkill)>,
     /// Sessions: the user and whether the session is open, oldest first.
     pub sessions: Vec<(UserId, bool)>,
-    /// The graph from `seed/skills.json`: id and name.
-    pub skills: Vec<(SkillId, String)>,
+    /// The graph from `seed/` (combined as the seeder does), then custom skills.
+    pub skills: Vec<GraphNode>,
 }
 
 /// The shared tables behind a lock.
@@ -37,18 +38,7 @@ pub struct Store(Arc<Mutex<Tables>>);
 impl Store {
     /// A store holding the real skill graph and no users.
     pub fn seeded() -> Self {
-        let rows: Vec<serde_json::Value> =
-            serde_json::from_str(include_str!("../../seed/skills.json")).unwrap();
-        let skills = rows
-            .iter()
-            .map(|row| {
-                let id = i32::try_from(row["id"].as_i64().unwrap()).unwrap();
-                (
-                    SkillId::from_graph_id(id),
-                    row["name"].as_str().unwrap().to_owned(),
-                )
-            })
-            .collect();
+        let skills = graph().into_iter().collect();
         Self(Arc::new(Mutex::new(Tables {
             skills,
             ..Tables::default()
@@ -62,18 +52,47 @@ impl Store {
 }
 
 impl Tables {
-    /// The id of a graph skill by name.
+    /// The id of a skill by name.
     pub fn skill_named(&self, name: &str) -> SkillId {
-        self.skills.iter().find(|(_, n)| n == name).unwrap().0
+        self.skills.iter().find(|n| n.name == name).unwrap().id
     }
 
     /// The name of a skill.
     pub fn skill_name(&self, id: SkillId) -> String {
         self.skills
             .iter()
-            .find(|(s, _)| *s == id)
+            .find(|n| n.id == id)
             .unwrap()
-            .1
+            .name
             .clone()
     }
+}
+
+/// The real graph: `skills.json` combined with `skill_kinds.json`, as the seeder stores it.
+fn graph() -> Vec<GraphNode> {
+    let rows: Vec<GraphRow> = serde_json::from_str(include_str!("../../seed/skills.json")).unwrap();
+    let file: serde_json::Value =
+        serde_json::from_str(include_str!("../../seed/skill_kinds.json")).unwrap();
+    let text = |value: &serde_json::Value| value.as_str().unwrap().to_owned();
+    let names = |key: &str| file[key].as_array().unwrap().iter().map(text).collect();
+    let languages = file["languages"].as_object().unwrap().values();
+    let reversed = file["reversed"].as_array().unwrap().iter();
+    let kinds = SkillKinds {
+        languages: languages.filter(|v| v.is_string()).map(text).collect(),
+        platforms: names("platforms"),
+        groups: names("groups"),
+        minor: names("minor"),
+        reversed: reversed
+            .map(|r| (text(&r["parent"]), text(&r["child"])))
+            .collect(),
+    };
+    let graph = combine(&rows, &kinds).unwrap();
+    let node = |skill: backend::domain::graph::GraphSkill| GraphNode {
+        id: skill.id,
+        name: skill.name,
+        kind: skill.kind,
+        parent: skill.parent_id,
+        is_custom: false,
+    };
+    graph.skills.into_iter().map(node).collect()
 }

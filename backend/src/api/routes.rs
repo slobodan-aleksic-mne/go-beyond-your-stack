@@ -2,8 +2,11 @@
 
 pub mod health;
 pub mod session;
+pub mod skill;
 pub mod user;
 pub mod user_setting;
+pub mod user_skill;
+pub mod user_skill_option;
 
 use axum::Router;
 
@@ -14,8 +17,11 @@ use crate::state::AppState;
 pub fn router() -> Router<AppState> {
     Router::new()
         .merge(health::router())
+        .merge(skill::router())
         .merge(user::router())
         .merge(session::router())
         .merge(user_setting::router())
+        .merge(user_skill::router())
+        .merge(user_skill_option::router())
         .fallback(|| async { ApiError::route_not_found() })
 }

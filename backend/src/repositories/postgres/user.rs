@@ -71,8 +71,11 @@ impl UserRepository for PgUserRepository {
         let levels: Vec<i16> = skills.iter().map(|s| i16::from(s.level)).collect();
         let years: Vec<i16> = skills.iter().map(|s| i16::from(s.years)).collect();
         sqlx::query(
-            "INSERT INTO user_skills (user_id, skill_id, level, years)
-             SELECT $1, * FROM UNNEST($2::uuid[], $3::smallint[], $4::smallint[])",
+            "INSERT INTO user_skills (user_id, skill_id, level, years, added_at)
+             SELECT $1, skill, level, years, clock_timestamp()
+             FROM UNNEST($2::uuid[], $3::smallint[], $4::smallint[]) WITH ORDINALITY
+                  AS t(skill, level, years, position)
+             ORDER BY position",
         )
         .bind(user.id.0)
         .bind(&ids)
@@ -128,10 +131,12 @@ impl UserRepository for PgUserRepository {
         let levels: Vec<i16> = ANA_SKILLS.iter().map(|s| i16::from(s.1)).collect();
         let years: Vec<i16> = ANA_SKILLS.iter().map(|s| i16::from(s.2)).collect();
         sqlx::query(
-            "INSERT INTO user_skills (user_id, skill_id, level, years)
-             SELECT $1, s.id, d.level, d.years
-             FROM UNNEST($2::text[], $3::smallint[], $4::smallint[]) AS d(name, level, years)
-             JOIN skills s ON lower(s.name) = lower(d.name)",
+            "INSERT INTO user_skills (user_id, skill_id, level, years, added_at)
+             SELECT $1, s.id, d.level, d.years, clock_timestamp()
+             FROM UNNEST($2::text[], $3::smallint[], $4::smallint[]) WITH ORDINALITY
+                  AS d(name, level, years, position)
+             JOIN skills s ON lower(s.name) = lower(d.name)
+             ORDER BY d.position",
         )
         .bind(ANA.0)
         .bind(&names)

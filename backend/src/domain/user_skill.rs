@@ -54,6 +54,66 @@ pub fn check_inputs(inputs: &[UserSkillInput], errors: &mut FieldErrors) {
     }
 }
 
+/// The order of skills inside each Profile group.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum SkillSort {
+    /// Last used in a role or project (a path skill: this year), then newest added.
+    #[default]
+    Recent,
+    /// Most years first, then best known.
+    Years,
+    /// Best known first, then most years.
+    Level,
+}
+
+impl SkillSort {
+    /// Every order with its label, as the sort menu lists them.
+    pub const ALL: [(Self, &'static str, &'static str); 3] = [
+        (Self::Recent, "recent", "Most recent"),
+        (Self::Years, "years", "Most years"),
+        (Self::Level, "level", "Best known"),
+    ];
+
+    /// The order named `text`; anything else is the default (`recent`).
+    #[must_use]
+    pub fn parse(text: Option<&str>) -> Self {
+        Self::ALL
+            .iter()
+            .find(|(_, id, _)| Some(*id) == text)
+            .map_or_else(Self::default, |(sort, _, _)| *sort)
+    }
+
+    /// Sorts `skills` (in the order they were added) by this order; `last_used` gives the last
+    /// year a role or project used a skill (0 for never).
+    pub fn sort(self, skills: &mut [UserSkill], last_used: impl Fn(&UserSkill) -> u16) {
+        let years = |s: &UserSkill| (s.years, s.level);
+        let level = |s: &UserSkill| (s.level, s.years);
+        match self {
+            // A stable sort on the reversed list puts the newest added first among equals.
+            Self::Recent => {
+                skills.reverse();
+                skills.sort_by_key(|s| std::cmp::Reverse(last_used(s)));
+            }
+            Self::Years => skills.sort_by_key(|s| std::cmp::Reverse(years(s))),
+            Self::Level => skills.sort_by_key(|s| std::cmp::Reverse(level(s))),
+        }
+    }
+}
+
+/// The warning a removal needs ("Django and Flask build on it and will be removed too.");
+/// `None` when nothing builds on the skill.
+#[must_use]
+pub fn remove_warning(names: &[&str]) -> Option<String> {
+    let (last, rest) = names.split_last()?;
+    let joined = if rest.is_empty() {
+        (*last).to_owned()
+    } else {
+        format!("{} and {last}", rest.join(", "))
+    };
+    let verb = if rest.is_empty() { "builds" } else { "build" };
+    Some(format!("{joined} {verb} on it and will be removed too."))
+}
+
 /// The skill the user knows best: highest level, then most years; `None` for no skills.
 #[must_use]
 pub fn strongest(skills: &[UserSkill]) -> Option<&UserSkill> {
@@ -71,6 +131,49 @@ mod tests {
             level,
             years,
         }
+    }
+
+    #[test]
+    fn sorts_parse_with_recent_as_the_default() {
+        assert_eq!(SkillSort::parse(Some("years")), SkillSort::Years);
+        assert_eq!(SkillSort::parse(Some("level")), SkillSort::Level);
+        assert_eq!(SkillSort::parse(Some("other")), SkillSort::Recent);
+        assert_eq!(SkillSort::parse(None), SkillSort::Recent);
+    }
+
+    #[test]
+    fn each_sort_orders_the_skills_its_way() {
+        let added = [
+            skill("Git", 4, 6),
+            skill("Python", 5, 2),
+            skill("Docker", 3, 9),
+        ];
+        let names = |sort: SkillSort, last_used: fn(&UserSkill) -> u16| {
+            let mut skills = added.clone();
+            sort.sort(&mut skills, last_used);
+            skills.into_iter().map(|s| s.name).collect::<Vec<_>>()
+        };
+        assert_eq!(names(SkillSort::Years, |_| 0), ["Docker", "Git", "Python"]);
+        assert_eq!(names(SkillSort::Level, |_| 0), ["Python", "Git", "Docker"]);
+        assert_eq!(names(SkillSort::Recent, |_| 0), ["Docker", "Python", "Git"]);
+        let git_last = |s: &UserSkill| if s.name == "Git" { 2026 } else { 2020 };
+        assert_eq!(
+            names(SkillSort::Recent, git_last),
+            ["Git", "Docker", "Python"]
+        );
+    }
+
+    #[test]
+    fn the_remove_warning_names_what_builds_on_the_skill() {
+        assert_eq!(remove_warning(&[]), None);
+        assert_eq!(
+            remove_warning(&["Django"]).unwrap(),
+            "Django builds on it and will be removed too."
+        );
+        assert_eq!(
+            remove_warning(&["Django", "FastAPI", "Flask"]).unwrap(),
+            "Django, FastAPI and Flask build on it and will be removed too."
+        );
     }
 
     #[test]

@@ -6,6 +6,9 @@ mod support;
 mod api {
     mod health;
     mod session;
+    mod skill;
     mod user;
     mod user_setting;
+    mod user_skill;
+    mod user_skill_option;
 }

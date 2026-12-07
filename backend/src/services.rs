@@ -3,13 +3,19 @@
 
 pub mod health;
 pub mod session;
+pub mod skill;
 pub mod user;
 pub mod user_setting;
+pub mod user_skill;
+pub mod user_skill_option;
 
 pub use health::HealthService;
 pub use session::SessionService;
+pub use skill::SkillService;
 pub use user::UserService;
 pub use user_setting::UserSettingService;
+pub use user_skill::UserSkillService;
+pub use user_skill_option::UserSkillOptionService;
 
 use crate::domain::FieldErrors;
 use crate::ports::RepoError;
