@@ -17,7 +17,7 @@ return `{ items, nextCursor, total }`.
 | 5 | GET | `/api/v1/goal-stacks?q=&cursor=&limit=` | goal | `list_goal_stacks` |
 | 6 | GET | `/api/v1/goal-roles?q=&cursor=&limit=` | goal | `list_goal_roles` |
 | 7 | GET | `/api/v1/job-titles?q=&cursor=&limit=` | job_title | `list_job_titles` |
-| 8 | POST | `/api/v1/stack-suggestions` | stack_suggestion | `create_stack_suggestions` |
+| 8 | POST | `/api/v1/stack-suggestions` | stack_suggestion | `create_stack_suggestion` |
 | 9 | GET | `/api/v1/onboarding-options` | onboarding | `list_onboarding_options` |
 | 10 | POST | `/api/v1/onboarding-checks` | onboarding | `create_onboarding_check` |
 | 11 | POST | `/api/v1/cv-analyses` | cv | `create_cv_analysis` |

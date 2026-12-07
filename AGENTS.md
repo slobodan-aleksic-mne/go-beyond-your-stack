@@ -183,7 +183,7 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   `suggested`. If the LLM fails, match description keywords to aliases and graph names, label the
   result `fallback`, and offer "pick a stack instead". All three end as one set of target skills
   with levels; the gap is that set plus its prerequisites, minus what the user has.
-- **Changing the goal** has a dry-run preview (`POST …/goal/preview`: no writes, no lock) that
+- **Changing the goal** has a dry-run preview (`POST …/goal-previews`: no writes, no lock) that
   shows what the next path version keeps, adds and drops. Switching then replans as usual.
 - **Gap add and remove:** removing a skill sets `status = removed` (kept for history, never a
   delete); adding a graph or custom skill upserts it as `approved` with `source = user`. Once a
@@ -195,19 +195,19 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   draft's prerequisites in the plan; only a skill with no parent goes after the plan's basics.
   Never hang an added skill under the goal's language just because it is first (the user saw
   PHP and Laravel under Kotlin). On a built path each add or remove is previewed first
-  (`POST …/gap/preview`, no writes: what stays done, what changes, what comes next) and saved
+  (`POST …/gap-previews`, no writes: what stays done, what changes, what comes next) and saved
   only when the user approves it.
 - **AI on the current step** (Progress): with AI assistance on, the step content carries a longer
   `lesson` (sections) and fixed `explain` actions (through the home language, another example,
-  common mistakes; never free text), answered by `POST …/path/steps/{skill}/explain {kind}` and
+  common mistakes; never free text), answered by `POST …/skills/{skill_id}/explanations {kind}` and
   cached per step and kind. Off or failing: `lesson: null`, no actions, the labelled template
   note; the explain route answers 503 with a plain reason. There is no coach panel (removed:
   the user chose inline AI over proposals).
 - **Level quiz:** the AI is normally on, so the level dialog opens on the AI quiz
   (`levelCheck.quiz {available, text}`), a wizard of five multiple-choice questions, each one
-  level harder (level 1 basics … level 5 expert): `GET …/path/steps/{skill}/quiz?attempt=n`
+  level harder (level 1 basics … level 5 expert): `GET …/skills/{skill_id}/quizzes/{quiz_id}?attempt=n`
   (written once by the LLM, validated: five questions with levels 1–5 in order, 3–4 options,
-  exactly one right, stored with its answers) and `POST …/quiz {answers}`, scored by the API:
+  exactly one right, stored with its answers) and `POST …/quizzes/{quiz_id}/attempts {answers}`, scored by the API:
   one level per right answer, never below 1; the model never scores. The level can be saved at
   once; "Try again" is optional and unlimited (same questions in order, options moved).
   "Decide later" keeps the current level. Only when the AI is unavailable (outage or switched
@@ -216,7 +216,7 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   gets the years they cover together (overlaps counted once, e.g. 2019–2021 + 2021–now = 7);
   the API ignores years sent for it. Only a skill with no links keeps the years the user types.
 - **Learning for a role or project:** "Learn a skill" on a role or project opens the gap's own
-  "Add skill to gap" (`GET …/gap?for=project:<id>`, `POST …/gap/items` with `learnFor`): graph and
+  "Add skill to gap" (`GET …/skill-options?for=project:<id>`, `POST …/gap-items` with `learnFor`): graph and
   custom skills (a few suggestions; typed text searches the whole graph like every skill
   search, with the parent chain; parents are added first), a new path version (on a finished path the step goes after the capstone). When
   its step is done, the skill is linked to that role or project and shows the learned badge.
@@ -237,14 +237,14 @@ tests/architecture.rs fails the build if a layer imports what it must not.
 - **A language alone is a goal:** every stack goal is offered as the language on its own ("Rust":
   the language core, testing and a CLI capstone, no framework) followed by its language /
   framework goal ("Rust / Axum"). The framework can be added to the gap later. Goals are picked
-  the same way as the home stack: one searchable list (`GET /api/goal-stacks?home=`), each
+  the same way as the home stack: one searchable list (`GET /api/v1/goal-stacks?home=`), each
   language followed by its frameworks one level in, every row with its description and skills.
-  The home stack list (`GET /api/home-stacks`) uses the same rich, nested rows.
+  The home stack list (`GET /api/v1/home-stacks`) uses the same rich, nested rows.
   Both lists are the same chains (every STACK_TIERS row and the graph under it), minus the
   user's own language in the goal list. A chain with no hand-written plan gets one from the skill
   graph (language, tooling, its frameworks in order, testing, a capstone; no invented carry-over
   or links); its head start is the share of the plan's hours the user's skills already cover.
-  The chosen home stack shows a card (`GET /api/home-stacks/card`) where each of its skills
+  The chosen home stack shows a card (`GET /api/v1/home-stacks/{stack_id}`) where each of its skills
   (Python, Django) gets years and a level 1–5, starting at the API's 1 year and level 3; they
   join the user's skills, and the step is not done until each has valid values.
 - **Parents before children:** `seed/skill_kinds.json` is combined with `skills.json` (which stays
@@ -265,7 +265,7 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   "JavaScript / TypeScript / Angular" (listed right after JavaScript's) and its plans start with
   JavaScript. TypeScript keeps its own STACK_TIERS row for distance. Never cut or mirror a graph
   link to make a language a root (the user asked for "JavaScript / TypeScript / Angular").
-- **Skill order on Profile is the API's:** `GET …/skills?sort=recent|years|level` (Most recent:
+- **Skill order on Profile is the API's:** `GET /api/v1/users/{user_id}/skills?sort=recent|years|level` (Most recent:
   last year a role or project used it, path skills this year; Most years; Best known) sorts
   inside each group and returns the choices; React only shows them.
 - **Quick-add follows the home stack:** "Common for <framework> developers" on Profile → Skills
@@ -274,9 +274,9 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   never suggested or offered as a home stack.
 - **Home stack offer:** when a path is finished and the profile has no home stack, Progress
   offers the finished stack as home stack (`homeStackOffer` in the progress view,
-  `PUT /api/users/{id}/home-stack`); never set it without the user's click. The offer lives on
+  `PATCH /api/v1/users/{user_id}` with `homeStack`); never set it without the user's click. The offer lives on
   Progress only (not Path); the home stack is changed any time from the chip next to the name on
-  Profile (stacks from `GET /api/home-stacks`).
+  Profile (stacks from `GET /api/v1/home-stacks`).
 - **Never learn twice:** every plan leaves out skills the user already has: profile skills and
   every skill of another finished path (PHP finished, then PHP / Laravel starts at Laravel). They
   show in the tree as "Already learned" and their hours add to the head start.
@@ -285,21 +285,22 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   then every step in order (done, current, locked) and the capstone as the goal. Its steps are
   exactly the path's steps; Path hides a tier with no steps.
 - **A finished goal steps aside:** when the last step is done the goal is no longer active
-  (`GET /api/users/{id}/journey`): the Gap, Path and Progress tabs hide, and those pages show what
+  (`GET /api/v1/users/{user_id}/goals`, active or finished): the Gap, Path and Progress tabs hide, and those pages show what
   was finished, where it was saved and "Choose your next goal". Profile's goal card offers the same. Progress hides its "Change goal" card then (`canChangeGoal: false`).
 - **Stacks learned:** finishing a stack goal's path lists the stack under Experience → "Stacks
   learned" (derived, never typed in; kept while it grows). It shows when it was finished (date and time); the
   next stack is added with "+ Add new stack" at the group's top right, which opens the goal picker
   on "New stack" (no "Learn a skill" on a learned stack).
-- **Experience roles:** the job title is picked from the API's list (`GET /api/job-titles`;
+- **Experience roles:** the job title is picked from the API's list (`GET /api/v1/job-titles`;
   anything else is a 422); the company is optional. Job titles are general names only
   ("Backend Engineer", never "Backend Engineer, Go", "Python Developer" or any language or
   stack in the title); the stack shows through the linked skills.
   Never put stack-specific roles ("Backend engineer, Elixir") in that list (the user rejected it).
 - **Role goals are a general role plus a stack:** the role comes from the same general titles
-  (`GET /api/goal-roles`), the stack from the goal stack list (a language, or a framework under
+  (`GET /api/v1/goal-roles`), the stack from the goal stack list (a language, or a framework under
   it); "Backend Engineer" + Django is the role goal "Backend Engineer · Python / Django" on that
   stack's graph. There are no fixed stack-specific roles.
+- **Routes:** the contract is `backend/ROUTES.md` (59 routes); change a route there first.
 - **REST paths follow one pattern:** `/api/v1/<entities>/{<entity>_id}/<entities>/{<entity>_id}…`:
   every resource segment plural, kebab-case for two words (`checklist-items`), each id named
   after its entity in the singular (`{user_id}`, `{skill_id}`), no singular segments. An id may use
@@ -311,7 +312,7 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   about a skill the user learns hangs under that skill: `/api/v1/users/{user_id}/skills/{skill_id}/contents`,
   `…/quizzes`, `…/checklist-items`, `…/explanations`. Never `/path/steps/…` or `/progress-steps/…`
   (the user rejected both). PUT, PATCH and DELETE always end in the entity's own id
-  (`PATCH …/gap-items/{gap_item_id}`), never on a collection; only GET and POST address a collection.
+  (`PATCH …/gap-items/{item_id}`), never on a collection; only GET and POST address a collection.
   `/api` is the one general prefix, mounted once; the version is part of every route's own path
   (`/v1/users/{user_id}/…` in Rust and in each `api.ts` call), so one route can move to `v2` alone. Exception: `GET /api/health` has no version (infrastructure, never changes).
 - **Dropdown options are paged:** every list a dropdown shows has an endpoint taking `q`, `cursor`
@@ -322,13 +323,13 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   stored as a project, not a job, so it adds no work years).
 - **Gamification is derived, never stored:** XP = 10 per study hour, head start % = share of the
   goal covered by carry-over, badges computed from progress. No extra tables. A badge on Profile opens
-  its path's badges (`GET /api/users/{id}/badges/{path}`) in a dialog, listed as on Progress.
-- **Study plan:** the user sets hours a day and study days (`GET/PUT /api/users/{id}/schedule`,
-  one stored setting); the API returns the finish date and uses the plan's hours a week for the
+  its path's badges (`GET /api/v1/users/{user_id}/paths/{path_id}/badges`) in a dialog, listed as on Progress.
+- **Study plan:** the user sets hours a day and study days (the `study-hours` and `study-days`
+  settings, `PATCH /api/v1/users/{user_id}/settings/{setting_id}`); the API returns the finish date and uses the plan's hours a week for the
   week plan and every "about N weeks". Behind is derived, never tracked per day: study days since
   the plan started × hours a day, minus the hours done since (finished steps plus the current
   step's ticked exercise share). A whole missed day shows in the header bell with the new finish
-  date; "Recalculate" (`POST …/schedule/recalculate`) starts the plan again from today. A new
+  date; "Recalculate" (`POST …/schedule-restarts`) starts the plan again from today. A new
   path version or goal starts it again too. Demo: `?missed=2`.
 - **Resources** are curated links in `seed/resources.json` (video, docs, guide, with skill id and
   length). Never embed players; the LLM only picks a resource by id and never invents URLs.
@@ -344,11 +345,11 @@ tests/architecture.rs fails the build if a layer imports what it must not.
 - At most one LLM call per HTTP request; anything longer is generated once and cached.
 - **Two-level validation:** `llm/validate.rs` checks the response shape; services and domain check
   business correctness (skill IDs exist, order is acyclic, no duplicates).
-- **AI assistance switch** (the header chip's menu, `PUT /api/ai {enabled}`, `GET /api/health` returns
-  `enabled`): off makes every LLM call fail as in an outage, so each AI spot shows its labelled
+- **AI assistance switch** (the header chip's menu): the user's `ai-assistance` setting
+  (`PATCH /api/v1/users/{user_id}/settings/{setting_id}`). Off makes every LLM call for that user fail as in an outage, so each AI spot shows its labelled
   fallback and the chip says "AI off". It is how the demo shows what the LLM adds and that it
-  fails gracefully. In Rust: a runtime flag on `ResilientLlm`, the route only when demo switches
-  are enabled by config.
+  fails gracefully. In Rust: the service reads the setting and goes straight to the fallback when it is off;
+  `GET /api/health` reports only whether a provider is configured.
 - On failure, the service uses the `FallbackCatalog` port (fixed data only: stack skill lists,
   step templates) and labels the result `source: "fallback"`. Nothing in the core waits on the LLM.
 - Provider- and model-agnostic: OpenAI-compatible API via `LLM_BASE_URL`, `LLM_MODEL`,

@@ -68,11 +68,12 @@ export const keys = {
 
 `api.ts` only calls `request()` / `command()` with the path the Rust handler will have. Until
 Rust runs, `npm run dev` starts the temporary json-server in `frontend/mock-api/` (D12) and Vite
-proxies `/api` to it; the mock endpoint goes in `mock-api/<feature>/routes.ts` at the same path:
+proxies `/api` to it; the mock endpoint goes in `mock-api/<feature>/routes.ts` at the same path. Paths come from
+`backend/ROUTES.md`; `userUrl(id, p)` builds `/v1/users/{id}{p}`:
 
 ```ts
 // frontend/mock-api/learning-path/routes.ts (temporary; the rule itself lives in Rust)
-export const pathRoutes = [route("get", "/users/:id/path", () => fetchPath())];
+export const pathRoutes = [route("get", "/v1/users/:id/paths/:pathId", () => fetchPath())];
 ```
 
 The client function never changes when Rust replaces the mock:
@@ -80,10 +81,11 @@ The client function never changes when Rust replaces the mock:
 ```ts
 import { command, request, send, userUrl } from "@/api/client";
 
-export const getPath = (userId: string) => request<PathView>(userUrl(userId, "/path"));
+export const getPath = (userId: string, pathId: string) =>
+  request<PathView>(userUrl(userId, `/paths/${encodeURIComponent(pathId)}`));
 
 export const markStepDone = (userId: string, skillId: string) =>
-  command(userUrl(userId, `/progress/steps/${encodeURIComponent(skillId)}/done`), send("POST"));
+  command(userUrl(userId, `/skills/${encodeURIComponent(skillId)}/completions`), send("POST"));
 ```
 
 ## 4. One fetch helper

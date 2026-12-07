@@ -686,12 +686,12 @@ pub async fn get_path(
 ```
 
 ```rust
-// src/api/routes.rs — Axum 0.8 uses {param}, never :param
+// src/api/routes.rs — Axum 0.8 uses {param}, never :param; every path is in backend/ROUTES.md
 pub fn router() -> Router<AppState> {
     Router::new()
-        .route("/health", get(handlers::health::get))
-        .route("/users/{user_id}/path", get(handlers::paths::get_path))
-        .route("/users/{user_id}/progress/{skill_id}/done", post(handlers::progress::mark_done))
+        .route("/health", get(handlers::health::get_health))
+        .route("/v1/users/{user_id}/paths/{path_id}", get(handlers::path::get_path))
+        .route("/v1/users/{user_id}/skills/{skill_id}/completions", post(handlers::completion::complete_skill))
 }
 ```
 
@@ -777,7 +777,7 @@ mod support;
 async fn unknown_user_has_no_path() {
     let state = support::state(); // AppState::with_ports(in-memory ports, FailingClient)
     let response = backend::app(state, "dist")
-        .oneshot(Request::get(format!("/api/users/{}/path", Uuid::now_v7())).body(Body::empty()).unwrap())
+        .oneshot(Request::get(format!("/api/v1/users/{}/paths", Uuid::now_v7())).body(Body::empty()).unwrap())
         .await
         .unwrap();
     assert_eq!(response.status(), StatusCode::NOT_FOUND);
