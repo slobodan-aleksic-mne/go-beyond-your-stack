@@ -70,6 +70,5 @@ return `{ items, nextCursor, total }`.
 | 58 | POST | `/api/v1/users/{user_id}/skills/{skill_id}/completions` | completion | `complete_skill` |
 | 59 | POST | `/api/v1/users/{user_id}/schedule-restarts` | schedule | `create_schedule_restart` |
 
-Settings (19–20) hold `ai-assistance` (the AI on/off switch), `study-hours` and `study-days`.
-Status codes: `201` for creates, `204` for deletes without a body, `200` otherwise; errors
-`404`, `409`, `422`, `500` (generic message), `503` for an AI-only route when the AI is off.
+Request and response types: `DTOS.md`. Settings (19–20) hold `ai-assistance` (the AI on/off switch), `study-hours` and `study-days`.
+Status codes and error bodies: `DTOS.md` ("HTTP status codes").
