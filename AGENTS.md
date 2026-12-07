@@ -302,6 +302,11 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   (`GET /api/v1/goal-roles`), the stack from the goal stack list (a language, or a framework under
   it); "Backend Engineer" + Django is the role goal "Backend Engineer · Python / Django" on that
   stack's graph. There are no fixed stack-specific roles.
+- **Each role adds its own skills:** `seed/role_skills.json` gives every job title 2–5 graph
+  skills (reason, hours, exercise, link). A role goal's plan is the stack's plan plus those, so a
+  backend and a frontend engineer on one stack get different gaps. They enter the gap directly and
+  can be removed; parents come first, a group ("DevOps") is never a step, and a skill the user has
+  covers what it builds on (PostgreSQL covers SQL). Derived from the seed, never stored.
 - **Routes:** the contract is `backend/ROUTES.md` (59 routes); change a route there first.
 - **REST paths follow one pattern:** `/api/v1/<entities>/{<entity>_id}/<entities>/{<entity>_id}…`:
   every resource segment plural, kebab-case for two words (`checklist-items`), each id named

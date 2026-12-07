@@ -302,6 +302,39 @@ async fn role_and_project_goals_label_their_gap(pool: PgPool) {
     );
 }
 
+/// The names on the gap's cards.
+fn card_names(view: &Value) -> Vec<String> {
+    (view["groups"].as_array().unwrap().iter())
+        .flat_map(|g| g["cards"].as_array().unwrap())
+        .map(|c| c["name"].as_str().unwrap().to_owned())
+        .collect()
+}
+
+#[sqlx::test(migrations = false)]
+async fn each_role_adds_its_own_skills_to_the_same_stack(pool: PgPool) {
+    let (app, user) = ana_elixir(&pool).await;
+    let stack = card_names(&gap(&app, &user).await);
+    let mut added = Vec::new();
+    for role in ["Backend Engineer", "Frontend Engineer"] {
+        let goal = json!({"type": "role", "roleId": role, "stackId": "elixir"});
+        post(&app, format!("{user}/goals"), goal).await;
+        let names = card_names(&gap(&app, &user).await);
+        assert!(stack.iter().all(|n| names.contains(n)), "{role}");
+        added.push(names.into_iter().filter(|n| !stack.contains(n)));
+    }
+    let added: Vec<Vec<String>> = added.into_iter().map(Iterator::collect).collect();
+    assert_eq!(added[0], ["REST API", "SQL", "Docker"]);
+    assert_eq!(added[1], ["JavaScript", "HTML", "CSS", "React.js"]);
+    // A role skill is an ordinary gap skill: it can be removed, and the path is built without it.
+    let css = skill_id(&pool, "CSS").await;
+    let gone = delete(&app, format!("{user}/gap-items/{css}")).await;
+    assert!(gone.status.is_success(), "{:?}", gone.json());
+    let path = post(&app, format!("{user}/paths"), json!({})).await;
+    assert_eq!(path.status, StatusCode::CREATED);
+    let names = card_names(&gap(&app, &user).await);
+    assert!(names.contains(&"React.js".to_owned()) && !names.contains(&"CSS".to_owned()));
+}
+
 #[sqlx::test(migrations = false)]
 async fn known_plan_skills_and_tools_stand_on_the_left(pool: PgPool) {
     let app = pg_app(&pool).await;

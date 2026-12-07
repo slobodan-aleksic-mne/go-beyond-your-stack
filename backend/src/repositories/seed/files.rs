@@ -1,17 +1,18 @@
 //! The seed files' formats, read and checked against each other before anything is written.
 
-use std::{fmt, fs, path::Path};
+use std::{collections::BTreeMap, fmt, fs, path::Path};
 
 use serde::{Deserialize, de::DeserializeOwned};
 
-use super::ordered::Ordered;
+mod kinds;
 
-use std::collections::BTreeMap;
+use self::kinds::KindsFile;
+use super::ordered::Ordered;
 
 use crate::domain::StackDistance;
 use crate::domain::graph::{GraphRow, SkillKinds};
 use crate::domain::skill_content::CodeSnippets;
-use crate::domain::stack_catalog::PlanFile;
+use crate::domain::stack_catalog::{PlanFile, RoleFile};
 use crate::domain::stack_plan::language::LanguageGoal;
 use crate::ports::RepoError;
 
@@ -34,6 +35,8 @@ pub(super) struct SeedFiles {
     pub language_goals: BTreeMap<String, LanguageGoal>,
     /// `code_snippets.json`.
     pub snippets: CodeSnippets,
+    /// `role_skills.json`.
+    pub roles: RoleFile,
 }
 
 /// `language_goals.json` (its `about` text is ignored).
@@ -62,25 +65,8 @@ pub(super) struct SeedDistance {
     pub distance: StackDistance,
 }
 
-/// `skill_kinds.json` (its `about` text is ignored).
-#[derive(Deserialize)]
-struct KindsFile {
-    languages: Ordered<Option<String>>,
-    platforms: Vec<String>,
-    groups: Vec<String>,
-    minor: Vec<String>,
-    reversed: Vec<Reversed>,
-}
-
-/// One link `skills.json` has the wrong way round.
-#[derive(Deserialize)]
-struct Reversed {
-    parent: String,
-    child: String,
-}
-
 impl SeedFiles {
-    /// Reads the four files from `dir` and checks the stack rows agree.
+    /// Reads the files from `dir` and checks the stack rows agree.
     pub fn load(dir: &Path) -> Result<Self, RepoError> {
         let kinds: KindsFile = read(dir, "skill_kinds.json")?;
         let stacks: Vec<SeedStack> = kinds
@@ -133,6 +119,7 @@ impl SeedFiles {
             plans: read(dir, "stack_plans.json")?,
             language_goals: read::<GoalsFile>(dir, "language_goals.json")?.goals,
             snippets: read(dir, "code_snippets.json")?,
+            roles: read(dir, "role_skills.json")?,
         })
     }
 }
@@ -183,6 +170,7 @@ pub(super) mod tests {
             "stack_plans.json",
             "language_goals.json",
             "code_snippets.json",
+            "role_skills.json",
         ] {
             fs::copy(real.join(name), dir.join(name)).unwrap();
         }

@@ -27,6 +27,8 @@ impl SeedFiles {
             plans: self.plans.clone(),
             language_goals: self.language_goals.clone(),
             snippets: self.snippets.clone(),
+            roles: self.roles.clone(),
+            job_titles: self.job_titles.clone(),
         })
         .map_err(|error| RepoError::Corrupt(error.to_string()))?;
         Ok((graph, catalog))
@@ -217,6 +219,32 @@ mod tests {
             .replace("\"Ruby\": null", "\"Ruby\": null, \"Zig\": null");
         let error = catalog_with(&[("skill_kinds.json", &kinds)]).unwrap_err();
         assert!(error.contains("unknown skill Zig"), "{error}");
+    }
+
+    #[test]
+    fn every_job_title_has_its_role_skills() {
+        let catalog = catalog_with(&[]).unwrap();
+        assert_eq!(catalog.roles.len(), 21);
+        assert!(catalog.roles.values().all(|r| (2..=5).contains(&r.len())));
+        let roles = include_str!("../../../seed/role_skills.json");
+        let cases = [
+            (
+                roles.replace("\"Tech Lead\": [", "\"Lead\": ["),
+                "no skills for role Tech Lead",
+            ),
+            (
+                roles.replace("\"skill\": \"Jira\"", "\"skill\": \"Jirra\""),
+                "unknown skill Jirra",
+            ),
+            (
+                roles.replace("\"skill\": \"Jira\"", "\"skill\": \"Redis\""),
+                "unknown skill Redis",
+            ),
+        ];
+        for (text, message) in cases {
+            let error = catalog_with(&[("role_skills.json", &text)]).unwrap_err();
+            assert!(error.contains(message), "{error}");
+        }
     }
 
     #[test]

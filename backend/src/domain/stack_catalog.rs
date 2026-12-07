@@ -5,9 +5,9 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-use crate::domain::graph::{Graph, GraphNode, SkillGraph};
+use crate::domain::graph::{GraphNode, SkillGraph};
 use crate::domain::skill_content::CodeSnippets;
-use crate::domain::stack_plan::language::LanguageGoal;
+use crate::domain::stack_plan::role::RoleSkill;
 use crate::domain::stack_plan::{StackPlan, from_graph::graph_plan};
 use crate::domain::{SkillSource, StackDistance};
 
@@ -17,31 +17,18 @@ mod distance;
 pub mod file;
 pub mod goal;
 pub mod home;
+mod input;
 mod resolve;
+mod role;
 
 pub use chain::{StackChain, StackRow, chain_children, chains, graph_key};
 pub use choice::{HomeStackCard, StackChoice};
 pub use file::{PlanFile, StackSkillRow};
+pub use input::CatalogInput;
+pub use role::{RoleFile, RoleNeed, RoleStep};
 
 /// The suffix of a language-only goal: "rust" → "rust-lang".
 pub const LANG_SUFFIX: &str = "-lang";
-
-/// Everything the catalog is built from.
-#[derive(Debug, Clone)]
-pub struct CatalogInput {
-    /// The combined graph.
-    pub graph: Graph,
-    /// The 16 rows with their graph language by name (`None`: the row's own name).
-    pub rows: Vec<(String, Option<String>)>,
-    /// How far each row is from the others it lists.
-    pub distances: Vec<(String, String, StackDistance)>,
-    /// `stack_plans.json`.
-    pub plans: PlanFile,
-    /// `language_goals.json`, by stack key.
-    pub language_goals: BTreeMap<String, LanguageGoal>,
-    /// `code_snippets.json`.
-    pub snippets: CodeSnippets,
-}
 
 /// Seed files that do not fit together.
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
@@ -65,6 +52,8 @@ pub struct StackCatalog {
     pub descriptions: BTreeMap<String, String>,
     /// The fixed code comparisons.
     pub snippets: CodeSnippets,
+    /// What each job title adds to its stack's plan.
+    pub roles: BTreeMap<String, Vec<RoleSkill>>,
 }
 
 impl StackCatalog {
@@ -85,6 +74,7 @@ impl StackCatalog {
                 })
             })
             .collect::<Result<Vec<_>, CatalogError>>()?;
+        let roles = role::roles(&graph, &input.roles, &input.job_titles)?;
         let chains = chains(&graph, &rows);
         let mut plans = BTreeMap::new();
         let mut descriptions = BTreeMap::new();
@@ -118,6 +108,7 @@ impl StackCatalog {
             plans,
             descriptions,
             snippets: input.snippets,
+            roles,
         })
     }
 

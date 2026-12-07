@@ -5,18 +5,18 @@ use std::sync::Arc;
 
 use crate::domain::graph::SkillGraph;
 use crate::domain::stack_catalog::StackCatalog;
-use crate::domain::stack_plan::StackPlan;
 use crate::domain::stack_plan::edits::edited;
 use crate::domain::stack_plan::fit::Have;
 use crate::domain::stack_plan::steps::{done_count, steps_of};
 use crate::domain::{StackDistance, User, UserGoal, UserId};
 use crate::ports::{
-    RepoError, SkillCompletionRepository, SkillRepository, UserCustomSkillDraftRepository,
+    SkillCompletionRepository, SkillRepository, UserCustomSkillDraftRepository,
     UserGapItemRepository, UserGoalRepository, UserPathRepository, UserRepository,
     UserSettingRepository, UserSkillRepository,
 };
 use crate::services::{ServiceError, ServiceResult};
 
+mod plan;
 mod view;
 
 pub use view::Journey;
@@ -71,16 +71,16 @@ impl Journeys {
         goal: UserGoal,
         goals: &[UserGoal],
     ) -> ServiceResult<Journey> {
-        let base = self.plan(&goal.goal.stack)?;
         let profile = self.user_skills.list(user.id).await?;
         let reached = self.completions.reached(user.id).await?;
+        let graph = SkillGraph::new(self.skills.graph().await?);
         let mut have: Have = profile.iter().map(|s| s.skill_id).collect();
         // Never learn twice: the skills of another finished goal, the ones added to its gap too.
         for other in goals
             .iter()
             .filter(|g| g.id != goal.id && g.finished_at.is_some())
         {
-            let plan = self.plan(&other.goal.stack)?;
+            let plan = self.plan(&other.goal, &graph, &Have::new())?;
             let added = self.gap_items.edits(other.id).await?.added;
             let skills = plan.skills.iter().map(|s| s.skill_id);
             have.extend(
@@ -89,7 +89,7 @@ impl Journeys {
                     .filter(|id| reached.contains_key(id)),
             );
         }
-        let graph = SkillGraph::new(self.skills.graph().await?);
+        let base = self.plan(&goal.goal, &graph, &have)?;
         let edits = self.gap_items.edits(goal.id).await?;
         let tier = self.distance_of(&user, &goal.goal.stack);
         let plan = edited(
@@ -125,26 +125,5 @@ impl Journeys {
             per_week,
             graph,
         })
-    }
-
-    /// The catalog's plan for `key`; a stored key the catalog lost is corrupt data.
-    pub fn plan(&self, key: &str) -> Result<StackPlan, RepoError> {
-        self.catalog
-            .plans
-            .get(key)
-            .cloned()
-            .ok_or_else(|| RepoError::Corrupt(format!("no plan {key}")))
-    }
-
-    /// How far the journey's goal is from the user's home stack; `None` without one.
-    #[must_use]
-    pub fn distance(&self, journey: &Journey) -> Option<StackDistance> {
-        self.distance_of(&journey.user, &journey.goal.goal.stack)
-    }
-
-    /// How far plan `key` is from `user`'s home stack.
-    fn distance_of(&self, user: &User, key: &str) -> Option<StackDistance> {
-        let home = self.catalog.home_chain(user.home_stack.as_deref()?)?;
-        self.catalog.distance(&home.row, key)
     }
 }

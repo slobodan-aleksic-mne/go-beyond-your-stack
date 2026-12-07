@@ -103,97 +103,92 @@ The first command should list the commits for that decision. The second should s
 
 - **When:** day 1 · **Area:** agent setup · **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
 - **Context:** the coding agent writes most of the code, and written rules alone can be missed. **Options considered:** instructions in `AGENTS.md` only; instructions plus Claude Code hooks, git hooks, an architecture test, skills and reviewer agents.
-- **Choice:** the second, plus a "never say it twice" rule: each correction becomes a written rule, committed as `Learn: …`.
-- **Why:** mistakes are caught at edit or commit time. Trade-off: more configuration to maintain.
+- **Choice:** the second, plus a "never say it twice" rule: each correction becomes a written rule, committed as `Learn: …`. **Why:** mistakes are caught at edit or commit time. Trade-off: more configuration to maintain.
 - **Agent's role:** I corrected the worklog procedure twice; the agent recorded both as `Learn:` commits and added a commit-msg hook that rejects `Decision:` trailers with no entry.
 
 ### D10. UI first, with feature mocks behind api.ts
 
 - **When:** day 1 · **Area:** architecture, interface · **Commits:** `eb7fc2e`, `8aeead2` · **Looking back:** TBD
 - **Context:** the five capabilities must live in Rust and the React client is display-only, but no backend endpoints exist yet. The UI still has to be built and reviewed for the demo. **Options considered:** backend first; a mock HTTP layer (MSW or json-server, both on the do-not-add list); mock JSON per feature, read only by its `api.ts`, behind the real API's signatures.
-- **Choice:** mock JSON behind each feature's `api.ts`. Order, next step, blocked flags and path diffs are precomputed in the JSON; mock mutations only store the user's choice or swap in a precomputed result.
-- **Why:** pages and components never see where data comes from, so moving to the real API changes only function bodies in `api.ts`, with no extra dependency. Trade-offs: the mocks don't exercise HTTP, the request helper or real errors; handwritten types can drift from the Rust DTOs until ts-rs types replace them; the mocks only cover the demo story.
+- **Choice:** mock JSON behind each feature's `api.ts`. Order, next step, blocked flags and path diffs are precomputed in the JSON; mock mutations only store the user's choice or swap in a precomputed result. **Why:** pages and components never see where data comes from, so moving to the real API changes only function bodies in `api.ts`, with no extra dependency. Trade-offs: the mocks don't exercise HTTP, the request helper or real errors; handwritten types can drift from the Rust DTOs until ts-rs types replace them; the mocks only cover the demo story.
 - **Agent's role:** I chose UI-first. The agent wrote the types, the demo mock data and the four `api.ts` files, and proposed precomputed path snapshots so the mocks need no path logic.
 
 ### D11. The gap API returns display-ready groups and adds custom skills in one call
 
 - **When:** day 1 · **Area:** interface · **Commits:** `8aeead2` · **Looking back:** TBD
 - **Context:** the Gap page shows missing skills in groups and lets the user add a custom skill, but React may not group, sort or filter domain data. **Options considered:** group items in React; have the API return groups in display order. For custom skills: React creates the skill, then adds it to the gap (two calls across two features); one gap endpoint that does both.
-- **Choice:** `GapView` carries `groups` (id, title, description, items) in display order, and `POST /gap/custom-skills` creates the skill and adds it in one call. The separate reject call was dropped; remove covers it.
-- **Why:** the page only renders what it gets, and adding a skill is one atomic write in Rust instead of a two-step flow that can half-fail in the browser. Trade-off: the API now owns presentation groups, so new groups need a backend change.
+- **Choice:** `GapView` carries `groups` (id, title, description, items) in display order, and `POST /gap/custom-skills` creates the skill and adds it in one call. The separate reject call was dropped; remove covers it. **Why:** the page only renders what it gets, and adding a skill is one atomic write in Rust instead of a two-step flow that can half-fail in the browser. Trade-off: the API now owns presentation groups, so new groups need a backend change.
 - **Agent's role:** the agent proposed and implemented both changes while building the Gap page; I had asked it to log only meaningful UI or architecture choices.
 
 ### D12. A temporary json-server mock API instead of mocks inside api.ts
 
 - **When:** day 3 · **Area:** architecture, tooling · **Commits:** `10db02b` · **Looking back:** TBD
 - **Context:** the mock logic in each `api.ts` had grown into a small backend (gap edits, path versions, goal switches), state lived in sessionStorage, and nothing exercised the real REST paths, HTTP errors or `request()`. Revises D10. **Options considered:** keep mocks in `api.ts`; a dev-only fetch interceptor with localStorage state; plain json-server CRUD (loses the computed behaviour or pushes it into React); json-server's module API running the existing mock logic as routes.
-- **Choice:** json-server 0.17 in `frontend/mock-api/` (run by `tsx`, started by `npm run dev`, proxied at `/api`). Every route has the path the Rust handler will have; state persists in a gitignored `db.json`. `src/` only calls `request()`. `npm run dev:api` proxies to Rust.
-- **Why:** the client is now final, so swapping to Rust changes no React code, only the proxy target. Trade-offs: four temporary dev dependencies, overriding the "no json-server" rule, and a second mock process. Everything is deleted with `mock-api/` once Rust serves every route.
+- **Choice:** json-server 0.17 in `frontend/mock-api/` (run by `tsx`, started by `npm run dev`, proxied at `/api`). Every route has the path the Rust handler will have; state persists in a gitignored `db.json`. `src/` only calls `request()`. `npm run dev:api` proxies to Rust. **Why:** the client is now final, so swapping to Rust changes no React code, only the proxy target. Trade-offs: four temporary dev dependencies, overriding the "no json-server" rule, and a second mock process. Everything is deleted with `mock-api/` once Rust serves every route.
 - **Agent's role:** I asked for json-server; the agent flagged the rule and proposed a fetch interceptor. I chose json-server as a temporary stand-in; the agent built it on the module API so logic stays out of React.
 
 ### D13. Real framework logos from simple-icons on profile badges
 
 - **When:** day 5 · **Area:** interface, tooling · **Commits:** `8b7b9e6` · **Looking back:** TBD
 - **Context:** I wanted profile badges shown as framework logos (Laravel, PHP), with a hover description and a click that opens the path's badges. The CSP blocks CDNs, and new dependencies need asking first. **Options considered:** monogram tiles (no dependency); hand-copied SVGs; the `simple-icons` npm package (CC0, about 3,000 brand logos).
-- **Choice:** `simple-icons`, with only the ~40 needed logos imported by name in `components/StackLogo.tsx`. The API names the logo per stack (a slug, or none for a medal); React only draws it.
-- **Why:** real logos, self-hosted in the bundle, no licence issue, `npm audit` clean. Trade-off: one more runtime dependency, and a logo the API names must also be imported in `StackLogo`.
+- **Choice:** `simple-icons`, with only the ~40 needed logos imported by name in `components/StackLogo.tsx`. The API names the logo per stack (a slug, or none for a medal); React only draws it. **Why:** real logos, self-hosted in the bundle, no licence issue, `npm audit` clean. Trade-off: one more runtime dependency, and a logo the API names must also be imported in `StackLogo`.
 - **Agent's role:** the agent stopped before adding the package and asked me to choose between it and monogram tiles; I chose simple-icons.
 
 ### D14. One `<parent>_<entity>` name through every backend layer, shared helpers per layer
 
 - **When:** day 5 · **Area:** architecture, data · **Commits:** `ff01f4b`, `81f1ee3` · **Looking back:** TBD
 - **Context:** before writing Rust, route files were grouped by root entity (22 files) while handlers, services, repositories and tables each used their own names, so one concept had up to four names. **Options considered:** group by root entity; per-segment names without the user as parent; `<parent>_<entity>` with the user counted as parent. For shared code: a generic base repository or a separate crate; a JSONB document store; small shared helpers per layer.
-- **Choice:** `<parent>_<entity>` everywhere: 35 files with the same name in routes, handlers, DTOs, services, domain, repositories, tables (`user_goals`, `user_goal_id`) and tests (`tests/api/user_goal.rs`, `InMemoryUserGoalRepository`). Shared code is written once per layer (`begin_write`, `From<sqlx::Error>`, `ServiceError`, `ApiError`, extractors, `Page<T>`, `harden()`); no base trait, no crate, typed tables with constraints.
-- **Why:** a name found in one layer finds the code in every other, with no collisions as the API grows. Trade-offs: longer names (`UserCustomSkillDraftService`), and the mock's DTO names change when ts-rs types replace the handwritten ones.
+- **Choice:** `<parent>_<entity>` everywhere: 35 files with the same name in routes, handlers, DTOs, services, domain, repositories, tables (`user_goals`, `user_goal_id`) and tests (`tests/api/user_goal.rs`, `InMemoryUserGoalRepository`). Shared code is written once per layer (`begin_write`, `From<sqlx::Error>`, `ServiceError`, `ApiError`, extractors, `Page<T>`, `harden()`); no base trait, no crate, typed tables with constraints. **Why:** a name found in one layer finds the code in every other, with no collisions as the API grows. Trade-offs: longer names (`UserCustomSkillDraftService`), and the mock's DTO names change when ts-rs types replace the handwritten ones.
 - **Agent's role:** the agent proposed per-entity route files and argued against a base repository and a JSONB column; I insisted on counting the user as a parent and on one name in every layer, tables and tests included. The agent found the `UserPath` extractor clash and renamed it `UserParam`.
 
 ### D15. 100 % test coverage and doc comments as gates
 
 - **When:** day 5 · **Area:** testing, tooling · **Commits:** `121c73a`, `db1e7b8` · **Looking back:** TBD
 - **Context:** judges read the Rust; untested branches and undocumented items are where a hackathon backend usually goes wrong. **Options considered:** test the domain only; a coverage target like 80 %; 100 % line and function coverage with `cargo-llvm-cov`, plus `missing_docs` on every item.
-- **Choice:** `cargo llvm-cov --fail-under-lines 100 --fail-under-functions 100` before a task is done; `//!` on every file, `///` on every item; edge cases (limits ±1, unknown ids, conflicts, AI off) tested. The startup test runs the real binary so `main` counts.
-- **Why:** every branch is seen run at least once, including failure paths. Trade-offs: some code is shaped for coverage (one-line log calls, no unpolled async blocks), and tests take longer.
+- **Choice:** `cargo llvm-cov --fail-under-lines 100 --fail-under-functions 100` before a task is done; `//!` on every file, `///` on every item; edge cases (limits ±1, unknown ids, conflicts, AI off) tested. The startup test runs the real binary so `main` counts. **Why:** every branch is seen run at least once, including failure paths. Trade-offs: some code is shaped for coverage (one-line log calls, no unpolled async blocks), and tests take longer.
 - **Agent's role:** I asked for full coverage and comments everywhere; the agent added the gate, the startup test and the coverage notes in `backend/CLAUDE.md`, and split files that grew past 150 lines.
 
 ### D16. Hand-written stack plans move into the seed as a catalog
 
 - **When:** day 5 · **Area:** data, architecture · **Commits:** `cd20b1e`, `05b8e87`, `bcb3efa` · **Looking back:** TBD
 - **Context:** the skill graph has 100 skills and no Elixir, Phoenix, Rust or Axum, so Ana's demo goal and the curated content (carry-over notes, code comparisons, exercises, resources) cannot come from it. **Options considered:** build every plan from the graph only and drop the curated content; store plans in new tables; keep the mock's plans as seed JSON loaded into memory, with plan skills stored as `skills` rows only because paths and gap items reference them.
-- **Choice:** `seed/stack_plans.json` and `seed/language_goals.json` (copied from the mock); a plan skill the graph has links to it by name (`graph`), any other is a `plan` skill with a UUID v5 from `plan:<stack>:<id>`. Chains without a plan get one built from the graph.
-- **Why:** keeps the demo and the curated notes, no new tables, idempotent reseeding. Trade-off: plans are edited as JSON, and every plan is written from a Python / Django home.
+- **Choice:** `seed/stack_plans.json` and `seed/language_goals.json` (copied from the mock); a plan skill the graph has links to it by name (`graph`), any other is a `plan` skill with a UUID v5 from `plan:<stack>:<id>`. Chains without a plan get one built from the graph. **Why:** keeps the demo and the curated notes, no new tables, idempotent reseeding. Trade-off: plans are edited as JSON, and every plan is written from a Python / Django home.
 - **Agent's role:** the agent found the graph cannot carry the demo and proposed the catalog; the user had already asked for curated content and graph-built plans in AGENTS.md.
 
 ### D17. Every goal keeps its own path, recomputed from its plan
 
 - **When:** day 5 · **Area:** data · **Commits:** `4fed7ea` · **Looking back:** TBD
 - **Context:** switching goals and back must bring a path back where it was; gap edits, replans and "never learn twice" all change the steps. **Options considered:** store every version's full steps and read them back; store only the goal, its gap edits, completions and version numbers with a diff, and recompute the steps from the catalog plan each time (as the mock did).
-- **Choice:** recompute: steps = catalog plan + gap edits, fitted to the profile and to skills finished on other goals; a step is done when its skill's reached level meets the target. Versions count per goal and store their diff; steps are still saved per version for history.
-- **Why:** one source of truth for the order, so a seed fix reaches every user; switching back is free. Trade-off: a plan change in the seed can change a running path.
+- **Choice:** recompute: steps = catalog plan + gap edits, fitted to the profile and to skills finished on other goals; a step is done when its skill's reached level meets the target. Versions count per goal and store their diff; steps are still saved per version for history. **Why:** one source of truth for the order, so a seed fix reaches every user; switching back is free. Trade-off: a plan change in the seed can change a running path.
 - **Agent's role:** the agent proposed porting the mock's engine and the per-goal numbering (migration 0003); the user asked for it to run in Rust route by route.
 
 ### D18. A level the user sets for a learned skill is kept apart from progress
 
 - **When:** day 5 · **Area:** data · **Commits:** `ef4212f` · **Looking back:** TBD
 - **Context:** the level dialog after a step saves the user's level for a skill the path taught; Profile's `PATCH …/skills/{skill_id}` only knew profile skills (404). **Options considered:** add the skill to `user_skills`; raise `skill_completions.level_reached`; a separate `skill_completions.level_set`.
-- **Choice:** `level_set` (migration 0004); the profile PATCH falls back to it for a skill whose step is done.
-- **Why:** a profile skill is "already known", so the plan would drop the finished step; `level_reached` decides which steps are done and only rises. Completion is not mastery.
+- **Choice:** `level_set` (migration 0004); the profile PATCH falls back to it for a skill whose step is done. **Why:** a profile skill is "already known", so the plan would drop the finished step; `level_reached` decides which steps are done and only rises. Completion is not mastery.
 - **Agent's role:** the agent found the 404 while testing the progress report and chose the column; the user had set the rule that the level is the user's to set.
 
 ### D19. Haiku through one OpenAI-compatible adapter; a second provider only on the roadmap
 
 - **When:** day 5 · **Area:** architecture · **Commits:** `54d886c` · **Looking back:** TBD
 - **Context:** the AI layer needs a model, and a plan for when the provider fails. **Options considered:** Haiku, Sonnet or Opus; one provider, or a second provider as an automatic fallback; retries in each adapter, or one wrapper over a small `Provider` trait.
-- **Choice:** Haiku (`claude-haiku-5-5`) through the OpenAI-compatible endpoint. Inside `llm/`, a `Provider` trait (real, fake, failing) sits under `ResilientLlm`, the only `LlmClient` services get (D5). No second provider: a failure shows the labelled template.
-- **Why:** the replies are short JSON, and Haiku answers well within 10 s per attempt. A second provider adds a key, cost and another failure mode, and the fixed fallback already covers an outage. Trade-off: the lessons are plainer than a larger model's.
+- **Choice:** Haiku (`claude-haiku-5-5`) through the OpenAI-compatible endpoint. Inside `llm/`, a `Provider` trait (real, fake, failing) sits under `ResilientLlm`, the only `LlmClient` services get (D5). No second provider: a failure shows the labelled template. **Why:** the replies are short JSON, and Haiku answers well within 10 s per attempt. A second provider adds a key, cost and another failure mode, and the fixed fallback already covers an outage. Trade-off: the lessons are plainer than a larger model's.
 - **Agent's role:** the agent proposed the layering. The user asked to see the architecture before any code, chose Haiku and asked for a fallback provider. Then agreed with the agent that it is only named as the next step (one more `Provider`), not built.
 
 ### D20. Custom skill drafts are stored, never changed, and saved with the gap add
 
 - **When:** day 5 · **Area:** data · **Commits:** `b2cef92` · **Looking back:** TBD
 - **Context:** a custom skill needs a description, prerequisites, hours and a checklist, from the AI or a labelled template, which the user may edit before adding it. **Options considered:** send the draft back with the add and store it only on the gap item; store drafts as their own rows and edit them in place; store them write-once.
-- **Choice:** route 26 stores each draft as its own row (`user_custom_skill_drafts`); a gap item points at the draft its step is built from. A draft never changes: edited words become a new draft (source `user`), stored by the gap add in its own transaction, and a draft only adds the skill it was made for.
-- **Why:** the step stays reproducible at every replan, the AI's label stays honest, and a refused add leaves nothing behind. Trade-off: an extra table, and drafts that are never added stay stored.
+- **Choice:** route 26 stores each draft as its own row (`user_custom_skill_drafts`); a gap item points at the draft its step is built from. A draft never changes: edited words become a new draft (source `user`), stored by the gap add in its own transaction, and a draft only adds the skill it was made for. **Why:** the step stays reproducible at every replan, the AI's label stays honest, and a refused add leaves nothing behind. Trade-off: an extra table, and drafts that are never added stay stored.
 - **Agent's role:** the agent first edited drafts in place; its reviewer agent found that this could rewrite a step already in the gap and broke the one-transaction rule, and the agent changed it to write-once.
+
+### D21. The goal type decides the skills, not only the label
+
+- **When:** day 5 · **Area:** data, scope · **Commits:** TBD · **Looking back:** TBD
+- **Context:** a role, a project and a stack goal on one stack all gave the same gap. **Options considered:** leave it; let the AI pick every skill; keep the stack's plan as the base and let the role or project add to it.
+- **Choice:** a role adds 2–5 fixed skills from the seed, straight into the gap; a project's description gives AI suggestions the user approves, with a labelled keyword fallback. **Why:** what a role needs is the same for everyone, so it needs no AI; a project is different every time. Trade-off: the role lists are our own judgement, and suggestions are limited to the graph's 100 skills.
+- **Agent's role:** the user asked whether role and project were "just a type". The agent confirmed that they were, proposed this design, and the user approved it.
 
 ## Anything else
 

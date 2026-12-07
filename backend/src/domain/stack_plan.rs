@@ -15,6 +15,7 @@ pub mod from_graph;
 mod graph_step;
 pub mod language;
 pub mod owned;
+pub mod role;
 pub mod states;
 pub mod steps;
 pub mod why;

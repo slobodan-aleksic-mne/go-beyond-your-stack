@@ -1,0 +1,805 @@
+{
+  "about": "What a role goal adds to its stack's plan: each job title's skills (skills.json names) with the reason, and each skill's hours, exercise and link. Every title in job_titles.json has an entry.",
+  "skills": {
+    "REST API": {
+      "hours": 6,
+      "exercise": {
+        "prompt": "Design and build a small REST API for one resource of your project.",
+        "items": [
+          "List, read, create and delete work",
+          "Status codes match what happened (201, 404, 422)",
+          "Bad input gets a clear error body"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "HTTP guide (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+      }
+    },
+    "SQL": {
+      "hours": 8,
+      "exercise": {
+        "prompt": "Model two related tables and answer three questions about them.",
+        "items": [
+          "The tables have keys and a foreign key",
+          "One query joins both tables",
+          "One query groups and counts"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "PostgreSQL tutorial: SQL",
+        "url": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+      }
+    },
+    "Docker": {
+      "hours": 6,
+      "exercise": {
+        "prompt": "Run your project and its database in containers.",
+        "items": [
+          "An image of the app builds",
+          "One compose file starts app and database",
+          "Data survives a restart"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Docker: get started",
+        "url": "https://docs.docker.com/get-started/"
+      }
+    },
+    "AWS": {
+      "hours": 12,
+      "exercise": {
+        "prompt": "Put one small service of your project on AWS and take it down again.",
+        "items": [
+          "A least-privilege IAM role is used",
+          "The service answers from a public URL",
+          "You can say what it costs per month"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "AWS documentation",
+        "url": "https://docs.aws.amazon.com/"
+      }
+    },
+    "Terraform": {
+      "hours": 8,
+      "exercise": {
+        "prompt": "Describe one cloud resource in Terraform and create it from code.",
+        "items": [
+          "terraform plan shows the change",
+          "terraform apply creates it",
+          "terraform destroy removes it"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Terraform tutorials",
+        "url": "https://developer.hashicorp.com/terraform/tutorials"
+      }
+    },
+    "Linux": {
+      "hours": 8,
+      "exercise": {
+        "prompt": "Run a small service on a Linux machine and find out why it stopped.",
+        "items": [
+          "The service runs as its own user",
+          "It starts again after a reboot",
+          "You found the error in its logs"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Linux man pages",
+        "url": "https://man7.org/linux/man-pages/"
+      }
+    },
+    "Pandas": {
+      "hours": 8,
+      "exercise": {
+        "prompt": "Load a real CSV file, clean it and answer two questions with it.",
+        "items": [
+          "Missing values are handled on purpose",
+          "One result uses a group-by",
+          "The notebook or script runs from start to end"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "pandas: getting started",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      }
+    },
+    "Tableau": {
+      "hours": 8,
+      "exercise": {
+        "prompt": "Build one dashboard that answers a question a colleague really has.",
+        "items": [
+          "It uses at least two linked charts",
+          "A filter changes both",
+          "Someone else could read it without help"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Tableau help",
+        "url": "https://help.tableau.com/"
+      }
+    },
+    "Data Engineering": {
+      "hours": 12,
+      "exercise": {
+        "prompt": "Build a small pipeline that loads a file into a database every day.",
+        "items": [
+          "Running it twice does not duplicate rows",
+          "A bad row is reported, not lost",
+          "One check proves the result is complete"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Apache Airflow documentation",
+        "url": "https://airflow.apache.org/docs/"
+      }
+    },
+    "NumPy": {
+      "hours": 5,
+      "exercise": {
+        "prompt": "Rewrite a slow loop over numbers with NumPy arrays.",
+        "items": [
+          "The result is the same as before",
+          "No Python loop is left",
+          "You measured the difference"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "NumPy: the absolute basics",
+        "url": "https://numpy.org/doc/stable/user/absolute_beginners.html"
+      }
+    },
+    "Machine Learning": {
+      "hours": 14,
+      "exercise": {
+        "prompt": "Train a simple model on a small public dataset and judge it honestly.",
+        "items": [
+          "Training and test data are separate",
+          "It beats a simple baseline",
+          "You can name one case it gets wrong"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "scikit-learn: getting started",
+        "url": "https://scikit-learn.org/stable/getting_started.html"
+      }
+    },
+    "Kubernetes": {
+      "hours": 12,
+      "exercise": {
+        "prompt": "Run your project on a local cluster with two copies.",
+        "items": [
+          "A deployment and a service are applied",
+          "A health check is set",
+          "A new version rolls out without downtime"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Kubernetes basics tutorial",
+        "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
+      }
+    },
+    "GitHub Actions": {
+      "hours": 4,
+      "exercise": {
+        "prompt": "Run your project's checks on every push.",
+        "items": [
+          "Tests run on each push",
+          "A failing test turns the run red",
+          "Dependencies are cached"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "GitHub Actions documentation",
+        "url": "https://docs.github.com/en/actions"
+      }
+    },
+    "C++": {
+      "hours": 20,
+      "exercise": {
+        "prompt": "Write a small program that reads a file and reports on it.",
+        "items": [
+          "It builds without warnings",
+          "No raw new or delete is used",
+          "One test covers bad input"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "C++ reference",
+        "url": "https://en.cppreference.com/"
+      }
+    },
+    "Git": {
+      "hours": 4,
+      "exercise": {
+        "prompt": "Take one change through a branch, a conflict and a review.",
+        "items": [
+          "The branch has small, clear commits",
+          "You solved a merge conflict",
+          "You undid a commit without losing work"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Pro Git book",
+        "url": "https://git-scm.com/book/en/v2"
+      }
+    },
+    "Agile": {
+      "hours": 4,
+      "exercise": {
+        "prompt": "Plan two weeks of your project as small slices a user could try.",
+        "items": [
+          "Each slice is useful on its own",
+          "The first slice fits in a few days",
+          "You changed the plan after feedback"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Agile Manifesto: principles",
+        "url": "https://agilemanifesto.org/principles.html"
+      }
+    },
+    "Scrum": {
+      "hours": 4,
+      "exercise": {
+        "prompt": "Run one sprint on your project, alone or with a team.",
+        "items": [
+          "The sprint has one clear goal",
+          "The work is reviewed at the end",
+          "One improvement came out of the retrospective"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "The Scrum Guide",
+        "url": "https://scrumguides.org/scrum-guide.html"
+      }
+    },
+    "Jira": {
+      "hours": 3,
+      "exercise": {
+        "prompt": "Set up a board for your project and move real work across it.",
+        "items": [
+          "Every task says when it is done",
+          "The board shows what is blocked",
+          "One filter answers a question you often get"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Jira guides",
+        "url": "https://www.atlassian.com/software/jira/guides"
+      }
+    },
+    "HTML": {
+      "hours": 5,
+      "exercise": {
+        "prompt": "Build one page of your project with the right elements only.",
+        "items": [
+          "Headings, lists and forms use their own elements",
+          "The form works with the keyboard alone",
+          "Every input has a label"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Learn HTML (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content"
+      }
+    },
+    "CSS": {
+      "hours": 8,
+      "exercise": {
+        "prompt": "Lay out one page so it works on a phone and on a wide screen.",
+        "items": [
+          "It uses flexbox or grid",
+          "Nothing scrolls sideways on a phone",
+          "Colors and spacing come from variables"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Learn CSS (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"
+      }
+    },
+    "React.js": {
+      "hours": 12,
+      "exercise": {
+        "prompt": "Build one screen that loads a list and adds an item to it.",
+        "items": [
+          "Loading and error states are shown",
+          "Adding an item updates the list",
+          "State lives in one place"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "React: learn",
+        "url": "https://react.dev/learn"
+      }
+    },
+    "Firebase": {
+      "hours": 6,
+      "exercise": {
+        "prompt": "Add sign-in and one stored list to a small app.",
+        "items": [
+          "A user can sign in and out",
+          "Each user sees only their own items",
+          "The security rules are tested"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Firebase documentation",
+        "url": "https://firebase.google.com/docs"
+      }
+    },
+    "Grafana": {
+      "hours": 5,
+      "exercise": {
+        "prompt": "Build a dashboard that shows whether your project is healthy.",
+        "items": [
+          "It shows traffic, errors and response time",
+          "One alert fires when errors rise",
+          "You found a real problem with it"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Grafana documentation",
+        "url": "https://grafana.com/docs/grafana/latest/"
+      }
+    },
+    "Playwright": {
+      "hours": 6,
+      "exercise": {
+        "prompt": "Test the most important journey of your project in a real browser.",
+        "items": [
+          "The test finds elements by role or label",
+          "It passes ten times in a row",
+          "It fails when the feature breaks"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Playwright: getting started",
+        "url": "https://playwright.dev/docs/intro"
+      }
+    },
+    "Postman": {
+      "hours": 3,
+      "exercise": {
+        "prompt": "Write a collection that checks one API from start to end.",
+        "items": [
+          "Requests share variables",
+          "Each request has a check",
+          "One case covers an error"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Postman Learning Center",
+        "url": "https://learning.postman.com/"
+      }
+    },
+    "JWT": {
+      "hours": 4,
+      "exercise": {
+        "prompt": "Protect one endpoint with a signed token.",
+        "items": [
+          "A changed token is refused",
+          "An expired token is refused",
+          "The key is not in the code"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Introduction to JSON Web Tokens",
+        "url": "https://jwt.io/introduction"
+      }
+    },
+    "Bash": {
+      "hours": 4,
+      "exercise": {
+        "prompt": "Write a script for a task you do by hand every week.",
+        "items": [
+          "It stops at the first error",
+          "A wrong argument gets a clear message",
+          "Names with spaces work"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Bash reference manual",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html"
+      }
+    },
+    "Microservices": {
+      "hours": 10,
+      "exercise": {
+        "prompt": "Split one part of your project into its own service, on paper and then in code.",
+        "items": [
+          "Each service owns its data",
+          "One service being down does not stop the other",
+          "You can say what the split costs"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "Microservices guide",
+        "url": "https://martinfowler.com/microservices/"
+      }
+    },
+    "RabbitMQ": {
+      "hours": 6,
+      "exercise": {
+        "prompt": "Move one slow task of your project to a queue.",
+        "items": [
+          "The request returns before the task ends",
+          "A failed task is tried again",
+          "Handling a message twice does no harm"
+        ]
+      },
+      "resource": {
+        "kind": "docs",
+        "title": "RabbitMQ tutorials",
+        "url": "https://www.rabbitmq.com/tutorials"
+      }
+    }
+  },
+  "roles": {
+    "Backend Engineer": [
+      {
+        "skill": "REST API",
+        "reason": "Most backend work is offering data to other programs."
+      },
+      {
+        "skill": "SQL",
+        "reason": "You read and write stored data every day."
+      },
+      {
+        "skill": "Docker",
+        "reason": "Your service should run the same way everywhere."
+      }
+    ],
+    "Cloud Engineer": [
+      {
+        "skill": "AWS",
+        "reason": "It is the most used cloud platform."
+      },
+      {
+        "skill": "Terraform",
+        "reason": "Cloud resources are described in code, not clicked together."
+      },
+      {
+        "skill": "Linux",
+        "reason": "Almost everything in the cloud runs on it."
+      },
+      {
+        "skill": "Docker",
+        "reason": "Most cloud services run containers."
+      }
+    ],
+    "Data Analyst": [
+      {
+        "skill": "SQL",
+        "reason": "The data you analyze lives in databases."
+      },
+      {
+        "skill": "Pandas",
+        "reason": "It cleans and combines data a spreadsheet cannot hold."
+      },
+      {
+        "skill": "Tableau",
+        "reason": "Your results have to be read by others."
+      }
+    ],
+    "Data Engineer": [
+      {
+        "skill": "SQL",
+        "reason": "Pipelines read from and write to databases."
+      },
+      {
+        "skill": "Data Engineering",
+        "reason": "Building reliable pipelines is the core of the job."
+      },
+      {
+        "skill": "Pandas",
+        "reason": "It is the common tool for shaping data."
+      },
+      {
+        "skill": "Docker",
+        "reason": "Pipelines have to run the same way every night."
+      }
+    ],
+    "Data Scientist": [
+      {
+        "skill": "SQL",
+        "reason": "You have to get the data before you can model it."
+      },
+      {
+        "skill": "Pandas",
+        "reason": "Most of the work is preparing data."
+      },
+      {
+        "skill": "NumPy",
+        "reason": "The numeric tools are built on it."
+      },
+      {
+        "skill": "Machine Learning",
+        "reason": "Models are how you answer the harder questions."
+      }
+    ],
+    "DevOps Engineer": [
+      {
+        "skill": "Linux",
+        "reason": "The servers you look after run it."
+      },
+      {
+        "skill": "Docker",
+        "reason": "Containers are how software is packaged."
+      },
+      {
+        "skill": "Kubernetes",
+        "reason": "It runs those containers in production."
+      },
+      {
+        "skill": "Terraform",
+        "reason": "Infrastructure is kept in code."
+      },
+      {
+        "skill": "GitHub Actions",
+        "reason": "Builds and releases are automated."
+      }
+    ],
+    "Embedded Engineer": [
+      {
+        "skill": "C++",
+        "reason": "Most devices and their libraries are programmed in it."
+      },
+      {
+        "skill": "Linux",
+        "reason": "Many devices run it, and so do the build tools."
+      },
+      {
+        "skill": "Git",
+        "reason": "Firmware versions have to be traceable."
+      }
+    ],
+    "Engineering Manager": [
+      {
+        "skill": "Agile",
+        "reason": "You help the team deliver in small, useful steps."
+      },
+      {
+        "skill": "Scrum",
+        "reason": "Many teams you will lead work this way."
+      },
+      {
+        "skill": "Jira",
+        "reason": "It is where most teams track their work."
+      }
+    ],
+    "Frontend Engineer": [
+      {
+        "skill": "HTML",
+        "reason": "Every page is built on it."
+      },
+      {
+        "skill": "CSS",
+        "reason": "It decides how the page looks on every screen."
+      },
+      {
+        "skill": "React.js",
+        "reason": "It is the most asked-for frontend library."
+      }
+    ],
+    "Full-stack Engineer": [
+      {
+        "skill": "HTML",
+        "reason": "You build the page too."
+      },
+      {
+        "skill": "CSS",
+        "reason": "You make the page usable on every screen."
+      },
+      {
+        "skill": "REST API",
+        "reason": "It connects your page to your server."
+      },
+      {
+        "skill": "SQL",
+        "reason": "You also own the stored data."
+      }
+    ],
+    "Game Developer": [
+      {
+        "skill": "C++",
+        "reason": "Most game engines are written in it."
+      },
+      {
+        "skill": "Git",
+        "reason": "Code and assets change every day."
+      }
+    ],
+    "Machine Learning Engineer": [
+      {
+        "skill": "Pandas",
+        "reason": "Training starts with prepared data."
+      },
+      {
+        "skill": "NumPy",
+        "reason": "Models work on its arrays."
+      },
+      {
+        "skill": "Machine Learning",
+        "reason": "You have to know what a good model is."
+      },
+      {
+        "skill": "Docker",
+        "reason": "A trained model has to be shipped."
+      }
+    ],
+    "Mobile Engineer": [
+      {
+        "skill": "REST API",
+        "reason": "Apps get their data from one."
+      },
+      {
+        "skill": "Firebase",
+        "reason": "It covers sign-in, storage and messages for many apps."
+      },
+      {
+        "skill": "GitHub Actions",
+        "reason": "App builds should not depend on your laptop."
+      }
+    ],
+    "Platform Engineer": [
+      {
+        "skill": "Docker",
+        "reason": "Teams hand you containers."
+      },
+      {
+        "skill": "Kubernetes",
+        "reason": "Most internal platforms are built on it."
+      },
+      {
+        "skill": "Terraform",
+        "reason": "The platform itself is kept in code."
+      },
+      {
+        "skill": "Grafana",
+        "reason": "Teams need to see how their services do."
+      }
+    ],
+    "QA Engineer": [
+      {
+        "skill": "Playwright",
+        "reason": "It tests the product the way a user does."
+      },
+      {
+        "skill": "Postman",
+        "reason": "It checks an API without its page."
+      },
+      {
+        "skill": "Jira",
+        "reason": "It is where most teams track bugs."
+      }
+    ],
+    "Security Engineer": [
+      {
+        "skill": "Linux",
+        "reason": "You have to know the systems you protect."
+      },
+      {
+        "skill": "JWT",
+        "reason": "Many sign-ins depend on it, and many get it wrong."
+      },
+      {
+        "skill": "Bash",
+        "reason": "Checks are scripted, not done by hand."
+      },
+      {
+        "skill": "Docker",
+        "reason": "Container images are a common weak spot."
+      }
+    ],
+    "Site Reliability Engineer": [
+      {
+        "skill": "Linux",
+        "reason": "Finding a problem often ends on the machine."
+      },
+      {
+        "skill": "Kubernetes",
+        "reason": "It runs the services you keep alive."
+      },
+      {
+        "skill": "Grafana",
+        "reason": "You cannot fix what you cannot see."
+      },
+      {
+        "skill": "Terraform",
+        "reason": "A lost system has to be rebuilt from code."
+      }
+    ],
+    "Software Architect": [
+      {
+        "skill": "Microservices",
+        "reason": "You decide when splitting a system is worth it."
+      },
+      {
+        "skill": "REST API",
+        "reason": "Systems meet at their APIs."
+      },
+      {
+        "skill": "RabbitMQ",
+        "reason": "Queues keep systems independent of each other."
+      },
+      {
+        "skill": "Docker",
+        "reason": "It shapes how systems are delivered."
+      }
+    ],
+    "Software Engineer": [
+      {
+        "skill": "Git",
+        "reason": "Every team works with it."
+      },
+      {
+        "skill": "SQL",
+        "reason": "Almost every product stores data."
+      },
+      {
+        "skill": "REST API",
+        "reason": "Almost every product offers or uses one."
+      }
+    ],
+    "Solutions Architect": [
+      {
+        "skill": "AWS",
+        "reason": "Most solutions you design run in a cloud."
+      },
+      {
+        "skill": "Microservices",
+        "reason": "You weigh one system against many."
+      },
+      {
+        "skill": "REST API",
+        "reason": "Solutions are joined through APIs."
+      }
+    ],
+    "Tech Lead": [
+      {
+        "skill": "Agile",
+        "reason": "You help the team deliver in small, useful steps."
+      },
+      {
+        "skill": "Microservices",
+        "reason": "You decide how the system is split."
+      },
+      {
+        "skill": "GitHub Actions",
+        "reason": "The team's checks should run by themselves."
+      }
+    ]
+  }
+}
