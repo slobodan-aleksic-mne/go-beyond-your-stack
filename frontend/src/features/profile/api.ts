@@ -1,54 +1,48 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { keys } from "@/api/keys";
-import type { GoalCreate, Profile, ProfileUpdate } from "@/types";
+import { command, request, send, userUrl } from "@/api/client";
+import { journeyKeys, keys } from "@/api/keys";
+import type { GoalCard, PathBadges, Profile } from "@/types";
 
-import profileMock from "./mocks/profile.json";
+/** GET /api/users/{id}/profile: header line, badges and the four facts, all from the API. */
+export const useProfile = (userId: string) =>
+  useQuery({
+    queryKey: keys.profile(userId),
+    queryFn: () => request<Profile>(userUrl(userId, "/profile")),
+  });
 
-// Mock state: persists until reload. Each function keeps the signature of its real endpoint.
-let profileState = structuredClone(profileMock) as Profile;
+/** GET /api/users/{id}/goal-card: the goal card with path progress. */
+export const useGoalCard = (userId: string) =>
+  useQuery({
+    queryKey: keys.goalCard(userId),
+    queryFn: () => request<GoalCard>(userUrl(userId, "/goal-card")),
+  });
 
-/** GET /api/users/{userId}/profile */
-export async function getProfile(_userId: string): Promise<Profile> {
-  return profileState;
-}
-
-/** PUT /api/users/{userId}/profile */
-export async function updateProfile(_userId: string, input: ProfileUpdate): Promise<Profile> {
-  profileState = { ...profileState, ...input };
-  return profileState;
-}
-
-/**
- * PUT /api/users/{userId}/goal — the API deactivates the old goal, saves the new one and
- * replans. Mock only: the tier is decided by the API, so the mock leaves it empty.
- */
-export async function setGoal(_userId: string, input: GoalCreate): Promise<Profile> {
-  profileState = { ...profileState, goal: { ...input, id: crypto.randomUUID(), tier: null } };
-  return profileState;
-}
-
-export function useProfile(userId: string) {
-  return useQuery({ queryKey: keys.profile(userId), queryFn: () => getProfile(userId) });
-}
-
-export function useUpdateProfile(userId: string) {
-  const qc = useQueryClient();
+/** PUT /api/users/{id}: the name, validated by the API (required, up to 60). */
+/** PUT /api/users/{id}/home-stack: a stack from GET /api/home-stacks; every journey view refreshes. */
+export function useSetHomeStack(userId: string) {
+  const client = useQueryClient();
   return useMutation({
-    mutationFn: (input: ProfileUpdate) => updateProfile(userId, input),
-    onSuccess: () => qc.invalidateQueries({ queryKey: keys.profile(userId) }),
+    mutationFn: (homeStack: string) =>
+      request<{ message: string }>(userUrl(userId, "/home-stack"), send("PUT", { homeStack })),
+    onSuccess: () => journeyKeys.forEach((queryKey) => void client.invalidateQueries({ queryKey })),
   });
 }
 
-export function useSetGoal(userId: string) {
-  const qc = useQueryClient();
+export function useRename(userId: string) {
+  const client = useQueryClient();
   return useMutation({
-    mutationFn: (input: GoalCreate) => setGoal(userId, input),
+    mutationFn: (name: string) => command(userUrl(userId), send("PUT", { name })),
     onSuccess: () => {
-      // A new goal changes the gap and creates a new path version.
-      for (const key of [keys.profile, keys.gap, keys.path, keys.history]) {
-        void qc.invalidateQueries({ queryKey: key(userId) });
-      }
+      void client.invalidateQueries({ queryKey: keys.profile(userId) });
+      void client.invalidateQueries({ queryKey: keys.me });
     },
   });
 }
+
+/** GET /api/users/{id}/badges/{path}: one path's badges, for the profile's badge dialog. */
+export const usePathBadges = (userId: string, path: string) =>
+  useQuery({
+    queryKey: [...keys.profile(userId), "badges", path],
+    queryFn: () => request<PathBadges>(userUrl(userId, `/badges/${encodeURIComponent(path)}`)),
+  });
