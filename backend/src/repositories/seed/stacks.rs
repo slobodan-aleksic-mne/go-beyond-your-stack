@@ -9,18 +9,14 @@ use crate::ports::RepoError;
 
 /// The home stack rows in `STACK_TIERS.md` order, then the distances between them.
 pub(super) async fn stacks(tx: &mut Tx, files: &SeedFiles) -> Result<(), RepoError> {
-    let skill_of = |name: &Option<String>| {
-        let row = name
-            .as_ref()
-            .and_then(|n| files.skills.iter().find(|s| &s.name == n));
-        row.map(|row| SkillId::from_graph_id(row.id).0)
-    };
-    let names: Vec<&str> = files
+    let skill_of = |name: &str| files.skills.iter().find(|row| row.name == name);
+    let names: Vec<&str> = files.stacks.iter().map(|row| row.stack.as_str()).collect();
+    let skills: Vec<Option<Uuid>> = files
         .stacks
         .iter()
-        .map(|(stack, _)| stack.as_str())
+        .map(|row| row.language.as_deref().and_then(skill_of))
+        .map(|row| row.map(|row| SkillId::from_graph_id(row.id).0))
         .collect();
-    let skills: Vec<Option<Uuid>> = files.stacks.iter().map(|(_, s)| skill_of(s)).collect();
     sqlx::query(
         "INSERT INTO stack_tiers (stack, language_skill_id, position)
          SELECT stack, skill, position::smallint
@@ -32,9 +28,13 @@ pub(super) async fn stacks(tx: &mut Tx, files: &SeedFiles) -> Result<(), RepoErr
     .bind(&skills)
     .execute(&mut **tx)
     .await?;
-    let from: Vec<&str> = files.distances.iter().map(|d| d.0.as_str()).collect();
-    let to: Vec<&str> = files.distances.iter().map(|d| d.1.as_str()).collect();
-    let distance: Vec<&str> = files.distances.iter().map(|d| d.2).collect();
+    let from: Vec<&str> = files.distances.iter().map(|d| d.from.as_str()).collect();
+    let to: Vec<&str> = files.distances.iter().map(|d| d.to.as_str()).collect();
+    let distance: Vec<&str> = files
+        .distances
+        .iter()
+        .map(|d| d.distance.as_str())
+        .collect();
     sqlx::query(
         "INSERT INTO stack_distances (from_stack, to_language, distance)
          SELECT * FROM UNNEST($1::text[], $2::text[], $3::text[])

@@ -2,6 +2,7 @@
 //! the home stack tiers and distances, and the job titles. Custom skills are never touched.
 
 mod files;
+mod ordered;
 mod stacks;
 mod upsert;
 

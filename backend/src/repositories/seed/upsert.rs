@@ -40,6 +40,10 @@ pub async fn run(pool: &PgPool, dir: &Path) -> Result<SeedReport, RepoError> {
         tracing::warn!(graph_id = id, "parent missing; stored without one");
     }
     let mut tx = pool.begin().await?;
+    // No lock_timeout here: a second instance must wait for the first one's seed, not fail.
+    sqlx::query("SET LOCAL statement_timeout = '30s'")
+        .execute(&mut *tx)
+        .await?;
     sqlx::query("SELECT pg_advisory_xact_lock(hashtext('seed-skills'))")
         .execute(&mut *tx)
         .await?;
@@ -97,11 +101,24 @@ async fn skills(tx: &mut Tx, graph: &graph::Graph) -> Result<(), RepoError> {
     Ok(())
 }
 
-/// One relation per parent link; a changed kind is updated.
+/// One relation per parent link; a changed kind is updated, and a graph link the files no
+/// longer have (a reversal added later) is removed, so the old direction never stays behind.
 async fn relations(tx: &mut Tx, graph: &graph::Graph) -> Result<(), RepoError> {
     let from: Vec<Uuid> = graph.relations.iter().map(|r| r.from.0).collect();
     let to: Vec<Uuid> = graph.relations.iter().map(|r| r.to.0).collect();
     let kinds: Vec<&str> = graph.relations.iter().map(|r| r.kind.as_str()).collect();
+    sqlx::query(
+        "DELETE FROM skill_relations r
+         USING skills a, skills b
+         WHERE a.id = r.from_skill_id AND b.id = r.to_skill_id
+           AND a.source = 'graph' AND b.source = 'graph'
+           AND (r.from_skill_id, r.to_skill_id) NOT IN
+               (SELECT * FROM UNNEST($1::uuid[], $2::uuid[]))",
+    )
+    .bind(&from)
+    .bind(&to)
+    .execute(&mut **tx)
+    .await?;
     sqlx::query(
         "INSERT INTO skill_relations (from_skill_id, to_skill_id, kind)
          SELECT * FROM UNNEST($1::uuid[], $2::uuid[], $3::text[])
@@ -182,6 +199,38 @@ mod tests {
                 .await
                 .unwrap();
         assert_eq!(rust, None, "Rust is a home stack row with no graph skill");
+    }
+
+    #[sqlx::test]
+    async fn reordered_lists_and_a_new_reversal_seed_cleanly(pool: PgPool) {
+        run(&pool, &seed_dir_with(&[])).await.unwrap();
+        // Positions swap (deferred unique), and Django under Python is turned round.
+        let mut titles: Vec<String> =
+            serde_json::from_str(include_str!("../../../seed/job_titles.json")).unwrap();
+        titles.reverse();
+        let mut kinds: serde_json::Value =
+            serde_json::from_str(include_str!("../../../seed/skill_kinds.json")).unwrap();
+        let reversal = serde_json::json!({"parent": "Python", "child": "Django"});
+        kinds["reversed"].as_array_mut().unwrap().push(reversal);
+        let titles = serde_json::to_string(&titles).unwrap();
+        let kinds = serde_json::to_string(&kinds).unwrap();
+        let dir = seed_dir_with(&[("job_titles.json", &titles), ("skill_kinds.json", &kinds)]);
+        run(&pool, &dir).await.unwrap();
+
+        let first: String = sqlx::query_scalar("SELECT title FROM job_titles WHERE position = 1")
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+        assert_eq!(first, "Tech Lead");
+        assert_eq!(parent_of(&pool, "Python").await.as_deref(), Some("Django"));
+        let old: i64 = sqlx::query_scalar(
+            "SELECT count(*) FROM skill_relations r JOIN skills a ON a.id = r.from_skill_id
+             JOIN skills b ON b.id = r.to_skill_id WHERE a.name = 'Python' AND b.name = 'Django'",
+        )
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+        assert_eq!(old, 0, "the old Python → Django link is gone");
     }
 
     #[sqlx::test]

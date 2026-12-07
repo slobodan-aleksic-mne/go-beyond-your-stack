@@ -3,6 +3,7 @@
 
 use std::collections::{HashMap, HashSet};
 
+use super::check::{self, GraphError};
 use super::{GraphRow, SkillKinds};
 use crate::domain::{RelationKind, SkillId, SkillKind};
 
@@ -34,8 +35,8 @@ pub struct GraphRelation {
     pub kind: RelationKind,
 }
 
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
 /// The combined graph, ready for the seeder.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Graph {
     /// Every graph skill, in file order.
     pub skills: Vec<GraphSkill>,
@@ -45,32 +46,10 @@ pub struct Graph {
     pub dangling: Vec<i32>,
 }
 
-/// Seed data that contradicts itself. The files ship with the app, so this stops startup.
-#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-pub enum GraphError {
-    #[error("skills.json has id {0} twice")]
-    /// Two rows share an id.
-    DuplicateId(i32),
-    #[error("skill_kinds.json names {0}, which skills.json does not have")]
-    /// A name in `skill_kinds.json` is not in `skills.json`.
-    UnknownName(String),
-    #[error("{0} is a parent in skills.json but has no kind in skill_kinds.json")]
-    /// A parent has no kind, so its links would have no meaning.
-    UnclassifiedParent(String),
-}
-
 /// Combines the two files into skills with corrected parents and one relation per parent link.
 pub fn combine(rows: &[GraphRow], kinds: &SkillKinds) -> Result<Graph, GraphError> {
-    let mut by_id = HashMap::new();
-    for row in rows {
-        if by_id.insert(row.id, row).is_some() {
-            return Err(GraphError::DuplicateId(row.id));
-        }
-    }
-    let names: HashSet<&str> = rows.iter().map(|row| row.name.as_str()).collect();
-    if let Some(unknown) = kinds.names().find(|name| !names.contains(name.as_str())) {
-        return Err(GraphError::UnknownName(unknown.clone()));
-    }
+    let by_id = check::rows_by_id(rows, kinds)?;
+    check::reversals(rows, kinds)?;
     let reversed: HashSet<(&str, &str)> = kinds
         .reversed
         .iter()
@@ -96,6 +75,7 @@ pub fn combine(rows: &[GraphRow], kinds: &SkillKinds) -> Result<Graph, GraphErro
             parent_of.entry(row.id).or_insert(parent.id);
         }
     }
+    check::acyclic(&parent_of, &by_id)?;
     for row in rows {
         let parent = parent_of.get(&row.id).and_then(|id| by_id.get(id));
         let id = SkillId::from_graph_id(row.id);
@@ -266,6 +246,59 @@ mod tests {
             Err(GraphError::UnclassifiedParent("Django".into()))
         );
         assert!(GraphError::DuplicateId(2).to_string().contains("twice"));
+    }
+
+    #[test]
+    fn a_name_twice_ignoring_case_is_an_error() {
+        let mut rows = rows();
+        rows.push(row(11, "django", None));
+        let error = combine(&rows, &kinds()).unwrap_err();
+        assert_eq!(error, GraphError::DuplicateName("django".into()));
+        assert_eq!(error.to_string(), "skills.json has the name django twice");
+    }
+
+    #[test]
+    fn a_reversal_must_turn_round_one_real_link() {
+        let mut unmatched = kinds();
+        unmatched.reversed.push(("Python".into(), "Docker".into()));
+        let error = combine(&rows(), &unmatched).unwrap_err();
+        assert_eq!(
+            error,
+            GraphError::UnmatchedReversal("Python".into(), "Docker".into())
+        );
+        assert!(error.to_string().contains("no such link"));
+
+        let mut twice = kinds();
+        twice.reversed.push(("Python".into(), "Django".into()));
+        twice.reversed.push(("Python".into(), "Django".into()));
+        let error = combine(&rows(), &twice).unwrap_err();
+        assert_eq!(error, GraphError::ReversedTwice("Python".into()));
+        assert!(error.to_string().contains("two links"));
+    }
+
+    #[test]
+    fn parents_that_loop_are_a_cycle() {
+        let mut kinds = kinds();
+        kinds.platforms.extend(["Ant".to_owned(), "Bee".to_owned()]);
+        let mut rows = rows();
+        rows.extend([row(20, "Ant", Some(21)), row(21, "Bee", Some(20))]);
+        let error = combine(&rows, &kinds).unwrap_err();
+        assert!(matches!(&error, GraphError::Cycle(name) if name == "Ant" || name == "Bee"));
+        assert!(error.to_string().ends_with("form a cycle"));
+    }
+
+    #[test]
+    fn errors_describe_the_file_problem() {
+        assert!(
+            GraphError::UnknownName("Cobol".into())
+                .to_string()
+                .contains("Cobol")
+        );
+        assert!(
+            GraphError::UnclassifiedParent("Django".into())
+                .to_string()
+                .contains("no kind")
+        );
     }
 
     #[test]

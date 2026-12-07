@@ -2,8 +2,10 @@
 //! `seed/skill_kinds.json`, which names each skill's kind and the parent links the file has
 //! backwards.
 
+pub mod check;
 pub mod combine;
 pub mod kinds;
 
-pub use combine::{Graph, GraphError, GraphRelation, GraphSkill, combine};
+pub use check::GraphError;
+pub use combine::{Graph, GraphRelation, GraphSkill, combine};
 pub use kinds::{GraphRow, SkillKinds};

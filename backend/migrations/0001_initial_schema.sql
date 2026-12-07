@@ -40,7 +40,8 @@ CREATE INDEX skill_relations_to ON skill_relations (to_skill_id);
 CREATE TABLE stack_tiers (
     stack             text PRIMARY KEY,
     language_skill_id uuid REFERENCES skills (id),
-    position          smallint NOT NULL UNIQUE
+    -- Deferred: a reordered seed list may swap positions inside one statement.
+    position          smallint NOT NULL UNIQUE DEFERRABLE INITIALLY DEFERRED
 );
 
 CREATE TABLE stack_distances (
@@ -53,7 +54,7 @@ CREATE TABLE stack_distances (
 -- General job titles (never stack-specific); also the roles a goal can aim for.
 CREATE TABLE job_titles (
     title    text PRIMARY KEY CHECK (char_length(title) BETWEEN 1 AND 80),
-    position smallint NOT NULL UNIQUE
+    position smallint NOT NULL UNIQUE DEFERRABLE INITIALLY DEFERRED
 );
 
 -- ── Users and their profile ─────────────────────────────────────────────────────────────────
