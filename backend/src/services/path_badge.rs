@@ -3,10 +3,12 @@
 
 use std::sync::Arc;
 
+use crate::domain::graph::SkillGraph;
 use crate::domain::path_badge::{Badge, badges};
+use crate::domain::stack_plan::fit::Have;
 use crate::domain::{UserId, UserPathId};
 use crate::services::journey::Journeys;
-use crate::services::{ServiceError, ServiceResult};
+use crate::services::{LearnedService, ServiceError, ServiceResult};
 
 /// One path's badges.
 #[derive(Debug, Clone)]
@@ -21,33 +23,39 @@ pub struct PathBadges {
 #[derive(Debug)]
 pub struct PathBadgeService {
     journeys: Arc<Journeys>,
+    learned: Arc<LearnedService>,
 }
 
 impl PathBadgeService {
-    /// A service over the journeys.
+    /// A service over the journeys and what the paths taught (the header counts the same badges).
     #[must_use]
-    pub fn new(journeys: Arc<Journeys>) -> Self {
-        Self { journeys }
+    pub fn new(journeys: Arc<Journeys>, learned: Arc<LearnedService>) -> Self {
+        Self { journeys, learned }
     }
 
     /// The badges of the goal `path` is a version of; 404 when it is none of the user's.
     pub async fn list(&self, user: UserId, path: UserPathId) -> ServiceResult<PathBadges> {
-        let profile = self.journeys.users.get(user).await?;
-        let goals = self.journeys.goals.list(user).await?;
-        for goal in &goals {
+        self.journeys.users.get(user).await?;
+        let mut found = None;
+        for goal in self.journeys.goals.list(user).await? {
             let versions = self.journeys.paths.list(goal.id).await?;
-            if versions.iter().any(|v| v.id == path) {
-                let journey = self.journeys.of(profile, goal.clone(), &goals).await?;
-                let items = badges(&journey.plan, &journey.steps, journey.done)
-                    .into_iter()
-                    .map(|b| Badge { is_new: false, ..b })
-                    .collect();
-                return Ok(PathBadges {
-                    title: journey.goal.goal.title,
-                    items,
-                });
-            }
+            let latest = versions.last().map(|v| v.id);
+            let is_its = versions.iter().any(|v| v.id == path);
+            found = found.or(latest.filter(|_| is_its).map(|latest| (goal, latest)));
         }
-        Err(ServiceError::NotFound("path"))
+        let (goal, latest) = found.ok_or(ServiceError::NotFound("path"))?;
+        let reached = self.journeys.completions.reached(user).await?;
+        let profile = self.journeys.user_skills.list(user).await?;
+        let have: Have = profile.iter().map(|s| s.skill_id).collect();
+        let graph = SkillGraph::new(self.journeys.skills.graph().await?);
+        let taught = self.learned.taught(&goal, latest, &graph, &have, &reached);
+        let (_, path) = taught.await?;
+        let items = badges(&path.plan, &path.steps, path.done);
+        Ok(PathBadges {
+            title: goal.goal.title,
+            items: (items.into_iter())
+                .map(|b| Badge { is_new: false, ..b })
+                .collect(),
+        })
     }
 }

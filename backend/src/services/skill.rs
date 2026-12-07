@@ -22,17 +22,18 @@ impl SkillService {
     }
 
     /// Matches for `request.q`, leaving out `exclude` (skills the caller already picked, which
-    /// also count as held for the parents), then "add as custom".
+    /// also count as held for the parents), then, with `offer_custom`, "add as custom".
     pub async fn search(
         &self,
         request: &PageRequest,
         exclude: HashSet<SkillId>,
+        offer_custom: bool,
     ) -> ServiceResult<Page<SkillOption>> {
         let graph = SkillGraph::new(self.skills.graph().await?);
         let scope = SearchScope {
             have: exclude.clone(),
             exclude,
-            offer_custom: true,
+            offer_custom,
             ..SearchScope::default()
         };
         Ok(search(&graph, &scope, request))

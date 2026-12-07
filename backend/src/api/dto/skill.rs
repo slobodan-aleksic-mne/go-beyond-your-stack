@@ -8,12 +8,14 @@ use crate::api::paging::Page;
 use crate::domain::graph::quick_add::QuickAddSkill;
 use crate::domain::graph::{SkillOption as Option_, SkillRef};
 
-/// `?exclude=<id,id>`, next to the paging parameters (`PageQuery`, read on its own: serde's
+/// `?exclude=<id,id>&custom=false`, next to the paging parameters (`PageQuery`, read on its own: serde's
 /// `flatten` would read every number in a query string as text).
 #[derive(Debug, Clone, Default, Deserialize)]
 pub struct SkillQuery {
     /// Ids the caller already picked, comma-separated.
     pub exclude: Option<String>,
+    /// `false` leaves out "add as custom": the wizard has no user to store one for.
+    pub custom: Option<bool>,
 }
 
 /// One dropdown row: a stored skill, or "add as custom" (`skillId` null).

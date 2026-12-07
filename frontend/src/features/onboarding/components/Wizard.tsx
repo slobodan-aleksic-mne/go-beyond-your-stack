@@ -27,8 +27,10 @@ export function Wizard({ onCreated }: { onCreated: () => void }) {
   const checkNow = useCheckNow();
   const create = useCreateUser();
 
-  if (options.isPending || !check.data) return <LoadingState label="Loading the setup" />;
   if (options.error) return <ErrorState error={options.error} onRetry={() => options.refetch()} />;
+  // The draft stays in state, so Retry brings the wizard back as it was.
+  if (check.error) return <ErrorState error={check.error} onRetry={() => check.refetch()} />;
+  if (options.isPending || !check.data) return <LoadingState label="Loading the setup" />;
   const c = check.data;
   const done = (id: WizardStepId) => c.steps.find((s) => s.id === id)?.done ?? false;
   const attempted = (id: WizardStepId) => draft.confirmed.includes(id);
@@ -37,7 +39,8 @@ export function Wizard({ onCreated }: { onCreated: () => void }) {
   async function confirm(id: WizardStepId) {
     const next = { ...draft, confirmed: [...new Set([...draft.confirmed, id])] };
     setDraft(next);
-    const result = await checkNow(next);
+    const result = await checkNow(next).catch(() => null);
+    if (!result) return; // The check's own error is on screen.
     const nextOpen = ORDER.find((s) => !result.steps.find((x) => x.id === s)?.done);
     if (result.steps.find((s) => s.id === id)?.done) setOpen(nextOpen ?? "");
   }

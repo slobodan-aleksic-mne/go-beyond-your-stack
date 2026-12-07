@@ -57,7 +57,7 @@ impl AppState {
             user_custom_skill_draft: Arc::new(r.user_custom_skill_draft(journeys.clone())),
             quiz_attempt: Arc::new(QuizAttemptService::new(quizzes.clone())),
             skill_quiz: quizzes,
-            path_badge: Arc::new(PathBadgeService::new(journeys.clone())),
+            path_badge: Arc::new(PathBadgeService::new(journeys.clone(), learned.clone())),
             user_schedule_restart: Arc::new(UserScheduleRestartService::new(
                 journeys.clone(),
                 reports.clone(),

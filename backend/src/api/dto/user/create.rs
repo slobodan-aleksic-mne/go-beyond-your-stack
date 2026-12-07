@@ -34,6 +34,7 @@ pub struct UserCreateSkill {
     /// The skill.
     pub skill_id: Uuid,
     /// Years of experience.
+    #[serde(deserialize_with = "crate::api::dto::years::required")]
     pub years: u8,
     /// 1 to 5.
     pub level: u8,

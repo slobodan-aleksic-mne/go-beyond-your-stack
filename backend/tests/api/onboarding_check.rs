@@ -264,3 +264,40 @@ async fn edge_cases_keep_their_step_open() {
     let c = check(&app, ana_with(&store, role)).await;
     assert_eq!(c["errors"]["goal"], "Pick a stack from the list.");
 }
+
+#[tokio::test]
+async fn years_still_being_typed_are_a_field_message_not_a_broken_request() {
+    let store = Store::seeded();
+    let app = memory_app(&store);
+    for years in [json!(null), json!(-1), json!(1.5), json!(300)] {
+        let mut draft = ana_draft(&store);
+        draft["skills"][0]["years"] = years.clone();
+        let key = format!("years:{}", draft["skills"][0]["skillId"].as_str().unwrap());
+        let c = check(&app, draft.clone()).await;
+        assert_eq!(c["errors"][&key], "Use 0 to 60 years.", "{years}");
+        let saved = post(&app, "/api/v1/users", draft).await;
+        assert_eq!(saved.status, StatusCode::UNPROCESSABLE_ENTITY);
+    }
+    let user = post(&app, "/api/v1/users", ana_draft(&store)).await.json();
+    let user = format!("/api/v1/users/{}", user["userId"].as_str().unwrap());
+    let python = ana_draft(&store)["skills"][0]["skillId"].clone();
+    let skill = format!("{user}/skills/{}", python.as_str().unwrap());
+    let level = |years: Value| json!({"level": 4, "years": years});
+    let kept = crate::support::patch(&app, &skill, level(json!(null))).await;
+    assert_eq!(kept.status, StatusCode::OK, "blank keeps the years");
+    let wrong = crate::support::patch(&app, &skill, level(json!(300))).await;
+    assert_eq!(wrong.json()["fields"]["years"], "Use 0 to 60 years.");
+}
+
+#[tokio::test]
+async fn the_wizards_search_offers_no_custom_skill() {
+    let app = memory_app(&Store::seeded());
+    let found = async |query: &str| {
+        let url = format!("/api/v1/skills?q=zzz{query}");
+        get(app.clone(), &url).await.json()["items"]
+            .as_array()
+            .unwrap()
+            .len()
+    };
+    assert_eq!((found("").await, found("&custom=false").await), (1, 0));
+}

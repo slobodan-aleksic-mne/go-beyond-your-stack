@@ -34,6 +34,7 @@ impl From<Option<gap::GapView>> for UserGapItemList {
                 head_start: q.head_start,
                 estimate: q.estimate,
             },
+            version: v.version,
             action: if v.built { "continue" } else { "generate" }.to_owned(),
             lock_note: v.lock_note,
             missing: GapMissing::of(&v.missing.0, v.missing.1),

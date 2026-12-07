@@ -111,12 +111,13 @@ pub fn gap_view(
             xp_total: xp(&skills),
             xp_earned: xp(&skills) - xp(&open),
             head_start: plan.head_start,
-            estimate: if built {
+            estimate: if built || left < total {
                 format!("{} · {left} of {total} h left", about(left))
             } else {
                 format!("{} · {total} h", about(total))
             },
         },
+        version,
         built,
         lock_note,
         missing: (facts.goal.to_owned(), missing(states, &facts.origins)),

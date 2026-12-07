@@ -57,6 +57,7 @@ pub struct UserSkillCreate {
     /// 1 to 5.
     pub level: u8,
     /// 0 to 60.
+    #[serde(deserialize_with = "crate::api::dto::years::required")]
     pub years: u8,
     /// Level and years for the parents added with it.
     #[serde(default)]
@@ -73,6 +74,7 @@ pub struct UserSkillCreateParent {
     /// 1 to 5.
     pub level: u8,
     /// 0 to 60.
+    #[serde(deserialize_with = "crate::api::dto::years::required")]
     pub years: u8,
 }
 
@@ -84,6 +86,7 @@ pub struct UserSkillUpdate {
     /// 1 to 5.
     pub level: u8,
     /// 0 to 60; left as it is when absent.
+    #[serde(default, deserialize_with = "crate::api::dto::years::optional")]
     pub years: Option<u8>,
 }
 

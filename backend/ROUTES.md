@@ -76,12 +76,12 @@ Notes the frontend already follows:
 - **Sessions (16–18):** until auth is decided the one session's id is `current`
   (`GET`/`DELETE /api/v1/sessions/current`); `POST /api/v1/sessions` takes `{ userId }` or
   `{ demo: true }` ("Skip to demo profile" signs in as the seeded demo user).
-- **Skill search (2)** also takes `exclude=<id,id>` (skills the caller already picked).
+- **Skill search (2)** also takes `exclude=<id,id>` (skills the caller already picked) and
+  `custom=false` (the wizard: no "add as custom").
 - **Skill options (25)** take `for`: none for Profile (skills the user lacks), `gap` for "Add skill"
   on the gap (its skills greyed out).
 - **Path ids:** the frontend reads the active path's id from `GET …/goals` (`items[0].pathId`).
-- **Gap items (42):** `{ status }` is `approved`, `rejected` or `suggested` (undo); "Approve all"
-  sends one PATCH per suggestion. Only a project goal has suggestions (`review` in 40).
+- **Gap items (42):** `{ status }` is `approved`, `rejected` or `suggested` (undo). Only a project goal has suggestions (`review` in 40).
 
 Request and response types: `DTOS.md`. Settings (19–20) hold `ai-assistance` (the AI on/off switch), `study-hours` and `study-days`.
 Status codes and error bodies: `DTOS.md` ("HTTP status codes").

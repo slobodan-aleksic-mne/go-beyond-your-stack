@@ -1,15 +1,16 @@
 //! `LearnedService`: what the user's learning paths gave them, for the Profile services (header,
 //! skills, experience). Read from every goal's saved path; nothing more is stored. No route of its own.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
 use crate::domain::graph::SkillGraph;
-use crate::domain::learned::{EarnedBadges, Learned, LearnedStack, aim, taught};
+use crate::domain::learned::{EarnedBadges, Learned, LearnedStack, Taught, aim, taught};
 use crate::domain::path_badge::badges;
 use crate::domain::stack_catalog::goal_label;
+use crate::domain::stack_plan::StackPlan;
 use crate::domain::stack_plan::fit::Have;
-use crate::domain::{GoalKind, SkillId, User, UserId, UserSkill};
+use crate::domain::{GoalKind, SkillId, User, UserGoal, UserId, UserPathId, UserSkill};
 use crate::services::ServiceResult;
 use crate::services::journey::Journeys;
 
@@ -44,6 +45,21 @@ impl LearnedService {
         Ok(reached.into_keys().collect())
     }
 
+    /// What the path version `path` of `goal` taught a user with `have` on their profile.
+    pub(super) async fn taught(
+        &self,
+        goal: &UserGoal,
+        path: UserPathId,
+        graph: &SkillGraph,
+        have: &Have,
+        reached: &HashMap<SkillId, u8>,
+    ) -> ServiceResult<(StackPlan, Taught)> {
+        let base = self.journeys.plan(goal, graph, &Have::new(), reached)?;
+        let saved = self.journeys.paths.steps(path).await?;
+        let taught = taught(&base, &saved, graph, have, reached);
+        Ok((base, taught))
+    }
+
     /// Everything the paths gave the user, from the versions saved at the time; 404 for an
     /// unknown user. A goal whose stack the catalog lost is logged and left out.
     pub async fn get(&self, id: UserId) -> ServiceResult<Learned> {
@@ -67,12 +83,11 @@ impl LearnedService {
             let Some(version) = self.journeys.paths.list(goal.id).await?.pop() else {
                 continue;
             };
-            let Ok(base) = self.journeys.plan(goal, &graph, &Have::new(), &reached) else {
+            let read = self.taught(goal, version.id, &graph, &have, &reached).await;
+            let Ok((base, path)) = read else {
                 tracing::warn!(stack = goal.goal.stack, "no plan for a stored goal");
                 continue;
             };
-            let saved = self.journeys.paths.steps(version.id).await?;
-            let path = taught(&base, &saved, &graph, &have, &reached);
             // Completion is not mastery: the level is the one the user set, or the plan's
             // carry-over.
             let level = |id: SkillId| {

@@ -1,7 +1,7 @@
 //! The plain list of the skills missing for the goal, in learning order: what each one is, how
 //! far to go, how long it takes and where it comes from.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use crate::domain::SkillId;
 use crate::domain::project_skill::ProjectSkill;
@@ -33,6 +33,8 @@ pub struct Origins<'a> {
     pub in_stack: &'a HashSet<SkillId>,
     /// "Backend Engineer" for a role goal.
     pub role: Option<&'a str>,
+    /// The levels reached on any path: a skill done elsewhere is not missing here.
+    pub reached: &'a HashMap<SkillId, u8>,
     /// What was suggested for a project goal.
     pub suggestions: &'a [ProjectSkill],
 }
@@ -55,6 +57,7 @@ impl Origins<'_> {
 pub fn missing(states: &[StepState], origins: &Origins<'_>) -> Vec<MissingSkill> {
     (states.iter())
         .filter(|x| x.status != StepStatus::Done)
+        .filter(|x| (origins.reached.get(&x.step.skill_id)).is_none_or(|l| *l < x.step.target))
         .filter_map(|x| {
             let skill = x.step.skill.as_ref()?;
             Some(MissingSkill {
@@ -86,7 +89,13 @@ mod tests {
             ..skill(id, &[])
         };
         let skills = ["done", "stack", "role"].map(|id| skill(id, &[]));
-        let plan = plan([&skills[..], &[added("project"), added("own")]].concat());
+        let plan = plan(
+            [
+                &skills[..],
+                &[added("project"), added("own"), skill("elsewhere", &[])],
+            ]
+            .concat(),
+        );
         let id = |i: usize| plan.skills[i].skill_id;
         let suggestions = [ProjectSkill {
             skill_id: id(3),
@@ -100,6 +109,7 @@ mod tests {
             stack: "Elixir",
             in_stack: &in_stack,
             role: Some("Tech Lead"),
+            reached: &HashMap::from([(id(5), 3), (id(1), 2)]),
             suggestions: &suggestions,
         };
         let states = states_of(&steps_of(&plan), 1, false);

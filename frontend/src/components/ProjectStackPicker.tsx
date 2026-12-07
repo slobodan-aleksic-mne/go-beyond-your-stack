@@ -55,7 +55,9 @@ export function ProjectStackPicker({ description, homeStack, userId, value, onCh
         <FallbackBanner message={data.notice} onRetry={run} retrying={suggest.isPending} />
       )}
       {!data && (
-        <p className="text-xs text-muted-foreground">Skip it to build with Elixir / Phoenix.</p>
+        <p className="text-xs text-muted-foreground">
+          Optional: without one, the project is built with a default stack you can change later.
+        </p>
       )}
       {data && (
         <div role="radiogroup" aria-label="Build it with" className="space-y-2">

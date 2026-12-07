@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRef } from "react";
 
 import { API, command, query, request, send } from "@/api/client";
 import { keys } from "@/api/keys";
@@ -52,7 +53,7 @@ export function useCheckNow() {
     });
 }
 
-/** GET /api/v1/skills?q=&exclude=: graph skills first; a custom skill when none match. */
+/** GET /api/v1/skills?q=&exclude=: graph skills only (custom=false: a custom skill needs a saved user). */
 export function useSkillSearch(q: string, exclude: string[]) {
   return useQuery({
     queryKey: keys.skillSearch(`onboarding:${exclude.join(",")}`, q),
@@ -65,16 +66,19 @@ export function useSkillSearch(q: string, exclude: string[]) {
 /** The public skill search (one page is enough for a search box). */
 export const searchSkills = (q: string, exclude: string[]) =>
   request<OptionPageOf<SkillOption>>(
-    `${API}/skills${query({ q, exclude: exclude.join(",") || undefined })}`,
+    `${API}/skills${query({ q, exclude: exclude.join(",") || undefined, custom: "false" })}`,
   ).then((p) => p.items);
 
 /** POST /api/v1/users (user, skills and goal in one transaction), then POST /api/v1/sessions as
  * them. Every cached query is stale after. */
 export function useCreateUser() {
   const client = useQueryClient();
+  // Kept when only the sign-in failed, so trying again does not create the profile twice.
+  const created = useRef<string | null>(null);
   return useMutation({
     mutationFn: async (draft: OnboardingDraft) => {
-      const { userId } = await request<CurrentUser>(`${API}/users`, send("POST", draft));
+      created.current ??= (await request<CurrentUser>(`${API}/users`, send("POST", draft))).userId;
+      const userId = created.current;
       return request<SessionView>(`${API}/sessions`, send("POST", { userId }));
     },
     onSuccess: () => client.resetQueries(),

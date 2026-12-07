@@ -6,6 +6,7 @@ use std::sync::Arc;
 
 use crate::domain::skill_checklist_item::{CompletionError, checklist, items_of, may_complete};
 use crate::domain::skill_completion::finished_project;
+use crate::domain::stack_plan::steps::done_count;
 use crate::domain::validation::FieldErrors;
 use crate::domain::{SkillId, UserId};
 use crate::ports::{Clock, UserProjectRepository};
@@ -64,7 +65,10 @@ impl SkillCompletionService {
         completions
             .complete(user, skill, step.target.max(1))
             .await?;
-        if journey.done + 1 < journey.steps.len() {
+        // A later step may be done already, on another goal's path.
+        let mut reached = journey.reached.clone();
+        reached.insert(skill, step.target.max(1));
+        if done_count(&journey.steps, &reached) < journey.steps.len() {
             return Ok(());
         }
         self.journeys.goals.finish(user, journey.goal.id).await?;

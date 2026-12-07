@@ -32,6 +32,8 @@ export type GapCard = {
 export type StackGap = {
   mode: "stack";
   editable: boolean;
+  /** The path version shown; every edit sends it back, so a change made elsewhere is noticed. */
+  version: number;
   quest: {
     title: string;
     /** For a role or project goal built on this stack, e.g. "Project · Order dashboard". */

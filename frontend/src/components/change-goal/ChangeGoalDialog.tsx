@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
 
+import { ErrorState } from "@/components/ErrorState";
 import { GoalPicker } from "@/components/GoalPicker";
 import { PathChangeColumns } from "@/components/PathChangeColumns";
 import { Button } from "@/components/ui/button";
@@ -56,6 +57,12 @@ export function ChangeGoalDialog({ userId, initialType, onClose }: ChangeGoalDia
             Pick a role, a project or a new stack and preview what happens to your path.
           </DialogDescription>
         </DialogHeader>
+        {options.error && <ErrorState error={options.error} onRetry={() => options.refetch()} />}
+        {!reviewing && picked && preview.error && (
+          <p role="alert" className="text-sm text-danger">
+            {preview.error.message}
+          </p>
+        )}
         {!reviewing && options.data && (
           <GoalPicker
             idPrefix="goal"

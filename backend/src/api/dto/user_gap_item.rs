@@ -6,6 +6,7 @@ use uuid::Uuid;
 
 use crate::api::dto::user_goal::Distance;
 
+mod addable;
 mod card;
 mod edit;
 mod missing;
@@ -13,6 +14,7 @@ mod review;
 mod tree;
 mod view;
 
+pub use addable::GapAddable;
 pub use card::{GapCard, GapCarry, GapLevel, GapPriority};
 pub use edit::{
     GapItemStatus, UserGapItemCreate, UserGapItemDelete, UserGapItemSaved, UserGapItemUpdate,
@@ -87,17 +89,6 @@ pub struct GapStart {
     pub text: String,
 }
 
-/// A skill that can be added.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
-#[serde(rename_all = "camelCase")]
-#[ts(export)]
-pub struct GapAddable {
-    /// The skill.
-    pub skill_id: Uuid,
-    /// Its name.
-    pub name: String,
-}
-
 /// The gap of a stack goal (`StackGap` in the client).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -107,6 +98,8 @@ pub struct StackGap {
     pub editable: bool,
     /// The header.
     pub quest: GapQuest,
+    /// The path version this gap shows (0 before the path): send it as `expectedVersion`.
+    pub version: u32,
     /// "generate" before the path, "continue" after.
     pub action: String,
     /// Why edits behave as they do now.
@@ -127,7 +120,7 @@ pub struct StackGap {
     pub addable: Vec<GapAddable>,
 }
 
-/// The gap with no goal yet.
+/// No goal yet.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 #[ts(export)]
 pub struct EmptyGap {

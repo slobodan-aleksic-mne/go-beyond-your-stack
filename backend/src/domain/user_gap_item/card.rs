@@ -54,7 +54,7 @@ fn state(x: &StepState, all: &[StepState], built: bool) -> (String, Tone) {
         })
         .cloned()
         .collect();
-    if !built {
+    if !built && x.status != StepStatus::Done {
         return match skill {
             Some(s) if s.added => (
                 "Added by you · after the language basics".into(),
@@ -64,10 +64,7 @@ fn state(x: &StepState, all: &[StepState], built: bool) -> (String, Tone) {
                 let from = s.carry.as_ref().map_or("your stack", |c| c.from.as_str());
                 (format!("Partly known from {from}"), Tone::Partly)
             }
-            _ if !x.step.needs.is_empty() => (
-                format!("Locked · needs {}", names(&x.step.needs)),
-                Tone::Locked,
-            ),
+            _ if !open.is_empty() => (format!("Locked · needs {}", names(&open)), Tone::Locked),
             _ => ("Ready to start".into(), Tone::Ready),
         };
     }

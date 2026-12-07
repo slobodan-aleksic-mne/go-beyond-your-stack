@@ -122,3 +122,54 @@ async fn an_unrated_skill_waits_and_a_lost_stack_breaks_nothing(pool: PgPool) {
     let profile = get(app.clone(), &user).await;
     assert_eq!(profile.status, StatusCode::OK, "the profile still opens");
 }
+
+#[sqlx::test(migrations = false)]
+async fn a_role_on_a_finished_stack_finishes_too(pool: PgPool) {
+    let app = pg_app(&pool).await;
+    let user = new_user(&app, "Mia").await;
+    finish(&app, &user, "rust-lang").await;
+    // An empty profile carries nothing over, so no badge says it did; the dialog agrees.
+    let profile = get(app.clone(), &user).await.json();
+    let badge = &profile["badges"][0];
+    assert!(
+        !badge["hint"].as_str().unwrap().contains("Bridge"),
+        "{badge}"
+    );
+    let path = badge["pathId"].as_str().unwrap();
+    let dialog = get(app.clone(), &format!("{user}/paths/{path}/badges"))
+        .await
+        .json();
+    assert_eq!(dialog["earned"], badge["earned"]);
+    // Choosing it again leaves nothing to learn.
+    let again = json!({"type": "stack", "stackId": "rust-lang"});
+    post(&app, format!("{user}/goals"), again).await;
+    let empty = post(&app, format!("{user}/paths"), json!({})).await;
+    assert_eq!(empty.status, StatusCode::CONFLICT);
+    // The capstone is done already; the role's last skill still finishes the goal.
+    let role = json!({"type": "role", "roleId": "Engineering Manager", "stackId": "rust-lang"});
+    post(&app, format!("{user}/goals"), role).await;
+    let gap = get(app.clone(), &format!("{user}/gap-items")).await.json();
+    let missing = gap["missing"]["items"].as_array().unwrap().clone();
+    assert_eq!(missing.len(), 3, "only what the role adds");
+    post(&app, format!("{user}/paths"), json!({})).await;
+    for skill in &missing {
+        let id = skill["skillId"].as_str().unwrap();
+        assert_eq!(mark_done(&app, &user, id).await, StatusCode::CREATED);
+    }
+    let goals = get(app.clone(), &format!("{user}/goals")).await.json();
+    assert_ne!(goals["items"][0]["finished"], Value::Null);
+    let own = json!({"skillId": null, "name": "Celery", "level": 3, "years": 2, "parents": []});
+    post(&app, format!("{user}/skills"), own).await;
+    let older = get(app.clone(), &format!("{user}/paths/{path}/badges")).await;
+    assert_eq!(
+        older.json()["earned"],
+        dialog["earned"],
+        "the first path keeps its own"
+    );
+    let projects = get(app, &format!("{user}/projects")).await.json();
+    assert_eq!(
+        projects["items"].as_array().unwrap().len(),
+        1,
+        "saved as a project"
+    );
+}

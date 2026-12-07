@@ -14,6 +14,10 @@ mod page;
 
 pub use page::{PathPage, PathSummary, page_of};
 
+/// Why a goal with nothing left to learn gets no path.
+const NOTHING_LEFT: &str =
+    "You finished everything this goal needs. Add a skill to the gap, or choose another goal.";
+
 /// The path use cases.
 #[derive(Debug)]
 pub struct UserPathService {
@@ -75,11 +79,14 @@ impl UserPathService {
     }
 
     /// Builds version 1 from the open goal's gap and returns its page; 409 when it is built
-    /// already.
+    /// already or every step is done on another path.
     pub async fn create(&self, user: UserId) -> ServiceResult<PathPage> {
         let journey = self.journeys.open(user).await?;
         if journey.is_built() {
             return Err(ServiceError::Conflict("Your path is already built.".into()));
+        }
+        if journey.done == journey.steps.len() {
+            return Err(ServiceError::Conflict(NOTHING_LEFT.into()));
         }
         let path = first_version(&journey.steps);
         self.journeys

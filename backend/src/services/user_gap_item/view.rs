@@ -102,6 +102,7 @@ pub fn gap_of(journey: &Journey, catalog: &StackCatalog) -> GapView {
             stack: &stack,
             in_stack: &in_stack,
             role: goal.role.as_deref(),
+            reached: &journey.reached,
             suggestions: &journey.suggestions,
         },
     };

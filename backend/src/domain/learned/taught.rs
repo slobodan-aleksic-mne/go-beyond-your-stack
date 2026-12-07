@@ -1,11 +1,12 @@
 //! What one path taught, from the version saved at the time and the levels reached: a later
-//! change to the profile, or another finished path, never takes it away.
+//! change to the profile, or another finished path, never takes a skill away. (The badge for
+//! carry-over counts the home skills the user has now.)
 
 use std::collections::HashMap;
 
 use crate::domain::SkillId;
 use crate::domain::graph::SkillGraph;
-use crate::domain::stack_plan::fit::{Have, for_user};
+use crate::domain::stack_plan::fit::{Have, for_user, with_profile};
 use crate::domain::stack_plan::graph_step::step;
 use crate::domain::stack_plan::steps::{Step, steps_of};
 use crate::domain::stack_plan::{PlanSkill, StackPlan};
@@ -38,7 +39,7 @@ pub fn taught(
     let mut plan = if base.from_graph {
         base.clone()
     } else {
-        for_user(base, have)
+        with_profile(&for_user(base, have), have)
     };
     let known = std::mem::take(&mut plan.skills);
     plan.skills = (saved.iter().filter(|id| **id != plan.capstone.skill_id))

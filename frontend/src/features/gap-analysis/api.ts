@@ -5,8 +5,10 @@ import {
   type MutateOptions,
   type UseMutationResult,
 } from "@tanstack/react-query";
+import { useState } from "react";
+import { toast } from "sonner";
 
-import { query, request, send, userUrl } from "@/api/client";
+import { ApiError, query, request, send, userUrl } from "@/api/client";
 import { journeyKeys, keys } from "@/api/keys";
 import { useJourneyPost } from "@/api/useJourneyPost";
 import { usePageUser } from "@/hooks/usePageUser";
@@ -22,29 +24,31 @@ import type {
 
 import { useApproval } from "./components/GapApproval";
 
-export type GapAction = "approve" | "reject" | "undo" | "remove" | "add";
+export type GapAction = "approve" | "reject" | "undo" | "remove";
 
 /** The review actions as the status each sets (PATCH …/gap-items/{item_id} { status }). */
 const STATUS = { approve: "approved", reject: "rejected", undo: "suggested" } as const;
 
-/** POST …/gap-items, DELETE …/gap-items/{item_id}, PATCH …/gap-items/{item_id} { status }.
- * A change that saves a new path version answers with its confirmation text. */
-function change(userId: string, { skillId, action }: { skillId: string; action: GapAction }) {
+/** A removal or review decision, and the path version the user looked at. */
+type Change = { skillId: string; action: GapAction };
+
+/** DELETE …/gap-items/{item_id}?expectedVersion=, PATCH …/gap-items/{item_id} { status }. The
+ * answer is the confirmation text. */
+function change(userId: string, { skillId, action }: Change, expectedVersion?: number) {
   const item = userUrl(userId, `/gap-items/${encodeURIComponent(skillId)}`);
   const [url, init] =
-    action === "add"
-      ? [userUrl(userId, "/gap-items"), send("POST", { skillId })]
-      : action === "remove"
-        ? [item, send("DELETE")]
-        : [item, send("PATCH", { status: STATUS[action] })];
-  return request<{ message?: string } | undefined>(url, init).then((r) => r?.message);
+    action === "remove"
+      ? [`${item}${query({ expectedVersion: expectedVersion?.toString() })}`, send("DELETE")]
+      : [item, send("PATCH", { status: STATUS[action], expectedVersion })];
+  return request<{ message: string }>(url, init).then((r) => r.message);
 }
 
 /** POST …/gap-items with a graph skill, or a custom one with the draft the user accepted. */
-const addSkill = (userId: string, skill: GapSkillAdd) =>
-  request<{ message: string }>(userUrl(userId, "/gap-items"), send("POST", skill)).then(
-    (r) => r.message,
-  );
+const addSkill = (userId: string, skill: GapSkillAdd, expectedVersion?: number) =>
+  request<{ message: string }>(
+    userUrl(userId, "/gap-items"),
+    send("POST", { ...skill, expectedVersion }),
+  ).then((r) => r.message);
 
 /** GET …/skill-options?for=gap&q=: graph skills that can join this gap, then "add as custom". */
 const searchGapSkills = (userId: string, q: string) =>
@@ -80,12 +84,19 @@ export function useGapSkillSearch(query: string) {
   });
 }
 
-function useGapWrite<T, R>(fn: (userId: string, input: T) => Promise<R>) {
+/** A gap edit: sends the version on screen; a conflict (edited elsewhere) reloads the latest. */
+function useGapWrite<T, R>(fn: (userId: string, input: T, version?: number) => Promise<R>) {
   const client = useQueryClient();
   const { userId } = usePageUser();
+  const refresh = () =>
+    journeyKeys.forEach((queryKey) => void client.invalidateQueries({ queryKey }));
   return useMutation({
-    mutationFn: (input: T) => fn(userId, input),
-    onSuccess: () => journeyKeys.forEach((queryKey) => void client.invalidateQueries({ queryKey })),
+    mutationFn: (input: T) => {
+      const gap = client.getQueryData<GapView>(keys.gap(userId));
+      return fn(userId, input, gap?.mode === "stack" ? gap.version : undefined);
+    },
+    onSuccess: refresh,
+    onError: (e) => e instanceof ApiError && e.status === 409 && refresh(),
   });
 }
 
@@ -97,21 +108,28 @@ type PreviewRequest =
 const previewChange = (userId: string, body: PreviewRequest) =>
   request<PathChange | null>(userUrl(userId, "/gap-previews"), send("POST", body));
 
-/** On the Gap page, an add or remove on a built path is shown first and saved only once the
- * user approves it. If the preview fails, the write runs and reports its own error. */
+/** On the Gap page, an edit on a built path is shown first and saved only once the user approves
+ * it. A 404 means the skill is not in the gap (a suggestion turned down): nothing to show, so it is
+ * saved at once. Any other failed preview is reported and nothing is saved. */
 function useApproved<T, R>(
   m: UseMutationResult<R, Error, T>,
   toPreview: (input: T) => PreviewRequest,
 ) {
   const ask = useApproval();
   const { userId } = usePageUser();
+  const [previewing, setPreviewing] = useState(false);
   const mutate = (input: T, options?: MutateOptions<R, Error, T>) => {
     if (!ask) return m.mutate(input, options);
+    const save = () => m.mutate(input, options);
+    setPreviewing(true);
     previewChange(userId, toPreview(input))
-      .then((p) => (p ? ask(p, () => m.mutate(input, options)) : m.mutate(input, options)))
-      .catch(() => m.mutate(input, options));
+      .then((p) => (p ? ask(p, save) : save()))
+      .catch((e: Error) =>
+        e instanceof ApiError && e.status === 404 ? save() : toast.error(e.message),
+      )
+      .finally(() => setPreviewing(false));
   };
-  return { ...m, mutate };
+  return { ...m, mutate, isPending: m.isPending || previewing };
 }
 
 /** Removes a skill, or reviews a suggestion. Approving is an add and turning down an approved one
@@ -119,8 +137,8 @@ function useApproved<T, R>(
  * nothing to preview and is saved at once). */
 export function useGapChange() {
   const m = useGapWrite(change);
-  return useApproved(m, ({ skillId, action }: { skillId: string; action: GapAction }) => ({
-    action: action === "add" || action === "approve" ? "add" : "remove",
+  return useApproved(m, ({ skillId, action }: Change) => ({
+    action: action === "approve" ? "add" : "remove",
     skillId,
   }));
 }

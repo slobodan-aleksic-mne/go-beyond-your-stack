@@ -21,6 +21,10 @@ editable: boolean,
  */
 quest: GapQuest, 
 /**
+ * The path version this gap shows (0 before the path): send it as `expectedVersion`.
+ */
+version: number, 
+/**
  * "generate" before the path, "continue" after.
  */
 action: string, 

@@ -74,6 +74,8 @@ pub struct GapView {
     pub editable: bool,
     /// The header.
     pub quest: Quest,
+    /// The latest path version (0 before the path is built): sent back with every edit.
+    pub version: u32,
     /// The path is built: continue it; else generate it.
     pub built: bool,
     /// Why edits behave as they do now.
