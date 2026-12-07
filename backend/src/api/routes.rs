@@ -5,6 +5,8 @@ pub mod goal_stack;
 pub mod health;
 pub mod home_stack;
 pub mod job_title;
+pub mod onboarding_check;
+pub mod onboarding_option;
 pub mod path_badge;
 pub mod path_progress_report;
 pub mod quiz_attempt;
@@ -43,6 +45,8 @@ pub fn router() -> Router<AppState> {
         .merge(goal_stack::router())
         .merge(goal_role::router())
         .merge(job_title::router())
+        .merge(onboarding_option::router())
+        .merge(onboarding_check::router())
         .merge(user::router())
         .merge(session::router())
         .merge(user_gap_item::router())

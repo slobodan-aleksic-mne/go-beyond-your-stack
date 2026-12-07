@@ -1,8 +1,9 @@
-//! The request of route 37: the goal picked (`GoalChoice` in the client).
+//! The request of route 37: the goal picked (`GoalChoice` in the client), and the goal's kind.
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
+use crate::domain::GoalKind;
 use crate::domain::user_goal::GoalChoice;
 
 /// The goal picked: a stack, a role in a stack, or a project (`GoalChoice` in the client).
@@ -50,6 +51,29 @@ impl From<UserGoalCreate> for GoalChoice {
                 description,
                 stack: stack_id,
             },
+        }
+    }
+}
+
+/// The kind of goal picked.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub enum GoalType {
+    /// A new stack.
+    Stack,
+    /// A role in a stack.
+    Role,
+    /// A project.
+    Project,
+}
+
+impl From<GoalKind> for GoalType {
+    fn from(kind: GoalKind) -> Self {
+        match kind {
+            GoalKind::Stack => Self::Stack,
+            GoalKind::Role => Self::Role,
+            GoalKind::Project => Self::Project,
         }
     }
 }

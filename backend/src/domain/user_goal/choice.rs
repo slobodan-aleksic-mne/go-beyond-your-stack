@@ -36,6 +36,16 @@ pub enum GoalChoice {
 }
 
 impl GoalChoice {
+    /// The kind of goal picked, whether or not it resolves.
+    #[must_use]
+    pub fn kind(&self) -> GoalKind {
+        match self {
+            Self::Stack { .. } => GoalKind::Stack,
+            Self::Role { .. } => GoalKind::Role,
+            Self::Project { .. } => GoalKind::Project,
+        }
+    }
+
     /// The goal this choice stores; 422 with a field message for an unknown stack or role or an
     /// empty or overlong description. `roles` are the general titles.
     pub fn resolve(
@@ -89,5 +99,27 @@ impl GoalChoice {
         }
         errors.finish()?;
         goal.ok_or_else(FieldErrors::default)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_choice_knows_its_kind() {
+        let stack = GoalChoice::Stack {
+            stack: "rust".into(),
+        };
+        let role = GoalChoice::Role {
+            role: "x".into(),
+            stack: None,
+        };
+        let project = GoalChoice::Project {
+            description: "x".into(),
+            stack: None,
+        };
+        let kinds = [stack.kind(), role.kind(), project.kind()];
+        assert_eq!(kinds, [GoalKind::Stack, GoalKind::Role, GoalKind::Project]);
     }
 }

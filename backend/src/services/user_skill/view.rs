@@ -5,8 +5,8 @@ use std::collections::HashSet;
 
 use super::UserSkillService;
 use crate::domain::graph::category::GROUPS;
-use crate::domain::graph::quick_add::{home_chain, quick_add};
-use crate::domain::graph::{Category, SkillGraph, SkillRef};
+use crate::domain::graph::quick_add::{QuickAddSkill, quick_adds};
+use crate::domain::graph::{Category, SkillGraph};
 use crate::domain::skill_use::{Usage, usage};
 use crate::domain::user_skill::remove_warning;
 use crate::domain::{SkillId, SkillSort, UserId, UserSkill};
@@ -34,15 +34,6 @@ pub struct SkillGroup {
     pub title: &'static str,
     /// Its skills in the chosen order.
     pub rows: Vec<SkillRow>,
-}
-
-/// A quick-add suggestion with the parents the user lacks for it.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct QuickAddSkill {
-    /// The skill.
-    pub skill: SkillRef,
-    /// Its missing ancestors, outermost first.
-    pub parents: Vec<SkillRef>,
 }
 
 /// The whole panel.
@@ -108,15 +99,7 @@ impl UserSkillService {
             .filter(|group| !group.rows.is_empty())
             .collect();
         let home = profile.home_stack.unwrap_or_default();
-        let chain = home_chain(&graph, &home);
-        let quick_add = quick_add(&graph, &chain, &held)
-            .into_iter()
-            .filter_map(|id| {
-                let skill = graph.reference(id)?;
-                let parents = graph.missing_refs(id, &held);
-                Some(QuickAddSkill { skill, parents })
-            })
-            .collect();
+        let quick_add = quick_adds(&graph, &home, &held);
         let quick_add_label = match home.rsplit(" / ").next().filter(|h| !h.is_empty()) {
             Some(framework) => format!("Common for {framework} developers"),
             None => "Common for developers".to_owned(),

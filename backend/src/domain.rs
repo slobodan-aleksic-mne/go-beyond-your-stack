@@ -4,6 +4,7 @@ pub mod demo;
 pub mod experience;
 pub mod graph;
 pub mod ids;
+pub mod onboarding_check;
 pub mod paging;
 pub mod path_badge;
 pub mod path_progress_report;

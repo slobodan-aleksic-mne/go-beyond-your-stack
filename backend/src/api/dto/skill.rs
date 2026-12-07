@@ -5,8 +5,8 @@ use ts_rs::TS;
 use uuid::Uuid;
 
 use crate::api::paging::Page;
+use crate::domain::graph::quick_add::QuickAddSkill;
 use crate::domain::graph::{SkillOption as Option_, SkillRef};
-use crate::services::user_skill::QuickAddSkill;
 
 /// `?exclude=<id,id>`, next to the paging parameters (`PageQuery`, read on its own: serde's
 /// `flatten` would read every number in a query string as text).

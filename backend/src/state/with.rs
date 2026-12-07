@@ -5,11 +5,11 @@ use std::sync::Arc;
 use crate::config::{Config, LlmProvider};
 use crate::services::{
     GoalRoleService, GoalStackService, HealthService, HomeStackService, JobTitleService,
-    PathBadgeService, PathProgressReportService, QuizAttemptService, SessionService,
-    SkillChecklistItemService, SkillCompletionService, SkillService, UserGapItemService,
-    UserGapPreviewService, UserGoalOptionService, UserGoalPreviewService, UserGoalService,
-    UserPathService, UserScheduleRestartService, UserService, UserSettingService,
-    UserSkillOptionService, UserSkillService,
+    OnboardingCheckService, OnboardingOptionService, PathBadgeService, PathProgressReportService,
+    QuizAttemptService, SessionService, SkillChecklistItemService, SkillCompletionService,
+    SkillService, UserGapItemService, UserGapPreviewService, UserGoalOptionService,
+    UserGoalPreviewService, UserGoalService, UserPathService, UserScheduleRestartService,
+    UserService, UserSettingService, UserSkillOptionService, UserSkillService,
 };
 use crate::state::{AppState, Repositories};
 
@@ -66,6 +66,12 @@ impl AppState {
             skill: Arc::new(SkillService::new(r.skills.clone())),
             home_stack: Arc::new(HomeStackService::new(r.catalog.clone())),
             goal_stack: Arc::new(GoalStackService::new(r.catalog.clone())),
+            onboarding_option: Arc::new(OnboardingOptionService),
+            onboarding_check: Arc::new(OnboardingCheckService::new(
+                r.catalog.clone(),
+                r.skills.clone(),
+                r.job_titles.clone(),
+            )),
             goal_role: Arc::new(GoalRoleService::new(job_title.clone())),
             job_title,
             user_role: Arc::new(r.user_role()),

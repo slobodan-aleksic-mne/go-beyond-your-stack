@@ -16,7 +16,7 @@ use crate::services::{ServiceError, ServiceResult};
 mod edit;
 mod view;
 
-pub use view::{QuickAddSkill, SkillGroup, SkillRow, UserSkillView};
+pub use view::{SkillGroup, SkillRow, UserSkillView};
 
 /// The skill to add: a stored one, or a name for a custom one.
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -4,13 +4,40 @@
 use std::collections::HashSet;
 use std::hash::BuildHasher;
 
-use crate::domain::graph::SkillGraph;
+use crate::domain::graph::{SkillGraph, SkillRef};
 use crate::domain::{SkillId, SkillKind};
 
 /// Tools everyone uses, offered after the home stack's own skills.
 const COMMON: [&str; 4] = ["Git", "Docker", "PostgreSQL", "REST API"];
 /// How many skills quick-add offers.
 const MAX: usize = 4;
+
+/// A quick-add suggestion with the parents the user lacks for it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct QuickAddSkill {
+    /// The skill.
+    pub skill: SkillRef,
+    /// Its missing ancestors, outermost first.
+    pub parents: Vec<SkillRef>,
+}
+
+/// Quick-add for a user with home stack `home` who holds `held`: skills from the home stack's
+/// part of the graph, each with the parents the user lacks.
+#[must_use]
+#[allow(
+    clippy::implicit_hasher,
+    reason = "the graph's lookups take the default hasher"
+)]
+pub fn quick_adds(graph: &SkillGraph, home: &str, held: &HashSet<SkillId>) -> Vec<QuickAddSkill> {
+    let chain = home_chain(graph, home);
+    (quick_add(graph, &chain, held).into_iter())
+        .filter_map(|id| {
+            let skill = graph.reference(id)?;
+            let parents = graph.missing_refs(id, held);
+            Some(QuickAddSkill { skill, parents })
+        })
+        .collect()
+}
 
 /// The home stack chain's skills by name ("Python / Django" → Python, Django); names the graph
 /// lacks are left out.

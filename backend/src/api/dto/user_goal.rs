@@ -11,7 +11,7 @@ mod card;
 mod create;
 
 pub use card::{CarryOver, CarryPair, Distance, GoalAction, GoalFinished, HomeStackOffer};
-pub use create::UserGoalCreate;
+pub use create::{GoalType, UserGoalCreate};
 
 /// One goal: its Profile card, whether it is active, its latest path and whether it is finished.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]

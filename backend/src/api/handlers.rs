@@ -5,6 +5,8 @@ pub mod goal_stack;
 pub mod health;
 pub mod home_stack;
 pub mod job_title;
+pub mod onboarding_check;
+pub mod onboarding_option;
 pub mod path_badge;
 pub mod path_progress_report;
 pub mod quiz_attempt;

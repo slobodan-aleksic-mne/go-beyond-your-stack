@@ -4,12 +4,13 @@ use std::sync::Arc;
 
 use crate::services::{
     GoalRoleService, GoalStackService, HealthService, HomeStackService, JobTitleService,
-    PathBadgeService, PathProgressReportService, QuizAttemptService, SessionService,
-    SkillChecklistItemService, SkillCompletionService, SkillContentService,
-    SkillExplanationService, SkillQuizService, SkillService, UserGapItemService,
-    UserGapPreviewService, UserGoalOptionService, UserGoalPreviewService, UserGoalService,
-    UserPathService, UserProjectService, UserRoleService, UserScheduleRestartService, UserService,
-    UserSettingService, UserSkillOptionService, UserSkillService,
+    OnboardingCheckService, OnboardingOptionService, PathBadgeService, PathProgressReportService,
+    QuizAttemptService, SessionService, SkillChecklistItemService, SkillCompletionService,
+    SkillContentService, SkillExplanationService, SkillQuizService, SkillService,
+    UserGapItemService, UserGapPreviewService, UserGoalOptionService, UserGoalPreviewService,
+    UserGoalService, UserPathService, UserProjectService, UserRoleService,
+    UserScheduleRestartService, UserService, UserSettingService, UserSkillOptionService,
+    UserSkillService,
 };
 
 mod build;
@@ -35,6 +36,10 @@ pub struct AppState {
     pub goal_role: Arc<GoalRoleService>,
     /// `/api/v1/job-titles`.
     pub job_title: Arc<JobTitleService>,
+    /// `/api/v1/onboarding-options`.
+    pub onboarding_option: Arc<OnboardingOptionService>,
+    /// `/api/v1/onboarding-checks`.
+    pub onboarding_check: Arc<OnboardingCheckService>,
     /// `/api/v1/users`.
     pub user: Arc<UserService>,
     /// `/api/v1/sessions`.

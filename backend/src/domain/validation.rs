@@ -33,6 +33,19 @@ impl FieldErrors {
         }
     }
 
+    /// Adds every message of `other` (the first one for a field still wins).
+    pub fn merge(&mut self, other: Self) {
+        for (field, message) in other.0 {
+            self.add(&field, message);
+        }
+    }
+
+    /// Whether no field has a message.
+    #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+
     /// Optional text: only the length is checked.
     pub fn optional_text(&mut self, field: &str, value: Option<&str>, max: usize) {
         if value.is_some_and(|text| text.chars().count() > max) {
@@ -97,6 +110,22 @@ mod tests {
         let errors = errors.finish().unwrap_err();
         assert_eq!(errors.get("name"), Some("This field is required."));
         assert_eq!(errors.into_map().len(), 4);
+    }
+
+    #[test]
+    fn a_merge_keeps_the_first_message_per_field() {
+        let mut errors = FieldErrors::default();
+        assert!(errors.is_empty());
+        errors.add("goal", "first");
+        let mut other = FieldErrors::default();
+        other.add("goal", "second");
+        other.add("name", "named");
+        errors.merge(other);
+        assert!(!errors.is_empty());
+        assert_eq!(
+            (errors.get("goal"), errors.get("name")),
+            (Some("first"), Some("named"))
+        );
     }
 
     #[test]

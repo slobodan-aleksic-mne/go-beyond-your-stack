@@ -9,6 +9,8 @@ mod api {
     mod health;
     mod home_stack;
     mod job_title;
+    mod onboarding_check;
+    mod onboarding_option;
     mod path_badge;
     mod path_progress_report;
     mod quiz_attempt;
