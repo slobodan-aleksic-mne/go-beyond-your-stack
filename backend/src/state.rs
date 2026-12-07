@@ -2,16 +2,13 @@
 
 use std::sync::Arc;
 
-use sqlx::PgPool;
-
-use crate::clock::SystemClock;
 use crate::config::{Config, LlmProvider};
-use crate::domain::stack_catalog::StackCatalog;
 use crate::services::{
     GoalRoleService, GoalStackService, HealthService, HomeStackService, JobTitleService,
-    SessionService, SkillService, UserGapItemService, UserGapPreviewService, UserGoalOptionService,
-    UserGoalPreviewService, UserGoalService, UserPathService, UserProjectService, UserRoleService,
-    UserService, UserSettingService, UserSkillOptionService, UserSkillService,
+    SessionService, SkillChecklistItemService, SkillCompletionService, SkillService,
+    UserGapItemService, UserGapPreviewService, UserGoalOptionService, UserGoalPreviewService,
+    UserGoalService, UserPathService, UserProjectService, UserRoleService, UserService,
+    UserSettingService, UserSkillOptionService, UserSkillService,
 };
 
 mod repositories;
@@ -52,6 +49,10 @@ pub struct AppState {
     pub user_goal: Arc<UserGoalService>,
     /// `/api/v1/users/{user_id}/goal-options`.
     pub user_goal_option: Arc<UserGoalOptionService>,
+    /// `…/skills/{skill_id}/checklist-items`.
+    pub skill_checklist_item: Arc<SkillChecklistItemService>,
+    /// `…/skills/{skill_id}/completions`.
+    pub skill_completion: Arc<SkillCompletionService>,
     /// `/api/v1/users/{user_id}/goal-previews`.
     pub user_goal_preview: Arc<UserGoalPreviewService>,
     /// `/api/v1/users/{user_id}/gap-items`.
@@ -63,15 +64,6 @@ pub struct AppState {
 }
 
 impl AppState {
-    /// Every service on Postgres over `pool`, with the system clock and `catalog`.
-    #[must_use]
-    pub fn build(config: &Config, pool: &PgPool, catalog: Arc<StackCatalog>) -> Self {
-        Self::with(
-            config,
-            Repositories::postgres(pool, Arc::new(SystemClock), catalog),
-        )
-    }
-
     /// Builds every service on the given repositories (tests pass in-memory ones).
     #[must_use]
     pub fn with(config: &Config, r: Repositories) -> Self {
@@ -89,6 +81,12 @@ impl AppState {
             user_gap_preview: Arc::new(UserGapPreviewService::new(user_gap_item.clone())),
             user_gap_item,
             user_path,
+            skill_checklist_item: Arc::new(SkillChecklistItemService::new(journeys.clone())),
+            skill_completion: Arc::new(SkillCompletionService::new(
+                journeys.clone(),
+                r.user_projects.clone(),
+                r.clock.clone(),
+            )),
             user_goal_preview: Arc::new(UserGoalPreviewService::new(
                 journeys.clone(),
                 r.job_titles.clone(),

@@ -11,6 +11,8 @@ mod api {
     mod job_title;
     mod session;
     mod skill;
+    mod skill_checklist_item;
+    mod skill_completion;
     mod user;
     mod user_gap_item;
     mod user_gap_preview;

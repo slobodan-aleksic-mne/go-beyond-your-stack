@@ -4,6 +4,8 @@ use std::sync::Arc;
 
 use sqlx::PgPool;
 
+use crate::clock::SystemClock;
+use crate::config::Config;
 use crate::domain::stack_catalog::StackCatalog;
 use crate::ports::{
     Clock, JobTitleRepository, SessionRepository, SkillCompletionRepository, SkillRepository,
@@ -16,6 +18,7 @@ use crate::repositories::postgres::{
     PgUserRepository, PgUserRoleRepository, PgUserSettingRepository, PgUserSkillRepository,
 };
 use crate::services::journey::Journeys;
+use crate::state::AppState;
 
 /// One adapter per port (the repositories and the clock), shared by every service that needs it.
 #[derive(Debug, Clone)]
@@ -86,5 +89,16 @@ impl Repositories {
             completions: self.skill_completions.clone(),
             catalog: self.catalog.clone(),
         }
+    }
+}
+
+impl AppState {
+    /// Every service on Postgres over `pool`, with the system clock and `catalog`.
+    #[must_use]
+    pub fn build(config: &Config, pool: &PgPool, catalog: Arc<StackCatalog>) -> Self {
+        Self::with(
+            config,
+            Repositories::postgres(pool, Arc::new(SystemClock), catalog),
+        )
     }
 }

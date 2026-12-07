@@ -6,6 +6,8 @@ pub mod graph;
 pub mod ids;
 pub mod paging;
 pub mod skill;
+pub mod skill_checklist_item;
+pub mod skill_completion;
 pub mod skill_tree;
 pub mod skill_use;
 pub mod span;

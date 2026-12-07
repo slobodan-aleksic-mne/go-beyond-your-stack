@@ -7,6 +7,8 @@ pub mod home_stack;
 pub mod job_title;
 pub mod session;
 pub mod skill;
+pub mod skill_checklist_item;
+pub mod skill_completion;
 pub mod user;
 pub mod user_gap_item;
 pub mod user_gap_preview;
@@ -41,6 +43,8 @@ pub fn router() -> Router<AppState> {
         .merge(user_goal::router())
         .merge(user_goal_preview::router())
         .merge(user_path::router())
+        .merge(skill_checklist_item::router())
+        .merge(skill_completion::router())
         .merge(user_goal_option::router())
         .merge(user_setting::router())
         .merge(user_skill::router())
