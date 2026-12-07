@@ -9,6 +9,9 @@ use axum::{
     response::{IntoResponse, Response},
 };
 
+/// The only message a 5xx answer ever carries.
+const INTERNAL: &str = "Something went wrong on our side.";
+
 /// What a handler can fail with: a service's error, or a request that never reached one.
 #[derive(Debug)]
 pub enum ApiError {
@@ -26,19 +29,48 @@ pub enum ApiError {
 }
 
 impl ApiError {
-    /// An Axum extractor rejection: 413 and 415 keep their status, everything else is a 400
-    /// (wrong JSON types included; 422 is reserved for the services' field checks).
+    /// An Axum extractor rejection: 413 and 415 keep their status, any other client error is a
+    /// 400 (wrong JSON types included; 422 is reserved for the services' field checks). A
+    /// server-side rejection (a route wired wrongly) is a logged, generic 500.
     #[must_use]
     pub fn rejected(status: StatusCode, message: String) -> Self {
         let (status, code) = match status {
             StatusCode::PAYLOAD_TOO_LARGE => (status, ErrorCode::PayloadTooLarge),
             StatusCode::UNSUPPORTED_MEDIA_TYPE => (status, ErrorCode::UnsupportedMediaType),
+            _ if status.is_server_error() => {
+                tracing::error!(%status, error = %message, "request rejected by the server");
+                return Self::from_status(StatusCode::INTERNAL_SERVER_ERROR);
+            }
             _ => (StatusCode::BAD_REQUEST, ErrorCode::BadRequest),
         };
         Self::Request {
             status,
             code,
             message,
+        }
+    }
+
+    /// A bare status from a layer (timeout, body cap, method, panic) as an `ErrorBody`.
+    #[must_use]
+    pub fn from_status(status: StatusCode) -> Self {
+        let (code, message) = match status {
+            StatusCode::NOT_FOUND => (ErrorCode::NotFound, "Not found."),
+            StatusCode::METHOD_NOT_ALLOWED => (
+                ErrorCode::MethodNotAllowed,
+                "This method is not allowed here.",
+            ),
+            StatusCode::REQUEST_TIMEOUT => (ErrorCode::Timeout, "The request took too long."),
+            StatusCode::PAYLOAD_TOO_LARGE => {
+                (ErrorCode::PayloadTooLarge, "The request is too large.")
+            }
+            StatusCode::UNSUPPORTED_MEDIA_TYPE => (ErrorCode::UnsupportedMediaType, "Send JSON."),
+            _ if status.is_server_error() => (ErrorCode::Internal, INTERNAL),
+            _ => (ErrorCode::BadRequest, "The request is not valid."),
+        };
+        Self::Request {
+            status,
+            code,
+            message: message.to_owned(),
         }
     }
 
@@ -92,11 +124,10 @@ impl IntoResponse for ApiError {
                 ),
                 ServiceError::Internal(source) => {
                     tracing::error!(error = %source, "request failed");
-                    let message = "Something went wrong on our side.".to_owned();
                     (
                         StatusCode::INTERNAL_SERVER_ERROR,
                         ErrorCode::Internal,
-                        message,
+                        INTERNAL.to_owned(),
                         None,
                     )
                 }
@@ -215,10 +246,39 @@ mod tests {
                 (expected, Some(code))
             );
         }
+        let (status, body) = reply(ApiError::rejected(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "no {user_id} param".into(),
+        ))
+        .await;
+        assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR);
+        assert_eq!(
+            body,
+            json!({"error": "Something went wrong on our side.", "code": "internal"})
+        );
         let (status, body) = reply(ApiError::route_not_found()).await;
         assert_eq!(
             (status, body["code"].as_str()),
             (StatusCode::NOT_FOUND, Some("not_found"))
         );
+    }
+
+    #[tokio::test]
+    async fn a_bare_status_gets_its_code_and_a_plain_message() {
+        let cases = [
+            (404, "not_found"),
+            (405, "method_not_allowed"),
+            (408, "timeout"),
+            (413, "payload_too_large"),
+            (415, "unsupported_media_type"),
+            (418, "bad_request"),
+            (502, "internal"),
+        ];
+        for (status, code) in cases {
+            let status = StatusCode::from_u16(status).unwrap();
+            let (got, body) = reply(ApiError::from_status(status)).await;
+            assert_eq!((got, body["code"].as_str()), (status, Some(code)));
+            assert_ne!(body["error"].as_str(), Some(""));
+        }
     }
 }

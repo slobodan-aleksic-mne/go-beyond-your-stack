@@ -1,36 +1,42 @@
 //! Typed configuration from the environment. Fails fast with a clear message.
 
-use std::{env, path::PathBuf};
+use std::{env, fmt, path::PathBuf};
 
-/// Which LLM adapter to build (`LLM_PROVIDER`).
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum LlmProvider {
-    /// The OpenAI-compatible client at `LLM_BASE_URL`.
-    Real,
-    /// Fixed, valid answers: the demo and tests without a provider.
-    Fake,
-    /// Every call fails: shows each AI spot's labelled fallback.
-    Failing,
+use axum::http::HeaderValue;
+
+mod llm;
+
+pub use llm::{LlmConfig, LlmProvider};
+
+/// A value that must never reach a log: `Debug` prints `***`. Read it with [`Secret::expose`].
+#[derive(Clone, PartialEq, Eq)]
+pub struct Secret(String);
+
+impl Secret {
+    /// Wraps a secret value.
+    #[must_use]
+    pub fn new(value: impl Into<String>) -> Self {
+        Self(value.into())
+    }
+
+    /// The value, for the one place that sends it (the database driver, the LLM client).
+    #[must_use]
+    pub fn expose(&self) -> &str {
+        &self.0
+    }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-/// The LLM client's settings (`LLM_*`). The key is only ever sent to the provider, never logged.
-pub struct LlmConfig {
-    /// Which client to build.
-    pub provider: LlmProvider,
-    /// The provider's base URL (real only).
-    pub base_url: String,
-    /// The model name (real only).
-    pub model: String,
-    /// The API key (real only).
-    pub api_key: String,
+impl fmt::Debug for Secret {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("Secret(***)")
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 /// Everything the server reads from its environment at startup.
 pub struct Config {
     /// Postgres connection string (`DATABASE_URL`, required).
-    pub database_url: String,
+    pub database_url: Secret,
     /// Port to listen on (`PORT`, default 8080).
     pub port: u16,
     /// The built React client (`STATIC_DIR`).
@@ -40,7 +46,7 @@ pub struct Config {
     /// The LLM client's settings.
     pub llm: LlmConfig,
     /// Only the Vite dev origin, and only when set (`CORS_ORIGIN`).
-    pub cors_origin: Option<String>,
+    pub cors_origin: Option<HeaderValue>,
 }
 
 #[derive(Debug, PartialEq, Eq, thiserror::Error)]
@@ -67,6 +73,25 @@ fn optional(get: Lookup, name: &str) -> Option<String> {
     get(name).filter(|value| !value.trim().is_empty())
 }
 
+/// A browser origin (`http://localhost:5173`): a scheme, a host, nothing after it.
+fn origin(value: &str) -> Result<HeaderValue, ConfigError> {
+    let invalid = |reason: &str| ConfigError::Invalid {
+        name: "CORS_ORIGIN",
+        reason: reason.into(),
+    };
+    let rest = value
+        .strip_prefix("http://")
+        .or_else(|| value.strip_prefix("https://"));
+    match rest {
+        Some(host) if !host.is_empty() && !host.contains('/') => {
+            HeaderValue::from_str(value).map_err(|_| invalid("not a valid header value"))
+        }
+        _ => Err(invalid(
+            "use scheme://host[:port], e.g. http://localhost:5173",
+        )),
+    }
+}
+
 /// Reads a variable that must be set.
 fn required(get: Lookup, name: &'static str) -> Result<String, ConfigError> {
     optional(get, name).ok_or(ConfigError::Missing(name))
@@ -88,40 +113,15 @@ impl Config {
         })?;
         let path = |name, default: &str| optional(get, name).unwrap_or_else(|| default.into());
         Ok(Self {
-            database_url: required(get, "DATABASE_URL")?,
+            database_url: Secret::new(required(get, "DATABASE_URL")?),
             port,
             static_dir: path("STATIC_DIR", "../frontend/dist").into(),
             seed_dir: path("SEED_DIR", "seed").into(),
             llm: LlmConfig::from_lookup(get)?,
-            cors_origin: optional(get, "CORS_ORIGIN"),
-        })
-    }
-}
-
-impl LlmConfig {
-    /// The LLM settings; only the real provider requires its endpoint.
-    fn from_lookup(get: Lookup) -> Result<Self, ConfigError> {
-        let provider = match optional(get, "LLM_PROVIDER").as_deref().unwrap_or("fake") {
-            "real" => LlmProvider::Real,
-            "fake" => LlmProvider::Fake,
-            "failing" => LlmProvider::Failing,
-            other => {
-                return Err(ConfigError::Invalid {
-                    name: "LLM_PROVIDER",
-                    reason: format!("{other} is not one of real, fake, failing"),
-                });
-            }
-        };
-        // Only the real client needs its endpoint; the others ignore these.
-        let setting = |name: &'static str| match provider {
-            LlmProvider::Real => required(get, name),
-            LlmProvider::Fake | LlmProvider::Failing => Ok(optional(get, name).unwrap_or_default()),
-        };
-        Ok(Self {
-            provider,
-            base_url: setting("LLM_BASE_URL")?,
-            model: setting("LLM_MODEL")?,
-            api_key: setting("LLM_API_KEY")?,
+            cors_origin: optional(get, "CORS_ORIGIN")
+                .as_deref()
+                .map(origin)
+                .transpose()?,
         })
     }
 }
@@ -169,7 +169,10 @@ mod tests {
         assert_eq!(config.port, 9000);
         assert_eq!(config.static_dir, PathBuf::from("/static"));
         assert_eq!(config.seed_dir, PathBuf::from("/seed"));
-        assert_eq!(config.cors_origin.as_deref(), Some("http://localhost:5173"));
+        assert_eq!(
+            config.cors_origin,
+            Some(HeaderValue::from_static("http://localhost:5173"))
+        );
         assert_eq!(config.llm.provider, LlmProvider::Real);
         assert_eq!(config.llm.model, "model");
     }
@@ -196,7 +199,36 @@ mod tests {
             (failing.llm.provider, failing.llm.model.as_str()),
             (LlmProvider::Failing, "m")
         );
-        assert_eq!(failing.llm.api_key, "");
+        assert_eq!(failing.llm.api_key.expose(), "");
+    }
+
+    #[test]
+    fn a_bad_cors_origin_stops_the_start() {
+        for bad in [
+            "localhost:5173",
+            "http://",
+            "http://host/path",
+            "http://a\u{7f}b",
+        ] {
+            let error = config(&[DB, ("CORS_ORIGIN", bad)]).unwrap_err();
+            assert!(error.to_string().contains("CORS_ORIGIN"), "{bad}");
+        }
+        assert!(config(&[DB, ("CORS_ORIGIN", "https://app.example")]).is_ok());
+    }
+
+    #[test]
+    fn secrets_never_print() {
+        let config = config(&[
+            ("DATABASE_URL", "postgres://app:hunter2@db/app"),
+            ("LLM_API_KEY", "sk-1"),
+        ])
+        .unwrap();
+        let printed = format!("{config:?}");
+        assert!(!printed.contains("hunter2") && !printed.contains("sk-1"));
+        assert_eq!(
+            config.database_url.expose(),
+            "postgres://app:hunter2@db/app"
+        );
     }
 
     #[test]

@@ -15,7 +15,7 @@ path = "src/main.rs"
 [dependencies]
 # HTTP
 axum = "0.8"
-tower-http = { version = "0.7", features = ["fs", "trace", "cors", "request-id", "util", "limit", "timeout", "set-header"] }
+tower-http = { version = "0.7", features = ["fs", "trace", "cors", "request-id", "util", "limit", "timeout", "set-header", "catch-panic"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "signal", "net", "sync"] }
 
 # Database

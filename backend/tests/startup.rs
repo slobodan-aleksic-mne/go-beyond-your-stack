@@ -26,8 +26,14 @@ fn start(vars: &[(&str, &str)]) -> Output {
 #[sqlx::test(migrations = false)]
 async fn starts_serves_and_stops_cleanly_on_sigterm(pool: PgPool) {
     let base = std::env::var("DATABASE_URL").unwrap();
+    let (base, query) = base
+        .split_once('?')
+        .map_or((base.as_str(), ""), |(u, q)| (u, q));
     let database = pool.connect_options().get_database().unwrap().to_owned();
-    let url = format!("{}/{database}", base.rsplit_once('/').unwrap().0);
+    let mut url = format!("{}/{database}", base.rsplit_once('/').unwrap().0);
+    if !query.is_empty() {
+        url = format!("{url}?{query}");
+    }
     let seed = concat!(env!("CARGO_MANIFEST_DIR"), "/seed");
     let vars = [
         ("DATABASE_URL", url.as_str()),

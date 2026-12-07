@@ -29,6 +29,10 @@ pub enum ErrorCode {
     BadRequest,
     /// Unknown or foreign id, or an unknown API path (404).
     NotFound,
+    /// The path exists, but not for this method (405).
+    MethodNotAllowed,
+    /// The request took longer than 30 s (408).
+    Timeout,
     /// A concurrent change or a forbidden state change (409).
     Conflict,
     /// The body is over the limit (413).

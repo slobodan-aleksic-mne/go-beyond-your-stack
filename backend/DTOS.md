@@ -38,6 +38,8 @@ Request and response types for every route in `ROUTES.md`. Change a DTO here fir
 | `204 No Content` | a DELETE when nothing else changes (roles, projects, sessions) |
 | `400 Bad Request` | malformed JSON or query (Axum's rejection, mapped to `ErrorBody`, `code: "bad_request"`) |
 | `404 Not Found` | an unknown or foreign id (another user's entity is 404, never 403) |
+| `405 Method Not Allowed` | a known path with the wrong method (`code: "method_not_allowed"`) |
+| `408 Request Timeout` | a request over 30 s (`code: "timeout"`); see below |
 | `409 Conflict` | a stale path version, a finished skill removed, a lock timeout or unique violation |
 | `413 Payload Too Large` | a body over the limit (64 KB; 2 MB for CV uploads) |
 | `415 Unsupported Media Type` | a JSON route without `Content-Type: application/json` |
@@ -46,8 +48,9 @@ Request and response types for every route in `ROUTES.md`. Change a DTO here fir
 | `503 Service Unavailable` | an AI-only route (`explanations`) while AI assistance is off or failing |
 | `401` / `403` | reserved for auth, decided at the end |
 
-Every error body is `ErrorBody`. A `408` never reaches the client: the LLM budget (25 s) ends in a
-labelled fallback before the 30 s request timeout.
+Every error body is `ErrorBody`, also when a layer answers (timeout, body cap, wrong method, a
+panic). A `408` should never reach the client: the LLM budget (25 s) ends in a labelled fallback
+before the 30 s request timeout.
 
 ## Mapping
 

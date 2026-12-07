@@ -134,8 +134,24 @@ pub(super) mod tests {
 
     use super::*;
 
+    /// A temporary folder, removed when dropped.
+    pub struct TempDir(PathBuf);
+
+    impl std::ops::Deref for TempDir {
+        type Target = Path;
+        fn deref(&self) -> &Path {
+            &self.0
+        }
+    }
+
+    impl Drop for TempDir {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+
     /// A copy of the real `seed/` in a fresh temporary folder, with some files replaced.
-    pub fn seed_dir_with(replaced: &[(&str, &str)]) -> PathBuf {
+    pub fn seed_dir_with(replaced: &[(&str, &str)]) -> TempDir {
         let real = Path::new(env!("CARGO_MANIFEST_DIR")).join("seed");
         let dir = std::env::temp_dir().join(format!("seed-{}", uuid::Uuid::now_v7()));
         fs::create_dir_all(&dir).unwrap();
@@ -150,7 +166,7 @@ pub(super) mod tests {
         for (name, text) in replaced {
             fs::write(dir.join(name), text).unwrap();
         }
-        dir
+        TempDir(dir)
     }
 
     #[test]

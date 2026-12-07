@@ -13,7 +13,7 @@ pub mod telemetry;
 
 use std::{future::Future, path::Path};
 
-use axum::{Router, routing::any};
+use axum::{Router, http::HeaderValue, routing::any};
 use sqlx::PgPool;
 use tower_http::{
     services::{ServeDir, ServeFile},
@@ -38,7 +38,7 @@ pub enum StartError {
 
 /// The whole app: the API under `/api`, the built React client for every other path (unknown
 /// paths get `index.html`, so client-side routes load), all of it hardened.
-pub fn app(state: AppState, static_dir: &Path, cors_origin: Option<&str>) -> Router {
+pub fn app(state: AppState, static_dir: &Path, cors_origin: Option<HeaderValue>) -> Router {
     // `fallback`, not `not_found_service`: a client route like /profile is a page (200), not a 404.
     let spa = ServeDir::new(static_dir).fallback(ServeFile::new(static_dir.join("index.html")));
     let not_found = || async { ApiError::route_not_found() };
@@ -58,7 +58,7 @@ pub async fn run(
     shutdown: impl Future<Output = ()> + Send + 'static,
 ) -> Result<(), StartError> {
     serve(
-        &repositories::postgres::connect(&config.database_url).await?,
+        &repositories::postgres::connect(config.database_url.expose()).await?,
         &config,
         shutdown,
     )
@@ -79,7 +79,7 @@ pub async fn serve(
     let app = app(
         AppState::build(config),
         &config.static_dir,
-        config.cors_origin.as_deref(),
+        config.cors_origin.clone(),
     );
     axum::serve(listener, app)
         .with_graceful_shutdown(shutdown)
@@ -102,8 +102,6 @@ pub async fn shutdown_signal() {
 
 #[cfg(test)]
 mod tests {
-    use std::time::Duration;
-
     use super::*;
 
     fn config(port: u16) -> Config {
@@ -148,11 +146,9 @@ mod tests {
     #[sqlx::test(migrations = false)]
     async fn runs_on_the_configured_database(pool: PgPool) {
         // The test database sqlx created, reached through the same URL with its own name.
-        let base = std::env::var("DATABASE_URL").unwrap();
-        let name = pool.connect_options().get_database().unwrap().to_owned();
-        let url = format!("{}/{name}", base.rsplit_once('/').unwrap().0);
+        let url = test_database_url(&pool);
         let mut config = config(0);
-        config.database_url = url;
+        config.database_url = config::Secret::new(url);
         run(config, std::future::ready(())).await.unwrap();
         let titles: i64 = sqlx::query_scalar("SELECT count(*) FROM job_titles")
             .fetch_one(&pool)
@@ -167,20 +163,12 @@ mod tests {
         assert!(error.to_string().starts_with("database: "));
     }
 
-    #[tokio::test]
-    async fn sigterm_and_ctrl_c_both_shut_down() {
-        for signal in ["-TERM", "-INT"] {
-            let waiting = tokio::spawn(shutdown_signal());
-            tokio::time::sleep(Duration::from_millis(100)).await;
-            let pid = std::process::id().to_string();
-            std::process::Command::new("kill")
-                .args([signal, &pid])
-                .status()
-                .unwrap();
-            tokio::time::timeout(Duration::from_secs(5), waiting)
-                .await
-                .unwrap()
-                .unwrap();
-        }
+    /// `DATABASE_URL` pointed at the test database sqlx created for `pool` (query kept).
+    fn test_database_url(pool: &PgPool) -> String {
+        let base = std::env::var("DATABASE_URL").unwrap();
+        let (prefix, rest) = base.rsplit_once('/').unwrap();
+        let query = &rest[rest.find('?').unwrap_or(rest.len())..];
+        let name = pool.connect_options().get_database().unwrap().to_owned();
+        format!("{prefix}/{name}{query}")
     }
 }

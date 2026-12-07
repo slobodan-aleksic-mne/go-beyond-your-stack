@@ -23,9 +23,10 @@ pub fn config(vars: &[(&str, &str)]) -> Config {
     .unwrap()
 }
 
-/// A built React client in a fresh temporary folder: `index.html` and one asset.
+/// A built React client (`index.html` and one asset) in cargo's per-target test folder, written
+/// once and reused, so tests leave nothing in the system temp folder.
 pub fn static_dir() -> PathBuf {
-    let dir = std::env::temp_dir().join(format!("dist-{}", uuid::Uuid::now_v7()));
+    let dir = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("dist");
     fs::create_dir_all(dir.join("assets")).unwrap();
     fs::write(dir.join("index.html"), "<!doctype html><title>app</title>").unwrap();
     fs::write(dir.join("assets/app.js"), "console.log('app')").unwrap();
@@ -41,8 +42,11 @@ pub fn test_app(vars: &[(&str, &str)]) -> Router {
 /// One response: status, headers and the body as text.
 #[derive(Debug)]
 pub struct Reply {
+    /// The status.
     pub status: StatusCode,
+    /// The headers.
     pub headers: HeaderMap,
+    /// The body as text.
     pub text: String,
 }
 

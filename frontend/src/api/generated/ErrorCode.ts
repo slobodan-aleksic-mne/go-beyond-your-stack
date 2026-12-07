@@ -3,4 +3,4 @@
 /**
  * A stable value the client can branch on; the message is for people.
  */
-export type ErrorCode = "bad_request" | "not_found" | "conflict" | "payload_too_large" | "unsupported_media_type" | "invalid" | "ai_unavailable" | "internal";
+export type ErrorCode = "bad_request" | "not_found" | "method_not_allowed" | "timeout" | "conflict" | "payload_too_large" | "unsupported_media_type" | "invalid" | "ai_unavailable" | "internal";

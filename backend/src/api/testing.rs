@@ -11,8 +11,11 @@ use tower::ServiceExt;
 /// One response, with its body parsed as JSON (`Null` when it is not JSON).
 #[derive(Debug)]
 pub struct Reply {
+    /// The status.
     pub status: StatusCode,
+    /// The headers.
     pub headers: HeaderMap,
+    /// The body as JSON.
     pub body: serde_json::Value,
 }
 
