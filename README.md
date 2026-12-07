@@ -14,11 +14,17 @@ developer already knows, and the app keeps working when the LLM fails.
 
 | Capability | Where to see it | Where it lives |
 | --- | --- | --- |
-| Skill profile | Profile page | `backend/src/services/profile.rs` |
-| Gap analysis | Gap page | `backend/src/domain/gap.rs`, `services/gap.rs` |
+| Skill profile | Onboarding wizard, Profile, Change goal | `backend/src/services/profile.rs`, `services/goal.rs` |
+| Gap analysis | Gap page: skill tree, add and remove, role and project goals | `backend/src/domain/gap.rs`, `services/gap.rs` |
 | Learning path | Path page | `backend/src/domain/path.rs`, `services/path.rs` |
-| Progress check | Path page: mark done, next step, replan diff | `domain/progress.rs`, `domain/replan.rs` |
-| Agent feature | Transfer notes, suggested skills, "AI / Fallback" badges | `services/content.rs`, `backend/src/llm/` |
+| Progress check | Progress page: done, level dialog, what comes next, version diff | `domain/progress.rs`, `domain/replan.rs` |
+| Agent feature | AI on/off in the header chip; on Progress the step's AI lesson, explain-more answers and the level quiz; transfer notes, suggested skills; labelled fallbacks when off | `services/content.rs`, `services/quiz.rs`, `backend/src/llm/` |
+
+## Extensions
+
+Onboarding wizard, skill tree with carry-over, AI lesson and level quiz, XP / head start / badges, code
+comparison in transfer notes, curated resources, dark mode and mobile layout. Design and technical
+references: `docs/`.
 
 ## Run it locally
 
@@ -46,7 +52,8 @@ deterministic content, labelled "Fallback" in the UI.
 ```bash
 docker compose up -d db
 cd backend && set -a && . ../.env && set +a && cargo run     # API on :8080
-cd frontend && npm install && npm run dev                    # UI on :5173, proxies /api
+cd frontend && npm install && npm run dev                    # UI on :5173 + mock API (json-server :3001)
+cd frontend && npm run dev:api                               # UI on :5173, proxies /api to Rust :8080
 ```
 
 Tests:

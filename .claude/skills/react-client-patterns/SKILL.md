@@ -1,6 +1,6 @@
 ---
 name: react-client-patterns
-description: Reference patterns for the React client in frontend/ — feature folders, api functions, TanStack Query hooks, mutations, pages with loading and error states, source badges, and swapping mock data for the real API. Use whenever writing or changing code in frontend/src.
+description: Reference patterns for the React client in frontend/ — feature folders, api functions, TanStack Query hooks, mutations, pages with loading and error states, source badges, and pointing the client at the mock json-server or the real API. Use whenever writing or changing code in frontend/src.
 ---
 
 # React client patterns
@@ -26,14 +26,16 @@ src/
     generated/           ts-rs output (never edit)
   types/                 handwritten types, one file per entity + index.ts
   features/
-    profile/             api.ts  mocks/profile.json  components/ProfileForm.tsx GoalForm.tsx
-    skills/              api.ts  mocks/skills.json   components/SkillSearch.tsx AddCustomSkill.tsx SkillTable.tsx
-    gap-analysis/        api.ts  mocks/gap.json      components/GapList.tsx SuggestionRow.tsx
-    learning-path/       api.ts  mocks/path.json mocks/history.json
-                         components/StepCard.tsx DiffBanner.tsx LevelDialog.tsx HistoryList.tsx
-  pages/                 ProfilePage.tsx GapPage.tsx PathPage.tsx HistoryPage.tsx
-  layouts/               AppLayout.tsx (nav + ProviderStrip)
-  components/            ui/ (shadcn) + shared: SourceBadge.tsx ProviderStrip.tsx
+    onboarding/          api.ts  components/Wizard.tsx StepSkills.tsx StepGoal.tsx
+    profile/             api.ts  components/GoalCard.tsx ChangeGoalDialog.tsx
+    skills/              api.ts  components/SkillSearch.tsx SkillTable.tsx
+    gap-analysis/        api.ts  components/SkillTree.tsx GapCard.tsx AddSkillPanel.tsx
+    learning-path/       api.ts  components/StepCard.tsx TransferNote.tsx
+    progress/            api.ts  components/NextStepCard.tsx LevelDialog.tsx VersionDiff.tsx
+    coach/               api.ts  components/CoachPanel.tsx ProposalDiff.tsx
+  pages/                 OnboardingPage.tsx ProfilePage.tsx GapPage.tsx PathPage.tsx ProgressPage.tsx
+  layouts/               AppLayout.tsx (nav + AiStatusChip opening CoachPanel)
+  components/            ui/ (shadcn) + shared: SourceBadge.tsx AiStatusChip.tsx FallbackBanner.tsx
   hooks/                 useCurrentUser.ts
   lib/                   utils.ts (cn), format.ts (display only)
 ```
@@ -56,46 +58,32 @@ export const keys = {
   profile: (userId: string) => ["profile", userId] as const,
   gap: (userId: string) => ["gap", userId] as const,
   path: (userId: string) => ["path", userId] as const,
-  history: (userId: string) => ["history", userId] as const,
+  progress: (userId: string) => ["progress", userId] as const,
+  coach: (userId: string) => ["coach", userId] as const,
   health: ["health"] as const,
 };
 ```
 
-## 3. API function — mock now, fetch later
+## 3. API function — the real REST path from day one
 
-Pages never see where data comes from. While mocking, keep an in-memory copy so mutations
-change state until reload.
+`api.ts` only calls `request()` / `command()` with the path the Rust handler will have. Until
+Rust runs, `npm run dev` starts the temporary json-server in `frontend/mock-api/` (D12) and Vite
+proxies `/api` to it; the mock endpoint goes in `mock-api/<feature>/routes.ts` at the same path:
 
 ```ts
-// src/features/learning-path/api.ts
-import pathMock from "./mocks/path.json";
-import type { PathView } from "@/types";
-
-let pathState: PathView = structuredClone(pathMock as PathView);
-
-export async function getPath(_userId: string): Promise<PathView> {
-  return pathState;
-}
-
-export async function markStepDone(_userId: string, skillId: string): Promise<PathView> {
-  // Mock only: the real rule lives in Rust. The mock just flips the status the API would return.
-  pathState = {
-    ...pathState,
-    steps: pathState.steps.map((s) => (s.skillId === skillId ? { ...s, status: "done" } : s)),
-  };
-  return pathState;
-}
+// frontend/mock-api/learning-path/routes.ts (temporary; the rule itself lives in Rust)
+export const pathRoutes = [route("get", "/users/:id/path", () => fetchPath())];
 ```
 
-Later, the same functions become:
+The client function never changes when Rust replaces the mock:
 
 ```ts
-import { request } from "@/api/client";
+import { command, request, send, userUrl } from "@/api/client";
 
-export const getPath = (userId: string) => request<PathView>(`/api/users/${userId}/path`);
+export const getPath = (userId: string) => request<PathView>(userUrl(userId, "/path"));
 
 export const markStepDone = (userId: string, skillId: string) =>
-  request<PathView>(`/api/users/${userId}/progress/${skillId}/done`, { method: "POST" });
+  command(userUrl(userId, `/progress/steps/${encodeURIComponent(skillId)}/done`), send("POST"));
 ```
 
 ## 4. One fetch helper
@@ -227,10 +215,12 @@ const update = useUpdateSkillLevel(userId);
 
 ## 9. Swapping a mock for the real API
 
-1. The backend endpoint exists and ts-rs has generated its types in `src/api/generated/`.
+1. The backend endpoint exists at the path `mock-api/` used, and ts-rs has generated its types in
+   `src/api/generated/`.
 2. Change the type import from `@/types` to `@/api/generated/...`.
-3. Replace the function body with `request<...>(...)`. Keep the function name and signature.
-4. Delete the mock's in-memory state and the feature's `mocks/` file once nothing uses it.
+3. Run `npm run dev:api` (proxy to Rust) and check the page. `api.ts` needs no change.
+4. Delete the route from `mock-api/`; once every route is in Rust, delete `mock-api/` and the
+   temporary dev dependencies (D12).
 5. `npm run typecheck` — fix every mismatch it reports in the pages, never by casting.
 
 ## Before finishing

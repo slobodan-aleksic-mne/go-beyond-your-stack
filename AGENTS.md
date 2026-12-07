@@ -12,13 +12,30 @@ from a skill graph, builds an ordered learning path, tracks progress, replans wh
 changes, and uses an LLM as a **transfer coach** that explains new skills through skills the user
 already has.
 
+**Design reference:** `docs/Go-Beyond-Your-Stack-Design-Review-v3.pdf` (every screen, its states and
+what to change when building) and `docs/Go-Beyond-Your-Stack-Business-and-Technical-Case.pdf`
+(scope, data model, API, AI, locks, roadmap, demo script). Read the page for a screen before
+building it. The PDFs show the look; the rules in this file and the `CLAUDE.md` files win when they
+differ.
+
 The five core capabilities (all must work on video, all are judged):
 
-1. **Skill profile** — skills, levels (1–5), years, one goal.
-2. **Gap analysis** — missing skills for the goal from the skill graph; user can add and remove.
+1. **Skill profile** — skills, levels (1–5), years of experience, one goal: a **role**, a
+   **project** or a **new stack**.
+2. **Gap analysis** — missing skills for the goal from the skill graph; user can add and remove
+   skills on the gap page itself.
 3. **Learning path** — ordered steps to close the gap.
 4. **Progress check** — step done, what comes next, what happens when the path changes.
 5. **Agent feature** — the LLM improves the experience and fails gracefully.
+
+Screens (see the design PDF): onboarding wizard (first visit), Profile (with Change goal), Gap
+(stack, role or project goal), Path, Progress (with the level dialog and version diffs), and the
+AI menu on the "AI online / AI off" chip in the header (the AI assistance switch). AI content
+appears inline where it is used. There is no chat, no coach panel and no separate coach page.
+
+Extensions (they break ties and must be shown in the video): onboarding wizard, skill tree with
+carry-over, AI lesson and level quiz, XP / head start / badges, code comparison in transfer notes, curated
+resources, dark mode and mobile layout.
 
 ## Hard rule from the organizers
 
@@ -52,15 +69,16 @@ layers, CI/CD, deployment or a multi-crate workspace. Do not add those.
 
 ```
 go-beyond-your-stack/
-├── AGENTS.md  CLAUDE.md  README.md  STACK_TIERS.md
+├── AGENTS.md  CLAUDE.md  README.md  CHALLENGE.md  STACK_TIERS.md
+├── docs/      design review PDF + technical and business case PDF (references, read-only)
 ├── docker-compose.yml  Dockerfile  .dockerignore  .env.example  .gitignore
 ├── .claude/   settings.json  hooks/  agents/ (reviewer, ui-reviewer)  skills/      .mcp.json (Playwright)
 ├── .githooks/pre-commit   .worklog/README.md   scripts/scrub-session-logs.sh
 ├── backend/
 │   ├── Cargo.toml  Cargo.lock  rust-toolchain.toml  .cargo/config.toml  .sqlx/  CLAUDE.md
 │   ├── migrations/                 0001_initial_schema.sql …
-│   ├── seed/                       skills.json (only copy, read-only), relations, aliases, roles,
-│   │                               stacks, stack_tiers
+│   ├── seed/                       skills.json (only copy, read-only), skill_kinds.json,
+│   │                               resources.json, relations, aliases, roles, stacks, stack_tiers
 │   ├── src/
 │   │   ├── main.rs  lib.rs  config.rs  telemetry.rs  state.rs  error.rs
 │   │   ├── domain.rs        domain/        pure rules: ids skill graph goal gap path progress replan content
@@ -83,7 +101,8 @@ go-beyond-your-stack/
         ├── api/         client.ts  keys.ts  generated/ (ts-rs output)
         ├── types/       handwritten types, one per entity (until generated/ replaces them)
         ├── features/    profile/  skills/  gap-analysis/  learning-path/
-        │                each: api.ts  mocks/  components/
+        │                each: api.ts  components/
+    ├── mock-api/    TEMPORARY json-server stand-in for the Rust API (D12)
         ├── pages/       thin route components
         ├── layouts/     AppLayout
         ├── components/  ui/ (shadcn) + shared
@@ -122,12 +141,14 @@ tests/architecture.rs fails the build if a layer imports what it must not.
 
 ## Build order (follow it)
 
-1. Frontend against mock JSON in `frontend/src/features/<feature>/mocks/`, read only by that
-   feature's `api.ts`.
+1. Frontend against the temporary json-server mock API in `frontend/mock-api/` (D12): each
+   feature's `api.ts` calls the real REST paths with `request()`; `npm run dev` proxies `/api` to
+   the mock. Nothing in `frontend/src/` imports `mock-api/`.
 2. Backend skeleton: Docker Compose, Postgres, config, telemetry, error chain, health route,
    migrations, seeding, ts-rs types, architecture test.
 3. Domain rules with unit tests → ports → repositories → services → handlers, one capability at
-   a time (profile → gap → path → progress → replan). Swap each feature's mock for the real API.
+   a time (profile → gap → path → progress → replan). Implement each route at the path its
+   `mock-api/<feature>/routes.ts` uses; once Rust serves them all, delete `frontend/mock-api/`.
 4. LLM: port, fake and failing clients, `ResilientLlm`, fallback catalog, then the real client.
    Custom skills and cached step content.
 
@@ -152,6 +173,151 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   version is the active one. Diffs compare skill + target level and carry a reason per change.
 - **Step content** (objectives, exercise, completion criteria, transfer note) is generated once per
   skill + target level, validated, cached; a template is the fallback.
+- **Code comparison:** a step with no hand-written code still shows one: a language step the
+  same small task in the home language and the new one; a framework step the same small feature
+  (a /health check) in a framework the user knows (same kind first: server or UI) and the new one.
+  Fixed snippets only; the LLM never writes or runs code.
+- **Goals** have a type: `role`, `project` or `stack`. A stack or role resolves to its skills from
+  the seed (aliases first, then the graph); those enter the gap directly. A project has no seed
+  entry: the LLM proposes skills from the description, each validated against the graph, all
+  `suggested`. If the LLM fails, match description keywords to aliases and graph names, label the
+  result `fallback`, and offer "pick a stack instead". All three end as one set of target skills
+  with levels; the gap is that set plus its prerequisites, minus what the user has.
+- **Changing the goal** has a dry-run preview (`POST …/goal/preview`: no writes, no lock) that
+  shows what the next path version keeps, adds and drops. Switching then replans as usual.
+- **Gap add and remove:** removing a skill sets `status = removed` (kept for history, never a
+  delete); adding a graph or custom skill upserts it as `approved` with `source = user`. Once a
+  path exists the gap stays editable: each add or remove is a replan that saves a new path version
+  (diff with reason "you changed your gap"); a finished skill can't be removed (409), and an added
+  one goes after the finished steps. An added skill is placed by the graph: a language starts in
+  Tier 1 and needs nothing; anything else builds on its nearest graph parent in the plan (PHP →
+  Laravel), or is ready at once when the user has that parent; a custom skill builds on its
+  draft's prerequisites in the plan; only a skill with no parent goes after the plan's basics.
+  Never hang an added skill under the goal's language just because it is first (the user saw
+  PHP and Laravel under Kotlin). On a built path each add or remove is previewed first
+  (`POST …/gap/preview`, no writes: what stays done, what changes, what comes next) and saved
+  only when the user approves it.
+- **AI on the current step** (Progress): with AI assistance on, the step content carries a longer
+  `lesson` (sections) and fixed `explain` actions (through the home language, another example,
+  common mistakes; never free text), answered by `POST …/path/steps/{skill}/explain {kind}` and
+  cached per step and kind. Off or failing: `lesson: null`, no actions, the labelled template
+  note; the explain route answers 503 with a plain reason. There is no coach panel (removed:
+  the user chose inline AI over proposals).
+- **Level quiz:** the AI is normally on, so the level dialog opens on the AI quiz
+  (`levelCheck.quiz {available, text}`), a wizard of five multiple-choice questions, each one
+  level harder (level 1 basics … level 5 expert): `GET …/path/steps/{skill}/quiz?attempt=n`
+  (written once by the LLM, validated: five questions with levels 1–5 in order, 3–4 options,
+  exactly one right, stored with its answers) and `POST …/quiz {answers}`, scored by the API:
+  one level per right answer, never below 1; the model never scores. The level can be saved at
+  once; "Try again" is optional and unlimited (same questions in order, options moved).
+  "Decide later" keeps the current level. Only when the AI is unavailable (outage or switched
+  off) does the dialog fall back to the user picking the level.
+- **Skill years are derived when experience gives them:** a skill linked to roles or projects
+  gets the years they cover together (overlaps counted once, e.g. 2019–2021 + 2021–now = 7);
+  the API ignores years sent for it. Only a skill with no links keeps the years the user types.
+- **Learning for a role or project:** "Learn a skill" on a role or project opens the gap's own
+  "Add skill to gap" (`GET …/gap?for=project:<id>`, `POST …/gap/items` with `learnFor`): graph and
+  custom skills (a few suggestions; typed text searches the whole graph like every skill
+  search, with the parent chain; parents are added first), a new path version (on a finished path the step goes after the capstone). When
+  its step is done, the skill is linked to that role or project and shows the learned badge.
+- **Home stack is a chain from a language:** a language from the 16 rows of `STACK_TIERS.md`,
+  optionally followed by a framework under it, and one under that ("Python", "Python / Django",
+  "JavaScript / Node.js / Express"). Picking a framework picks its parents. Distance is measured
+  from the root language only. The skill tree's left side has two columns: "Your language" and
+  "Your frameworks & tools", each only when it has skills (no home stack: the tree starts at
+  Tier 1); on a built path a step whose prerequisites are all done but whose turn has not come
+  says "Waiting · step N", never "Locked"; every
+  skill has a line from what it builds on: left skills from their nearest shown graph ancestor
+  (JavaScript → TypeScript → Angular; one column: a bracket on the left edge), a step whose
+  prerequisites the user already has from its nearest known graph ancestor when the graph has
+  it (JavaScript → Node.js, solid: a real prerequisite), else from the plan's prerequisites it
+  kept as `knownNeeds` (Composer → Laravel routing), a capstone with nothing left before it from
+  the known skills; no line twice; empty columns (Tier 1 too) are left out; the language column and the `language` kind are exactly those 16
+  rows (TypeScript, Kotlin, C# are languages), never a hand-picked list.
+- **A language alone is a goal:** every stack goal is offered as the language on its own ("Rust":
+  the language core, testing and a CLI capstone, no framework) followed by its language /
+  framework goal ("Rust / Axum"). The framework can be added to the gap later. Goals are picked
+  the same way as the home stack: one searchable list (`GET /api/goal-stacks?home=`), each
+  language followed by its frameworks one level in, every row with its description and skills.
+  The home stack list (`GET /api/home-stacks`) uses the same rich, nested rows.
+  Both lists are the same chains (every STACK_TIERS row and the graph under it), minus the
+  user's own language in the goal list. A chain with no hand-written plan gets one from the skill
+  graph (language, tooling, its frameworks in order, testing, a capstone; no invented carry-over
+  or links); its head start is the share of the plan's hours the user's skills already cover.
+  The chosen home stack shows a card (`GET /api/home-stacks/card`) where each of its skills
+  (Python, Django) gets years and a level 1–5, starting at the API's 1 year and level 3; they
+  join the user's skills, and the step is not done until each has valid values.
+- **Parents before children:** `seed/skill_kinds.json` is combined with `skills.json` (which stays
+  untouched) when the graph is loaded. It names each home stack row's language, the platforms
+  (SQL, Node.js, .NET, CSS, AWS…) and the groups (DevOps, QA, Design, AI…), plus parent links the
+  graph has backwards (Android → Kotlin, .NET → C#). A parent that is a language or a platform is
+  a `prerequisite` of its child (JavaScript → Node.js → Express); under a group it only sets the
+  category. Adding a child to the profile also adds its missing ancestors: the skill search
+  returns them (`parents`) and the add form asks years and a level for each (1 year, level 3 to
+  start); adding a child to the gap puts its missing ancestors in first. The same in every skill search (role and
+  project links too): a result shows its full chain, parents the user already has included
+  (the API's `chain`: "JavaScript / TypeScript / Angular"), picking it links the parents
+  first with the child nested under them, and the API stores the missing parents with the child. Removing a parent
+  removes every skill that builds on it; the row carries the API's `removeWarning` and the UI asks
+  first. Every parent in
+  `skills.json` must be classified in `skill_kinds.json`.
+  Chains follow `skills.json` as it is: TypeScript is under JavaScript there, so its chains read
+  "JavaScript / TypeScript / Angular" (listed right after JavaScript's) and its plans start with
+  JavaScript. TypeScript keeps its own STACK_TIERS row for distance. Never cut or mirror a graph
+  link to make a language a root (the user asked for "JavaScript / TypeScript / Angular").
+- **Skill order on Profile is the API's:** `GET …/skills?sort=recent|years|level` (Most recent:
+  last year a role or project used it, path skills this year; Most years; Best known) sorts
+  inside each group and returns the choices; React only shows them.
+- **Quick-add follows the home stack:** "Common for <framework> developers" on Profile → Skills
+  comes from the home stack's part of the graph (its skills, their parents, what builds on each,
+  then common tools), never a fixed list. `minor` skills in `skill_kinds.json` (JSON, jQuery) are
+  never suggested or offered as a home stack.
+- **Home stack offer:** when a path is finished and the profile has no home stack, Progress
+  offers the finished stack as home stack (`homeStackOffer` in the progress view,
+  `PUT /api/users/{id}/home-stack`); never set it without the user's click. The offer lives on
+  Progress only (not Path); the home stack is changed any time from the chip next to the name on
+  Profile (stacks from `GET /api/home-stacks`).
+- **Never learn twice:** every plan leaves out skills the user already has: profile skills and
+  every skill of another finished path (PHP finished, then PHP / Laravel starts at Laravel). They
+  show in the tree as "Already learned" and their hours add to the head start.
+- **Path timeline:** the path view's `timeline` is one line, root first: the known skills the
+  steps build on (profile skills and skills learned on another path, back to the root language),
+  then every step in order (done, current, locked) and the capstone as the goal. Its steps are
+  exactly the path's steps; Path hides a tier with no steps.
+- **A finished goal steps aside:** when the last step is done the goal is no longer active
+  (`GET /api/users/{id}/journey`): the Gap, Path and Progress tabs hide, and those pages show what
+  was finished, where it was saved and "Choose your next goal". Profile's goal card offers the same. Progress hides its "Change goal" card then (`canChangeGoal: false`).
+- **Stacks learned:** finishing a stack goal's path lists the stack under Experience → "Stacks
+  learned" (derived, never typed in; kept while it grows). It shows when it was finished (date and time); the
+  next stack is added with "+ Add new stack" at the group's top right, which opens the goal picker
+  on "New stack" (no "Learn a skill" on a learned stack).
+- **Experience roles:** the job title is picked from the API's list (`GET /api/job-titles`;
+  anything else is a 422); the company is optional. Job titles are general names only
+  ("Backend Engineer", never "Backend Engineer, Go", "Python Developer" or any language or
+  stack in the title); the stack shows through the linked skills.
+  Never put stack-specific roles ("Backend engineer, Elixir") in that list (the user rejected it).
+- **Role goals are a general role plus a stack:** the role comes from the same general titles
+  (`GET /api/goal-roles`), the stack from the goal stack list (a language, or a framework under
+  it); "Backend Engineer" + Django is the role goal "Backend Engineer · Python / Django" on that
+  stack's graph. There are no fixed stack-specific roles.
+- **Dropdown options are paged:** every list a dropdown shows has an endpoint taking `q`, `cursor`
+  and `limit` (1–50) that searches and returns `{ items, nextCursor, total }`.
+- **A finished goal joins the profile:** skills finished on a path show on Profile → Skills
+  (level as the user set it). When the last step of a role or project path is done, the goal is
+  added once to Experience → Projects for this year, linked to the path's skills (a role goal is
+  stored as a project, not a job, so it adds no work years).
+- **Gamification is derived, never stored:** XP = 10 per study hour, head start % = share of the
+  goal covered by carry-over, badges computed from progress. No extra tables. A badge on Profile opens
+  its path's badges (`GET /api/users/{id}/badges/{path}`) in a dialog, listed as on Progress.
+- **Study plan:** the user sets hours a day and study days (`GET/PUT /api/users/{id}/schedule`,
+  one stored setting); the API returns the finish date and uses the plan's hours a week for the
+  week plan and every "about N weeks". Behind is derived, never tracked per day: study days since
+  the plan started × hours a day, minus the hours done since (finished steps plus the current
+  step's ticked exercise share). A whole missed day shows in the header bell with the new finish
+  date; "Recalculate" (`POST …/schedule/recalculate`) starts the plan again from today. A new
+  path version or goal starts it again too. Demo: `?missed=2`.
+- **Resources** are curated links in `seed/resources.json` (video, docs, guide, with skill id and
+  length). Never embed players; the LLM only picks a resource by id and never invents URLs.
 
 ## LLM rules
 
@@ -164,6 +330,11 @@ tests/architecture.rs fails the build if a layer imports what it must not.
 - At most one LLM call per HTTP request; anything longer is generated once and cached.
 - **Two-level validation:** `llm/validate.rs` checks the response shape; services and domain check
   business correctness (skill IDs exist, order is acyclic, no duplicates).
+- **AI assistance switch** (the header chip's menu, `PUT /api/ai {enabled}`, `GET /api/health` returns
+  `enabled`): off makes every LLM call fail as in an outage, so each AI spot shows its labelled
+  fallback and the chip says "AI off". It is how the demo shows what the LLM adds and that it
+  fails gracefully. In Rust: a runtime flag on `ResilientLlm`, the route only when demo switches
+  are enabled by config.
 - On failure, the service uses the `FallbackCatalog` port (fixed data only: stack skill lists,
   step templates) and labels the result `source: "fallback"`. Nothing in the core waits on the LLM.
 - Provider- and model-agnostic: OpenAI-compatible API via `LLM_BASE_URL`, `LLM_MODEL`,
@@ -211,6 +382,19 @@ No authentication (one demo user, a deliberate scope cut), but everything else i
 - **Seeding** runs under a transaction-scoped advisory lock (`pg_advisory_xact_lock`), so two
   instances starting together can't seed twice. Migrations already lock themselves.
 - Default isolation (READ COMMITTED) plus the row lock is enough; don't raise isolation levels.
+- Every write transaction starts with `SET LOCAL lock_timeout = '5s'` and
+  `SET LOCAL statement_timeout = '10s'`. A lock timeout (`55P03`) and a unique violation (`23505`)
+  map to `RepoError::Conflict` (409); the UI reloads and says why.
+- Gap add / remove follow the same lock order.
+
+## Demo data (one source for mocks, fixtures and tests)
+
+Ana, home stack Python / Django. Skills (level, years): Python 4 (6), Django 4 (5), PostgreSQL 3 (5),
+Docker 3 (3), Git 4 (6). Goal: new stack Elixir / Phoenix (far). Path version 2: Elixir syntax and
+Mix & Hex done, Ecto in progress; v1 → v2 when she approved the AI suggestion ExUnit.
+In the mock, Ana's path is scripted until her first gap edit after it is built; that edit moves
+it onto the stack engine (same steps, finished work and version history), so any graph or custom
+skill can then be added or removed. The Rust API has no scripted paths.
 
 ## File size and splitting
 
@@ -231,15 +415,6 @@ Only `.env.example` (no real values) is committed. Never read `.env` with shell 
 - Real decisions go in `.worklog/README.md` as `D<n>` entries, in the same commit as the first code
   that carries them out (use the `log-decision` skill). Every commit that carries out a decision
   ends with a trailer line `Decision: D<n>`.
-- Apply the complete `.claude/skills/log-decision/SKILL.md` procedure automatically in every
-  coding session; keep the worklog header text and delete only the example decision. Take the
-  facts from git (staged diff, `git log`), and edit nothing in the worklog but `D<n>` entries
-  unless the user asks.
-- **Before every commit**, check whether the staged work carries out an existing or a new decision
-  (`log-decision` step 0). Routine work with no real alternative gets no entry.
-- Worklog entries use verified facts only: never invent alternatives, reasons, hashes or agent
-  behaviour; ask the user when unsure. No names, paths, emails, IDs, keys or env values.
-- `.githooks/commit-msg` rejects a `Decision: D<n>` trailer that has no entry.
 
 ## Never say it twice
 
@@ -267,7 +442,8 @@ cd backend && cargo test                        # all tests; also regenerates ts
 cd backend && cargo test --test architecture    # layer rules only (no database needed)
 cd backend && cargo clippy --all-targets -- -D warnings
 cd backend && cargo sqlx prepare                # after changing any query; commit .sqlx/
-cd frontend && npm run dev                      # Vite on :5173, proxies /api to :8080
+cd frontend && npm run dev                      # Vite on :5173 + temporary json-server mock API (:3001)
+cd frontend && npm run dev:api                  # Vite on :5173, proxies /api to the Rust API on :8080
 cd frontend && npm run lint && npm run typecheck
 cd backend && cargo audit && cd ../frontend && npm audit --audit-level=high   # before submitting
 ```
@@ -284,6 +460,10 @@ cd backend && cargo audit && cd ../frontend && npm audit --audit-level=high   # 
 
 Corrections from the user, captured so they never need repeating. Newest last. One line each:
 the rule, then why, in a few words. Move a rule into the owning `CLAUDE.md` or skill when one fits.
+
+- The design PDFs are the user's own design, open to change; the binding requirements are the
+  challenge's five capabilities (`CHALLENGE.md`). Never argue against a proposed change because
+  "the PDF shows it differently" — judge it against the challenge. (User designed the PDF.)
 
 <!-- - Example: Use `{param}` route syntax, never `:param` (Axum 0.8; user correction, day 1). -->
 

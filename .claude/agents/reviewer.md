@@ -56,7 +56,8 @@ You only read and report; you never edit files.
 ## Frontend (frontend/)
 
 - Any business logic: sorting, filtering, grouping, effort maths, status rules, fallback decisions.
-- Any file other than a feature's `api.ts` importing that feature's `mocks/`.
+- Anything in `frontend/src/` importing `mock-api/` or mock JSON; an `api.ts` that does more than
+  call `request()` / `command()` with the REST path.
 - A feature importing another feature's internals; pages containing logic or data fetching.
 - Edits to generated `src/api/generated/`.
 - `any`, missing loading or error states, global state stores.

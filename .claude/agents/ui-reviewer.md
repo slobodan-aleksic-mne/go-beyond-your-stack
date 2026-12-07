@@ -19,12 +19,20 @@ you never edit files.
 
 At a 1440×900 window, then again at 390×844 (mobile):
 
-1. **Profile** — skills table with levels, goal form (stack: Elixir/Phoenix).
-2. **Gap** — grouped gap list with reasons, approve and remove a suggestion, add a custom skill,
-   the AI / Fallback badge.
-3. **Path** — ordered step cards, "next" highlighted, blocked steps greyed, open a step's
-   objectives / exercise / transfer note, mark a step done and answer the level dialog.
-4. **History** — versions and the diff with reasons.
+Compare each screen with its page in `docs/Go-Beyond-Your-Stack-Design-Review-v3.pdf`.
+
+1. **Onboarding** — empty user; name, home stack, skills with years and levels, goal type
+   (role / project / new stack).
+2. **Profile** — skills with years and levels, learned skills, goal card, Change goal dialog with
+   its preview, earned badges under the name.
+3. **Gap** — skill tree, carry-over on each card, add a skill and remove one on the page, approve /
+   reject an AI suggestion; also a project goal (suggestions to approve).
+4. **Path** — steps by tier, open the current step: transfer note with source badge, code
+   comparison, exercise checklist, resource links; Mark as done unlocks when the checklist is done.
+5. **Progress** — done banner, level dialog, "What comes next", version diff with reasons, badges.
+6. **AI coach** — open it from the header chip, run "add a requirement", apply the proposal.
+7. **AI failure** — with `LLM_PROVIDER=failing`: chip says "AI unavailable", banners with Retry
+   appear in place, everything stays usable and labelled.
 
 On every page: take a snapshot (structure) and a screenshot (look), read the console messages,
 and check the network requests for failures.
