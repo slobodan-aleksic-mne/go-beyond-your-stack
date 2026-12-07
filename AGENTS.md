@@ -305,7 +305,8 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   after its entity in the singular (`{user_id}`, `{skill_id}`), no singular segments. Everything
   about a skill the user learns hangs under that skill: `/api/v1/users/{user_id}/skills/{skill_id}/contents`,
   `…/quizzes`, `…/checklist-items`, `…/explanations`. Never `/path/steps/…` or `/progress-steps/…`
-  (the user rejected both).
+  (the user rejected both). PUT, PATCH and DELETE always end in the entity's own id
+  (`PATCH …/gap-items/{gap_item_id}`), never on a collection; only GET and POST address a collection.
 - **Dropdown options are paged:** every list a dropdown shows has an endpoint taking `q`, `cursor`
   and `limit` (1–50) that searches and returns `{ items, nextCursor, total }`.
 - **A finished goal joins the profile:** skills finished on a path show on Profile → Skills
