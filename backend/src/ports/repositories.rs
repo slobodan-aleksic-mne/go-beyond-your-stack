@@ -19,7 +19,7 @@ pub use session::SessionRepository;
 pub use skill::SkillRepository;
 pub use skill_completion::SkillCompletionRepository;
 pub use user::UserRepository;
-pub use user_gap_item::{GapEdit, UserGapItemRepository};
+pub use user_gap_item::UserGapItemRepository;
 pub use user_goal::UserGoalRepository;
 pub use user_path::UserPathRepository;
 pub use user_project::UserProjectRepository;

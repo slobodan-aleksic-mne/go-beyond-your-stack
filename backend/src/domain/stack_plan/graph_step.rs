@@ -47,21 +47,30 @@ pub(crate) fn step(id: &str, skill_id: SkillId, name: &str, category: Category) 
     }
 }
 
+/// "a" or "an" before `word`, by its first letter.
+fn article(word: &str) -> &'static str {
+    match word.chars().next().map(|c| c.to_ascii_lowercase()) {
+        Some('a' | 'e' | 'i' | 'o' | 'u') => "an",
+        _ => "a",
+    }
+}
+
 /// The last step: a small app on the chain's last framework, or a command-line tool.
 pub(super) fn capstone(chain: &StackChain, lang: &str, target: &str) -> Capstone {
     Capstone {
         id: "capstone".into(),
         name: if chain.ids.len() > 1 {
-            format!("Build a {target} app")
+            format!("Build {} {target} app", article(target))
         } else {
-            format!("Build a {lang} command-line tool")
+            format!("Build {} {lang} command-line tool", article(lang))
         },
         why: "Put it together in one small project with tests.".into(),
         exercise: if chain.ids.len() > 1 {
             format!("Ship a small {target} app with one feature end to end and tests.")
         } else {
             format!(
-                "Write a {lang} command-line tool that reads a file and reports on it, with tests."
+                "Write {} {lang} command-line tool that reads a file and reports on it, with tests.",
+                article(lang)
             )
         },
         items: vec![
@@ -71,5 +80,18 @@ pub(super) fn capstone(chain: &StackChain, lang: &str, target: &str) -> Capstone
         ],
         resources: Vec::new(),
         skill_id: plan_skill_id(GRAPH, &format!("{}-capstone", chain.label)),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::article;
+
+    #[test]
+    fn vowels_take_an() {
+        assert_eq!(article("Angular"), "an");
+        assert_eq!(article("elixir"), "an");
+        assert_eq!(article("Ruby"), "a");
+        assert_eq!(article(""), "a");
     }
 }

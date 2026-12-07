@@ -3,10 +3,14 @@
 
 use crate::domain::graph::SkillGraph;
 use crate::domain::stack_plan::StackPlan;
-use crate::domain::stack_plan::edits::GapEdits;
+use crate::domain::user_gap_item::GapState;
+use std::collections::HashMap;
+
+use crate::domain::stack_plan::edits::{GapEdits, edited};
 use crate::domain::stack_plan::fit::Have;
-use crate::domain::stack_plan::steps::Step;
-use crate::domain::{User, UserGoal, UserPath, UserSkill};
+use crate::domain::stack_plan::states::{StepState, states_of};
+use crate::domain::stack_plan::steps::{Step, steps_of};
+use crate::domain::{SkillId, StackDistance, User, UserGoal, UserPath, UserSkill};
 
 /// One goal as the user sees it now.
 #[derive(Debug, Clone)]
@@ -15,6 +19,12 @@ pub struct Journey {
     pub user: User,
     /// The goal.
     pub goal: UserGoal,
+    /// The catalog's plan for the goal.
+    pub base: StackPlan,
+    /// How far the goal is from the home stack.
+    pub tier: Option<StackDistance>,
+    /// The highest level reached per skill.
+    pub reached: HashMap<SkillId, u8>,
     /// The plan with the gap's edits, fitted to what the user knows.
     pub plan: StackPlan,
     /// The path steps of `plan`.
@@ -44,10 +54,36 @@ impl Journey {
         !self.versions.is_empty()
     }
 
+    /// The gap's steps and what may change them.
+    #[must_use]
+    pub fn gap_state(&self) -> GapState<'_> {
+        GapState {
+            steps: &self.steps,
+            done: self.done,
+            built: self.is_built(),
+            have: &self.have,
+            version: self.version(),
+        }
+    }
+
     /// The latest version's number (0 before the path is built).
     #[must_use]
     pub fn version(&self) -> u32 {
         self.versions.last().map_or(0, |v| v.number)
+    }
+
+    /// The steps the plan would have with `edits` instead of the stored ones.
+    #[must_use]
+    pub fn steps_with(&self, edits: &GapEdits) -> Vec<Step> {
+        let tier = self.tier.map(StackDistance::as_str);
+        steps_of(&edited(&self.base, &self.have, edits, &self.graph, tier))
+    }
+
+    /// The steps' states as the gap and path show them (all open before the path is built).
+    #[must_use]
+    pub fn states(&self) -> Vec<StepState> {
+        let done = if self.is_built() { self.done } else { 0 };
+        states_of(&self.steps, done, self.started && self.is_built())
     }
 
     /// Every step is done.

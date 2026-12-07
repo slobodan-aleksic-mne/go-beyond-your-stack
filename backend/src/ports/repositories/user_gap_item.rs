@@ -2,23 +2,9 @@
 
 use async_trait::async_trait;
 
-use crate::domain::stack_plan::edits::GapEdits;
-use crate::domain::{NewPath, SkillId, UserGoalId, UserId};
+use crate::domain::stack_plan::edits::{GapEdit, GapEdits};
+use crate::domain::{NewPath, UserGoalId, UserId};
 use crate::ports::RepoError;
-
-/// One gap edit to save.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum GapEdit {
-    /// Remove a plan skill (kept for history as `removed`).
-    Remove(SkillId),
-    /// Add a skill as the user's (`approved`, source `user`).
-    Add {
-        /// The skill.
-        skill: SkillId,
-        /// Added after the path was finished.
-        after_capstone: bool,
-    },
-}
 
 /// Reads and writes gap edits.
 #[async_trait]
@@ -26,13 +12,15 @@ pub trait UserGapItemRepository: Send + Sync + std::fmt::Debug {
     /// The goal's edits, oldest first.
     async fn edits(&self, goal: UserGoalId) -> Result<GapEdits, RepoError>;
 
-    /// Saves `edit`, and with a built path the next version, in one transaction; a version
-    /// other than `expected` saved meanwhile is a conflict.
+    /// Saves `edits` in order, and with a built path the next version (`path`), in one
+    /// transaction. A conflict when the goal's latest version is not `expected` (0 before the
+    /// path is built) or the goal is no longer active; `NotFound` for another user's goal.
     async fn save(
         &self,
         user: UserId,
         goal: UserGoalId,
-        edit: &GapEdit,
-        version: Option<(&NewPath, u32)>,
+        edits: &[GapEdit],
+        path: Option<&NewPath>,
+        expected: u32,
     ) -> Result<(), RepoError>;
 }

@@ -107,6 +107,8 @@ pub struct PlanExtra {
 /// A plan skill the user already has, with what it needed among the plan's skills.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct KnownSkill {
+    /// Its plan id.
+    pub id: String,
     /// The skill.
     pub skill_id: SkillId,
     /// Its short name.

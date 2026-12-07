@@ -3,12 +3,12 @@
 
 use axum::Router;
 use axum::http::StatusCode;
+use backend::domain::stack_plan::edits::{AddedSkill, GapEdit};
 use backend::domain::stack_plan::steps::{XP_PER_HOUR, steps_of};
 use backend::domain::user_path::{NewPath, PathChangeKind, PathDiff};
 use backend::domain::{UserGoalId, UserId};
 use backend::ports::{
-    GapEdit, SkillCompletionRepository, UserGapItemRepository, UserGoalRepository,
-    UserPathRepository,
+    SkillCompletionRepository, UserGapItemRepository, UserGoalRepository, UserPathRepository,
 };
 use backend::repositories::postgres::{
     PgSkillCompletionRepository, PgUserGapItemRepository, PgUserGoalRepository,
@@ -259,12 +259,13 @@ async fn the_next_goal_after_a_finished_one_loads(pool: PgPool) {
             .unwrap();
     }
     let git = catalog().nodes.iter().find(|n| n.name == "Git").unwrap().id;
-    let added = GapEdit::Add {
-        skill: git,
+    let added = [GapEdit::Add(AddedSkill {
+        skill_id: git,
+        name: "Git".into(),
         after_capstone: false,
-    };
+    })];
     let gap = PgUserGapItemRepository::new(pool.clone());
-    gap.save(user_id, goal_id, &added, None).await.unwrap();
+    gap.save(user_id, goal_id, &added, None, 0).await.unwrap();
     completions.complete(user_id, git, 3).await.unwrap();
     PgUserGoalRepository::new(pool.clone())
         .finish(user_id, goal_id)
@@ -276,4 +277,11 @@ async fn the_next_goal_after_a_finished_one_loads(pool: PgPool) {
         (StatusCode::CREATED, json!("Rust / Axum"))
     );
     assert_ne!(next["id"], first["id"]);
+    let view = get(app.clone(), &format!("{user}/gap-items")).await.json();
+    let nodes = view["tree"]["nodes"].as_array().unwrap();
+    let learned = nodes.iter().filter(|n| n["caption"] == "Already learned");
+    assert!(
+        learned.count() > 1,
+        "the finished Rust steps stand on the left"
+    );
 }

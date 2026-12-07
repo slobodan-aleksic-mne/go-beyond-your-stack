@@ -3,13 +3,17 @@
 
 use async_trait::async_trait;
 use chrono::{DateTime, Utc};
-use sqlx::{PgPool, Postgres, Transaction};
+use sqlx::PgPool;
 use uuid::Uuid;
 
 use super::begin_write;
+
+mod guard;
+
 use crate::domain::user_goal::UnknownGoalKind;
 use crate::domain::{GoalKind, NewGoal, UserGoal, UserGoalId, UserId};
 use crate::ports::{RepoError, UserGoalRepository};
+pub(super) use guard::own_goal;
 
 /// Goals in Postgres.
 #[derive(Debug, Clone)]
@@ -37,21 +41,6 @@ type GoalRow = (
     bool,
     Option<DateTime<Utc>>,
 );
-
-/// Checks inside `tx` that `goal` is `user`'s; `NotFound` otherwise.
-pub(super) async fn own_goal(
-    tx: &mut Transaction<'static, Postgres>,
-    user: UserId,
-    goal: UserGoalId,
-) -> Result<(), RepoError> {
-    let found: Option<i32> =
-        sqlx::query_scalar("SELECT 1 FROM user_goals WHERE id = $1 AND user_id = $2")
-            .bind(goal.0)
-            .bind(user.0)
-            .fetch_optional(&mut **tx)
-            .await?;
-    found.map(|_| ()).ok_or(RepoError::NotFound("goal"))
-}
 
 /// A stored kind; an unknown one is corrupt data.
 fn kind_of(text: &str) -> Result<GoalKind, RepoError> {

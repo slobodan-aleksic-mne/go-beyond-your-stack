@@ -1,0 +1,108 @@
+//! `UserPathService`: building the path from the gap (version 1) and every replan after it: a
+//! gap edit on a built path saves the next version, keeping finished steps.
+
+use std::sync::Arc;
+
+use crate::domain::UserId;
+use crate::domain::stack_plan::edits::GapEdit;
+use crate::domain::user_path::{first_version, next_version};
+use crate::domain::{UserPath, UserPathId};
+use crate::services::journey::{Journey, Journeys};
+use crate::services::{ServiceError, ServiceResult};
+
+mod page;
+
+pub use page::{PathPage, PathSummary, page_of};
+
+/// The path use cases.
+#[derive(Debug)]
+pub struct UserPathService {
+    journeys: Arc<Journeys>,
+}
+
+impl UserPathService {
+    /// A service over the journeys.
+    #[must_use]
+    pub fn new(journeys: Arc<Journeys>) -> Self {
+        Self { journeys }
+    }
+
+    /// Saves `edits` to the journey's gap; on a built path also the next version, checked
+    /// against the version the journey was read at (409 when another was saved meanwhile).
+    /// Returns the confirmation.
+    pub async fn replan(
+        &self,
+        journey: &Journey,
+        edits: &[GapEdit],
+        add: bool,
+        name: &str,
+    ) -> ServiceResult<String> {
+        let verb = if add { "added to" } else { "removed from" };
+        let (user, goal) = (journey.user.id, journey.goal.id);
+        if !journey.is_built() {
+            self.journeys
+                .gap_items
+                .save(user, goal, edits, None, 0)
+                .await?;
+            return Ok(format!("{name} {verb} your gap"));
+        }
+        let mut next = journey.edits.clone();
+        for e in edits {
+            next.apply(e);
+        }
+        let after = journey.steps_with(&next);
+        let path = next_version(
+            &journey.steps,
+            &after,
+            journey.done,
+            add,
+            name,
+            journey.per_week,
+        );
+        let version = journey.version();
+        self.journeys
+            .gap_items
+            .save(user, goal, edits, Some(&path), version)
+            .await?;
+        Ok(format!(
+            "{name} {verb} your gap · saved as path version {}; finished steps stay done",
+            version + 1
+        ))
+    }
+
+    /// Builds version 1 from the open goal's gap and returns its page; 409 when it is built
+    /// already.
+    pub async fn create(&self, user: UserId) -> ServiceResult<PathPage> {
+        let journey = self.journeys.open(user).await?;
+        if journey.is_built() {
+            return Err(ServiceError::Conflict("Your path is already built.".into()));
+        }
+        let path = first_version(&journey.steps);
+        self.journeys
+            .paths
+            .create(user, journey.goal.id, &path)
+            .await?;
+        self.page(user, None).await
+    }
+
+    /// The current goal's versions, oldest first (none before the path is built).
+    pub async fn list(&self, user: UserId) -> ServiceResult<Vec<UserPath>> {
+        let journey = self.journeys.latest(user).await?;
+        Ok(journey.map(|j| j.versions).unwrap_or_default())
+    }
+
+    /// The page of the current goal's path; `path` must be one of its versions (404 otherwise,
+    /// and before the path is built). The page always shows the latest version.
+    pub async fn page(&self, user: UserId, path: Option<UserPathId>) -> ServiceResult<PathPage> {
+        let journey = self.journeys.open(user).await?;
+        let known = path.is_none_or(|id| journey.versions.iter().any(|v| v.id == id));
+        let latest = journey.versions.last().filter(|_| known).cloned();
+        let latest = latest.ok_or(ServiceError::NotFound("path"))?;
+        Ok(page_of(&journey, &self.journeys.catalog, latest))
+    }
+
+    /// Marks the path's change as seen; idempotent. 404 for another user's path.
+    pub async fn see(&self, user: UserId, path: UserPathId) -> ServiceResult<()> {
+        Ok(self.journeys.paths.see(user, path).await?)
+    }
+}

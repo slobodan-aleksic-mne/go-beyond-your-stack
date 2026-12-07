@@ -28,13 +28,12 @@ impl PgUserPathRepository {
 
 /// Saves `path` as the goal's next version inside `tx`, which holds the user's lock; a
 /// version other than `expected` saved meanwhile is a conflict.
-pub(super) async fn insert_version(
+/// The goal's latest version number; a conflict unless it is `expected`.
+pub(super) async fn check_version(
     tx: &mut Transaction<'static, Postgres>,
-    user: UserId,
     goal: UserGoalId,
-    path: &NewPath,
     expected: u32,
-) -> Result<UserPathId, RepoError> {
+) -> Result<i32, RepoError> {
     let latest: Option<i32> =
         sqlx::query_scalar("SELECT max(number) FROM user_paths WHERE user_goal_id = $1")
             .bind(goal.0)
@@ -44,6 +43,17 @@ pub(super) async fn insert_version(
     if i64::from(latest) != i64::from(expected) {
         return Err(RepoError::Conflict("Your path changed meanwhile.".into()));
     }
+    Ok(latest)
+}
+
+pub(super) async fn insert_version(
+    tx: &mut Transaction<'static, Postgres>,
+    user: UserId,
+    goal: UserGoalId,
+    path: &NewPath,
+    expected: u32,
+) -> Result<UserPathId, RepoError> {
+    let latest = check_version(tx, goal, expected).await?;
     let id = UserPathId::new();
     sqlx::query(
         "INSERT INTO user_paths (id, user_id, user_goal_id, number, reason, order_source, diff)

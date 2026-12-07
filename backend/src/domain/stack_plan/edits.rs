@@ -24,6 +24,17 @@ pub struct AddedSkill {
     pub after_capstone: bool,
 }
 
+/// One gap edit.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum GapEdit {
+    /// Remove a skill (kept for history as `removed`).
+    Remove(SkillId),
+    /// Put a removed plan skill back in its place (before the path is built).
+    Restore(SkillId),
+    /// Add a skill as the user's (`approved`, source `user`).
+    Add(AddedSkill),
+}
+
 /// The gap edits of one goal, in the order they were made.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct GapEdits {
@@ -31,6 +42,23 @@ pub struct GapEdits {
     pub removed: Vec<SkillId>,
     /// Skills the user added.
     pub added: Vec<AddedSkill>,
+}
+
+impl GapEdits {
+    /// The edits after `edit`, as the stored rows read back (one row per skill).
+    pub fn apply(&mut self, edit: &GapEdit) {
+        let skill = match edit {
+            GapEdit::Remove(skill) | GapEdit::Restore(skill) => *skill,
+            GapEdit::Add(added) => added.skill_id,
+        };
+        self.removed.retain(|id| *id != skill);
+        self.added.retain(|a| a.skill_id != skill);
+        match edit {
+            GapEdit::Remove(_) => self.removed.push(skill),
+            GapEdit::Restore(_) => {}
+            GapEdit::Add(added) => self.added.push(added.clone()),
+        }
+    }
 }
 
 /// `base` as this user edited its gap, fitted to what they have. `tier` replaces a graph plan's
@@ -149,6 +177,18 @@ mod tests {
     /// The placed skill named `name`.
     fn find<'a>(plan: &'a StackPlan, name: &str) -> &'a PlanSkill {
         plan.skills.iter().find(|s| s.name == name).unwrap()
+    }
+
+    #[test]
+    fn a_restore_drops_the_row_an_add_or_remove_made() {
+        let (_, id) = graph();
+        let mut edits = GapEdits::default();
+        edits.apply(&GapEdit::Remove(id("Node.js")));
+        edits.apply(&GapEdit::Add(added(id("Terraform"), "Terraform")));
+        assert_eq!(edits.removed, [id("Node.js")]);
+        edits.apply(&GapEdit::Restore(id("Node.js")));
+        edits.apply(&GapEdit::Restore(id("Terraform")));
+        assert_eq!(edits, GapEdits::default());
     }
 
     #[test]

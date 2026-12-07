@@ -12,8 +12,11 @@ mod api {
     mod session;
     mod skill;
     mod user;
+    mod user_gap_item;
+    mod user_gap_preview;
     mod user_goal;
     mod user_goal_option;
+    mod user_path;
     mod user_project;
     mod user_role;
     mod user_setting;

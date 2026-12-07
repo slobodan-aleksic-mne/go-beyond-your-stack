@@ -7,10 +7,10 @@ use uuid::Uuid;
 
 use super::begin_write;
 use super::user_goal::own_goal;
-use super::user_path::insert_version;
-use crate::domain::stack_plan::edits::{AddedSkill, GapEdits};
+use super::user_path::{check_version, insert_version};
+use crate::domain::stack_plan::edits::{AddedSkill, GapEdit, GapEdits};
 use crate::domain::{NewPath, SkillId, UserGoalId, UserId};
-use crate::ports::{GapEdit, RepoError, UserGapItemRepository};
+use crate::ports::{RepoError, UserGapItemRepository};
 
 /// Gap edits in Postgres.
 #[derive(Debug, Clone)]
@@ -57,34 +57,48 @@ impl UserGapItemRepository for PgUserGapItemRepository {
         &self,
         user: UserId,
         goal: UserGoalId,
-        edit: &GapEdit,
-        version: Option<(&NewPath, u32)>,
+        edits: &[GapEdit],
+        path: Option<&NewPath>,
+        expected: u32,
     ) -> Result<(), RepoError> {
         let mut tx = begin_write(&self.pool, user).await?;
         own_goal(&mut tx, user, goal).await?;
-        let (skill, status, source, after) = match *edit {
-            GapEdit::Remove(skill) => (skill, "removed", "graph", false),
-            GapEdit::Add {
-                skill,
-                after_capstone,
-            } => (skill, "approved", "user", after_capstone),
-        };
-        // Re-adding a removed skill (or removing an added one) updates its one row.
-        sqlx::query(
-            "INSERT INTO user_gap_items (id, user_goal_id, skill_id, target_level, status, source, after_capstone)
-             VALUES ($1, $2, $3, 3, $4, $5, $6)
-             ON CONFLICT (user_goal_id, skill_id) DO UPDATE SET status = EXCLUDED.status,
-                 source = CASE WHEN EXCLUDED.status = 'removed' THEN user_gap_items.source ELSE EXCLUDED.source END, after_capstone = EXCLUDED.after_capstone, created_at = now()",
-        )
-        .bind(Uuid::now_v7())
-        .bind(goal.0)
-        .bind(skill.0)
-        .bind(status)
-        .bind(source)
-        .bind(after)
-        .execute(&mut *tx)
-        .await?;
-        if let Some((path, expected)) = version {
+        check_version(&mut tx, goal, expected).await?;
+        for edit in edits {
+            let (skill, status, source, after) = match edit {
+                GapEdit::Restore(skill) => {
+                    // A restored plan skill is back in its place: it has no row.
+                    sqlx::query(
+                        "DELETE FROM user_gap_items WHERE user_goal_id = $1 AND skill_id = $2",
+                    )
+                    .bind(goal.0)
+                    .bind(skill.0)
+                    .execute(&mut *tx)
+                    .await?;
+                    continue;
+                }
+                GapEdit::Remove(skill) => (*skill, "removed", "graph", false),
+                GapEdit::Add(added) => (added.skill_id, "approved", "user", added.after_capstone),
+            };
+            // Re-adding a removed skill (or removing an added one) updates its one row and keeps
+            // where it came from.
+            sqlx::query(
+                "INSERT INTO user_gap_items (id, user_goal_id, skill_id, target_level, status, source, after_capstone)
+                 VALUES ($1, $2, $3, 3, $4, $5, $6)
+                 ON CONFLICT (user_goal_id, skill_id) DO UPDATE SET status = EXCLUDED.status,
+                     source = CASE WHEN EXCLUDED.status = 'removed' THEN user_gap_items.source ELSE EXCLUDED.source END,
+                     after_capstone = EXCLUDED.after_capstone, created_at = now()",
+            )
+            .bind(Uuid::now_v7())
+            .bind(goal.0)
+            .bind(skill.0)
+            .bind(status)
+            .bind(source)
+            .bind(after)
+            .execute(&mut *tx)
+            .await?;
+        }
+        if let Some(path) = path {
             insert_version(&mut tx, user, goal, path, expected).await?;
         }
         tx.commit().await?;
@@ -99,19 +113,27 @@ mod tests {
     use crate::repositories::postgres::PgUserPathRepository;
     use crate::repositories::postgres::testing::{journey, path};
 
+    /// The stored source of the goal's one gap row.
+    async fn source(pool: &PgPool) -> String {
+        sqlx::query_scalar("SELECT source FROM user_gap_items")
+            .fetch_one(pool)
+            .await
+            .unwrap()
+    }
+
     #[sqlx::test]
     async fn edits_update_one_row_per_skill_and_save_the_next_version(pool: PgPool) {
         let (user, goal, skill) = journey(&pool).await;
         let repo = PgUserGapItemRepository::new(pool.clone());
-        repo.save(user, goal, &GapEdit::Remove(skill), None)
-            .await
-            .unwrap();
+        let remove = [GapEdit::Remove(skill)];
+        repo.save(user, goal, &remove, None, 0).await.unwrap();
         assert_eq!(repo.edits(goal).await.unwrap().removed, [skill]);
-        let add = GapEdit::Add {
-            skill,
+        let add = GapEdit::Add(AddedSkill {
+            skill_id: skill,
+            name: String::new(),
             after_capstone: true,
-        };
-        repo.save(user, goal, &add, Some((&path(skill), 0)))
+        });
+        repo.save(user, goal, &[add], Some(&path(skill)), 0)
             .await
             .unwrap();
         let edits = repo.edits(goal).await.unwrap();
@@ -120,18 +142,10 @@ mod tests {
             (edits.added[0].name.as_str(), edits.added[0].after_capstone),
             ("Ecto", true)
         );
-        let mut tx = pool.begin().await.unwrap();
-        let source: String = sqlx::query_scalar("SELECT source FROM user_gap_items")
-            .fetch_one(&mut *tx)
-            .await
-            .unwrap();
-        assert_eq!(source, "user");
-        drop(tx);
-        let paths = PgUserPathRepository::new(pool);
+        assert_eq!(source(&pool).await, "user");
+        let paths = PgUserPathRepository::new(pool.clone());
         assert_eq!(paths.list(goal).await.unwrap().len(), 1);
-        let stale = repo
-            .save(user, goal, &GapEdit::Remove(skill), Some((&path(skill), 0)))
-            .await;
+        let stale = repo.save(user, goal, &remove, Some(&path(skill)), 0).await;
         assert!(
             matches!(stale, Err(RepoError::Conflict(_))),
             "version 1 was saved meanwhile"
@@ -140,6 +154,33 @@ mod tests {
             repo.edits(goal).await.unwrap().removed,
             Vec::<SkillId>::new(),
             "rolled back"
+        );
+        let unbuilt = repo.save(user, goal, &remove, None, 0).await;
+        assert!(
+            matches!(unbuilt, Err(RepoError::Conflict(_))),
+            "the path was built meanwhile"
+        );
+        repo.save(user, goal, &remove, None, 1).await.unwrap();
+        assert_eq!(
+            source(&pool).await,
+            "user",
+            "a removed added skill keeps where it came from"
+        );
+        repo.save(user, goal, &[GapEdit::Restore(skill)], None, 1)
+            .await
+            .unwrap();
+        assert_eq!(repo.edits(goal).await.unwrap(), GapEdits::default());
+        let stranger = repo.save(UserId::new(), goal, &remove, None, 1).await;
+        assert!(matches!(stranger, Err(RepoError::NotFound(_))));
+        sqlx::query("UPDATE user_goals SET active = false WHERE id = $1")
+            .bind(goal.0)
+            .execute(&pool)
+            .await
+            .unwrap();
+        let switched = repo.save(user, goal, &remove, None, 1).await;
+        assert!(
+            matches!(switched, Err(RepoError::Conflict(_))),
+            "the goal was switched meanwhile"
         );
     }
 }

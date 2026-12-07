@@ -6,8 +6,7 @@ pub mod repositories;
 pub use clock::Clock;
 
 pub use repositories::{
-    GapEdit, JobTitleRepository, RepoError, SessionRepository, SkillCompletionRepository,
-    SkillRepository, UserGapItemRepository, UserGoalRepository, UserPathRepository,
-    UserProjectRepository, UserRepository, UserRoleRepository, UserSettingRepository,
-    UserSkillRepository,
+    JobTitleRepository, RepoError, SessionRepository, SkillCompletionRepository, SkillRepository,
+    UserGapItemRepository, UserGoalRepository, UserPathRepository, UserProjectRepository,
+    UserRepository, UserRoleRepository, UserSettingRepository, UserSkillRepository,
 };

@@ -36,6 +36,7 @@ pub fn without_owned(plan: &StackPlan, have: &Have) -> StackPlan {
         })
         .collect();
     let known = owned.iter().map(|s| KnownSkill {
+        id: s.id.clone(),
         skill_id: s.skill_id,
         name: s.short.clone(),
         needs: s

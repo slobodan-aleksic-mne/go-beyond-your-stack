@@ -15,7 +15,7 @@ use crate::ports::{
     UserGoalRepository, UserPathRepository, UserRepository, UserSettingRepository,
     UserSkillRepository,
 };
-use crate::services::ServiceResult;
+use crate::services::{ServiceError, ServiceResult};
 
 mod view;
 
@@ -55,6 +55,13 @@ impl Journeys {
         Ok(Some(self.of(profile, goal, &goals).await?))
     }
 
+    /// The user's latest goal as a journey; 404 without one (or for an unknown user).
+    pub async fn open(&self, user: UserId) -> ServiceResult<Journey> {
+        self.latest(user)
+            .await?
+            .ok_or(ServiceError::NotFound("goal"))
+    }
+
     /// `goal` as a journey; `goals` are all the user's goals.
     pub async fn of(
         &self,
@@ -82,22 +89,18 @@ impl Journeys {
         }
         let graph = SkillGraph::new(self.skills.graph().await?);
         let edits = self.gap_items.edits(goal.id).await?;
-        let home = user
-            .home_stack
-            .as_deref()
-            .and_then(|h| self.catalog.home_chain(h));
-        let tier = home
-            .and_then(|c| self.catalog.distance(&c.row, &goal.goal.stack))
-            .map(StackDistance::as_str);
-        let plan = edited(&base, &have, &edits, &graph, tier);
+        let tier = self.distance_of(&user, &goal.goal.stack);
+        let plan = edited(
+            &base,
+            &have,
+            &edits,
+            &graph,
+            tier.map(StackDistance::as_str),
+        );
         let steps = steps_of(&plan);
         let done = done_count(&steps, &reached);
         let started = match steps.get(done) {
-            Some(step) => !self
-                .completions
-                .ticked(user.id, step.skill_id)
-                .await?
-                .is_empty(),
+            Some(step) => !(self.completions.ticked(user.id, step.skill_id).await?).is_empty(),
             None => false,
         };
         let settings = self.settings.get(user.id).await?;
@@ -105,6 +108,9 @@ impl Journeys {
         let per_week = settings.study_hours * settings.study_days.len() as f32;
         Ok(Journey {
             versions: self.paths.list(goal.id).await?,
+            base,
+            tier,
+            reached,
             user,
             goal,
             plan,
