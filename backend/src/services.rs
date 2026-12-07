@@ -1,0 +1,64 @@
+//! Use cases as structs, one file per entity (backend/CLAUDE.md "Naming across layers"),
+//! and the one error type they all return.
+
+use crate::domain::FieldErrors;
+use crate::ports::RepoError;
+
+/// What a use case can report; `error.rs` turns it into an HTTP status and an `ErrorBody`.
+#[derive(Debug, thiserror::Error)]
+pub enum ServiceError {
+    /// 404: unknown id, or another user's.
+    #[error("{0} not found")]
+    NotFound(&'static str),
+    /// 422: one message per invalid field.
+    #[error("Check the highlighted fields.")]
+    Invalid(FieldErrors),
+    /// 409: a concurrent change, or a rule a state forbids (removing a finished skill).
+    #[error("{0}")]
+    Conflict(String),
+    /// 503: an AI-only action while AI assistance is off or failing.
+    #[error("{0}")]
+    AiUnavailable(String),
+    /// 500: anything unexpected; logged, never shown.
+    #[error("internal error: {0}")]
+    Internal(#[source] Box<dyn std::error::Error + Send + Sync>),
+}
+
+impl From<RepoError> for ServiceError {
+    fn from(error: RepoError) -> Self {
+        match error {
+            RepoError::NotFound(entity) => Self::NotFound(entity),
+            RepoError::Conflict(reason) => Self::Conflict(reason),
+            other => Self::Internal(Box::new(other)),
+        }
+    }
+}
+
+impl From<FieldErrors> for ServiceError {
+    fn from(errors: FieldErrors) -> Self {
+        Self::Invalid(errors)
+    }
+}
+
+pub type ServiceResult<T> = Result<T, ServiceError>;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn repository_errors_keep_their_meaning() {
+        assert!(matches!(
+            ServiceError::from(RepoError::NotFound("goal")),
+            ServiceError::NotFound("goal")
+        ));
+        assert!(matches!(
+            ServiceError::from(RepoError::Conflict("stale".into())),
+            ServiceError::Conflict(_)
+        ));
+        assert!(matches!(
+            ServiceError::from(RepoError::Corrupt("kind".into())),
+            ServiceError::Internal(_)
+        ));
+    }
+}

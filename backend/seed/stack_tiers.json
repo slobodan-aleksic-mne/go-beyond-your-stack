@@ -1,0 +1,82 @@
+{
+  "TypeScript (Node.js)": {
+    "close": ["Python", "PHP"],
+    "medium": ["Go", "Kotlin", "Java"],
+    "far": ["Rust", "Elixir"]
+  },
+  "JavaScript (Node.js)": {
+    "close": ["Python", "PHP"],
+    "medium": ["Go", "Kotlin", "Java"],
+    "far": ["Rust", "Elixir"]
+  },
+  "Python": {
+    "close": ["TypeScript (Node.js)", "PHP"],
+    "medium": ["Go", "Kotlin", "Java"],
+    "far": ["Rust", "Elixir"]
+  },
+  "PHP": {
+    "close": ["Python", "TypeScript (Node.js)"],
+    "medium": ["Go", "Kotlin", "Java"],
+    "far": ["Rust", "Elixir"]
+  },
+  "Ruby": {
+    "close": ["Python", "PHP", "TypeScript (Node.js)"],
+    "medium": ["Go", "Kotlin", "Java"],
+    "far": ["Rust", "Elixir"]
+  },
+  "Java": {
+    "close": ["Kotlin", "C# (.NET)"],
+    "medium": ["Go", "TypeScript (Node.js)", "Python"],
+    "far": ["Rust", "Elixir"]
+  },
+  "C# (.NET)": {
+    "close": ["Java", "Kotlin"],
+    "medium": ["Go", "TypeScript (Node.js)", "Python"],
+    "far": ["Rust", "Elixir"]
+  },
+  "Kotlin": {
+    "close": ["Java", "C# (.NET)"],
+    "medium": ["Go", "TypeScript (Node.js)", "Python"],
+    "far": ["Rust", "Elixir"]
+  },
+  "Scala": {
+    "close": ["Kotlin", "Java"],
+    "medium": ["Go", "TypeScript (Node.js)", "Python"],
+    "far": ["Rust", "Clojure"]
+  },
+  "Swift": {
+    "close": ["Kotlin", "C# (.NET)"],
+    "medium": ["Go", "TypeScript (Node.js)", "Python"],
+    "far": ["Rust", "Elixir"]
+  },
+  "Dart": {
+    "close": ["TypeScript (Node.js)", "Kotlin"],
+    "medium": ["Go", "Python", "C# (.NET)"],
+    "far": ["Rust", "Elixir"]
+  },
+  "Go": {
+    "close": ["Java", "C# (.NET)"],
+    "medium": ["Python", "TypeScript (Node.js)", "PHP"],
+    "far": ["Rust", "Elixir"]
+  },
+  "Rust": {
+    "close": ["Go", "Kotlin"],
+    "medium": ["TypeScript (Node.js)", "C# (.NET)", "Java"],
+    "far": ["Elixir", "Clojure"]
+  },
+  "C / C++": {
+    "close": ["Rust", "Go"],
+    "medium": ["Java", "C# (.NET)", "Kotlin"],
+    "far": ["Elixir", "Clojure"]
+  },
+  "Elixir": {
+    "close": ["Clojure", "Python"],
+    "medium": ["TypeScript (Node.js)", "Go", "Kotlin"],
+    "far": ["Rust", "Java"]
+  },
+  "Clojure": {
+    "close": ["Elixir", "Kotlin"],
+    "medium": ["Java", "Python", "TypeScript (Node.js)"],
+    "far": ["Rust", "Go"]
+  }
+}
