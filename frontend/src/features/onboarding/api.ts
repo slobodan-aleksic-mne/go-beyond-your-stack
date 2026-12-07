@@ -1,13 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { API, command, query, request, send } from "@/api/client";
-import { cvForm } from "@/api/cvForm";
 import { keys } from "@/api/keys";
 import type {
   CurrentUser,
-  CvApply,
-  CvImport,
-  CvSourceFile,
   OnboardingCheck,
   OnboardingDraft,
   OnboardingOptions,
@@ -81,23 +77,6 @@ export function useCreateUser() {
     onSuccess: () => client.resetQueries(),
   });
 }
-
-/** POST /api/v1/cv-analyses (multipart) with the draft, so it marks what is already added. */
-export const useParseDraftCv = (draft: OnboardingDraft) =>
-  useMutation({
-    mutationFn: (src: CvSourceFile) =>
-      request<CvImport>(`${API}/cv-analyses`, {
-        method: "POST",
-        body: cvForm(src, { draft: JSON.stringify(draft) }),
-      }),
-  });
-
-/** POST /api/v1/cv-applications: the ticked items merged into the draft; levels never drop. */
-export const useApplyDraftCv = () =>
-  useMutation({
-    mutationFn: (body: { draft: OnboardingDraft; apply: CvApply }) =>
-      request<OnboardingDraft>(`${API}/cv-applications`, send("POST", body)),
-  });
 
 /** GET /api/v1/sessions/current: whether someone is signed in, and who can sign back in. */
 export const useSession = () => useQuery({ queryKey: keys.session, queryFn: fetchSession });

@@ -83,8 +83,6 @@ export type Experience = {
   projects: ExperienceProject[];
   /** "Stacks learned": finished stack goals, newest first. */
   stacks: ExperienceStack[];
-  /** e.g. "Imported from ana-kovac-cv.pdf · 2 roles, 2 projects"; null when added by hand. */
-  importNote: string | null;
 };
 
 /**

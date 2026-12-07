@@ -1,21 +1,13 @@
-// Mock only, deleted with mock-api/. The experience routes: job titles, roles, projects, CV import.
-import type { CvApply, ProjectCreate, ProjectUpdate, RoleCreate, RoleUpdate } from "@/types";
+// Mock only, deleted with mock-api/. The experience routes: job titles, roles and projects.
+import type { ProjectCreate, ProjectUpdate, RoleCreate, RoleUpdate } from "@/types";
 
-import type { CvSource } from "../core/experience";
 import { mockRead } from "../core/mode";
-import { created, route, type MockRequest } from "../route";
-import { applyCv } from "./cv";
+import { created, route } from "../route";
 import { optionPage } from "../optionPage";
 import { JOB_TITLES } from "./jobTitles";
 import { fetchExperience } from "./read";
 import { updateProject, updateRole } from "./update";
 import { addProject, addRole, removeItem } from "./write";
-
-/** The uploaded file (multipart field "file"), or the sample CV when the form says so. */
-export function cvSource(form: MockRequest["form"]): CvSource {
-  const file = form?.files.file;
-  return file ? { kind: "file", file } : { kind: "sample" };
-}
 
 const id = (params: Record<string, string>) => params.item ?? "";
 
@@ -30,10 +22,8 @@ export const experienceRoutes = [
       150,
     ),
   ),
-  // Roles newest first (current first), with the CV import note; projects with stacks learned.
-  route("get", "/v1/users/:id/roles", () =>
-    fetchExperience().then((e) => ({ items: e.roles, importNote: e.importNote })),
-  ),
+  // Roles newest first (current first); projects with stacks learned.
+  route("get", "/v1/users/:id/roles", () => fetchExperience().then((e) => ({ items: e.roles }))),
   route("get", "/v1/users/:id/projects", () =>
     fetchExperience().then((e) => ({ items: e.projects, stacks: e.stacks })),
   ),
@@ -51,5 +41,4 @@ export const experienceRoutes = [
   route("delete", "/v1/users/:id/projects/:item", ({ params }) =>
     removeItem({ kind: "project", id: id(params) }),
   ),
-  created("/v1/users/:id/cv-imports", ({ body }) => applyCv(body as CvApply)),
 ];

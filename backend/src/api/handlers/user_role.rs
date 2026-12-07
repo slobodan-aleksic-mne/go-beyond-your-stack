@@ -20,7 +20,6 @@ pub async fn list_user_roles(
     let roles = state.user_role.list(user).await?;
     Ok(Json(UserRoleList {
         items: roles.into_iter().map(UserRole::from).collect(),
-        import_note: None,
     }))
 }
 

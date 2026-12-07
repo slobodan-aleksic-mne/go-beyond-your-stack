@@ -88,7 +88,7 @@ go-beyond-your-stack/
 │   │   │                                   CLAUDE.md "Naming across layers"), + prompts.rs
 │   │   ├── repositories.rs  repositories/  postgres/ (one per stored entity) + seed.rs
 │   │   ├── llm.rs           llm/           resilient json openai fake failing fallback
-│   │   └── api.rs           api/           routes.rs routes/ handlers/ dto/ (35 files each), extract
+│   │   └── api.rs           api/           routes.rs routes/ handlers/ dto/ (32 files each), extract
 │   │                                       paging hardening
 │   └── tests/
 │       ├── architecture.rs  layer rules as a test
@@ -313,7 +313,7 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   They are stored with the goal as `suggested` gap items and shown as the gap's `review`; approving
   adds the skill with its reason, rejecting an approved one is a replan. A project chosen again
   keeps its reviewed list and asks nothing.
-- **Routes:** the contract is `backend/ROUTES.md` (59 routes); change a route there first.
+- **Routes:** the contract is `backend/ROUTES.md` (56 routes); change a route there first.
 - **REST paths follow one pattern:** `/api/v1/<entities>/{<entity>_id}/<entities>/{<entity>_id}…`:
   every resource segment plural, kebab-case for two words (`checklist-items`), each id named
   after its entity in the singular (`{user_id}`, `{skill_id}`), no singular segments. An id may use

@@ -1,13 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { API, command, query, request, send, userUrl } from "@/api/client";
-import { cvForm } from "@/api/cvForm";
 import { journeyKeys, keys } from "@/api/keys";
-import { usePageUser } from "@/hooks/usePageUser";
 import type {
-  CvApply,
-  CvImport,
-  CvSourceFile,
   Experience,
   ExperienceSaved,
   ProjectCreate,
@@ -20,10 +15,10 @@ import type {
 
 const item = (kind: "role" | "project", id: string) => `/${kind}s/${encodeURIComponent(id)}`;
 
-type RoleList = { items: Experience["roles"]; importNote: string | null };
+type RoleList = { items: Experience["roles"] };
 type ProjectList = { items: Experience["projects"]; stacks: Experience["stacks"] };
 
-/** GET …/roles (newest first, current first, with the CV import note) and …/projects (with the
+/** GET …/roles (newest first, current first) and …/projects (with the
  * stacks learned), shown together as the Experience card. */
 export const useExperience = (userId: string) =>
   useQuery({
@@ -37,7 +32,6 @@ export const useExperience = (userId: string) =>
         roles: roles.items,
         projects: projects.items,
         stacks: projects.stacks,
-        importNote: roles.importNote,
       };
     },
   });
@@ -92,20 +86,4 @@ export const useUpdateProject = (userId: string) =>
 export const useRemoveExperience = (userId: string) =>
   useExperienceWrite(userId, ({ kind, id }: { kind: "role" | "project"; id: string }) =>
     command(userUrl(userId, item(kind, id)), send("DELETE")),
-  );
-
-/** POST /api/v1/cv-analyses (multipart) for the user's profile: at most one LLM call; nothing
- * is written. */
-export function useParseCv() {
-  const { userId } = usePageUser();
-  return useMutation({
-    mutationFn: (src: CvSourceFile) =>
-      request<CvImport>(`${API}/cv-analyses`, { method: "POST", body: cvForm(src, { userId }) }),
-  });
-}
-
-/** POST /api/v1/users/{user_id}/cv-imports: the ticked items in one transaction; levels never drop. */
-export const useApplyCv = (userId: string) =>
-  useExperienceWrite(userId, (apply: CvApply) =>
-    command(userUrl(userId, "/cv-imports"), send("POST", apply)),
   );

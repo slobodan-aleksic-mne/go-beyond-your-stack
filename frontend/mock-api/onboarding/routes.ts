@@ -1,13 +1,10 @@
-// Mock only, deleted with mock-api/. Onboarding, sessions, CV analysis and the URL switches.
-import type { CvApply, OnboardingDraft } from "@/types";
+// Mock only, deleted with mock-api/. Onboarding, sessions and the URL switches.
+import type { OnboardingDraft } from "@/types";
 
 import { setSwitches } from "../core/mode";
-import { cvSource } from "../experience/routes";
-import { parseCv } from "../experience/cv";
 import { suggestStacks } from "../core/stackSuggest";
 import { onePage } from "../optionPage";
 import { created, route } from "../route";
-import { applyDraftCv, parseDraftCv } from "./cv";
 import { loadDemo } from "./demo";
 import { checkDraft, createUser, fetchOptions, searchSkills } from "./endpoints";
 import { fetchSession, signIn, signOut } from "./session";
@@ -24,19 +21,6 @@ export const onboardingRoutes = [
   route("post", "/v1/onboarding-checks", ({ body }) => checkDraft(body as OnboardingDraft)),
   route("post", "/v1/stack-suggestions", ({ body }) =>
     suggestStacks(body as { description?: string; homeStack?: string }),
-  ),
-  // One CV analysis for both places: with the wizard's draft, or for a signed-in user's profile.
-  route(
-    "post",
-    "/v1/cv-analyses",
-    ({ form }) =>
-      form?.fields.draft
-        ? parseDraftCv(cvSource(form), JSON.parse(form.fields.draft) as OnboardingDraft)
-        : parseCv(cvSource(form)),
-    true,
-  ),
-  route("post", "/v1/cv-applications", ({ body }) =>
-    applyDraftCv(body as { draft: OnboardingDraft; apply: CvApply }),
   ),
   created("/v1/users", ({ body }) => createUser(body as OnboardingDraft)),
   // No accounts yet (auth is decided at the end): the one session is "current".

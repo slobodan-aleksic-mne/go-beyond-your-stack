@@ -1,17 +1,13 @@
-import { FileUp } from "lucide-react";
 import { useState } from "react";
 
 import { SkillSearchBox } from "@/components/SkillSearchBox";
 import { Button } from "@/components/ui/button";
-import type { DraftSkill, FieldErrors, OnboardingDraft, SkillOption } from "@/types";
+import type { DraftSkill, FieldErrors, SkillOption } from "@/types";
 
 import { useSkillSearch } from "../api";
-import { DraftCvImport } from "./DraftCvImport";
 import { DraftSkillRow } from "./DraftSkillRow";
 
 type StepSkillsProps = {
-  draft: OnboardingDraft;
-  onDraft: (draft: OnboardingDraft) => void;
   skills: DraftSkill[];
   quickAdd: SkillOption[];
   addedText: string;
@@ -23,8 +19,6 @@ type StepSkillsProps = {
 
 /** Step 3: skills with years and levels; search the graph or quick-add common ones. */
 export function StepSkills({
-  draft,
-  onDraft,
   skills,
   quickAdd,
   addedText,
@@ -34,7 +28,6 @@ export function StepSkills({
   onContinue,
 }: StepSkillsProps) {
   const [query, setQuery] = useState("");
-  const [importing, setImporting] = useState(false);
   const search = useSkillSearch(
     query,
     skills.map((s) => s.skillId),
@@ -51,23 +44,8 @@ export function StepSkills({
           {addedText}
         </span>
       </div>
-      <button
-        type="button"
-        onClick={() => setImporting(true)}
-        className="flex w-full items-center gap-3 rounded-lg border border-dashed border-primary/50 bg-primary-soft/50 px-3 py-2.5 text-left hover:bg-primary-soft focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-      >
-        <FileUp aria-hidden className="size-4 shrink-0 text-brand" />
-        <span className="min-w-0 flex-1">
-          <span className="block text-sm font-medium">Import from your CV</span>
-          <span className="block text-xs text-muted-foreground">
-            {draft.cv
-              ? `Imported ${draft.cv.fileName}. Import again to add more.`
-              : "The AI suggests skills with levels and years. You review them first."}
-          </span>
-        </span>
-      </button>
       <SkillSearchBox
-        placeholder="Or search the skill graph, e.g. Celery, Redis, pytest"
+        placeholder="Search the skill graph, e.g. Celery, Redis, pytest"
         results={search.data}
         onQuery={setQuery}
         onPick={add}
@@ -101,9 +79,6 @@ export function StepSkills({
         </div>
       )}
       {showErrors && errors.skills && <p className="text-xs text-danger">{errors.skills}</p>}
-      {importing && (
-        <DraftCvImport draft={draft} onDraft={onDraft} onClose={() => setImporting(false)} />
-      )}
       <Button size="sm" onClick={onContinue}>
         {skills.length ? "Continue" : "Skip for now"}
       </Button>

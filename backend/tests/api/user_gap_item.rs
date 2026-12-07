@@ -220,7 +220,7 @@ async fn jo_angular(pool: &PgPool) -> (Router, String) {
         skills.push(json!({"skillId": id, "name": name, "level": level, "years": years}));
     }
     let draft = json!({"name": "Jo", "homeStack": "JavaScript / Node.js", "skills": skills,
-        "goal": null, "cv": null, "confirmed": []});
+        "goal": null, "confirmed": []});
     let user = post(&app, "/api/v1/users", draft).await.json();
     let url = format!("/api/v1/users/{}", user["userId"].as_str().unwrap());
     let goal = json!({"type": "stack", "stackId": "g-javascript-typescript-angular"});
@@ -353,7 +353,7 @@ async fn known_plan_skills_and_tools_stand_on_the_left(pool: PgPool) {
         skills.push(json!({"skillId": id, "name": name, "level": level, "years": years}));
     }
     let draft = json!({"name": "Lee", "skills": skills,
-        "goal": null, "cv": null, "confirmed": []});
+        "goal": null, "confirmed": []});
     let user = post(&app, "/api/v1/users", draft).await.json();
     let url = format!("/api/v1/users/{}", user["userId"].as_str().unwrap());
     let goal = json!({"type": "stack", "stackId": "g-javascript-typescript-angular"});

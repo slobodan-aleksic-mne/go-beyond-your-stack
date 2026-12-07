@@ -71,8 +71,6 @@ export function Wizard({ onCreated }: { onCreated: () => void }) {
     ),
     skills: (
       <StepSkills
-        draft={draft}
-        onDraft={setDraft}
         skills={draft.skills}
         quickAdd={c.quickAdd}
         addedText={c.addedText}

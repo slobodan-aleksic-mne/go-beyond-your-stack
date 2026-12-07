@@ -74,10 +74,7 @@ async fn a_role_saves_its_projects_and_raises_the_profile() {
         (&first["title"], &first["period"]),
         (&json!("Backend Engineer"), &json!("2021–Present"))
     );
-    assert_eq!(
-        (&first["current"], &roles["importNote"]),
-        (&json!(true), &Value::Null)
-    );
+    assert_eq!(first["current"], true);
     let names: Vec<_> = first["skills"]
         .as_array()
         .unwrap()

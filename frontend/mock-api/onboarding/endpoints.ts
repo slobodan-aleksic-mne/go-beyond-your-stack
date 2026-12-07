@@ -12,7 +12,6 @@ import type {
 } from "@/types";
 
 import options from "./mocks/options.json";
-import { cvSummary, draftExperience } from "./cv";
 import { validateDraft } from "./mocks/validate";
 import { goalOf } from "../core/goalOf";
 import { stackOptionsFor } from "../core/goalStacks";
@@ -58,8 +57,8 @@ export function checkDraft(draft: OnboardingDraft): Promise<OnboardingCheck> {
       name: draft.name.trim(),
       home: draft.homeStack || "No home stack yet · starting fresh",
       skills:
-        (draft.skills.map((s) => `${s.name} ${s.level} (${s.years} y)`).join(" · ") ||
-          "No skills yet · add them later on Profile") + cvSummary(draft),
+        draft.skills.map((s) => `${s.name} ${s.level} (${s.years} y)`).join(" · ") ||
+        "No skills yet · add them later on Profile",
       goal: goalSummary(draft),
     };
     const steps = (["name", "home", "skills", "goal"] as const).map((id) => ({
@@ -119,7 +118,6 @@ export function createUser(draft: OnboardingDraft): Promise<CurrentUser> {
           source: "profile" as const,
         })),
       ),
-      experience: draftExperience(draft),
     });
     return { userId, displayName: draft.name.trim(), homeStack: homeStackOf(draft.homeStack) };
   });

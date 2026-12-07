@@ -25,11 +25,9 @@ type ErrorBody = { error?: string; code?: string; fields?: Partial<Record<string
 
 /** The one fetch helper: JSON in, JSON out, non-2xx responses become ApiError. */
 export async function request<T>(url: string, init?: RequestInit): Promise<T> {
-  // FormData (the CV upload) sets its own multipart content type.
-  const json = !(init?.body instanceof FormData);
   const res = await fetch(url, {
     ...init,
-    headers: { ...(json && { "Content-Type": "application/json" }), ...init?.headers },
+    headers: { "Content-Type": "application/json", ...init?.headers },
   });
 
   if (!res.ok) {

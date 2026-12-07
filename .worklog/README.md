@@ -184,11 +184,16 @@ The first command should list the commits for that decision. The second should s
 - **Agent's role:** the agent first edited drafts in place; its reviewer agent found that this could rewrite a step already in the gap and broke the one-transaction rule, and the agent changed it to write-once.
 
 ### D21. The goal type decides the skills, not only the label
-
-- **When:** day 5 · **Area:** data, scope · **Commits:** `d7f5753` · **Looking back:** TBD
+- **When:** day 5 · **Area:** data, scope · **Commits:** `d7f5753`, `31d908e` · **Looking back:** TBD
 - **Context:** a role, a project and a stack goal on one stack all gave the same gap. **Options considered:** leave it; let the AI pick every skill; keep the stack's plan as the base and let the role or project add to it.
 - **Choice:** a role adds 2–5 fixed skills from the seed, straight into the gap; a project's description gives AI suggestions the user approves, with a labelled keyword fallback. **Why:** what a role needs is the same for everyone, so it needs no AI; a project is different every time. Trade-off: the role lists are our own judgement, and suggestions are limited to the graph's 100 skills.
 - **Agent's role:** the user asked whether role and project were "just a type". The agent confirmed that they were, proposed this design, and the user approved it.
+
+### D22. CV import is cut
+- **When:** day 5 · **Area:** scope · **Commits:** TBD · **Looking back:** TBD
+- **Context:** the mock could import skills, roles and projects from a CV; the Rust API could not yet. **Options considered:** add a PDF crate (`pdf-extract`) and an upload route; text files or a sample CV only; cut it.
+- **Choice:** cut it from the contract, the client and the mock. **Why:** none of the five capabilities needs it, and the time goes into making role and project goals matter (D21). Trade-off: users type their skills and roles in.
+- **Agent's role:** the agent first recommended the crate, then advised against it as the deadline came closer. The user asked whether the feature was needed at all and decided to drop it.
 
 ## Anything else
 

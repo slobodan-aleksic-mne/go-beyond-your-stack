@@ -68,7 +68,7 @@ export type Scenario = {
   checklist: Record<string, number>;
   skills: UserSkill[];
   learnedLevels: Record<string, number>;
-  experience: { roles: StoredRole[]; projects: StoredProject[]; importedFrom: string | null };
+  experience: { roles: StoredRole[]; projects: StoredProject[] };
   recent: { text: string; source: "ai" | "graph" | "fallback" }[];
   lastProposal: string | null;
   /** A new path version the user has not acknowledged yet (Progress and Path say so). */
@@ -120,7 +120,7 @@ export const emptyScenario: Scenario = {
   checklist: { ecto: 1 },
   skills: [],
   learnedLevels: {},
-  experience: { roles: [], projects: [], importedFrom: null },
+  experience: { roles: [], projects: [] },
   recent: [],
   lastProposal: null,
   pathChangeUnseen: false,

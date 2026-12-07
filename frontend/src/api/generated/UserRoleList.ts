@@ -8,8 +8,4 @@ export type UserRoleList = {
 /**
  * Current first, then newest.
  */
-items: Array<UserRole>, 
-/**
- * "Imported from ana-cv.pdf · 2 roles, 2 projects"; `null` when added by hand.
- */
-importNote: string | null, };
+items: Array<UserRole>, };

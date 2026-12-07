@@ -59,15 +59,10 @@ export function fetchExperience(): Promise<Experience> {
     const roles = [...e.roles].sort(
       (a, b) => (b.endYear ?? 9999) - (a.endYear ?? 9999) || b.startYear - a.startYear,
     );
-    const n = e.roles.length;
-    const m = e.projects.length;
     return {
       roles: roles.map((r) => roleView(r, e.projects)),
       projects: e.projects.map((p) => projectView(p, e.roles)),
       stacks: stacksLearned(owned()),
-      importNote: e.importedFrom
-        ? `Imported from ${e.importedFrom} · ${n} ${n === 1 ? "role" : "roles"}, ${m} ${m === 1 ? "project" : "projects"}`
-        : null,
     };
   });
 }

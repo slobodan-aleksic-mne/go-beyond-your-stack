@@ -11,6 +11,8 @@ layers").
 the `UserParam` extractor (later `AuthUser`). Paged lists take `q`, `cursor`, `limit` (1–50) and
 return `{ items, nextCursor, total }`.
 
+Numbers 11, 12 and 35 (CV import) were cut (D22); the others keep theirs: 56 routes.
+
 | # | Method | Path | File | Handler |
 |---|---|---|---|---|
 | 1 | GET | `/api/health` | health | `get_health` |
@@ -23,8 +25,6 @@ return `{ items, nextCursor, total }`.
 | 8 | POST | `/api/v1/stack-suggestions` | stack_suggestion | `create_stack_suggestion` |
 | 9 | GET | `/api/v1/onboarding-options` | onboarding_option | `list_onboarding_options` |
 | 10 | POST | `/api/v1/onboarding-checks` | onboarding_check | `create_onboarding_check` |
-| 11 | POST | `/api/v1/cv-analyses` | cv_analysis | `create_cv_analysis` |
-| 12 | POST | `/api/v1/cv-applications` | cv_application | `create_cv_application` |
 | 13 | POST | `/api/v1/users` | user | `create_user` |
 | 14 | GET | `/api/v1/users/{user_id}` | user | `get_user` |
 | 15 | PATCH | `/api/v1/users/{user_id}` | user | `update_user` |
@@ -47,7 +47,6 @@ return `{ items, nextCursor, total }`.
 | 32 | POST | `/api/v1/users/{user_id}/projects` | user_project | `create_user_project` |
 | 33 | PUT | `/api/v1/users/{user_id}/projects/{project_id}` | user_project | `update_user_project` |
 | 34 | DELETE | `/api/v1/users/{user_id}/projects/{project_id}` | user_project | `delete_user_project` |
-| 35 | POST | `/api/v1/users/{user_id}/cv-imports` | user_cv_import | `create_user_cv_import` |
 | 36 | GET | `/api/v1/users/{user_id}/goals` | user_goal | `list_user_goals` |
 | 37 | POST | `/api/v1/users/{user_id}/goals` | user_goal | `create_user_goal` |
 | 38 | GET | `/api/v1/users/{user_id}/goal-options` | user_goal_option | `list_user_goal_options` |

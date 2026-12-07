@@ -34,7 +34,6 @@ pub struct OnboardingCheckCreate {
     #[serde(default)]
     #[ts(as = "Vec<WizardStepId>")]
     pub confirmed: Vec<String>,
-    // The draft's `cv` is read by the CV routes (11, 12), not by this check.
 }
 
 /// A wizard step's id.

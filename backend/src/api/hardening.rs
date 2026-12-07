@@ -16,10 +16,8 @@ use tower_http::{
 
 use crate::error::ApiError;
 
-/// What a JSON body may weigh. The CV upload route raises it to `UPLOAD_LIMIT` for itself.
+/// What a request body may weigh.
 pub const BODY_LIMIT: usize = 64 * 1024;
-/// The hard cap for any request, uploads included.
-pub const UPLOAD_LIMIT: usize = 2 * 1024 * 1024;
 /// How long a request may take before it is answered with 408 (the LLM budget ends first).
 pub const REQUEST_TIMEOUT: Duration = Duration::from_secs(30);
 
@@ -36,7 +34,7 @@ pub fn harden(router: Router, cors_origin: Option<HeaderValue>) -> Router {
     let router = router
         .layer(CatchPanicLayer::custom(panic_body))
         .layer(DefaultBodyLimit::max(BODY_LIMIT))
-        .layer(RequestBodyLimitLayer::new(UPLOAD_LIMIT))
+        .layer(RequestBodyLimitLayer::new(BODY_LIMIT))
         .layer(TimeoutLayer::with_status_code(
             StatusCode::REQUEST_TIMEOUT,
             REQUEST_TIMEOUT,
@@ -145,7 +143,7 @@ mod tests {
             (reply.status, reply.body["code"].as_str()),
             (StatusCode::METHOD_NOT_ALLOWED, Some("method_not_allowed"))
         );
-        let huge = "x".repeat(UPLOAD_LIMIT + 1);
+        let huge = "x".repeat(BODY_LIMIT + 1);
         // A declared length over the cap is refused before the body is read.
         let mut upload = request("POST", "/", Some(&huge));
         upload

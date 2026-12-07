@@ -35,21 +35,12 @@ export type DraftGoal =
   | { type: "role"; roleId: string; stackId?: string }
   | { type: "project"; description: string; stackId?: string };
 
-/** The roles and projects ticked in a CV import, saved with the user. */
-export type DraftCv = {
-  importId: string;
-  fileName: string;
-  roleIds: string[];
-  projectIds: string[];
-};
-
 /** What the wizard has collected; sent once as POST /api/v1/users. */
 export type OnboardingDraft = {
   name: string;
   homeStack: string;
   skills: DraftSkill[];
   goal: DraftGoal | null;
-  cv: DraftCv | null;
   /** Steps the user confirmed with Continue or Done (UI state the check needs). */
   confirmed: WizardStepId[];
 };

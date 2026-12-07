@@ -33,15 +33,15 @@ Request and response types for every route in `ROUTES.md`. Change a DTO here fir
 
 | Code | When |
 |---|---|
-| `200 OK` | GET; PUT or PATCH (returns the updated entity); a POST that computes without storing (`goal-previews`, `gap-previews`, `onboarding-checks`, `cv-analyses`, `cv-applications`, `stack-suggestions`, `custom-skill-drafts`); a DELETE that returns the changed collection |
-| `201 Created` | a POST that stores a new resource (`users`, `sessions`, `skills`, `roles`, `projects`, `goals`, `gap-items`, `paths`, `explanations`, `quiz-attempts`, `completions`, `schedule-restarts`, `cv-imports`), with a `Location` header when the resource has its own URL |
+| `200 OK` | GET; PUT or PATCH (returns the updated entity); a POST that computes without storing (`goal-previews`, `gap-previews`, `onboarding-checks`, `stack-suggestions`, `custom-skill-drafts`); a DELETE that returns the changed collection |
+| `201 Created` | a POST that stores a new resource (`users`, `sessions`, `skills`, `roles`, `projects`, `goals`, `gap-items`, `paths`, `explanations`, `quiz-attempts`, `completions`, `schedule-restarts`), with a `Location` header when the resource has its own URL |
 | `204 No Content` | a DELETE when nothing else changes (roles, projects, sessions) |
 | `400 Bad Request` | malformed JSON or query (Axum's rejection, mapped to `ErrorBody`, `code: "bad_request"`) |
 | `404 Not Found` | an unknown or foreign id (another user's entity is 404, never 403) |
 | `405 Method Not Allowed` | a known path with the wrong method (`code: "method_not_allowed"`) |
 | `408 Request Timeout` | a request over 30 s (`code: "timeout"`); see below |
 | `409 Conflict` | a stale path version, a finished skill removed, a lock timeout or unique violation |
-| `413 Payload Too Large` | a body over the limit (64 KB; 2 MB for CV uploads) |
+| `413 Payload Too Large` | a body over the limit (64 KB) |
 | `415 Unsupported Media Type` | a JSON route without `Content-Type: application/json` |
 | `422 Unprocessable Entity` | a validation failure (lengths, ranges, enums), with `fields` |
 | `500 Internal Server Error` | anything unexpected; generic message, details only in `tracing` |
@@ -70,8 +70,6 @@ name in PascalCase (`user_goal.rs` → `UserGoal`, `UserGoalList`, `UserGoalCrea
 | `stack_suggestion.rs` | 8 | `StackSuggestionCreate` (optional `userId`: their AI switch is honoured) | `StackSuggestions` | `StackSuggestions` |
 | `onboarding_option.rs` | 9 | – | `OnboardingOptionList` | `OnboardingOptions` |
 | `onboarding_check.rs` | 10 | `OnboardingCheckCreate` | `OnboardingCheck` | `OnboardingDraft`, `OnboardingCheck` |
-| `cv_analysis.rs` | 11 | multipart form | `CvAnalysis` | `CvImport` |
-| `cv_application.rs` | 12 | `CvApplicationCreate` | `CvApplication` (the merged draft) | `CvApply`, `OnboardingDraft` |
 | `user.rs` | 13 | `UserCreate` | `User` | `OnboardingDraft`, `CurrentUser` |
 | | 14 | – | `User` | `Profile` |
 | | 15 | `UserUpdate` | `User` | `Profile` |
@@ -94,7 +92,6 @@ name in PascalCase (`user_goal.rs` → `UserGoal`, `UserGoalList`, `UserGoalCrea
 | | 32 | `UserProjectCreate` | `UserProjectSaved` (201) | `ProjectCreate`, `ExperienceSaved` |
 | | 33 | `UserProjectUpdate` | `UserProjectSaved` | `ProjectUpdate`, `ExperienceSaved` |
 | | 34 | – | – (204) | – |
-| `user_cv_import.rs` | 35 | `UserCvImportCreate` | `UserCvImport` (roles and projects after the import) | `CvApply` |
 | `user_goal.rs` | 36 | – | `UserGoalList` | `GoalCard`, `JourneyState` |
 | | 37 | `UserGoalCreate` | `UserGoal` | `GoalChoice` |
 | `user_goal_option.rs` | 38 | – | `UserGoalOptionList` | `GoalOption[]` |
@@ -124,8 +121,8 @@ name in PascalCase (`user_goal.rs` → `UserGoal`, `UserGoalList`, `UserGoalCrea
 Supporting types are named after the entity that holds them (`UserBadge`, `UserFact` in
 `user.rs`) unless they are shared values that keep their own names: `ContentSource`, `GoalType`,
 `PathStepStatus`, `TimelineItem`, `SkillTreeNode`, `CodeSample`, `Resource`, `LessonSection`,
-`ExplainKind`, `CarryOver`, `DiffRow`, `VersionDiff`, `LevelCheck`, `HomeStackOffer` and the
-`Cv…` parts.
+`ExplainKind`, `CarryOver`, `DiffRow`, `VersionDiff`, `LevelCheck` and
+`HomeStackOffer`.
 
 Shapes the frontend already reads (mock and `src/types/`):
 - `Session { signedIn, user: User | null, profiles }`; `SessionCreate { userId } | { demo: true }`.
@@ -139,7 +136,7 @@ Shapes the frontend already reads (mock and `src/types/`):
   plus `id`, `isActive`, `pathId` and `finished`.
 - `UserPath` = the path view plus `id`; `UserPathList { items: { id, versionNumber, isActive }[] }`;
   `UserPathUpdate { isChangeSeen: true }`.
-- `UserRoleList { items, importNote }`, `UserProjectList { items, stacks }`.
+- `UserRoleList { items }`, `UserProjectList { items, stacks }`.
 - `SkillContentList`, `SkillQuizList`, `PathProgressReportList`: `{ items }` with one item;
   `SkillQuiz` has an `id`.
 - `SkillChecklistItemUpdate { isDone }`; user-skill writes return `UserSkillList`;

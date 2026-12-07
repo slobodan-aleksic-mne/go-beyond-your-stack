@@ -1,7 +1,7 @@
 import { mockWrite } from "../core/mode";
 import { emptyScenario, replaceScenario, switchUser } from "../core/scenario";
 
-import cv from "./mocks/cv.json";
+import experience from "./mocks/demo-experience.json";
 import options from "./mocks/options.json";
 
 /** Mock only: "Skip to demo profile" loads Ana's canonical state (path version 2, Ecto in progress, two roles and one project). */
@@ -14,7 +14,7 @@ export function loadDemo(): Promise<void> {
       exunit: "approved",
       pathGenerated: true,
       skills: options.demo.skills.map((s) => ({ ...s, source: "profile" as const })),
-      experience: cv.demo,
+      experience,
     });
   });
 }

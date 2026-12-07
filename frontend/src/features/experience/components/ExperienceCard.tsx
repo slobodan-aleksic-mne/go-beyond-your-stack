@@ -1,24 +1,21 @@
-import { FileUp } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
 
 import { ErrorState } from "@/components/ErrorState";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 import { useExperience, useRemoveExperience } from "../api";
 import { ExperienceGroup } from "./ExperienceGroup";
 import { ExperienceItem } from "./ExperienceItem";
-import { ProfileCvImport } from "./ProfileCvImport";
 import { ProjectDialog } from "./ProjectDialog";
 import { RoleDialog } from "./RoleDialog";
 import { StacksLearned } from "./StacksLearned";
 
 /** Which dialog is open; an id means editing that role or project. */
-type Open = { kind: "role" | "project"; id?: string } | { kind: "cv" } | null;
+type Open = { kind: "role" | "project"; id?: string } | null;
 
-/** Roles & experience and projects built, with the skills they used; import a CV or add by hand. */
+/** Roles & experience and projects built, with the skills they used. */
 export function ExperienceCard({ userId }: { userId: string }) {
   const { data, error, isPending, refetch } = useExperience(userId);
   const remove = useRemoveExperience(userId);
@@ -39,19 +36,13 @@ export function ExperienceCard({ userId }: { userId: string }) {
   return (
     <section aria-labelledby="experience-title" className="space-y-4 rounded-xl border bg-card p-5">
       <div className="space-y-1">
-        <div className="flex items-center justify-between gap-2">
-          <h2 id="experience-title" className="text-sm font-medium">
-            Experience
-          </h2>
-          <Button size="xs" variant="outline" onClick={() => setOpen({ kind: "cv" })}>
-            <FileUp aria-hidden /> Import CV
-          </Button>
-        </div>
+        <h2 id="experience-title" className="text-sm font-medium">
+          Experience
+        </h2>
         <p className="text-xs text-muted-foreground">
-          {data.importNote ??
-            (empty
-              ? "Import your CV to fill this in and link skills to where you used them."
-              : "Skills you link here are added to your profile.")}
+          {empty
+            ? "Add your roles and projects and link the skills you used there."
+            : "Skills you link here are added to your profile."}
         </p>
       </div>
       <ExperienceGroup
@@ -134,7 +125,6 @@ export function ExperienceCard({ userId }: { userId: string }) {
           onClose={close}
         />
       )}
-      {open?.kind === "cv" && <ProfileCvImport userId={userId} onClose={close} />}
     </section>
   );
 }

@@ -17,7 +17,7 @@ pub fn ana_draft(store: &Store) -> Value {
         "name": "  Ana ",
         "homeStack": "Python / Django",
         "skills": [skill("Python", 4, 6), skill("Django", 4, 5)],
-        "goal": null, "cv": null, "confirmed": []
+        "goal": null, "confirmed": []
     })
 }
 

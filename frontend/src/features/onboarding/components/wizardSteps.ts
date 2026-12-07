@@ -13,6 +13,5 @@ export const empty: OnboardingDraft = {
   homeStack: "",
   skills: [],
   goal: null,
-  cv: null,
   confirmed: [],
 };

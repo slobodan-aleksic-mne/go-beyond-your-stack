@@ -10,7 +10,6 @@ import jsonServer from "json-server";
 import { ApiError } from "@/api/client";
 
 import { bindStore } from "./core/store";
-import { readForm } from "./multipart";
 import { routes } from "./routes";
 
 /** ErrorBody.code for a status (backend/DTOS.md). */
@@ -41,9 +40,8 @@ server.use(jsonServer.bodyParser);
 for (const r of routes) {
   server[r.method](`/api${r.path}`, async (req, res) => {
     try {
-      const form = r.multipart ? await readForm(req) : undefined;
       const query = req.query as Record<string, string | undefined>;
-      const out = await r.handler({ params: req.params, query, body: req.body, form });
+      const out = await r.handler({ params: req.params, query, body: req.body });
       if (out === undefined) res.status(204).end();
       else res.status(r.status ?? 200).json(out);
     } catch (e) {

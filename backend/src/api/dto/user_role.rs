@@ -24,8 +24,6 @@ pub use write::{
 pub struct UserRoleList {
     /// Current first, then newest.
     pub items: Vec<UserRole>,
-    /// "Imported from ana-cv.pdf · 2 roles, 2 projects"; `null` when added by hand.
-    pub import_note: Option<String>,
 }
 
 /// A role ("Backend Engineer · Shopwave · 2021–Present").

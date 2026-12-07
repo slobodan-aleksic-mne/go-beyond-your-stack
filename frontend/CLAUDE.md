@@ -17,7 +17,6 @@ src/
     client.ts           request<T>(), command(), userUrl(), send(), query() + ApiError — the one
                         fetch helper
     useJourneyPost.ts   bodyless POST that refreshes every journey query
-    cvForm.ts           the CV upload as multipart FormData
     demoSwitches.ts     dev only: posts ?llm= / ?conflict= / ?fail= / ?missed= to the mock API
     useGoals.ts useSettings.ts progressReport.ts stepContent.ts   shared queries (goals and
                         the active path id, settings, progress report, step content)
@@ -32,7 +31,7 @@ src/
     skills/             api.ts, components/ (SkillsPanel, SkillRow, LevelSteps,
                         NewSkillForm: years and level before a skill is added)
     experience/         api.ts, components/ (ExperienceCard, RoleDialog and
-                        ProjectDialog for add and edit, ProfileCvImport)
+                        ProjectDialog for add and edit)
     gap-analysis/       api.ts, components/ (QuestHeader, SkillTree, GapCard,
                         AddSkillPanel, SuggestionList for role and project goals)
     learning-path/      api.ts, components/ (PathSummary, StepCard, StepBody): the map,
@@ -51,8 +50,8 @@ src/
   layouts/              AppLayout (navigation + AiMenu)
   components/           ui/ (shadcn primitives) + shared by 2+ features (SourceBadge,
                         AiStatusChip, FallbackBanner, TransferNote, CodeCompare, ResourceLinks, change-goal/ (ChangeGoalDialog:
-                        pick → review the dry run → approve; used by Profile and Progress), LevelPicker, EmptyState, GoalPicker, SearchSelect,
-                        cv/ for the CV import dialog used by onboarding and profile)
+                        pick → review the dry run → approve; used by Profile and Progress), LevelPicker, EmptyState, GoalPicker,
+                        SearchSelect)
   hooks/                shared non-data hooks (useCurrentUser)
   lib/                  utils.ts (cn) and format.ts — display formatting only
 ```

@@ -5,25 +5,21 @@ export type MockRequest = {
   params: Record<string, string>;
   query: Record<string, string | undefined>;
   body: unknown;
-  /** Multipart routes only: the form's text fields and files (name and size). */
-  form?: { fields: Record<string, string>; files: Record<string, { name: string; size: number }> };
 };
 
 export type Route = {
   method: "get" | "post" | "put" | "patch" | "delete";
   path: string;
-  multipart?: boolean;
   /** 201 for a POST that stores a new resource; 200 otherwise (backend/DTOS.md). */
   status?: number;
   handler: (req: MockRequest) => unknown;
 };
 
-export const route = (
-  method: Route["method"],
-  path: string,
-  handler: Route["handler"],
-  multipart = false,
-): Route => ({ method, path, handler, multipart });
+export const route = (method: Route["method"], path: string, handler: Route["handler"]): Route => ({
+  method,
+  path,
+  handler,
+});
 
 /** A POST that stores a new resource: answered 201 Created. */
 export const created = (path: string, handler: Route["handler"]): Route => ({

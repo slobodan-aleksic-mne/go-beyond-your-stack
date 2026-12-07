@@ -58,7 +58,7 @@ src/
     paging.rs        PageQuery + Page<T>
     routes.rs        merges the resource routers; Axum 0.8 {param} syntax
     dto/error.rs     ErrorBody, ErrorCode (filled by src/error.rs)
-    routes/ handlers/ dto/   the same 35 files (see "Naming across layers"); services/
+    routes/ handlers/ dto/   the same 32 files (see "Naming across layers"); services/
                      and tests/api/ have them too. Every route and its file: ROUTES.md.
                      Every DTO and status code: DTOS.md.
 tests/
@@ -67,7 +67,7 @@ tests/
   domain_rules.rs    cross-entity scenarios (goal change → gap → path → replan keeps progress)
   llm_fallback.rs    every AI spot with FailingProvider: labelled fallback, 503 on explanations
   api.rs             the one API test binary: `mod support;` + `mod api { … }`
-  api/<file>.rs      one per route file, same 35 names (user_goal.rs …); in-memory tests and
+  api/<file>.rs      one per route file, same 32 names (user_goal.rs …); in-memory tests and
                      #[sqlx::test] tests against Postgres side by side
   support/mod.rs     test_state(), memory_app(), pg_app() (the only mod.rs)
   support/http.rs    get, post, patch, delete through the router without a network
@@ -88,12 +88,12 @@ crate: each entity keeps its own short, explicit code.
 
 One name per entity runs through every layer, so a file, a type or a table can be found from any
 other. The name is `<parent>_<entity>`: the parent is the nearest entity id in the URL, **the user
-included**; a resource with no id before it has a bare name. Every layer has the same 35 files
+included**; a resource with no id before it has a bare name. Every layer has the same 32 files
 (ROUTES.md "File"), flat, never grouped by "public", "catalog" or "learning":
 
 - no parent: `health skill home_stack goal_stack goal_role job_title stack_suggestion
-  onboarding_option onboarding_check cv_analysis cv_application user session`
-- `user_`: `setting skill skill_option custom_skill_draft role project cv_import goal
+  onboarding_option onboarding_check user session`
+- `user_`: `setting skill skill_option custom_skill_draft role project goal
   goal_option goal_preview gap_item gap_preview path schedule_restart`
 - `path_`: `badge progress_report`; `skill_`: `content explanation quiz checklist_item completion`;
   `quiz_`: `attempt`

@@ -1,5 +1,4 @@
 export type * from "./ai-status";
-export type * from "./cv";
 export type * from "./content-source";
 export type * from "./custom-skill";
 export type * from "./experience";
