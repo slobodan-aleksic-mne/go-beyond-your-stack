@@ -46,6 +46,7 @@ src/
                      Every DTO and status code: DTOS.md.
 tests/
   architecture.rs    layer rules; keep it passing
+  startup.rs         the real binary: starts, stops on SIGTERM, refuses a bad config or database
   domain_rules.rs    cross-entity scenarios (goal change → gap → path → replan keeps progress)
   llm_fallback.rs    every AI spot with FailingClient: labelled fallback, 503 on explanations
   api.rs             the one API test binary: `mod support;` + `mod api { … }`
@@ -135,6 +136,28 @@ Other ports: `LlmClient`, `FallbackCatalog`, `Clock`.
 - `repositories/` and `llm/`: implement ports; the only places sqlx and reqwest appear.
 - `api/`: handlers call services from `AppState`; never repositories, llm or ports.
 - `state.rs`: the only module that knows every concrete type.
+
+## Comments
+
+- Every file starts with `//!`: what the module is for. `missing_docs` is on (`Cargo.toml`), so
+  every public item needs `///`; private functions, types and constants get one too.
+- A doc comment says what the item is and what a caller can rely on (limits, errors, order), not
+  how it works line by line. Trait impl methods (`from`, `fmt`, `into_response`) inherit the
+  trait's docs and get none.
+- Inline `//` only for a *why* the code cannot say (lock order, a reversed graph link, why a
+  rejection is 400). Never restate the code; a comment that would go stale is deleted.
+
+## Tests and coverage
+
+- 100 % line and function coverage (`cargo llvm-cov`, see AGENTS.md "Commands"), with every edge
+  case a rule names: empty input, limits ±1, unknown ids, conflicts, repeated calls, AI off.
+- Unit tests sit at the bottom of their file; `#[sqlx::test]` tests use a fresh database per
+  test (from `DATABASE_URL` in `.cargo/config.toml`, the docker-compose dev database).
+- Code that only a failing database could reach (a `?` mid-transaction) may stay uncovered as a
+  region, never as a line: write it so the line also runs on the success path.
+- Log calls stay on one line (`tracing::info!(?report, "seeded")`): their field lines only run
+  when a subscriber listens, so a split call leaves lines uncovered.
+- An async block a test never polls counts as uncovered: pass `std::future::ready(())`.
 
 ## Rust rules
 

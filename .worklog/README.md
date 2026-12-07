@@ -190,7 +190,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** `<parent>_<entity>` everywhere: 35 files with the same name in routes, handlers, DTOs, services, domain, repositories, tables (`user_goals`, `user_goal_id`) and tests (`tests/api/user_goal.rs`, `InMemoryUserGoalRepository`). Shared code is written once per layer (`begin_write`, `From<sqlx::Error>`, `ServiceError`, `ApiError`, extractors, `Page<T>`, `harden()`); no base trait, no crate, typed tables with constraints.
 - **Why:** a name found in one layer finds the code in every other, with no collisions as the API grows. Trade-offs: longer names (`UserCustomSkillDraftService`), and the mock's DTO names change when ts-rs types replace the handwritten ones.
 - **Agent's role:** the agent proposed per-entity route files and argued against a base repository and a JSONB column; I insisted on counting the user as a parent and on one name in every layer, tables and tests included. The agent found the `UserPath` extractor clash and renamed it `UserParam`.
-- **Commits:** filled in after committing · **Looking back:** TBD
+- **Commits:** `ff01f4b`, `81f1ee3` · **Looking back:** TBD
 
 ## Anything else
 

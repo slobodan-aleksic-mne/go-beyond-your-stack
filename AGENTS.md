@@ -460,6 +460,10 @@ cd backend && cargo run                         # API on :8080 (reads .env from 
 cd backend && cargo test                        # all tests; also regenerates ts-rs types
 cd backend && cargo test --test architecture    # layer rules only (no database needed)
 cd backend && cargo clippy --all-targets -- -D warnings
+cd backend && cargo llvm-cov --all-targets --fail-under-lines 100 --fail-under-functions 100
+                                                # coverage; needs `docker compose up -d db`; with
+                                                # Homebrew Rust set LLVM_COV and LLVM_PROFDATA to
+                                                # $(brew --prefix llvm)/bin/llvm-cov and llvm-profdata
 cd backend && cargo sqlx prepare                # after changing any query; commit .sqlx/
 cd frontend && npm run dev                      # Vite on :5173 + temporary json-server mock API (:3001)
 cd frontend && npm run dev:api                  # Vite on :5173, proxies /api to the Rust API on :8080
@@ -469,7 +473,9 @@ cd backend && cargo audit && cd ../frontend && npm audit --audit-level=high   # 
 
 ## Before you say a task is done
 
-- Backend: `cargo fmt`, `cargo clippy --all-targets -- -D warnings` and `cargo test` pass.
+- Backend: `cargo fmt`, `cargo clippy --all-targets -- -D warnings` and `cargo test` pass, and
+  `cargo llvm-cov --all-targets --fail-under-lines 100 --fail-under-functions 100` passes: every
+  line and function is covered, edge cases included (backend/CLAUDE.md "Tests and coverage").
 - Frontend: `npm run lint` and `npm run typecheck` pass.
 - For non-trivial changes, run the `reviewer` agent on the diff.
 - After a frontend feature, and before recording the demo, run the `ui-reviewer` agent on the
