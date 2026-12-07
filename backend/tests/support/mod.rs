@@ -15,7 +15,9 @@ use std::{
 
 use axum::Router;
 use backend::domain::stack_catalog::StackCatalog;
+use backend::llm::{FakeProvider, Limits, ResilientLlm};
 use backend::ports::Clock;
+use backend::ports::LlmClient;
 use backend::repositories::postgres::{
     PgUserGapItemRepository, PgUserGoalRepository, PgUserPathRepository,
 };
@@ -101,8 +103,14 @@ pub fn test_state(vars: &[(&str, &str)], store: &Store) -> AppState {
         skill_completions: Arc::new(InMemorySkillCompletionRepository),
         clock: Arc::new(FixedClock),
         catalog: catalog(),
+        llm: fake_llm(),
     };
     AppState::with(&config(vars), repositories)
+}
+
+/// The fake model inside the real wrapper, as `LLM_PROVIDER=fake` builds it.
+pub fn fake_llm() -> Arc<dyn LlmClient> {
+    Arc::new(ResilientLlm::new(FakeProvider, Limits::default()))
 }
 
 /// A pool that never connects: the in-memory app has no store for the journey tables, whose
@@ -130,7 +138,7 @@ pub async fn pg_app(pool: &PgPool) -> Router {
     backend::repositories::seed::run(pool, seed.as_ref())
         .await
         .unwrap();
-    let repositories = Repositories::postgres(pool, Arc::new(FixedClock), catalog());
+    let repositories = Repositories::postgres(pool, Arc::new(FixedClock), catalog(), fake_llm());
     app(
         AppState::with(&config(&[]), repositories),
         &static_dir(),

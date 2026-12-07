@@ -12,6 +12,7 @@ use crate::services::{
     UserSettingService, UserSkillOptionService, UserSkillService,
 };
 
+mod llm;
 mod repositories;
 
 pub use repositories::Repositories;

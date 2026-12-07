@@ -174,37 +174,8 @@ pub trait UserPathRepository: Send + Sync + std::fmt::Debug {
 ```
 
 ```rust
-// src/ports/llm.rs — what the app needs from an LLM, nothing provider-specific
-#[derive(Debug, Clone)]
-pub struct LlmRequest {
-    pub system: String,
-    pub user: String,
-}
-
-#[derive(Debug, thiserror::Error)]
-pub enum LlmError {
-    #[error("timed out")]
-    Timeout,
-    #[error("provider unavailable: {0}")]
-    Unavailable(String),
-    #[error("malformed response: {0}")]
-    Malformed(String),
-    #[error("disabled")]
-    Disabled,
-}
-
-impl LlmError {
-    #[must_use]
-    pub fn is_retryable(&self) -> bool {
-        matches!(self, Self::Timeout | Self::Unavailable(_) | Self::Malformed(_))
-    }
-}
-
-#[async_trait]
-pub trait LlmClient: Send + Sync + std::fmt::Debug {
-    /// The model's raw JSON text for this request.
-    async fn complete_json(&self, request: &LlmRequest) -> Result<String, LlmError>;
-}
+// src/ports/llm.rs — what the app needs from an LLM, nothing provider-specific:
+// LlmRequest, LlmError and LlmClient, shown in section 7.
 ```
 
 ```rust
@@ -264,9 +235,9 @@ AI in a service: call the port, validate business rules, fall back and label:
 ```rust
 pub async fn suggest_stack_skills(&self, stack: &str) -> (Vec<SuggestedSkill>, ContentSource) {
     let request = super::prompts::stack_skills(stack); // services/prompts.rs: pure prompt text
-    let ai = self.llm.complete_json(&request).await
+    let ai = self.llm.complete(&request).await
         .ok()
-        .and_then(|json| serde_json::from_str::<Vec<SuggestedSkill>>(&json).ok())
+        .and_then(|json| serde_json::from_value::<Vec<SuggestedSkill>>(json).ok())
         .filter(|skills| domain::suggestions::are_valid(skills, &self.known_ids)); // business check
     match ai {
         Some(skills) => (skills, ContentSource::Ai),
@@ -388,143 +359,40 @@ for skill in &graph_skills {
 tx.commit().await?;
 ```
 
-## 7. LLM: decorator around any client
+## 7. LLM: one wrapper over small providers (D19)
+
+The code is the reference: `src/ports/llm.rs`, `src/llm.rs`, `src/llm/*.rs`, `src/state/llm.rs`.
 
 ```rust
-// src/llm/resilient.rs
-use std::{sync::Arc, time::Duration};
-use async_trait::async_trait;
-use tokio::sync::Semaphore;
-use crate::ports::{LlmClient, LlmError, LlmRequest};
-use super::json::extract_json;
-
-/// Timeout, one retry, a concurrency cap and JSON extraction around any `LlmClient`.
-///
-/// Worst case: 5 s waiting for a permit + 2 × 10 s attempts = 25 s, safely under the
-/// 30 s request timeout, so a slow provider still ends in a labelled fallback, not a 408.
-#[derive(Debug)]
-pub struct ResilientLlm<C> {
-    inner: C,
-    permits: Arc<Semaphore>,
-    attempt_timeout: Duration,
-    permit_timeout: Duration,
-    attempts: u32,
-}
-
-impl<C: LlmClient> ResilientLlm<C> {
-    pub fn new(inner: C) -> Self {
-        Self {
-            inner,
-            permits: Arc::new(Semaphore::new(4)),
-            attempt_timeout: Duration::from_secs(10),
-            permit_timeout: Duration::from_secs(5),
-            attempts: 2,
-        }
-    }
-}
-
+// ports/llm.rs: what services see
 #[async_trait]
-impl<C: LlmClient> LlmClient for ResilientLlm<C> {
-    async fn complete_json(&self, request: &LlmRequest) -> Result<String, LlmError> {
-        let Ok(Ok(_permit)) = tokio::time::timeout(self.permit_timeout, self.permits.acquire()).await else {
-            return Err(LlmError::Unavailable("too many concurrent llm calls".into()));
-        };
-        let mut last = LlmError::Disabled;
-        for attempt in 1..=self.attempts {
-            let result = match tokio::time::timeout(self.attempt_timeout, self.inner.complete_json(request)).await {
-                Err(_) => Err(LlmError::Timeout),
-                Ok(Ok(reply)) => extract_json(&reply)
-                    .map(str::to_owned)
-                    .ok_or_else(|| LlmError::Malformed("no complete JSON in the reply".into())),
-                Ok(Err(error)) => Err(error),
-            };
-            match result {
-                Ok(json) => return Ok(json),
-                Err(error) if error.is_retryable() => {
-                    tracing::warn!(attempt, %error, "llm call failed");
-                    last = error;
-                }
-                Err(error) => return Err(error),
-            }
-        }
-        Err(last)
-    }
+pub trait LlmClient: Send + Sync + std::fmt::Debug {
+    /// The reply's JSON (object or array), already extracted and parsed.
+    async fn complete(&self, request: &LlmRequest) -> Result<serde_json::Value, LlmError>;
 }
-```
+// LlmRequest { task: LlmTask, system, user, max_tokens }; `task` is logged, never the prompt.
+// LlmError { Off, Busy, Timeout, Unavailable, Rejected, Malformed }; is_retryable():
+// Timeout | Unavailable | Malformed.
 
-Models often wrap JSON in markdown fences or add a sentence around it (Claude does this when no
-JSON mode is set). Extract the JSON instead of failing:
-
-```rust
-// src/llm/json.rs
-/// The JSON value inside a model reply: strips markdown fences and surrounding prose.
-/// Returns `None` when no complete JSON object or array is present.
-#[must_use]
-pub fn extract_json(reply: &str) -> Option<&str> {
-    let text = reply.trim();
-    let text = text
-        .strip_prefix("```json")
-        .or_else(|| text.strip_prefix("```"))
-        .map_or(text, |inner| inner.trim_end().trim_end_matches("```").trim());
-    let start = text.find(['{', '['])?;
-    let end = text.rfind(['}', ']'])?;
-    let candidate = text.get(start..=end)?;
-    serde_json::from_str::<serde_json::Value>(candidate).ok().map(|_| candidate)
-}
-```
-
-Tested cases worth keeping as unit tests: plain object, fenced with and without `json`, prose
-around the JSON, top-level array, truncated reply (`None`), empty reply (`None`), and `}` inside a
-string value.
-
-```rust
-// src/llm/openai.rs — any OpenAI-compatible endpoint (Claude, OpenAI, OpenRouter, Ollama, …)
-#[derive(Debug)]
-pub struct OpenAiCompatibleClient {
-    http: reqwest::Client,
-    base_url: String,
-    model: String,
-    api_key: String,
-}
-
+// llm.rs: what an adapter implements (inside llm/ only)
 #[async_trait]
-impl LlmClient for OpenAiCompatibleClient {
-    async fn complete_json(&self, request: &LlmRequest) -> Result<String, LlmError> {
-        // No `response_format`: providers disagree on it (Claude's OpenAI-compatible endpoint
-        // rejects `json_object` with a 400). The prompt asks for JSON; ResilientLlm and the
-        // service validate every response.
-        let body = serde_json::json!({
-            "model": self.model,
-            "messages": [
-                { "role": "system", "content": request.system },
-                { "role": "user", "content": request.user },
-            ],
-        });
-        let response = self.http
-            .post(format!("{}/chat/completions", self.base_url.trim_end_matches('/')))
-            .bearer_auth(&self.api_key)
-            .json(&body)
-            .send()
-            .await
-            .map_err(|e| LlmError::Unavailable(e.without_url().to_string()))?;
-        let value: serde_json::Value = response
-            .error_for_status()
-            .map_err(|e| LlmError::Unavailable(e.without_url().to_string()))?
-            .json()
-            .await
-            .map_err(|e| LlmError::Malformed(e.to_string()))?;
-        value["choices"][0]["message"]["content"]
-            .as_str()
-            .map(str::to_owned)
-            .ok_or_else(|| LlmError::Malformed("missing choices[0].message.content".into()))
-    }
+pub trait Provider: Send + Sync + std::fmt::Debug {
+    /// The model's raw text.
+    async fn send(&self, request: &LlmRequest) -> Result<String, LlmError>;
 }
 ```
 
-`FakeClient` returns fixed valid JSON per prompt kind; `FailingClient` always returns
-`Err(LlmError::Disabled)`. `llm::from_config(&config)` picks the client from `LLM_PROVIDER` and
-wraps it: `Arc::new(ResilientLlm::new(client))`. `without_url()` keeps URLs out of error text.
-LLM rules (timeouts, limits, logging, validation): `AGENTS.md` → "LLM rules" and "Security".
+- `ResilientLlm<P: Provider>` is the **only** `LlmClient`: a semaphore of 4 (5 s wait → `Busy`),
+  10 s per attempt, one retry on a retryable error, `extract_json` (bare, fenced or in prose;
+  objects and arrays only). Worst case 25 s < the 30 s request timeout. `Limits` sets the three.
+- Providers: `OpenAiCompatibleProvider::new(&LlmConfig)` (builds its own `reqwest::Client`; no
+  `response_format`; 5xx/429 → `Unavailable`, other 4xx → `Rejected`; `without_url()` on errors),
+  `FakeProvider` (fenced JSON per `LlmTask`), `FailingProvider` (`Unavailable`, like an outage).
+- `state/llm.rs::llm_client(&config.llm)` picks the provider from `LLM_PROVIDER` and wraps it.
+  `state` never touches reqwest (architecture test). Tests: `support::fake_llm()`.
+- `LlmError::Off` is for the user's AI switch, decided in the service before any call.
+- A second provider (fallback) would be one more `Provider`; it is on the roadmap, not built.
+- LLM rules (limits, logging, validation): `AGENTS.md` → "LLM rules" and "Security".
 
 ## 8. Error chain → HTTP
 
@@ -691,24 +559,17 @@ mod support;
 
 #[tokio::test]
 async fn unknown_user_has_no_path() {
-    let state = support::state(); // AppState::with_ports(in-memory ports, FailingClient)
+    let state = support::state(); // in-memory ports, fake LLM in ResilientLlm
     let response = backend::app(state, "dist")
         .oneshot(Request::get(format!("/api/v1/users/{}/paths", Uuid::now_v7())).body(Body::empty()).unwrap())
         .await
         .unwrap();
     assert_eq!(response.status(), StatusCode::NOT_FOUND);
 }
-
-#[tokio::test]
-async fn resilient_llm_returns_the_inner_error_after_retries() {
-    let llm = ResilientLlm::new(FailingClient);
-    let result = llm.complete_json(&LlmRequest { system: "s".into(), user: "u".into() }).await;
-    assert!(matches!(result, Err(LlmError::Disabled)));
-}
 ```
 
 End-to-end tests against real Postgres use `#[sqlx::test]`, which creates a fresh database per test
-and runs `migrations/`. `tests/llm_fallback_api.rs` runs the AI endpoints with `FailingClient` and
+and runs `migrations/`. `tests/llm_fallback.rs` runs the AI endpoints with `FailingProvider` and
 asserts `source: "fallback"`. `tests/architecture.rs` must keep passing.
 
 ## 13. Security hardening for the router

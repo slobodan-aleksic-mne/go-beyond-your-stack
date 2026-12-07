@@ -100,6 +100,8 @@ const RULES: &[(&str, &[&str])] = &[
             "crate::state",
         ],
     ),
+    // The composition root may name every adapter, but HTTP clients are built inside `llm/`.
+    ("state", &["reqwest"]),
 ];
 
 #[test]

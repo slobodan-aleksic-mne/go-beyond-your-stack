@@ -340,8 +340,9 @@ tests/architecture.rs fails the build if a layer imports what it must not.
 
 ## LLM rules
 
-- Services call only the `ports::llm::LlmClient` trait. Adapters: `OpenAiCompatibleClient` (real),
-  `FakeClient`, `FailingClient`, selected by `LLM_PROVIDER`.
+- Services call only the `ports::llm::LlmClient` trait. Inside `llm/`, providers implement
+  `Provider`: `OpenAiCompatibleProvider` (real), `FakeProvider`, `FailingProvider`, selected by
+  `LLM_PROVIDER`; `ResilientLlm` wraps the chosen one and is the only `LlmClient` (D19).
 - Every client is wrapped in `llm::resilient::ResilientLlm`: at most 4 concurrent calls (5 s max
   wait for a slot), 10 s per attempt, one retry on timeout / 5xx / malformed output, and JSON
   extracted from markdown fences or surrounding prose. Worst case 25 s, under the 30 s request

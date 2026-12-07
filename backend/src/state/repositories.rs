@@ -8,9 +8,10 @@ use crate::clock::SystemClock;
 use crate::config::Config;
 use crate::domain::stack_catalog::StackCatalog;
 use crate::ports::{
-    Clock, JobTitleRepository, SessionRepository, SkillCompletionRepository, SkillRepository,
-    UserGapItemRepository, UserGoalRepository, UserPathRepository, UserProjectRepository,
-    UserRepository, UserRoleRepository, UserSettingRepository, UserSkillRepository,
+    Clock, JobTitleRepository, LlmClient, SessionRepository, SkillCompletionRepository,
+    SkillRepository, UserGapItemRepository, UserGoalRepository, UserPathRepository,
+    UserProjectRepository, UserRepository, UserRoleRepository, UserSettingRepository,
+    UserSkillRepository,
 };
 use crate::repositories::postgres::{
     PgJobTitleRepository, PgSessionRepository, PgSkillCompletionRepository, PgSkillRepository,
@@ -20,8 +21,9 @@ use crate::repositories::postgres::{
 use crate::services::journey::Journeys;
 use crate::services::{UserProjectService, UserRoleService};
 use crate::state::AppState;
+use crate::state::llm::llm_client;
 
-/// One adapter per port (the repositories and the clock), shared by every service that needs it.
+/// One adapter per port (the repositories, the clock and the model), shared by every service that needs it.
 #[derive(Debug, Clone)]
 pub struct Repositories {
     /// `users`.
@@ -52,12 +54,19 @@ pub struct Repositories {
     pub clock: Arc<dyn Clock>,
     /// The stack catalog, read from the seed files at startup.
     pub catalog: Arc<StackCatalog>,
+    /// The model, behind `ResilientLlm`.
+    pub llm: Arc<dyn LlmClient>,
 }
 
 impl Repositories {
-    /// Postgres repositories over `pool`, with `clock` and `catalog`.
+    /// Postgres repositories over `pool`, with `clock`, `catalog` and `llm`.
     #[must_use]
-    pub fn postgres(pool: &PgPool, clock: Arc<dyn Clock>, catalog: Arc<StackCatalog>) -> Self {
+    pub fn postgres(
+        pool: &PgPool,
+        clock: Arc<dyn Clock>,
+        catalog: Arc<StackCatalog>,
+        llm: Arc<dyn LlmClient>,
+    ) -> Self {
         Self {
             users: Arc::new(PgUserRepository::new(pool.clone())),
             user_settings: Arc::new(PgUserSettingRepository::new(pool.clone())),
@@ -73,6 +82,7 @@ impl Repositories {
             skill_completions: Arc::new(PgSkillCompletionRepository::new(pool.clone())),
             clock,
             catalog,
+            llm,
         }
     }
 
@@ -126,7 +136,12 @@ impl AppState {
     pub fn build(config: &Config, pool: &PgPool, catalog: Arc<StackCatalog>) -> Self {
         Self::with(
             config,
-            Repositories::postgres(pool, Arc::new(SystemClock), catalog),
+            Repositories::postgres(
+                pool,
+                Arc::new(SystemClock),
+                catalog,
+                llm_client(&config.llm),
+            ),
         )
     }
 }

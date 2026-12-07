@@ -6,6 +6,7 @@ pub mod clock;
 pub mod config;
 pub mod domain;
 pub mod error;
+pub mod llm;
 pub mod ports;
 pub mod repositories;
 pub mod services;

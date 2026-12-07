@@ -38,7 +38,7 @@ The first command should list the commits for that decision. The second should s
 | Stack you built in | Rust (Axum, sqlx, PostgreSQL); React display-only client |
 | Interface (API, CLI, UI, other) | Web UI + JSON API |
 | Coding agent(s) and model(s) | Claude Code (Claude Opus 5.5 in the commits it co-authored) |
-| LLM used in the agent feature | |
+| LLM used in the agent feature | Claude Haiku 5.5 through Claude's OpenAI-compatible API (any compatible provider via `LLM_*`) |
 | Extensions built, if any | None yet |
 
 ## Decisions
@@ -186,6 +186,14 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** `level_set` (migration 0004); the profile PATCH falls back to it for a skill whose step is done.
 - **Why:** a profile skill is "already known", so the plan would drop the finished step; `level_reached` decides which steps are done and only rises. Completion is not mastery.
 - **Agent's role:** the agent found the 404 while testing the progress report and chose the column; the user had set the rule that the level is the user's to set.
+
+### D19. Haiku through one OpenAI-compatible adapter; a second provider only on the roadmap
+
+- **When:** day 5 · **Area:** architecture · **Commits:** TBD · **Looking back:** TBD
+- **Context:** the AI layer needs a model, and a plan for when the provider fails. **Options considered:** Haiku, Sonnet or Opus; one provider, or a second provider as an automatic fallback; retries in each adapter, or one wrapper over a small `Provider` trait.
+- **Choice:** Haiku (`claude-haiku-5-5`) through the OpenAI-compatible endpoint. Inside `llm/`, a `Provider` trait (real, fake, failing) sits under `ResilientLlm`, the only `LlmClient` services get (D5). No second provider: a failure shows the labelled template.
+- **Why:** the replies are short JSON, and Haiku answers well within 10 s per attempt. A second provider adds a key, cost and another failure mode, and the fixed fallback already covers an outage. Trade-off: the lessons are plainer than a larger model's.
+- **Agent's role:** the agent proposed the layering. The user asked to see the architecture before any code, chose Haiku and asked for a fallback provider. Then agreed with the agent that it is only named as the next step (one more `Provider`), not built.
 
 ## Anything else
 

@@ -30,7 +30,7 @@ src/
                      every goal's plan, home and goal stack choices, distances
   ports/             contracts the services need
     repositories/    one file per repository (see "Naming across layers") + RepoError
-    llm.rs           trait LlmClient, LlmError, LlmRequest/LlmResponse
+    llm.rs           trait LlmClient (JSON out), LlmError, LlmRequest, LlmTask
     clock.rs         trait Clock
     fallback_catalog.rs  trait FallbackCatalog (fixed fallback data only)
   services/          use cases as structs, one per route file: <Name>Service (+ ServiceError
@@ -43,10 +43,10 @@ src/
     seed.rs          idempotent upsert from seed/: files.rs (read + cross-check) ordered.rs
                      (JSON objects in file order) stacks.rs (stack tiers, job titles) upsert.rs
   llm/
-    resilient.rs     ResilientLlm<C>: concurrency cap, timeout, retry around any LlmClient
+    resilient.rs     ResilientLlm<P: Provider>, the only LlmClient: cap, timeout, one retry
     json.rs          extract_json(): JSON out of fenced or chatty model replies
-    openai.rs        OpenAI-compatible client (base URL, model, key)
-    fake.rs failing.rs
+    openai.rs        OpenAiCompatibleProvider (base URL, model, key)
+    fake.rs failing.rs  FakeProvider, FailingProvider (an outage)
     fallback.rs      FileFallbackCatalog: implements FallbackCatalog from seed/stacks.json + templates
   api/
     hardening.rs     harden(): body limit, timeout, panic → 500, JSON errors, headers, dev CORS
@@ -62,7 +62,7 @@ tests/
   architecture.rs    layer rules; keep it passing
   startup.rs         the real binary: starts, stops on SIGTERM, refuses a bad config or database
   domain_rules.rs    cross-entity scenarios (goal change → gap → path → replan keeps progress)
-  llm_fallback.rs    every AI spot with FailingClient: labelled fallback, 503 on explanations
+  llm_fallback.rs    every AI spot with FailingProvider: labelled fallback, 503 on explanations
   api.rs             the one API test binary: `mod support;` + `mod api { … }`
   api/<file>.rs      one per route file, same 35 names (user_goal.rs …); in-memory tests and
                      #[sqlx::test] tests against Postgres side by side
