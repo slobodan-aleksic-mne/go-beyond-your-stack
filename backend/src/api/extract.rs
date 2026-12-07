@@ -69,6 +69,7 @@ impl<T: DeserializeOwned + Send, S: Send + Sync> FromRequestParts<S> for Path<T>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct UserParam(pub UserId);
 
+/// The one path parameter `UserParam` reads.
 #[derive(Deserialize)]
 struct UserIdSegment {
     user_id: Uuid,
@@ -80,5 +81,122 @@ impl<S: Send + Sync> FromRequestParts<S> for UserParam {
     async fn from_request_parts(parts: &mut Parts, state: &S) -> Result<Self, ApiError> {
         let Path(UserIdSegment { user_id }) = Path::from_request_parts(parts, state).await?;
         Ok(Self(UserId(user_id)))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use axum::{
+        Router,
+        http::StatusCode,
+        routing::{get, post},
+    };
+    use serde_json::{Value, json};
+
+    use super::*;
+    use crate::api::testing::{call, request};
+    use crate::api::{harden, paging::PageQuery};
+
+    #[derive(Debug, Deserialize, Serialize)]
+    struct Named {
+        name: String,
+    }
+
+    fn router() -> Router {
+        let routes = Router::new()
+            .route(
+                "/named",
+                post(|Json(body): Json<Named>| async move { Json(body) }),
+            )
+            .route(
+                "/page",
+                get(|Query(q): Query<PageQuery>| async move { Json(json!({"q": q.q})) }),
+            )
+            .route(
+                "/users/{user_id}/skills/{skill_id}",
+                get(
+                    |UserParam(user): UserParam, Path((_, skill)): Path<(Uuid, Uuid)>| async move {
+                        Json(json!({"user": user.0, "skill": skill}))
+                    },
+                ),
+            );
+        harden(routes, None)
+    }
+
+    fn code(body: &Value) -> &str {
+        body["code"].as_str().unwrap()
+    }
+
+    #[tokio::test]
+    async fn valid_input_reaches_the_handler() {
+        let reply = call(
+            router(),
+            request("POST", "/named", Some(r#"{"name":"Ana"}"#)),
+        )
+        .await;
+        assert_eq!(
+            (reply.status, reply.body),
+            (StatusCode::OK, json!({"name": "Ana"}))
+        );
+        let reply = call(router(), request("GET", "/page?q=dja", None)).await;
+        assert_eq!(reply.body, json!({"q": "dja"}));
+        let (user, skill) = (Uuid::now_v7(), Uuid::now_v7());
+        let reply = call(
+            router(),
+            request("GET", &format!("/users/{user}/skills/{skill}"), None),
+        )
+        .await;
+        assert_eq!(reply.body, json!({"user": user, "skill": skill}));
+    }
+
+    #[tokio::test]
+    async fn malformed_json_and_wrong_types_are_400() {
+        for body in ["{", r#"{"name": 5}"#, "{}"] {
+            let reply = call(router(), request("POST", "/named", Some(body))).await;
+            assert_eq!(reply.status, StatusCode::BAD_REQUEST, "{body}");
+            assert_eq!(code(&reply.body), "bad_request");
+        }
+    }
+
+    #[tokio::test]
+    async fn json_without_its_content_type_is_415() {
+        let mut no_type = request("POST", "/named", None);
+        *no_type.body_mut() = axum::body::Body::from(r#"{"name":"Ana"}"#);
+        let reply = call(router(), no_type).await;
+        assert_eq!(
+            (reply.status, code(&reply.body)),
+            (StatusCode::UNSUPPORTED_MEDIA_TYPE, "unsupported_media_type")
+        );
+    }
+
+    #[tokio::test]
+    async fn a_body_over_64_kb_is_413() {
+        let big = format!(r#"{{"name":"{}"}}"#, "a".repeat(70 * 1024));
+        let reply = call(router(), request("POST", "/named", Some(&big))).await;
+        assert_eq!(
+            (reply.status, code(&reply.body)),
+            (StatusCode::PAYLOAD_TOO_LARGE, "payload_too_large")
+        );
+    }
+
+    #[tokio::test]
+    async fn a_bad_query_or_path_is_400() {
+        let reply = call(router(), request("GET", "/page?limit=many", None)).await;
+        assert_eq!(
+            (reply.status, code(&reply.body)),
+            (StatusCode::BAD_REQUEST, "bad_request")
+        );
+        let skill = Uuid::now_v7();
+        let reply = call(
+            router(),
+            request("GET", &format!("/users/ana/skills/{skill}"), None),
+        )
+        .await;
+        assert_eq!(
+            (reply.status, code(&reply.body)),
+            (StatusCode::BAD_REQUEST, "bad_request")
+        );
+        let reply = call(router(), request("GET", "/users/1/skills/2", None)).await;
+        assert_eq!(reply.status, StatusCode::BAD_REQUEST);
     }
 }

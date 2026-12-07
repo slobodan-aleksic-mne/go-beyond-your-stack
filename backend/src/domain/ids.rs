@@ -9,6 +9,7 @@ const SKILL_NAMESPACE: Uuid = Uuid::from_u128(0x6f2a_1c3e_5b7d_4e90_8a1f_2c3d_4e
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(transparent)]
+/// A skill's id: v5 for graph skills, v7 for custom ones.
 pub struct SkillId(pub Uuid);
 
 impl SkillId {
@@ -30,10 +31,12 @@ impl SkillId {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
+/// A user's id (v7).
 pub struct UserId(pub Uuid);
 
 impl UserId {
     #[must_use]
+    /// A new user id.
     pub fn new() -> Self {
         Self(Uuid::now_v7())
     }
@@ -60,5 +63,7 @@ mod tests {
     fn created_ids_are_v7() {
         assert_eq!(SkillId::new_custom().0.get_version_num(), 7);
         assert_eq!(UserId::new().0.get_version_num(), 7);
+        assert_eq!(UserId::default().0.get_version_num(), 7);
+        assert_ne!(UserId::default(), UserId::default());
     }
 }

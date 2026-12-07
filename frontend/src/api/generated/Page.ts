@@ -3,4 +3,16 @@
 /**
  * One page of any list (`<Entity>Page` in DTOS.md is `Page<Entity>`).
  */
-export type Page<T> = { items: Array<T>, nextCursor: string | null, total: number, };
+export type Page<T> = { 
+/**
+ * This page's items, in the API's order.
+ */
+items: Array<T>, 
+/**
+ * The cursor of the next page; `null` on the last page.
+ */
+nextCursor: string | null, 
+/**
+ * How many items match in all.
+ */
+total: number, };

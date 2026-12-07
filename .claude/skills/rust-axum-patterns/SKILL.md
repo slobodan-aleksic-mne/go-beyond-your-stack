@@ -528,7 +528,7 @@ LLM rules (timeouts, limits, logging, validation): `AGENTS.md` → "LLM rules" a
 
 ## 8. Error chain → HTTP
 
-Real code: `src/services.rs` (`ServiceError`), `src/error.rs` (`ApiError`, `ErrorBody`,
+Real code: `src/services.rs` (`ServiceError`), `src/error.rs` (`ApiError`), `src/api/dto/error.rs` (`ErrorBody`,
 `ErrorCode`), `src/api/extract.rs` (`Json`, `Query`, `Path`, `UserParam`: rejections become
 `ErrorBody`), `src/api/paging.rs` (`PageQuery`, `Page<T>`). Repositories use a plain `?` on sqlx
 calls: `From<sqlx::Error> for RepoError` and `begin_write` are in `src/repositories/postgres.rs`.

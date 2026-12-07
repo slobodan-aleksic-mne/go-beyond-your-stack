@@ -24,7 +24,7 @@ Request and response types for every route in `ROUTES.md`. Change a DTO here fir
 - **Deletes:** `204` with no body when nothing else changes (roles, projects, sessions); the
   updated collection when the delete changes other items (a skill removes its children, a gap item
   changes the tree).
-- **Errors:** every 4xx and 5xx is `ErrorBody { error, code, fields? }` (`error.rs`):
+- **Errors:** every 4xx and 5xx is `ErrorBody { error, code, fields? }` (`api/dto/error.rs`, filled by `src/error.rs`):
   `error` the message (generic for 5xx), `code` a stable value (`not_found`, `invalid`,
   `conflict`, `ai_unavailable`, `internal`), `fields` one message per invalid field (422 only).
   `client.ts` already reads `error` and `fields`.
@@ -116,7 +116,7 @@ name in PascalCase (`user_goal.rs` → `UserGoal`, `UserGoalList`, `UserGoalCrea
 | | 57 | `SkillChecklistItemUpdate` | `SkillChecklistItem` | – |
 | `skill_completion.rs` | 58 | `SkillCompletionCreate` | `SkillCompletion` | (part of `ProgressView`) |
 | `user_schedule_restart.rs` | 59 | – | `UserScheduleRestart` | `ScheduleView` |
-| `error.rs` | all | – | `ErrorBody`, `ErrorCode` | `ErrorBody` in `client.ts` |
+| `error.rs` | all | – | `ErrorBody`, `ErrorCode` (filled by `src/error.rs`) | `ErrorBody` in `client.ts` |
 
 Supporting types are named after the entity that holds them (`UserBadge`, `UserFact` in
 `user.rs`) unless they are shared values that keep their own names: `ContentSource`, `GoalType`,

@@ -1,5 +1,6 @@
 //! Pure rules and types. Imports nothing outside itself (see `tests/architecture.rs`).
 
+pub mod graph;
 pub mod ids;
 pub mod paging;
 pub mod skill;

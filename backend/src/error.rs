@@ -1,53 +1,26 @@
 //! The last step of the error chain: `ServiceError` (or a rejected request) → HTTP status and
-//! `ErrorBody`. 5xx answers carry a generic message; the details go to `tracing` only.
+//! `ErrorBody` (`api/dto/error.rs`). 5xx answers carry a generic message; the details go to `tracing` only.
 
-use std::collections::BTreeMap;
-
+use crate::api::dto::error::{ErrorBody, ErrorCode};
+use crate::services::ServiceError;
 use axum::{
     Json,
     http::StatusCode,
     response::{IntoResponse, Response},
 };
-use serde::Serialize;
-use ts_rs::TS;
 
-use crate::services::ServiceError;
-
-/// Every 4xx and 5xx body (backend/DTOS.md).
-#[derive(Debug, Serialize, TS)]
-#[serde(rename_all = "camelCase")]
-#[ts(export)]
-pub struct ErrorBody {
-    pub error: String,
-    pub code: ErrorCode,
-    /// 422 only: one message per invalid field.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    #[ts(optional)]
-    pub fields: Option<BTreeMap<String, String>>,
-}
-
-/// A stable value the client can branch on; the message is for people.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
-#[serde(rename_all = "snake_case")]
-#[ts(export)]
-pub enum ErrorCode {
-    BadRequest,
-    NotFound,
-    Conflict,
-    PayloadTooLarge,
-    UnsupportedMediaType,
-    Invalid,
-    AiUnavailable,
-    Internal,
-}
-
+/// What a handler can fail with: a service's error, or a request that never reached one.
 #[derive(Debug)]
 pub enum ApiError {
+    /// A use case failed.
     Service(ServiceError),
     /// The request never reached a service: bad JSON, query or path, or an unknown route.
     Request {
+        /// The status to answer with.
         status: StatusCode,
+        /// The stable code.
         code: ErrorCode,
+        /// The message for people.
         message: String,
     },
 }
@@ -141,4 +114,111 @@ impl IntoResponse for ApiError {
     }
 }
 
+/// What every handler returns.
 pub type ApiResult<T> = Result<T, ApiError>;
+
+#[cfg(test)]
+mod tests {
+    use axum::body::to_bytes;
+    use serde_json::{Value, json};
+
+    use super::*;
+    use crate::domain::FieldErrors;
+    use crate::ports::RepoError;
+
+    async fn reply(error: ApiError) -> (StatusCode, Value) {
+        let response = error.into_response();
+        let status = response.status();
+        let bytes = to_bytes(response.into_body(), usize::MAX).await.unwrap();
+        (status, serde_json::from_slice(&bytes).unwrap())
+    }
+
+    #[tokio::test]
+    async fn every_service_error_has_its_status_and_code() {
+        let mut fields = FieldErrors::default();
+        fields.add("name", "This field is required.");
+        let cases = [
+            (
+                ServiceError::NotFound("goal"),
+                404,
+                "not_found",
+                "This goal does not exist.",
+            ),
+            (
+                ServiceError::Invalid(fields),
+                422,
+                "invalid",
+                "Check the highlighted fields.",
+            ),
+            (
+                ServiceError::Conflict("stale".into()),
+                409,
+                "conflict",
+                "stale",
+            ),
+            (
+                ServiceError::AiUnavailable("AI is off.".into()),
+                503,
+                "ai_unavailable",
+                "AI is off.",
+            ),
+        ];
+        for (error, status, code, message) in cases {
+            let (got, body) = reply(error.into()).await;
+            assert_eq!(got.as_u16(), status);
+            assert_eq!(
+                (body["code"].as_str(), body["error"].as_str()),
+                (Some(code), Some(message))
+            );
+        }
+    }
+
+    #[tokio::test]
+    async fn only_a_422_carries_fields() {
+        let mut fields = FieldErrors::default();
+        fields.add("level", "Pick a level from 1 to 5.");
+        let (_, body) = reply(ServiceError::Invalid(fields).into()).await;
+        assert_eq!(
+            body["fields"],
+            json!({"level": "Pick a level from 1 to 5."})
+        );
+        let (_, body) = reply(ServiceError::Conflict("stale".into()).into()).await;
+        assert!(body.get("fields").is_none());
+    }
+
+    #[tokio::test]
+    async fn a_server_error_never_shows_its_details() {
+        let secret = RepoError::Corrupt("password=hunter2".into());
+        let (status, body) = reply(ServiceError::from(secret).into()).await;
+        assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR);
+        assert_eq!(
+            body,
+            json!({"error": "Something went wrong on our side.", "code": "internal"})
+        );
+    }
+
+    #[tokio::test]
+    async fn rejections_keep_413_and_415_and_the_rest_is_400() {
+        let cases = [
+            (StatusCode::PAYLOAD_TOO_LARGE, 413, "payload_too_large"),
+            (
+                StatusCode::UNSUPPORTED_MEDIA_TYPE,
+                415,
+                "unsupported_media_type",
+            ),
+            (StatusCode::UNPROCESSABLE_ENTITY, 400, "bad_request"),
+        ];
+        for (status, expected, code) in cases {
+            let (got, body) = reply(ApiError::rejected(status, "why".into())).await;
+            assert_eq!(
+                (got.as_u16(), body["code"].as_str()),
+                (expected, Some(code))
+            );
+        }
+        let (status, body) = reply(ApiError::route_not_found()).await;
+        assert_eq!(
+            (status, body["code"].as_str()),
+            (StatusCode::NOT_FOUND, Some("not_found"))
+        );
+    }
+}

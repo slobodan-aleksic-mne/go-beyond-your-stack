@@ -1,7 +1,9 @@
 //! Postgres adapters, one file per stored entity, plus what they all share: the write
 //! transaction in the fixed lock order, the error mapping, and paging and search helpers.
 
-use sqlx::{PgPool, Postgres, Transaction};
+use std::time::Duration;
+
+use sqlx::{PgPool, Postgres, Transaction, postgres::PgPoolOptions};
 
 use crate::domain::{PageRequest, UserId};
 use crate::ports::RepoError;
@@ -19,6 +21,22 @@ impl From<sqlx::Error> for RepoError {
             _ => Self::Storage(Box::new(error)),
         }
     }
+}
+
+/// Connects the pool (gives up after 5 s per connection, so a missing database fails fast).
+pub async fn connect(database_url: &str) -> Result<PgPool, RepoError> {
+    let options = PgPoolOptions::new()
+        .max_connections(10)
+        .acquire_timeout(Duration::from_secs(5));
+    Ok(options.connect(database_url).await?)
+}
+
+/// Applies `migrations/` (sqlx locks them itself, so parallel starts are safe).
+pub async fn migrate(pool: &PgPool) -> Result<(), RepoError> {
+    sqlx::migrate!()
+        .run(pool)
+        .await
+        .map_err(|error| RepoError::Storage(Box::new(error)))
 }
 
 /// Opens a write transaction for one user: timeouts first, then that user's row lock, so
@@ -96,5 +114,84 @@ mod tests {
             RepoError::from(sqlx::Error::RowNotFound),
             RepoError::Storage(_)
         ));
+    }
+
+    async fn user(pool: &PgPool) -> UserId {
+        let user = UserId::new();
+        sqlx::query("INSERT INTO users (id, name) VALUES ($1, 'Ana')")
+            .bind(user.0)
+            .execute(pool)
+            .await
+            .unwrap();
+        user
+    }
+
+    #[sqlx::test]
+    async fn a_write_locks_its_user_and_sets_the_timeouts(pool: PgPool) {
+        let ana = user(&pool).await;
+        let mut tx = begin_write(&pool, ana).await.unwrap();
+        let timeout: String = sqlx::query_scalar("SHOW lock_timeout")
+            .fetch_one(&mut *tx)
+            .await
+            .unwrap();
+        assert_eq!(timeout, "5s");
+        // A second writer for the same user waits for the lock, then gives up as a conflict.
+        let mut other = pool.begin().await.unwrap();
+        sqlx::query("SET LOCAL lock_timeout = '50ms'")
+            .execute(&mut *other)
+            .await
+            .unwrap();
+        let blocked = sqlx::query("SELECT 1 FROM users WHERE id = $1 FOR UPDATE")
+            .bind(ana.0)
+            .execute(&mut *other)
+            .await
+            .unwrap_err();
+        assert!(matches!(RepoError::from(blocked), RepoError::Conflict(_)));
+        tx.commit().await.unwrap();
+    }
+
+    #[sqlx::test]
+    async fn an_unknown_user_cannot_write(pool: PgPool) {
+        let error = begin_write(&pool, UserId::new()).await.unwrap_err();
+        assert!(matches!(error, RepoError::NotFound("user")));
+    }
+
+    #[sqlx::test]
+    async fn a_unique_violation_is_a_conflict_and_a_check_is_not(pool: PgPool) {
+        let ana = user(&pool).await;
+        let again = sqlx::query("INSERT INTO users (id, name) VALUES ($1, 'Ana')")
+            .bind(ana.0)
+            .execute(&pool)
+            .await
+            .unwrap_err();
+        assert!(matches!(RepoError::from(again), RepoError::Conflict(_)));
+        let check = sqlx::query("INSERT INTO users (id, name) VALUES ($1, '')")
+            .bind(UserId::new().0)
+            .execute(&pool)
+            .await
+            .unwrap_err();
+        assert!(matches!(RepoError::from(check), RepoError::Storage(_)));
+    }
+
+    #[sqlx::test]
+    async fn migrations_are_idempotent(pool: PgPool) {
+        migrate(&pool).await.unwrap();
+    }
+
+    #[sqlx::test]
+    async fn a_changed_migration_is_a_storage_error(pool: PgPool) {
+        sqlx::query("UPDATE _sqlx_migrations SET checksum = '\\x00'::bytea")
+            .execute(&pool)
+            .await
+            .unwrap();
+        assert!(matches!(migrate(&pool).await, Err(RepoError::Storage(_))));
+    }
+
+    #[tokio::test]
+    async fn an_unreachable_database_fails_fast() {
+        let error = connect("postgres://nobody@127.0.0.1:1/none")
+            .await
+            .unwrap_err();
+        assert!(matches!(error, RepoError::Storage(_)));
     }
 }

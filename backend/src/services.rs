@@ -1,6 +1,10 @@
 //! Use cases as structs, one file per entity (backend/CLAUDE.md "Naming across layers"),
 //! and the one error type they all return.
 
+pub mod health;
+
+pub use health::HealthService;
+
 use crate::domain::FieldErrors;
 use crate::ports::RepoError;
 
@@ -40,6 +44,7 @@ impl From<FieldErrors> for ServiceError {
     }
 }
 
+/// What every service method returns.
 pub type ServiceResult<T> = Result<T, ServiceError>;
 
 #[cfg(test)]

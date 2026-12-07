@@ -6,7 +6,9 @@ use std::collections::BTreeMap;
 pub const NAME_MAX: usize = 80;
 /// Descriptions and other free text.
 pub const DESCRIPTION_MAX: usize = 2_000;
+/// Skill levels: 1 (basics) to 5 (expert).
 pub const LEVELS: std::ops::RangeInclusive<u8> = 1..=5;
+/// Years of experience a skill may have.
 pub const YEARS: std::ops::RangeInclusive<u8> = 0..=60;
 
 /// One message per invalid field, in a stable order. Empty means valid.
@@ -38,12 +40,14 @@ impl FieldErrors {
         }
     }
 
+    /// A level from 1 to 5.
     pub fn level(&mut self, field: &str, level: u8) {
         if !LEVELS.contains(&level) {
             self.add(field, "Pick a level from 1 to 5.");
         }
     }
 
+    /// Years from 0 to 60.
     pub fn years(&mut self, field: &str, years: u8) {
         if !YEARS.contains(&years) {
             self.add(field, "Use 0 to 60 years.");
@@ -51,11 +55,13 @@ impl FieldErrors {
     }
 
     #[must_use]
+    /// The message recorded for `field`, if any.
     pub fn get(&self, field: &str) -> Option<&str> {
         self.0.get(field).map(String::as_str)
     }
 
     #[must_use]
+    /// Field name → message, for the 422 body.
     pub fn into_map(self) -> BTreeMap<String, String> {
         self.0
     }

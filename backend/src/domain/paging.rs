@@ -3,14 +3,19 @@
 
 use crate::domain::validation::{FieldErrors, NAME_MAX};
 
+/// Items per page when the request names no limit.
 pub const DEFAULT_LIMIT: u32 = 20;
+/// The most items one page may hold.
 pub const MAX_LIMIT: u32 = 50;
 
 /// A validated page request. `q` is trimmed and capped; empty means "no search".
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PageRequest {
+    /// The search text, trimmed and capped at 80 characters.
     pub q: String,
+    /// How many items to skip.
     pub offset: u32,
+    /// How many items to return.
     pub limit: u32,
 }
 
@@ -51,13 +56,17 @@ impl PageRequest {
 /// One page of items, with the cursor of the next page (`None` on the last).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Page<T> {
+    /// The items on this page.
     pub items: Vec<T>,
+    /// The offset of the next page as text; `None` on the last page.
     pub next_cursor: Option<String>,
+    /// How many items match in all.
     pub total: u64,
 }
 
 impl<T> Page<T> {
     #[must_use]
+    /// The page of `items` that `request` asked for, out of `total`.
     pub fn new(items: Vec<T>, total: u64, request: &PageRequest) -> Self {
         let next = u64::from(request.offset) + items.len() as u64;
         let next_cursor = (next < total).then(|| next.to_string());

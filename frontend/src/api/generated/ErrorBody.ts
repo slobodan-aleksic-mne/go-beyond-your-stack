@@ -4,7 +4,15 @@ import type { ErrorCode } from "./ErrorCode";
 /**
  * Every 4xx and 5xx body (backend/DTOS.md).
  */
-export type ErrorBody = { error: string, code: ErrorCode, 
+export type ErrorBody = { 
+/**
+ * The message for people (generic for 5xx).
+ */
+error: string, 
+/**
+ * A stable value the client branches on.
+ */
+code: ErrorCode, 
 /**
  * 422 only: one message per invalid field.
  */

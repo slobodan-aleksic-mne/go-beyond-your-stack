@@ -16,6 +16,7 @@ pub enum SkillKind {
     Group,
     /// Never suggested and never a home stack (JSON, jQuery).
     Minor,
+    /// Any other skill (Django, Docker…).
     Skill,
 }
 
@@ -43,6 +44,7 @@ impl SkillKind {
     }
 
     #[must_use]
+    /// The text stored in `skills.kind`.
     pub fn as_str(self) -> &'static str {
         match self {
             Self::Language => "language",
@@ -56,6 +58,7 @@ impl SkillKind {
 
 impl RelationKind {
     #[must_use]
+    /// The text stored in `skill_relations.kind`.
     pub fn as_str(self) -> &'static str {
         match self {
             Self::Prerequisite => "prerequisite",
@@ -67,6 +70,7 @@ impl RelationKind {
 
 #[derive(Debug, thiserror::Error)]
 #[error("unknown skill kind: {0}")]
+/// Text in `skills.kind` that no [`SkillKind`] has.
 pub struct UnknownSkillKind(String);
 
 impl FromStr for SkillKind {
@@ -115,9 +119,19 @@ mod tests {
             SkillKind::Platform,
             SkillKind::Group,
             SkillKind::Minor,
+            SkillKind::Skill,
         ] {
             assert_eq!(kind.as_str().parse::<SkillKind>().ok(), Some(kind));
+            assert_eq!(kind.to_string(), kind.as_str());
         }
-        assert!("framework".parse::<SkillKind>().is_err());
+        let unknown = "framework".parse::<SkillKind>().unwrap_err();
+        assert_eq!(unknown.to_string(), "unknown skill kind: framework");
+    }
+
+    #[test]
+    fn relation_kinds_have_their_stored_text() {
+        assert_eq!(RelationKind::Prerequisite.as_str(), "prerequisite");
+        assert_eq!(RelationKind::Related.as_str(), "related");
+        assert_eq!(RelationKind::Category.as_str(), "category");
     }
 }

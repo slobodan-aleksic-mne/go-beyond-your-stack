@@ -45,6 +45,7 @@ http-body-util = "0.1"
 [lints.rust]
 unsafe_code = "forbid"
 missing_debug_implementations = "warn"
+missing_docs = "warn"
 
 [lints.clippy]
 unwrap_used = "deny"
