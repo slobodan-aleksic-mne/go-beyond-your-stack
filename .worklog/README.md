@@ -46,8 +46,7 @@ The first command should list the commits for that decision. The second should s
 ### D1. Rust JSON API with a display-only React client
 
 - **When:** day 1 · **Area:** architecture, interface · **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
-- **Context:** the challenge accepts an API, CLI or UI, the demo must show all five capabilities on screen, and the organizers require the core to be in Rust.
-- **Options considered:** API only; command line; web UI over a JSON API.
+- **Context:** the challenge accepts an API, CLI or UI, the demo must show all five capabilities on screen, and the organizers require the core to be in Rust. **Options considered:** API only; command line; web UI over a JSON API.
 - **Choice:** Axum JSON API holding all business logic, with a React client that only displays what the API returns.
 - **Why:** a UI makes the five capabilities easy to show in a 3-minute video. Trade-off: a second toolchain, and logic could leak into React; a hook and the reviewer agent check for that.
 - **Agent's role:** the rule is set in the agent instructions committed here; git does not record who proposed it.
@@ -55,8 +54,7 @@ The first command should list the commits for that decision. The second should s
 ### D2. One crate, hexagonal through modules, checked by a test
 
 - **When:** day 1 · **Area:** architecture · **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
-- **Context:** the code is judged on how idiomatic it is, but the build window is five days.
-- **Options considered:** a multi-crate workspace (listed as out of scope); one crate with domain, ports, services and adapters as modules.
+- **Context:** the code is judged on how idiomatic it is, but the build window is five days. **Options considered:** a multi-crate workspace (listed as out of scope); one crate with domain, ports, services and adapters as modules.
 - **Choice:** one crate; `tests/architecture.rs` fails the build when a layer imports what it must not.
 - **Why:** clean layers without workspace overhead. Trade-off: boundaries are enforced by a test, not by the compiler.
 - **Agent's role:** set in the agent instructions committed here; who proposed it is not recorded. The agent ran fmt, clippy and the architecture test before this commit.
@@ -64,8 +62,7 @@ The first command should list the commits for that decision. The second should s
 ### D3. Per-user row lock and version check instead of stricter isolation
 
 - **When:** day 1 · **Area:** data · **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
-- **Context:** replans, goal switches and "mark done" can race for the same user in PostgreSQL.
-- **Options considered:** raise the transaction isolation level; keep READ COMMITTED with a per-user row lock, an optimistic path version check and database constraints.
+- **Context:** replans, goal switches and "mark done" can race for the same user in PostgreSQL. **Options considered:** raise the transaction isolation level; keep READ COMMITTED with a per-user row lock, an optimistic path version check and database constraints.
 - **Choice:** the second: lock the user row first in every write transaction; a stale path version returns 409 Conflict.
 - **Why:** one lock order means no deadlocks, and newer work is never overwritten. Trade-off: every write for a user is serialized.
 - **Agent's role:** set in the agent instructions committed here; who proposed it is not recorded.
@@ -73,8 +70,7 @@ The first command should list the commits for that decision. The second should s
 ### D4. Keep the skill graph read-only; missing skills come from custom and AI suggestions
 
 - **When:** day 1 · **Area:** data · **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
-- **Context:** the challenge's skill graph has no Elixir or other far-stack skills, but goals need them.
-- **Options considered:** add the missing skills to `skills.json`; keep it read-only and store custom and approved AI-suggested skills in the database.
+- **Context:** the challenge's skill graph has no Elixir or other far-stack skills, but goals need them. **Options considered:** add the missing skills to `skills.json`; keep it read-only and store custom and approved AI-suggested skills in the database.
 - **Choice:** read-only graph seeded with UUID v5 IDs (idempotent reseeding); app data uses UUID v7. AI or fallback suggestions start as `suggested` and count only once approved.
 - **Why:** the taxonomy stays the challenge's own and reseeding never duplicates. Trade-off: missing skills depend on the LLM, the fallback catalog or user input.
 - **Agent's role:** set in the agent instructions and enforced by a hook that blocks edits to the file; who proposed it is not recorded.
@@ -82,8 +78,7 @@ The first command should list the commits for that decision. The second should s
 ### D5. Every LLM call is bounded and has a labelled fallback
 
 - **When:** day 1 · **Area:** architecture · **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
-- **Context:** the agent feature is judged, including when an LLM call fails.
-- **Options considered:** call the provider directly and surface errors; wrap every client in limits and fall back to fixed data.
+- **Context:** the agent feature is judged, including when an LLM call fails. **Options considered:** call the provider directly and surface errors; wrap every client in limits and fall back to fixed data.
 - **Choice:** one OpenAI-compatible client plus fake and failing clients (chosen by `LLM_PROVIDER`), all wrapped in `ResilientLlm`: 4 concurrent calls, 10 s per attempt, one retry. Failures use the fallback catalog, labelled `fallback`.
 - **Why:** worst case 25 s stays under the 30 s request timeout, and the failure path can be shown on purpose. Trade-off: fallback content is generic.
 - **Agent's role:** set in the agent instructions committed here; who proposed it is not recorded.
@@ -91,8 +86,7 @@ The first command should list the commits for that decision. The second should s
 ### D6. Generate step content once and cache it
 
 - **When:** day 1 · **Area:** architecture · **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
-- **Context:** each step needs objectives, an exercise and a transfer note, and LLM calls are slow and cost money.
-- **Options considered:** generate content on every request; generate once per skill and target level, validate and cache.
+- **Context:** each step needs objectives, an exercise and a transfer note, and LLM calls are slow and cost money. **Options considered:** generate content on every request; generate once per skill and target level, validate and cache.
 - **Choice:** at most one LLM call per HTTP request; content is cached per skill + level, with a template as the fallback.
 - **Why:** repeat views are instant and cheap. Trade-off: cached content does not change with later profile edits.
 - **Agent's role:** set in the agent instructions committed here; who proposed it is not recorded.
@@ -100,8 +94,7 @@ The first command should list the commits for that decision. The second should s
 ### D7. One demo user, no authentication, everything else hardened
 
 - **When:** day 1 · **Area:** security, product · **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
-- **Context:** the judged scope is the five capabilities; accounts are not one of them.
-- **Options considered:** add authentication; run with one demo user and harden input, SQL, HTTP headers, errors and LLM handling.
+- **Context:** the judged scope is the five capabilities; accounts are not one of them. **Options considered:** add authentication; run with one demo user and harden input, SQL, HTTP headers, errors and LLM handling.
 - **Choice:** no authentication, as a deliberate scope cut; input validation, bound SQL parameters, body and time limits, strict headers and generic 5xx messages.
 - **Why:** time goes to the judged features. Trade-off: not usable by several people as is.
 - **Agent's role:** set in the agent instructions committed here; who proposed it is not recorded.
@@ -109,8 +102,7 @@ The first command should list the commits for that decision. The second should s
 ### D8. One Docker image serves the API and the built UI
 
 - **When:** day 1 · **Area:** tooling · **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
-- **Context:** judges must run the service locally from the README.
-- **Options considered:** separate containers for UI and API; one image where the API serves the built React app, next to PostgreSQL in Docker Compose.
+- **Context:** judges must run the service locally from the README. **Options considered:** separate containers for UI and API; one image where the API serves the built React app, next to PostgreSQL in Docker Compose.
 - **Choice:** a multi-stage Dockerfile and `docker compose up --build`; CORS only for the Vite dev server.
 - **Why:** one command, one origin, and the strict Content-Security-Policy holds. Trade-off: fonts and assets must be self-hosted.
 - **Agent's role:** set in the setup files committed here; who proposed it is not recorded.
@@ -118,8 +110,7 @@ The first command should list the commits for that decision. The second should s
 ### D9. Enforce agent rules with hooks, tests and skills
 
 - **When:** day 1 · **Area:** agent setup · **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
-- **Context:** the coding agent writes most of the code, and written rules alone can be missed.
-- **Options considered:** instructions in `AGENTS.md` only; instructions plus Claude Code hooks, git hooks, an architecture test, skills and reviewer agents.
+- **Context:** the coding agent writes most of the code, and written rules alone can be missed. **Options considered:** instructions in `AGENTS.md` only; instructions plus Claude Code hooks, git hooks, an architecture test, skills and reviewer agents.
 - **Choice:** the second, plus a "never say it twice" rule: each correction becomes a written rule, committed as `Learn: …`.
 - **Why:** mistakes are caught at edit or commit time. Trade-off: more configuration to maintain.
 - **Agent's role:** I corrected the worklog procedure twice; the agent recorded both as `Learn:` commits and added a commit-msg hook that rejects `Decision:` trailers with no entry.
@@ -127,8 +118,7 @@ The first command should list the commits for that decision. The second should s
 ### D10. UI first, with feature mocks behind api.ts
 
 - **When:** day 1 · **Area:** architecture, interface
-- **Context:** the five capabilities must live in Rust and the React client is display-only, but no backend endpoints exist yet. The UI still has to be built and reviewed for the demo.
-- **Options considered:** backend first; a mock HTTP layer (MSW or json-server, both on the do-not-add list); mock JSON per feature, read only by its `api.ts`, behind the real API's signatures.
+- **Context:** the five capabilities must live in Rust and the React client is display-only, but no backend endpoints exist yet. The UI still has to be built and reviewed for the demo. **Options considered:** backend first; a mock HTTP layer (MSW or json-server, both on the do-not-add list); mock JSON per feature, read only by its `api.ts`, behind the real API's signatures.
 - **Choice:** mock JSON behind each feature's `api.ts`. Order, next step, blocked flags and path diffs are precomputed in the JSON; mock mutations only store the user's choice or swap in a precomputed result.
 - **Why:** pages and components never see where data comes from, so moving to the real API changes only function bodies in `api.ts`, with no extra dependency. Trade-offs: the mocks don't exercise HTTP, the request helper or real errors; handwritten types can drift from the Rust DTOs until ts-rs types replace them; the mocks only cover the demo story.
 - **Agent's role:** I chose UI-first. The agent wrote the types, the demo mock data and the four `api.ts` files, and proposed precomputed path snapshots so the mocks need no path logic.
@@ -192,7 +182,17 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** `seed/stack_plans.json` and `seed/language_goals.json` (copied from the mock); a plan skill the graph has links to it by name (`graph`), any other is a `plan` skill with a UUID v5 from `plan:<stack>:<id>`. Chains without a plan get one built from the graph.
 - **Why:** keeps the demo and the curated notes, no new tables, idempotent reseeding. Trade-off: plans are edited as JSON, and every plan is written from a Python / Django home.
 - **Agent's role:** the agent found the graph cannot carry the demo and proposed the catalog; the user had already asked for curated content and graph-built plans in AGENTS.md.
-- **Commits:** `cd20b1e`, `05b8e87` · **Looking back:** TBD
+- **Commits:** `cd20b1e`, `05b8e87`, `bcb3efa` · **Looking back:** TBD
+
+### D17. Every goal keeps its own path, recomputed from its plan
+
+- **When:** day 5 · **Area:** data
+- **Context:** switching goals and back must bring a path back where it was; gap edits, replans and "never learn twice" all change the steps.
+- **Options considered:** store every version's full steps and read them back; store only the goal, its gap edits, completions and version numbers with a diff, and recompute the steps from the catalog plan each time (as the mock did).
+- **Choice:** recompute: steps = catalog plan + gap edits, fitted to the profile and to skills finished on other goals; a step is done when its skill's reached level meets the target. Versions count per goal and store their diff; steps are still saved per version for history.
+- **Why:** one source of truth for the order, so a seed fix reaches every user; switching back is free. Trade-off: a plan change in the seed can change a running path.
+- **Agent's role:** the agent proposed porting the mock's engine and the per-goal numbering (migration 0003); the user asked for it to run in Rust route by route.
+- **Commits:** filled in after committing · **Looking back:** TBD
 
 ## Anything else
 

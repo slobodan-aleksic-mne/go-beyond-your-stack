@@ -41,6 +41,9 @@ pub(crate) fn step(id: &str, skill_id: SkillId, name: &str, category: Category) 
         skill: None,
         skill_id,
         home_id: None,
+        known_needs: Vec::new(),
+        added: false,
+        after_capstone: false,
     }
 }
 

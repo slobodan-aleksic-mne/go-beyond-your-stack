@@ -7,10 +7,11 @@ use sqlx::PgPool;
 use crate::clock::SystemClock;
 use crate::config::{Config, LlmProvider};
 use crate::domain::stack_catalog::StackCatalog;
+use crate::services::journey::Journeys;
 use crate::services::{
     GoalRoleService, GoalStackService, HealthService, HomeStackService, JobTitleService,
-    SessionService, SkillService, UserProjectService, UserRoleService, UserService,
-    UserSettingService, UserSkillOptionService, UserSkillService,
+    SessionService, SkillService, UserGoalOptionService, UserGoalService, UserProjectService,
+    UserRoleService, UserService, UserSettingService, UserSkillOptionService, UserSkillService,
 };
 
 mod repositories;
@@ -47,6 +48,10 @@ pub struct AppState {
     pub user_role: Arc<UserRoleService>,
     /// `/api/v1/users/{user_id}/projects`.
     pub user_project: Arc<UserProjectService>,
+    /// `/api/v1/users/{user_id}/goals`.
+    pub user_goal: Arc<UserGoalService>,
+    /// `/api/v1/users/{user_id}/goal-options`.
+    pub user_goal_option: Arc<UserGoalOptionService>,
 }
 
 impl AppState {
@@ -69,7 +74,23 @@ impl AppState {
             r.user_skills.clone(),
             r.skills.clone(),
         ));
+        let journeys = Arc::new(Journeys {
+            users: r.users.clone(),
+            settings: r.user_settings.clone(),
+            user_skills: r.user_skills.clone(),
+            skills: r.skills.clone(),
+            goals: r.user_goals,
+            gap_items: r.user_gap_items,
+            paths: r.user_paths,
+            completions: r.skill_completions,
+            catalog: r.catalog.clone(),
+        });
         Self {
+            user_goal: Arc::new(UserGoalService::new(journeys, r.job_titles.clone())),
+            user_goal_option: Arc::new(UserGoalOptionService::new(
+                r.users.clone(),
+                r.catalog.clone(),
+            )),
             health: Arc::new(HealthService::new(is_ai_configured)),
             skill: Arc::new(SkillService::new(r.skills.clone())),
             home_stack: Arc::new(HomeStackService::new(r.catalog.clone())),
@@ -82,7 +103,7 @@ impl AppState {
                 r.user_projects.clone(),
                 r.user_skills.clone(),
                 r.skills.clone(),
-                r.job_titles,
+                r.job_titles.clone(),
                 r.clock.clone(),
             )),
             user_project: Arc::new(UserProjectService::new(

@@ -6,11 +6,13 @@ use sqlx::PgPool;
 
 use crate::domain::stack_catalog::StackCatalog;
 use crate::ports::{
-    Clock, JobTitleRepository, SessionRepository, SkillRepository, UserProjectRepository,
+    Clock, JobTitleRepository, SessionRepository, SkillCompletionRepository, SkillRepository,
+    UserGapItemRepository, UserGoalRepository, UserPathRepository, UserProjectRepository,
     UserRepository, UserRoleRepository, UserSettingRepository, UserSkillRepository,
 };
 use crate::repositories::postgres::{
-    PgJobTitleRepository, PgSessionRepository, PgSkillRepository, PgUserProjectRepository,
+    PgJobTitleRepository, PgSessionRepository, PgSkillCompletionRepository, PgSkillRepository,
+    PgUserGapItemRepository, PgUserGoalRepository, PgUserPathRepository, PgUserProjectRepository,
     PgUserRepository, PgUserRoleRepository, PgUserSettingRepository, PgUserSkillRepository,
 };
 
@@ -33,6 +35,14 @@ pub struct Repositories {
     pub user_roles: Arc<dyn UserRoleRepository>,
     /// `user_projects`.
     pub user_projects: Arc<dyn UserProjectRepository>,
+    /// `user_goals`.
+    pub user_goals: Arc<dyn UserGoalRepository>,
+    /// `user_gap_items`.
+    pub user_gap_items: Arc<dyn UserGapItemRepository>,
+    /// `user_paths` and their steps.
+    pub user_paths: Arc<dyn UserPathRepository>,
+    /// `skill_completions`.
+    pub skill_completions: Arc<dyn SkillCompletionRepository>,
     /// The date (tests fix it).
     pub clock: Arc<dyn Clock>,
     /// The stack catalog, read from the seed files at startup.
@@ -52,6 +62,10 @@ impl Repositories {
             job_titles: Arc::new(PgJobTitleRepository::new(pool.clone())),
             user_roles: Arc::new(PgUserRoleRepository::new(pool.clone())),
             user_projects: Arc::new(PgUserProjectRepository::new(pool.clone())),
+            user_goals: Arc::new(PgUserGoalRepository::new(pool.clone())),
+            user_gap_items: Arc::new(PgUserGapItemRepository::new(pool.clone())),
+            user_paths: Arc::new(PgUserPathRepository::new(pool.clone())),
+            skill_completions: Arc::new(PgSkillCompletionRepository::new(pool.clone())),
             clock,
             catalog,
         }

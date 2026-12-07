@@ -89,5 +89,6 @@ pub fn graph_plan(graph: &SkillGraph, chain: &StackChain) -> StackPlan {
         skills,
         extras,
         from_graph: true,
+        known: Vec::new(),
     }
 }

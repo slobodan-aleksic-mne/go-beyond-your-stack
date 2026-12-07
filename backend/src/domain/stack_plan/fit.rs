@@ -1,117 +1,171 @@
 //! A plan as one profile sees it: carry-over only from skills the user has (without Django
-//! nothing carries over from it), and skills already held leave the plan. The head start
-//! shrinks or grows with both.
+//! nothing carries over from it), and skills already held leave the plan (what needed them
+//! moves up). The head start shrinks or grows with both.
 
 use std::collections::HashSet;
-use std::hash::BuildHasher;
 
+use super::owned::{with_known, without_owned};
+use super::why::order_why;
 use super::{PlanSkill, StackPlan};
 use crate::domain::SkillId;
 
-/// Percent, rounded half up as the client shows it.
-fn percent(part: f64, whole: f64) -> u8 {
+/// The skills the user has, by id.
+pub type Have = HashSet<SkillId>;
+
+/// Percent of `part` in `whole`, rounded, at most 100.
+pub(crate) fn percent(part: f64, whole: f64) -> u8 {
     if whole <= 0.0 {
         return 0;
     }
-    // Both are small sums of hours; the share is 0–100.
+    // A share of hours or steps: 0–100.
     #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
     let share = (part * 100.0 / whole).round().min(100.0) as u8;
     share
 }
 
-/// The share of the plan's hours `have` covers, and the skills left.
-fn without_owned<S: BuildHasher>(
-    skills: &[PlanSkill],
-    have: &HashSet<SkillId, S>,
-) -> (u8, Vec<PlanSkill>) {
-    let hours = |list: &mut dyn Iterator<Item = &PlanSkill>| list.map(|s| f64::from(s.hours)).sum();
-    let total: f64 = hours(&mut skills.iter());
-    let held: f64 = hours(&mut skills.iter().filter(|s| have.contains(&s.skill_id)));
-    let left = skills
-        .iter()
-        .filter(|s| !have.contains(&s.skill_id))
-        .cloned()
-        .collect();
-    (percent(held, total), left)
+/// `skill` with nothing carried over.
+fn without_carry(skill: &PlanSkill, all: &[PlanSkill]) -> PlanSkill {
+    PlanSkill {
+        home: None,
+        home_id: None,
+        carry: None,
+        base: 0,
+        why: order_why(skill, all),
+        ..skill.clone()
+    }
 }
 
-/// The head start a profile holding `have` gets on `plan`: a graph plan by the hours its
-/// skills cover; a hand-written one by the carry-over it keeps, plus the hours of plan skills
-/// already held.
+/// Carry-over only from home skills the user has; the head start keeps the share kept.
 #[must_use]
-pub fn head_start<S: BuildHasher>(plan: &StackPlan, have: &HashSet<SkillId, S>) -> u8 {
-    let (owned, left) = without_owned(&plan.skills, have);
-    if plan.from_graph {
-        return owned;
-    }
-    let holds = |s: &PlanSkill| s.home_id.is_some_and(|h| have.contains(&h));
+pub fn for_user(plan: &StackPlan, have: &Have) -> StackPlan {
     let carries = plan.skills.iter().filter(|s| s.carry.is_some()).count();
-    // Carry-over only from a home skill the user has; one with no home skill behind it (pip →
-    // go mod) needs at least one home skill held.
-    let any_home = plan.skills.iter().any(holds);
-    let kept = plan
+    let skills: Vec<PlanSkill> = plan
         .skills
         .iter()
-        .filter(|s| s.carry.is_some() && (holds(s) || (s.home_id.is_none() && any_home)))
-        .count();
+        .map(|s| match s.home_id {
+            Some(home) if !have.contains(&home) => PlanSkill {
+                code: None,
+                transfer: s.template.clone(),
+                ..without_carry(s, &plan.skills)
+            },
+            _ => s.clone(),
+        })
+        .collect();
+    let kept = skills.iter().filter(|s| s.carry.is_some()).count();
     #[allow(clippy::cast_precision_loss)]
-    let carry = percent(
+    let head_start = percent(
         f64::from(plan.head_start) * kept as f64,
         100.0 * carries as f64,
     );
-    if left.len() == plan.skills.len() {
-        carry
-    } else {
-        carry.saturating_add(owned).min(100)
+    StackPlan {
+        head_start,
+        skills,
+        ..plan.clone()
     }
+}
+
+/// A carry-over with no home skill behind it ("pip → go mod") needs some home skill held;
+/// with nothing left to carry over there is no head start.
+#[must_use]
+pub fn with_profile(plan: &StackPlan, have: &Have) -> StackPlan {
+    let homes: HashSet<SkillId> = plan.skills.iter().filter_map(|s| s.home_id).collect();
+    let any_held = homes.iter().any(|h| have.contains(h));
+    let skills: Vec<PlanSkill> = plan
+        .skills
+        .iter()
+        .map(|s| match s.home_id {
+            Some(home) if have.contains(&home) => s.clone(),
+            None if any_held || s.carry.is_none() => s.clone(),
+            _ => without_carry(s, &plan.skills),
+        })
+        .collect();
+    let head_start = if skills.iter().any(|s| s.carry.is_some()) {
+        plan.head_start
+    } else {
+        0
+    };
+    StackPlan {
+        head_start,
+        skills,
+        ..plan.clone()
+    }
+}
+
+/// The plan as this profile sees it.
+#[must_use]
+pub fn fit(plan: &StackPlan, have: &Have) -> StackPlan {
+    if plan.from_graph {
+        return without_owned(plan, have);
+    }
+    with_known(&with_profile(&for_user(plan, have), have), have)
+}
+
+/// The head start a profile holding `have` gets on `plan`: what the gap shows too.
+#[must_use]
+pub fn head_start(plan: &StackPlan, have: &Have) -> u8 {
+    fit(plan, have).head_start
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::domain::stack_plan::Carry;
     use crate::domain::stack_plan::tests::{plan, skill};
-    use crate::domain::stack_plan::{Carry, plan_skill_id};
 
-    fn carried(id: &str, home: Option<SkillId>) -> PlanSkill {
-        let mut s = skill(id, &[]);
-        s.home_id = home;
-        s.carry = Some(Carry {
-            from: "Django".into(),
-            to: id.into(),
-            text: String::new(),
-        });
-        s
+    /// A home skill id.
+    fn home(name: &str) -> SkillId {
+        crate::domain::stack_plan::plan_skill_id("home", name)
+    }
+
+    /// `id` carrying over from home skill `from` (none: a carry with no home skill behind it).
+    fn carried(id: &str, from: Option<&str>) -> PlanSkill {
+        PlanSkill {
+            home: from.map(Into::into),
+            home_id: from.map(home),
+            carry: Some(Carry {
+                from: from.unwrap_or("pip").into(),
+                to: id.into(),
+                text: "Same idea".into(),
+            }),
+            base: 2,
+            ..skill(id, &[])
+        }
     }
 
     #[test]
-    fn carry_over_needs_the_home_skill() {
-        let django = plan_skill_id("test", "django");
-        let p = plan(vec![
-            carried("a", Some(django)),
-            carried("b", None),
-            skill("c", &[]),
+    fn only_home_skills_the_user_has_carry_over() {
+        let base = plan(vec![
+            carried("orm", Some("Django")),
+            carried("views", Some("Flask")),
+            skill("x", &[]),
         ]);
-        assert_eq!(head_start(&p, &HashSet::from([django])), 40);
-        assert_eq!(head_start(&p, &HashSet::new()), 0);
-        let held = HashSet::from([django, p.skills[2].skill_id]);
-        assert_eq!(head_start(&p, &held), 73, "40 + a third of the hours");
-        let none = plan(vec![skill("x", &[])]);
-        assert_eq!(head_start(&none, &HashSet::new()), 0);
+        let have = Have::from([home("Django")]);
+        let mine = for_user(&base, &have);
+        assert_eq!(
+            mine.head_start, 20,
+            "one of two carry-overs kept: half of 40"
+        );
+        assert!(mine.skills[0].carry.is_some());
+        let lost = &mine.skills[1];
+        assert_eq!(
+            (lost.carry.is_none(), lost.base, lost.code.is_none()),
+            (true, 0, true)
+        );
+        assert_eq!(lost.transfer, lost.template);
+        assert_eq!(for_user(&plan(vec![skill("x", &[])]), &have).head_start, 0);
     }
 
     #[test]
-    fn a_graph_plan_counts_the_hours_held() {
-        let mut p = plan(vec![
-            skill("a", &[]),
-            skill("b", &[]),
-            skill("c", &[]),
-            skill("d", &[]),
+    fn a_carry_with_no_home_skill_needs_some_home_skill_held() {
+        let base = plan(vec![
+            carried("orm", Some("Django")),
+            carried("modules", None),
         ]);
-        p.from_graph = true;
-        p.skills[0].hours = 10;
-        let have = HashSet::from([p.skills[0].skill_id]);
-        assert_eq!(head_start(&p, &have), 29, "10 of 34 hours");
-        p.skills.clear();
-        assert_eq!(head_start(&p, &have), 0);
+        let none = with_profile(&base, &Have::new());
+        assert!(none.skills.iter().all(|s| s.carry.is_none()));
+        assert_eq!(none.head_start, 0);
+        let held = with_profile(&base, &Have::from([home("Django")]));
+        assert!(held.skills.iter().all(|s| s.carry.is_some()));
+        assert_eq!(held.head_start, 40);
     }
 }

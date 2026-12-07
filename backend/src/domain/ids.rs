@@ -66,6 +66,15 @@ app_id!(
     UserProjectId
 );
 
+app_id!(
+    /// A user's goal.
+    UserGoalId
+);
+app_id!(
+    /// One version of a goal's path.
+    UserPathId
+);
+
 #[cfg(test)]
 mod tests {
     use super::*;

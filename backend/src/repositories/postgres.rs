@@ -4,7 +4,11 @@
 pub mod job_title;
 pub mod session;
 pub mod skill;
+pub mod skill_completion;
 pub mod user;
+pub mod user_gap_item;
+pub mod user_goal;
+pub mod user_path;
 pub mod user_project;
 pub mod user_role;
 pub mod user_setting;
@@ -13,7 +17,11 @@ pub mod user_skill;
 pub use job_title::PgJobTitleRepository;
 pub use session::PgSessionRepository;
 pub use skill::PgSkillRepository;
+pub use skill_completion::PgSkillCompletionRepository;
 pub use user::PgUserRepository;
+pub use user_gap_item::PgUserGapItemRepository;
+pub use user_goal::PgUserGoalRepository;
+pub use user_path::PgUserPathRepository;
 pub use user_project::PgUserProjectRepository;
 pub use user_role::PgUserRoleRepository;
 pub use user_setting::PgUserSettingRepository;
@@ -245,5 +253,70 @@ mod tests {
             .await
             .unwrap_err();
         assert!(matches!(error, RepoError::Storage(_)));
+    }
+}
+
+/// Fixtures for the journey repositories' tests.
+#[cfg(test)]
+pub(crate) mod testing {
+    use sqlx::PgPool;
+    use uuid::Uuid;
+
+    use super::PgUserGoalRepository;
+    use crate::domain::user_path::{PathChangeKind, PathDiff, PathStepRow};
+    use crate::domain::{GoalKind, NewGoal, NewPath, SkillId, UserGoalId, UserId};
+    use crate::ports::UserGoalRepository;
+
+    /// A stack goal on plan `stack`.
+    pub(crate) fn stack_goal(stack: &str) -> NewGoal {
+        NewGoal {
+            kind: GoalKind::Stack,
+            title: stack.to_owned(),
+            stack: stack.to_owned(),
+            role: None,
+            description: None,
+        }
+    }
+
+    /// A stored user with a stored skill and an active goal.
+    pub(crate) async fn journey(pool: &PgPool) -> (UserId, UserGoalId, SkillId) {
+        let (user, skill) = (UserId::new(), SkillId(Uuid::now_v7()));
+        sqlx::query("INSERT INTO users (id, name) VALUES ($1, 'Mia')")
+            .bind(user.0)
+            .execute(pool)
+            .await
+            .unwrap();
+        sqlx::query("INSERT INTO skills (id, name, source) VALUES ($1, 'Ecto', 'stack')")
+            .bind(skill.0)
+            .execute(pool)
+            .await
+            .unwrap();
+        let repo = PgUserGoalRepository::new(pool.clone());
+        let goal = repo.choose(user, &stack_goal("elixir")).await.unwrap();
+        (user, goal.id, skill)
+    }
+
+    /// A version with one step on `skill`.
+    pub(crate) fn path(skill: SkillId) -> NewPath {
+        let step = PathStepRow {
+            skill_id: skill,
+            target: 3,
+            tier: 2,
+            hours: 6,
+            why: "Next".into(),
+        };
+        let diff = PathDiff {
+            change: PathChangeKind::Add,
+            names: "Ecto".into(),
+            hours: 6,
+            kept: Vec::new(),
+            lines: Vec::new(),
+            place: String::new(),
+        };
+        NewPath {
+            reason: "you changed your gap".into(),
+            steps: vec![step],
+            diff,
+        }
     }
 }

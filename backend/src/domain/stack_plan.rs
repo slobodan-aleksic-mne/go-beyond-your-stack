@@ -7,14 +7,21 @@ use uuid::Uuid;
 
 use crate::domain::SkillId;
 
+mod added;
 pub mod content;
+pub mod edits;
 pub mod fit;
 pub mod from_graph;
 mod graph_step;
 pub mod language;
+pub mod owned;
+pub mod states;
+pub mod steps;
 pub mod why;
 
-pub use content::{Capstone, Carry, CodePair, CodeSample, Exercise, PlanBadge, Resource};
+pub use content::{
+    Capstone, Carry, CodePair, CodeSample, Exercise, KnownSkill, PlanBadge, PlanExtra, Resource,
+};
 
 /// The fixed namespace for plan skill ids. Never change it: stored paths depend on it.
 const PLAN_NAMESPACE: Uuid = Uuid::from_u128(0x3c1d_7a52_94e0_4b6f_8d2e_5f1a_0b7c_9e43);
@@ -82,24 +89,15 @@ pub struct PlanSkill {
     /// The stored skill `home` names, set by the catalog.
     #[serde(skip)]
     pub home_id: Option<SkillId>,
-}
-
-/// A skill the user can add to the plan's gap.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
-pub struct PlanExtra {
-    /// Its id inside the plan.
-    pub id: String,
-    /// Its name.
-    pub name: String,
-    /// Study hours.
-    pub hours: u16,
-    /// One curated link.
-    pub resource: Option<Resource>,
-    /// The stored skill it is, by name; otherwise a plan skill.
-    pub skill: Option<String>,
-    /// The stored skill it is, set by the catalog.
-    #[serde(skip_deserializing, default = "unresolved")]
-    pub skill_id: SkillId,
+    /// Prerequisites that left the plan because the user has them (the tree still links them).
+    #[serde(skip)]
+    pub known_needs: Vec<String>,
+    /// Added by the user on the gap page.
+    #[serde(skip)]
+    pub added: bool,
+    /// Added after the path was finished: its step follows the capstone.
+    #[serde(skip)]
+    pub after_capstone: bool,
 }
 
 /// A hand-written plan, as `seed/stack_plans.json` holds it.
@@ -126,6 +124,9 @@ pub struct StackPlan {
     /// Built from the skill graph, not hand-written: no carry-over, head start from skills held.
     #[serde(skip)]
     pub from_graph: bool,
+    /// Plan skills left out because the user has them ("Already learned" in the tree).
+    #[serde(skip)]
+    pub known: Vec<KnownSkill>,
 }
 
 #[cfg(test)]
@@ -164,6 +165,7 @@ pub(crate) mod tests {
             skills,
             extras: Vec::new(),
             from_graph: false,
+            known: Vec::new(),
         }
     }
 

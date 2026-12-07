@@ -10,6 +10,8 @@ pub mod job_title;
 pub mod session;
 pub mod skill;
 pub mod user;
+pub mod user_goal;
+pub mod user_goal_option;
 pub mod user_project;
 pub mod user_role;
 pub mod user_setting;

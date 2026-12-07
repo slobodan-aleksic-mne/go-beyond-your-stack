@@ -8,6 +8,8 @@ pub mod job_title;
 pub mod session;
 pub mod skill;
 pub mod user;
+pub mod user_goal;
+pub mod user_goal_option;
 pub mod user_project;
 pub mod user_role;
 pub mod user_setting;
@@ -30,6 +32,8 @@ pub fn router() -> Router<AppState> {
         .merge(job_title::router())
         .merge(user::router())
         .merge(session::router())
+        .merge(user_goal::router())
+        .merge(user_goal_option::router())
         .merge(user_setting::router())
         .merge(user_skill::router())
         .merge(user_skill_option::router())

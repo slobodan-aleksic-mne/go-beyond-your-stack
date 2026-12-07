@@ -85,3 +85,32 @@ pub struct PlanBadge {
     /// How it is earned.
     pub description: String,
 }
+
+/// A skill the user can add to the plan's gap.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct PlanExtra {
+    /// Its id inside the plan.
+    pub id: String,
+    /// Its name.
+    pub name: String,
+    /// Study hours.
+    pub hours: u16,
+    /// One curated link.
+    pub resource: Option<Resource>,
+    /// The stored skill it is, by name; otherwise a plan skill.
+    pub skill: Option<String>,
+    /// The stored skill it is, set by the catalog.
+    #[serde(skip_deserializing, default = "unresolved")]
+    pub skill_id: SkillId,
+}
+
+/// A plan skill the user already has, with what it needed among the plan's skills.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct KnownSkill {
+    /// The skill.
+    pub skill_id: SkillId,
+    /// Its short name.
+    pub name: String,
+    /// Plan ids it needed that the user has too.
+    pub needs: Vec<String>,
+}

@@ -118,7 +118,7 @@ included**; a resource with no id before it has a bare name. Every layer has the
   resources (`user_goal_preview`, `path_progress_report`, `onboarding_check`…) have a service but
   no repository. Two exceptions: `StackTierRepository` (`stack_tiers`, `stack_distances`) and
   `UserSettingRepository` (the typed settings columns of `users`). Child tables take the entity's
-  name as prefix (`user_paths` → `user_path_steps`, `user_path_changes`; `user_roles` →
+  name as prefix (`user_paths` → `user_path_steps`; `user_roles` →
   `user_role_skills`) and belong to its repository.
 
 | Repository | Tables |
@@ -133,7 +133,7 @@ included**; a resource with no id before it has a bare name. Every layer has the
 | `UserProjectRepository` | user_projects, user_project_skills |
 | `UserGoalRepository` | user_goals |
 | `UserGapItemRepository` | user_gap_items |
-| `UserPathRepository` | user_paths, user_path_steps, user_path_changes |
+| `UserPathRepository` | user_paths, user_path_steps |
 | `SkillCompletionRepository` | skill_completions |
 | `SkillChecklistItemRepository` | skill_checklist_items |
 | `SkillContentRepository` | skill_contents |

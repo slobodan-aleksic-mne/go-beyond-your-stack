@@ -16,6 +16,10 @@ use std::{
 use axum::Router;
 use backend::domain::stack_catalog::StackCatalog;
 use backend::ports::Clock;
+use backend::repositories::postgres::{
+    PgSkillCompletionRepository, PgUserGapItemRepository, PgUserGoalRepository,
+    PgUserPathRepository,
+};
 use backend::state::{AppState, Repositories};
 use backend::{app, config::Config};
 use sqlx::PgPool;
@@ -87,10 +91,20 @@ pub fn test_state(vars: &[(&str, &str)], store: &Store) -> AppState {
         job_titles: Arc::new(InMemoryJobTitleRepository(store.clone())),
         user_roles: Arc::new(InMemoryUserRoleRepository(store.clone())),
         user_projects: Arc::new(InMemoryUserProjectRepository(store.clone())),
+        user_goals: Arc::new(PgUserGoalRepository::new(lazy_pool())),
+        user_gap_items: Arc::new(PgUserGapItemRepository::new(lazy_pool())),
+        user_paths: Arc::new(PgUserPathRepository::new(lazy_pool())),
+        skill_completions: Arc::new(PgSkillCompletionRepository::new(lazy_pool())),
         clock: Arc::new(FixedClock),
         catalog: catalog(),
     };
     AppState::with(&config(vars), repositories)
+}
+
+/// A pool that never connects: the in-memory app has no store for the journey tables, whose
+/// routes are tested through `pg_app`.
+fn lazy_pool() -> PgPool {
+    PgPool::connect_lazy("postgres://unused@localhost:1/none").unwrap()
 }
 
 /// The whole app as Docker serves it, on a fresh in-memory store, from the given variables.
