@@ -1,6 +1,7 @@
 //! Building the gap view from the plan's step states, and the skills the gap offers.
 
 use super::card::card;
+use super::missing::{Origins, missing};
 use super::review::GapReview;
 use super::view::{GapGroup, GapView, Quest};
 use crate::domain::skill_tree::SkillTree;
@@ -28,6 +29,10 @@ pub struct GapFacts<'a> {
     pub goal_label: Option<&'a str>,
     /// Home skill names that carry over (for the order note).
     pub homes: &'a [String],
+    /// The goal as the list of missing skills names it.
+    pub goal: &'a str,
+    /// Where the goal's skills come from.
+    pub origins: Origins<'a>,
 }
 
 /// The view; `tree`, `review` and `addable` are built by the caller from the same states.
@@ -114,6 +119,7 @@ pub fn gap_view(
         },
         built,
         lock_note,
+        missing: (facts.goal.to_owned(), missing(states, &facts.origins)),
         tree,
         order: (!open.is_empty()).then(|| {
             let shorts: Vec<&str> = open.iter().map(|x| x.step.short.as_str()).collect();

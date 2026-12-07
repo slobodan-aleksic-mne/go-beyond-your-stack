@@ -1,4 +1,3 @@
-import type { LearnTarget } from "./custom-skill";
 import type { ContentSource } from "./content-source";
 import type { Distance } from "./onboarding";
 import type { SkillTree } from "./skill-tree";
@@ -29,16 +28,9 @@ export type GapCard = {
   priority: GapPriority | null;
 };
 
-export type GapNotice = { text: string; pickStack: boolean };
-
 /** Stack goal: quest header, skill tree, cards per tier and the 'start here' pick. */
-/** GET …/gap?for=…: the banner while adding skills to learn for a role or project. */
-export type LearnForView = LearnTarget & { name: string; text: string };
-
 export type StackGap = {
   mode: "stack";
-  /** Set only when the gap is opened with ?for= (learning for a role or project). */
-  learnFor?: LearnForView | null;
   editable: boolean;
   quest: {
     title: string;
@@ -54,52 +46,48 @@ export type StackGap = {
     estimate: string;
   };
   action: "generate" | "continue";
-  notice: GapNotice | null;
   /** Why some gap edits are off right now (path built, or the one removal used). */
   lockNote: string | null;
+  /** Every skill missing for the goal, in learning order. */
+  missing: { title: string; items: MissingSkill[] };
   tree: SkillTree;
   order: GapOrder | null;
   groups: { id: string; title: string; meta: string; cards: GapCard[] }[];
   startHere: { skillId: string; name: string; text: string } | null;
   addable: { skillId: string; name: string }[];
+  /** A project goal's suggestions; null for a stack or role goal. */
+  review: GapReview | null;
 };
 
-export type ReviewStatus = "suggested" | "approved" | "rejected" | "in_gap" | "removed";
+/** One row of the list: "Lv 1 → 3", "12 h", and where it comes from ("Elixir / Phoenix"). */
+export type MissingSkill = {
+  skillId: string;
+  rank: number;
+  name: string;
+  level: string;
+  hours: string;
+  origin: string;
+};
 
-export type ReviewItem = {
+/** The skills suggested for a project: only approved ones join the gap and the path. */
+export type GapReview = {
+  text: string;
+  /** Set when the AI was off or failed and the description's words decided. */
+  notice: string | null;
+  /** "2 to review · 1 approved". */
+  counts: string;
+  items: GapSuggestion[];
+};
+
+export type GapSuggestion = {
   skillId: string;
   name: string;
-  hours: number;
+  /** Why the project needs it. */
   note: string;
   source: ContentSource;
-  kind: "suggestion" | "graph";
-  /** Set when the skill comes from outside the goal's main stack, e.g. "Extra · other stack". */
-  extra?: string | null;
-  status: ReviewStatus;
-  /** Only skills in the gap (approved or from the graph) are ranked. */
-  priority: GapPriority | null;
-};
-
-/** Role or project goal: skills to approve, reject or remove before a path is built. */
-export type ReviewGap = {
-  mode: "review";
-  /** Set only when the gap is opened with ?for= (learning for a role or project). */
-  learnFor?: LearnForView | null;
-  goalType: "role" | "project";
-  quest: { chip: string; title: string; text: string };
-  notice: GapNotice | null;
-  /** The same tree as a stack goal: suggestions dashed until approved, rejected ones left out. */
-  tree: SkillTree;
-  listTitle: string;
-  order: GapOrder | null;
-  items: ReviewItem[];
-  counts: string;
-  footer: string;
-  canGenerate: boolean;
-  /** Graph skills the user can still add to this list. */
-  addable: { skillId: string; name: string }[];
+  status: "suggested" | "approved" | "rejected";
 };
 
 export type EmptyGap = { mode: "empty"; title: string; text: string };
 
-export type GapView = StackGap | ReviewGap | EmptyGap;
+export type GapView = StackGap | EmptyGap;

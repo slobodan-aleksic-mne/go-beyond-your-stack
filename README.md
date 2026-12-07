@@ -52,8 +52,7 @@ level quiz becomes a level picker. The switch is a demo control, enabled by conf
 ```bash
 docker compose up -d db
 cd backend && set -a && . ../.env && set +a && cargo run     # API on :8080
-cd frontend && npm install && npm run dev                    # UI on :5173 + mock API (json-server :3001)
-cd frontend && npm run dev:api                               # UI on :5173, proxies /api to Rust :8080
+cd frontend && npm install && npm run dev                    # UI on :5173, proxies /api to Rust :8080
 ```
 
 Tests:
@@ -96,5 +95,3 @@ Built with Claude Code. Agent configuration is in the repo: `AGENTS.md`, `CLAUDE
   chains get a plan generated from the skill graph.
 - Curated resources are a small hand-checked list in `backend/seed/resources.json`.
 - The AI on/off switch is a demo control, not a production feature.
-- Until every route is in Rust, the client can still run on the temporary mock API in
-  `frontend/mock-api/` (`npm run dev`); it is deleted once the Rust API serves everything.

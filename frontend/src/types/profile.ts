@@ -15,7 +15,7 @@ export type Profile = {
 };
 
 export type BadgeStack = {
-  path: string;
+  pathId: string;
   title: string;
   icon: string | null;
   earned: number;

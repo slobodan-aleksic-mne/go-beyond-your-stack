@@ -1,7 +1,7 @@
 //! The gap view as the client reads it, from the domain's view.
 
 use super::{
-    EmptyGap, GapAddable, GapCard, GapGroup, GapOrder, GapQuest, GapStart, StackGap,
+    EmptyGap, GapAddable, GapCard, GapGroup, GapMissing, GapOrder, GapQuest, GapStart, StackGap,
     UserGapItemList,
 };
 use crate::domain::user_gap_item::{self as gap, tier_label};
@@ -35,8 +35,8 @@ impl From<Option<gap::GapView>> for UserGapItemList {
                 estimate: q.estimate,
             },
             action: if v.built { "continue" } else { "generate" }.to_owned(),
-            notice: None,
             lock_note: v.lock_note,
+            missing: GapMissing::of(&v.missing.0, v.missing.1),
             tree: v.tree.into(),
             order: v.order.map(|(text, note)| GapOrder {
                 text,

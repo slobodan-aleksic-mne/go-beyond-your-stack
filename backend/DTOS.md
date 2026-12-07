@@ -124,7 +124,7 @@ Supporting types are named after the entity that holds them (`UserBadge`, `UserF
 `ExplainKind`, `CarryOver`, `DiffRow`, `VersionDiff`, `LevelCheck` and
 `HomeStackOffer`.
 
-Shapes the frontend already reads (mock and `src/types/`):
+Shapes the frontend already reads (`src/types/`):
 - `Session { signedIn, user: User | null, profiles }`; `SessionCreate { userId } | { demo: true }`.
 - `Health { status: "ok", ai: "online" | "unavailable" }`; the chip's "AI off" comes from the
   `ai-assistance` setting.

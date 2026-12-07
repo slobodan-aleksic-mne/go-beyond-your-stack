@@ -5,7 +5,6 @@ import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router";
 import { Toaster } from "sonner";
 
-import { sendDemoSwitches } from "@/api/demoSwitches";
 import { followSystemTheme } from "@/lib/theme";
 import { router } from "@/router";
 
@@ -20,15 +19,12 @@ followSystemTheme();
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing #root element");
 
-const app = createRoot(root);
-void sendDemoSwitches().finally(() =>
-  app.render(
-    <StrictMode>
-      <QueryClientProvider client={queryClient}>
-        <RouterProvider router={router} />
-        <Toaster position="top-right" closeButton />
-        <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />
-      </QueryClientProvider>
-    </StrictMode>,
-  ),
+createRoot(root).render(
+  <StrictMode>
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+      <Toaster position="top-right" closeButton />
+      <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />
+    </QueryClientProvider>
+  </StrictMode>,
 );

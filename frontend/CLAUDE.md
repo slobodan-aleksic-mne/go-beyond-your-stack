@@ -17,7 +17,6 @@ src/
     client.ts           request<T>(), command(), userUrl(), send(), query() + ApiError — the one
                         fetch helper
     useJourneyPost.ts   bodyless POST that refreshes every journey query
-    demoSwitches.ts     dev only: posts ?llm= / ?conflict= / ?fail= / ?missed= to the mock API
     useGoals.ts useSettings.ts progressReport.ts stepContent.ts   shared queries (goals and
                         the active path id, settings, progress report, step content)
     keys.ts             query key factory
@@ -33,7 +32,7 @@ src/
     experience/         api.ts, components/ (ExperienceCard, RoleDialog and
                         ProjectDialog for add and edit)
     gap-analysis/       api.ts, components/ (QuestHeader, SkillTree, GapCard,
-                        AddSkillPanel, SuggestionList for role and project goals)
+                        AddSkillPanel, MissingSkills, ProjectSuggestions)
     learning-path/      api.ts, components/ (PathSummary, StepCard, StepBody): the map,
                         read-only
     progress/           api.ts, components/ (PathChangedBanner, DoneBanner, NextStepCard,
@@ -58,16 +57,13 @@ src/
 
 Rules:
 - Each feature's `api.ts` holds its TanStack Query hooks, and they only call `request()` /
-  `command()` with the real REST paths. Nothing in `src/` imports `mock-api/` or mock JSON.
-- Until the Rust API runs, `npm run dev` starts the json-server mock API and Vite proxies `/api`
-  to it; `npm run dev:api` proxies to Rust on :8080. A new endpoint gets its route in
-  `mock-api/<feature>/routes.ts` with the same path the Rust handler will have.
+  `command()` with the real REST paths.
+- `npm run dev` proxies `/api` to the Rust API on :8080 (`cargo run` in `backend/`).
 - Pages compose features and contain no logic. Feature components display data from their own
   `api.ts` hooks.
 - A feature never imports another feature's internals. Anything two features need moves to
   `components/`, `hooks/` or `types/`.
-- `mock-api/` is deleted once the Rust API serves every route; handwritten `types/` are replaced by
-  `api/generated/`.
+- Handwritten `types/` follow the shapes in `api/generated/`; change the Rust DTO first.
 - `lib/` formats values for display only. A helper that looks at levels, statuses or effort to
   **decide** something belongs in the API.
 - A component used by one feature lives in that feature's `components/`; when a second feature
@@ -87,8 +83,6 @@ Code shapes (examples): the `react-client-patterns` skill.
 - Fonts: self-hosted `@fontsource/*` packages only. The backend's Content-Security-Policy blocks
   external fonts, CDNs and Google Fonts `<link>` tags, so they would work in `npm run dev` but break
   in the Docker build.
-- Temporary dev-only (D12, removed with `mock-api/`): `json-server@0.17`, `tsx`, `@types/node`,
-  `@types/json-server`.
 - Do not add: zustand, redux, axios, msw, date libraries, form libraries. Ask first if
   something seems to need a new dependency, and log it in the decision log.
 
@@ -105,9 +99,7 @@ Code shapes (examples): the `react-client-patterns` skill.
 ## Rules
 
 - **No business logic.** No sorting, filtering, grouping, effort maths, status rules or fallback
-  decisions on domain data. If a page needs it, it belongs in the API (in `mock-api/` until
-  the Rust handler exists). Pure presentation (formatting a date, choosing an icon for a status) is fine.
-- Never import `mock-api/` or mock JSON from `src/`.
+  decisions on domain data. If a page needs it, it belongs in the API. Pure presentation (formatting a date, choosing an icon for a status) is fine.
 - Server state lives in TanStack Query. Mutations invalidate the queries they affect.
   No Zustand, Redux or global stores; local UI state uses `useState`.
 - TypeScript strict mode. No `any`. Props typed explicitly.
@@ -133,8 +125,7 @@ Code shapes (examples): the `react-client-patterns` skill.
   shows the rest). Only `rich` rows show description and detail lines and indent by `depth`.
 - There is one dropdown: `SearchSelect`. Each place switches its features on with props (a paged
   `url` or a caller's `source`, `rich`, `searchTrigger`); never write a second dropdown. Skill
-  searches use `SkillSearchBox`, a thin wrapper that feeds it the API's skill search, and every
-  skill search in `mock-api/` goes through `core/skillSearch.ts` (same graph, chain and custom row).
+  searches use `SkillSearchBox`, a thin wrapper that feeds it the API's skill search.
 - An optional single choice is cleared by clicking the selected item again; never add a "None" or
   "I'm new" option for it (the user asked for untoggle, not an extra choice).
 - Mock views show the signed-in user's own data: "Your stack", carry-over, head start and
@@ -180,4 +171,4 @@ Code shapes (examples): the `react-client-patterns` skill.
 
 ## Before you say a task is done
 
-`npm run lint` and `npm run typecheck` pass, and nothing in `src/` imports `mock-api/`.
+`npm run lint` and `npm run typecheck` pass.

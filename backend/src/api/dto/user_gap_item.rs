@@ -8,6 +8,7 @@ use crate::api::dto::user_goal::Distance;
 
 mod card;
 mod edit;
+mod missing;
 mod review;
 mod tree;
 mod view;
@@ -16,6 +17,7 @@ pub use card::{GapCard, GapCarry, GapLevel, GapPriority};
 pub use edit::{
     GapItemStatus, UserGapItemCreate, UserGapItemDelete, UserGapItemSaved, UserGapItemUpdate,
 };
+pub use missing::{GapMissing, GapMissingSkill};
 pub use review::{GapReview, UserGapItem};
 pub use tree::{SkillTree, SkillTreeColumn, SkillTreeEdge, SkillTreeNode, SkillTreeNodeState};
 
@@ -107,10 +109,10 @@ pub struct StackGap {
     pub quest: GapQuest,
     /// "generate" before the path, "continue" after.
     pub action: String,
-    /// Never set by the graph engine.
-    pub notice: Option<String>,
     /// Why edits behave as they do now.
     pub lock_note: Option<String>,
+    /// Every skill missing for the goal.
+    pub missing: GapMissing,
     /// The skill tree.
     pub tree: SkillTree,
     /// The learn-first order.

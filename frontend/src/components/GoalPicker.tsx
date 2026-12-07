@@ -14,13 +14,16 @@ type GoalPickerProps = {
   stacks: StackOption[];
   projectExamples: string[];
   homeStack: string;
+  /** The signed-in user; none in the onboarding wizard. */
+  userId?: string;
   onType: (t: GoalType) => void;
   onChange: (goal: DraftGoal) => void;
 };
 
 /** Goal type tabs, then what that type needs: a role and its stack, a project box, or a stack. */
 export function GoalPicker(props: GoalPickerProps) {
-  const { idPrefix, type, value, stacks, projectExamples, homeStack, onType, onChange } = props;
+  const { idPrefix, type, value, stacks, projectExamples, homeStack, userId, onType, onChange } =
+    props;
   const project = value?.type === "project" ? value : null;
   const role = value?.type === "role" ? value : null;
   return (
@@ -48,7 +51,7 @@ export function GoalPicker(props: GoalPickerProps) {
         <>
           <p className="text-xs text-muted-foreground">
             Pick the role you want, then the stack to do it in: a language on its own, or a
-            framework under it.
+            framework under it. The role adds a few skills of its own.
           </p>
           <SearchSelect
             id={`${idPrefix}-role`}
@@ -78,6 +81,7 @@ export function GoalPicker(props: GoalPickerProps) {
           <ProjectStackPicker
             description={project?.description ?? ""}
             homeStack={homeStack}
+            userId={userId}
             value={project?.stackId}
             onChange={(stackId) =>
               onChange({ type: "project", description: project?.description ?? "", stackId })

@@ -5,6 +5,7 @@ import { LearnedBadgeView } from "@/components/LearnedBadgeView";
 import { LevelPicker } from "@/components/LevelPicker";
 import { SkillSearchBox } from "@/components/SkillSearchBox";
 import { Button } from "@/components/ui/button";
+import { skillKey } from "@/lib/skillKey";
 import type { SkillLink } from "@/types";
 
 import { useLinkSkillSearch } from "../api";
@@ -50,7 +51,7 @@ export function SkillLinkField({
             ...value,
             ...(s.parents ?? []).map((p, depth) => ({ ...p, level: 3, depth })),
             {
-              skillId: s.skillId,
+              skillId: skillKey(s),
               name: s.name,
               level: 3,
               depth: s.parents?.length ?? 0,

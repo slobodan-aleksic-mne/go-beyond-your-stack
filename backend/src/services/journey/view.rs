@@ -86,11 +86,11 @@ impl Journey {
         steps_of(&edited(&self.base, &self.have, edits, &self.graph, tier))
     }
 
-    /// The steps' states as the gap and path show them (all open before the path is built).
+    /// The steps' states as the gap and path show them. Steps finished on another goal's path
+    /// are done here too, also before this path is built.
     #[must_use]
     pub fn states(&self) -> Vec<StepState> {
-        let done = if self.is_built() { self.done } else { 0 };
-        states_of(&self.steps, done, self.started && self.is_built())
+        states_of(&self.steps, self.done, self.started && self.is_built())
     }
 
     /// Every step is done.

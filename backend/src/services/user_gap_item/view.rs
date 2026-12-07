@@ -4,8 +4,8 @@
 use std::collections::{HashMap, HashSet};
 
 use crate::domain::skill_tree::{Lineage, TreeInput, stack_tree};
-use crate::domain::stack_catalog::StackCatalog;
-use crate::domain::user_gap_item::{GapFacts, GapView, addable, gap_review, gap_view};
+use crate::domain::stack_catalog::{StackCatalog, goal_label};
+use crate::domain::user_gap_item::{GapFacts, GapView, Origins, addable, gap_review, gap_view};
 use crate::domain::{GoalKind, SkillId};
 use crate::services::journey::Journey;
 
@@ -74,12 +74,16 @@ pub fn gap_of(journey: &Journey, catalog: &StackCatalog) -> GapView {
         }
     }
     let goal = &journey.goal.goal;
-    let goal_label = match goal.kind {
+    let badge = match goal.kind {
         GoalKind::Stack => None,
         GoalKind::Role => Some(format!("Role · {}", goal.title)),
         GoalKind::Project => Some(format!("Project · {}", goal.title)),
     };
     let title = title(journey);
+    let stack = goal_label(&catalog.plans, &goal.stack);
+    let in_stack: HashSet<SkillId> = (catalog.plans.get(&goal.stack).into_iter())
+        .flat_map(|p| p.skills.iter().map(|s| s.skill_id))
+        .collect();
     let facts = GapFacts {
         plan: &journey.plan,
         states: &states,
@@ -87,8 +91,19 @@ pub fn gap_of(journey: &Journey, catalog: &StackCatalog) -> GapView {
         version: journey.version(),
         per_week: journey.per_week,
         title: &title,
-        goal_label: goal_label.as_deref(),
+        goal_label: badge.as_deref(),
         homes: &homes,
+        goal: if goal.kind == GoalKind::Project {
+            "your project"
+        } else {
+            &goal.title
+        },
+        origins: Origins {
+            stack: &stack,
+            in_stack: &in_stack,
+            role: goal.role.as_deref(),
+            suggestions: &journey.suggestions,
+        },
     };
     gap_view(
         &facts,

@@ -4,9 +4,7 @@ import { LearnedBadgeView } from "@/components/LearnedBadgeView";
 import { LinkedSkillChips } from "@/components/LinkedSkillChips";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import type { LearnedBadge, LearningSkill, LinkedSkill } from "@/types";
-
-import { LearningChips } from "./LearningChips";
+import type { LearnedBadge, LinkedSkill } from "@/types";
 
 type ExperienceItemProps = {
   title: string;
@@ -15,9 +13,7 @@ type ExperienceItemProps = {
   /** The API's badge for an item a finished learning path added. */
   origin?: LearnedBadge | null;
   skills: LinkedSkill[];
-  learning: LearningSkill[];
   /** Absent when the item cannot learn more (a stack that is not the active goal). */
-  onLearn?: () => void;
   removing?: boolean;
   /** Absent for a learned stack: it comes from the path, so it is not edited or removed. */
   onEdit?: () => void;
@@ -31,8 +27,6 @@ export function ExperienceItem({
   current,
   origin,
   skills,
-  learning,
-  onLearn,
   removing,
   onEdit,
   onRemove,
@@ -84,7 +78,6 @@ export function ExperienceItem({
         )}
       </div>
       <LinkedSkillChips skills={skills} label={`Skills used in ${title}`} />
-      <LearningChips name={title} learning={learning} onLearn={onLearn} />
     </li>
   );
 }

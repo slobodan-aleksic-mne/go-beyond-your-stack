@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 
+import { skillKey } from "@/lib/skillKey";
 import type { SelectOption, SkillOption } from "@/types";
 
 import { SearchSelect } from "./SearchSelect";
@@ -16,7 +17,7 @@ type SkillSearchBoxProps = {
 /** A skill row as the dropdown shows it: the API's chain ("JavaScript / TypeScript / Angular"),
  * its category on the right, or the "create custom" row. */
 const optionOf = (r: SkillOption): SelectOption => ({
-  value: r.skillId,
+  value: skillKey(r),
   label: r.custom
     ? `Create custom skill “${r.name}”`
     : (r.chain ?? [...(r.parents ?? []).map((p) => p.name), r.name].join(" / ")),
@@ -51,8 +52,8 @@ export function SkillSearchBox({
           onQuery(text);
         },
       }}
-      onChange={(skillId) => {
-        const skill = results?.find((r) => r.skillId === skillId);
+      onChange={(key) => {
+        const skill = results?.find((r) => skillKey(r) === key);
         if (skill) onPick(skill);
       }}
     />

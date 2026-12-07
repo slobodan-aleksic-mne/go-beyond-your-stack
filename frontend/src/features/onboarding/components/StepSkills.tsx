@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { SkillSearchBox } from "@/components/SkillSearchBox";
 import { Button } from "@/components/ui/button";
+import { skillKey } from "@/lib/skillKey";
 import type { DraftSkill, FieldErrors, SkillOption } from "@/types";
 
 import { useSkillSearch } from "../api";
@@ -33,12 +34,12 @@ export function StepSkills({
     skills.map((s) => s.skillId),
   );
   const add = (s: SkillOption) =>
-    onChange([...skills, { skillId: s.skillId, name: s.name, years: 1, level: 3 }]);
+    onChange([...skills, { skillId: skillKey(s), name: s.name, years: 1, level: 3 }]);
   return (
     <div className="space-y-3">
       <div className="flex items-start justify-between gap-3">
         <p className="text-xs text-muted-foreground">
-          Add at least 3. Set years of experience and your level from 1 (basics) to 5 (expert).
+          Set years of experience and your level from 1 (basics) to 5 (expert).
         </p>
         <span className="shrink-0 rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-medium text-success">
           {addedText}

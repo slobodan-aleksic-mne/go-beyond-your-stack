@@ -7,26 +7,18 @@ import { Button } from "@/components/ui/button";
 
 import { useGap } from "../api";
 import { GapApprovalProvider } from "./GapApproval";
-import { ReviewGapView } from "./ReviewGapView";
 import { StackGapView } from "./StackGapView";
 
-/** The Gap page body: a stack goal's tree, a role or project review list, or 'nothing missing'. */
+/** The Gap page body: the goal's gap, or 'choose a goal first'. */
 export function GapView({ userId }: { userId: string }) {
-  const { data, error, isPending, refetch, isFetching } = useGap(userId);
+  const { data, error, isPending, refetch } = useGap(userId);
   if (isPending) return <LoadingState label="Loading your gap" />;
   if (error) return <ErrorState error={error} onRetry={() => refetch()} />;
-  const retry = () => void refetch();
   // Gap edits on a built path are previewed and approved before they save a new version.
   if (data.mode === "stack")
     return (
       <GapApprovalProvider>
-        <StackGapView gap={data} onRetry={retry} retrying={isFetching} />
-      </GapApprovalProvider>
-    );
-  if (data.mode === "review")
-    return (
-      <GapApprovalProvider>
-        <ReviewGapView gap={data} onRetry={retry} retrying={isFetching} />
+        <StackGapView gap={data} />
       </GapApprovalProvider>
     );
   return (

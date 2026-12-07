@@ -5,6 +5,7 @@ import { ErrorState } from "@/components/ErrorState";
 import { LoadingState } from "@/components/LoadingState";
 import { SkillSearchBox } from "@/components/SkillSearchBox";
 import { Segmented } from "@/components/Segmented";
+import { skillKey } from "@/lib/skillKey";
 import type { SkillFilter, SkillOption, SkillSort } from "@/types";
 
 import { useProfileSkillSearch, useUserSkills } from "../api";
@@ -47,7 +48,7 @@ export function SkillsPanel({ userId }: { userId: string }) {
         />
         {picked && (
           <NewSkillForm
-            key={picked.skillId}
+            key={skillKey(picked)}
             userId={userId}
             skill={picked}
             words={data.levelWords}

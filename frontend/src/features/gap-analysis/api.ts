@@ -5,7 +5,6 @@ import {
   type MutateOptions,
   type UseMutationResult,
 } from "@tanstack/react-query";
-import { useSearchParams } from "react-router";
 
 import { query, request, send, userUrl } from "@/api/client";
 import { journeyKeys, keys } from "@/api/keys";
@@ -16,7 +15,6 @@ import type {
   CustomSkillDraftRequest,
   GapSkillAdd,
   GapView,
-  LearnTarget,
   OptionPageOf,
   PathChange,
   SkillOption,
@@ -25,21 +23,6 @@ import type {
 import { useApproval } from "./components/GapApproval";
 
 export type GapAction = "approve" | "reject" | "undo" | "remove" | "add";
-
-/** GET /api/v1/users/{user_id}/gap-items: tree, cards and quest for a stack goal; a review list
- * for a role or project. */
-const fetchGap = (userId: string, target: string | undefined) =>
-  request<GapView>(userUrl(userId, `/gap-items${query({ for: target })}`));
-
-/** "/gap?for=project:<id>": the role or project Experience → "Learn a skill" opened the gap for. */
-export function useLearnTarget(): LearnTarget | null {
-  const [params] = useSearchParams();
-  const [kind, ...rest] = (params.get("for") ?? "").split(":");
-  const id = rest.join(":");
-  return (kind === "role" || kind === "project" || kind === "stack") && id ? { kind, id } : null;
-}
-
-const targetParam = (t: LearnTarget | null) => (t ? `${t.kind}:${t.id}` : undefined);
 
 /** The review actions as the status each sets (PATCH …/gap-items/{item_id} { status }). */
 const STATUS = { approve: "approved", reject: "rejected", undo: "suggested" } as const;
@@ -80,13 +63,12 @@ export function useDraftCustomSkill() {
   });
 }
 
-export function useGap(userId: string) {
-  const target = targetParam(useLearnTarget());
-  return useQuery({
-    queryKey: [...keys.gap(userId), target ?? ""],
-    queryFn: () => fetchGap(userId, target),
+/** GET /api/v1/users/{user_id}/gap-items: the missing skills, a project's suggestions, the tree. */
+export const useGap = (userId: string) =>
+  useQuery({
+    queryKey: keys.gap(userId),
+    queryFn: () => request<GapView>(userUrl(userId, "/gap-items")),
   });
-}
 
 export function useGapSkillSearch(query: string) {
   const { userId } = usePageUser();
@@ -119,42 +101,31 @@ const previewChange = (userId: string, body: PreviewRequest) =>
  * user approves it. If the preview fails, the write runs and reports its own error. */
 function useApproved<T, R>(
   m: UseMutationResult<R, Error, T>,
-  toPreview: (input: T) => PreviewRequest | null,
+  toPreview: (input: T) => PreviewRequest,
 ) {
   const ask = useApproval();
   const { userId } = usePageUser();
   const mutate = (input: T, options?: MutateOptions<R, Error, T>) => {
-    const body = ask ? toPreview(input) : null;
-    if (!ask || !body) return m.mutate(input, options);
-    previewChange(userId, body)
+    if (!ask) return m.mutate(input, options);
+    previewChange(userId, toPreview(input))
       .then((p) => (p ? ask(p, () => m.mutate(input, options)) : m.mutate(input, options)))
       .catch(() => m.mutate(input, options));
   };
   return { ...m, mutate };
 }
 
+/** Removes a skill, or reviews a suggestion. Approving is an add and turning down an approved one
+ * a removal, so on a built path they are previewed too (a suggestion that never joined the gap has
+ * nothing to preview and is saved at once). */
 export function useGapChange() {
   const m = useGapWrite(change);
-  return useApproved(m, ({ skillId, action }: { skillId: string; action: GapAction }) =>
-    action === "add" || action === "remove" ? { action, skillId } : null,
-  );
-}
-/** Adds to the gap; opened from Experience, the skill is also learned for that role or project. */
-export function useAddGapSkill() {
-  const target = useLearnTarget();
-  const m = useGapWrite((userId: string, skill: GapSkillAdd) =>
-    addSkill(userId, target ? { ...skill, learnFor: target } : skill),
-  );
-  return useApproved(m, (skill: GapSkillAdd) => ({
-    action: "add" as const,
-    ...(target ? { ...skill, learnFor: target } : skill),
+  return useApproved(m, ({ skillId, action }: { skillId: string; action: GapAction }) => ({
+    action: action === "add" || action === "approve" ? "add" : "remove",
+    skillId,
   }));
 }
-/** "Approve all": one PATCH …/gap-items/{item_id} { status: "approved" } per suggestion (each is
- * idempotent; the path is not built yet, so no replans). */
-export const useApproveAll = () =>
-  useGapWrite((userId: string, skillIds: string[]) =>
-    Promise.all(skillIds.map((skillId) => change(userId, { skillId, action: "approve" }))),
-  );
+/** Adds a graph or custom skill to the gap. */
+export const useAddGapSkill = () =>
+  useApproved(useGapWrite(addSkill), (skill: GapSkillAdd) => ({ action: "add", ...skill }));
 /** POST /api/v1/users/{user_id}/paths: builds the path from the approved gap (at most one LLM call). */
 export const useGeneratePath = () => useJourneyPost("/paths");

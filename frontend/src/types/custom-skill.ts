@@ -31,11 +31,6 @@ export type CustomSkillDetails = { description: string; checklist: string[] };
 
 /** POST /api/v1/users/{user_id}/gap-items: a graph skill, or a custom one with its details and the
  * draft they started from, if any. */
-/** The role, project or learned stack a skill is learned for (Experience → "Learn a skill"). */
-export type LearnTarget = { kind: "role" | "project" | "stack"; id: string };
-
-/** POST …/gap-items; with `learnFor`, the skill is linked to that role or project once learned. */
 export type GapSkillAdd = SkillOption & {
   draftId?: string;
-  learnFor?: LearnTarget;
 } & Partial<CustomSkillDetails>;

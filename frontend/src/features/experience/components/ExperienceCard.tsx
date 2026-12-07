@@ -29,9 +29,6 @@ export function ExperienceCard({ userId }: { userId: string }) {
   const drop = (kind: "role" | "project", id: string, title: string) =>
     remove.mutate({ kind, id }, { onSuccess: () => toast.success(`${title} removed`) });
   const close = () => setOpen(null);
-  // "Learn a skill" is the gap's own "Add skill to gap", opened for this role or project.
-  const learn = (kind: "role" | "project" | "stack", id: string) =>
-    void navigate(`/gap?for=${kind}:${encodeURIComponent(id)}`);
   const empty = data.roles.length === 0 && data.projects.length === 0;
   return (
     <section aria-labelledby="experience-title" className="space-y-4 rounded-xl border bg-card p-5">
@@ -58,8 +55,6 @@ export function ExperienceCard({ userId }: { userId: string }) {
                 meta={r.company ? `${r.company} · ${r.period}` : r.period}
                 current={r.current}
                 skills={r.skills}
-                learning={r.learning}
-                onLearn={() => learn("role", r.id)}
                 removing={remove.isPending}
                 onEdit={() => setOpen({ kind: "role", id: r.id })}
                 onRemove={() => drop("role", r.id, r.title)}
@@ -86,8 +81,6 @@ export function ExperienceCard({ userId }: { userId: string }) {
                 meta={[p.context, p.period, p.summary].filter(Boolean).join(" · ")}
                 origin={p.origin}
                 skills={p.skills}
-                learning={p.learning}
-                onLearn={() => learn("project", p.id)}
                 removing={remove.isPending}
                 onEdit={() => setOpen({ kind: "project", id: p.id })}
                 onRemove={() => drop("project", p.id, p.name)}

@@ -8,4 +8,3 @@ frontend/dist
 agent-logs
 **/.DS_Store
 docs
-frontend/mock-api

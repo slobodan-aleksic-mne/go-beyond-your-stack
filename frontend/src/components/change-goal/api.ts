@@ -22,6 +22,14 @@ export function useGoalOptions() {
   });
 }
 
+/** A choice the API can preview: a role needs its stack, a project its description. */
+const isComplete = (c: GoalChoice) =>
+  c.type === "project"
+    ? c.description.trim() !== ""
+    : c.type === "role"
+      ? !!(c.roleId && c.stackId)
+      : true;
+
 /** POST /api/v1/users/{user_id}/goal-previews: a dry run, no writes and no lock. */
 export function useGoalPreview(userId: string, choice: GoalChoice | null) {
   return useQuery({
@@ -30,8 +38,7 @@ export function useGoalPreview(userId: string, choice: GoalChoice | null) {
       choice
         ? request<GoalPreview>(userUrl(userId, "/goal-previews"), send("POST", choice))
         : Promise.reject(new ApiError(422, "Pick a goal.")),
-    enabled: choice !== null,
-    placeholderData: (previous) => previous,
+    enabled: choice !== null && isComplete(choice),
   });
 }
 

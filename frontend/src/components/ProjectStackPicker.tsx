@@ -10,17 +10,19 @@ import { cn } from "@/lib/utils";
 type Props = {
   description: string;
   homeStack: string;
+  /** The signed-in user; none in the onboarding wizard. */
+  userId?: string;
   value: string | undefined;
   onChange: (stackId: string) => void;
 };
 
 /** "Build it with": the AI suggests stacks for the project (top pick selected); any other stack
- * can be picked instead. Skills from other stacks still come in as extra suggestions on Gap. */
-export function ProjectStackPicker({ description, homeStack, value, onChange }: Props) {
+ * can be picked instead. The project's extra skills are suggested on Gap. */
+export function ProjectStackPicker({ description, homeStack, userId, value, onChange }: Props) {
   const suggest = useStackSuggestions();
   const run = () =>
     suggest.mutate(
-      { description, homeStack },
+      { description, homeStack, userId },
       {
         onSuccess: (d) => {
           const best = d.stacks.find((s) => s.best);
@@ -53,9 +55,7 @@ export function ProjectStackPicker({ description, homeStack, value, onChange }: 
         <FallbackBanner message={data.notice} onRetry={run} retrying={suggest.isPending} />
       )}
       {!data && (
-        <p className="text-xs text-muted-foreground">
-          Skip it and the AI picks the stack when you switch.
-        </p>
+        <p className="text-xs text-muted-foreground">Skip it to build with Elixir / Phoenix.</p>
       )}
       {data && (
         <div role="radiogroup" aria-label="Build it with" className="space-y-2">
@@ -116,8 +116,8 @@ export function ProjectStackPicker({ description, homeStack, value, onChange }: 
             </p>
           )}
           <p className="text-xs text-muted-foreground">
-            The AI then suggests the skills from that stack, plus any extra skills the project needs
-            from other stacks. You approve each one on the Gap page.
+            Your gap starts with that stack's skills. The extra skills your project needs are
+            suggested there, and you approve each one.
           </p>
         </div>
       )}

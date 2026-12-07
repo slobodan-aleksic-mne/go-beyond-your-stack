@@ -8,11 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.mock.json",
+    "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "dev:api": "MOCK_API=off vite",
-    "mock": "tsx watch --tsconfig tsconfig.mock.json mock-api/server.ts"
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
@@ -35,19 +33,15 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@tanstack/react-query-devtools": "^5.108.5",
-    "@types/json-server": "^0.14.8",
-    "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
-    "json-server": "^0.17.4",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "shadcn": "^4.24.1",
-    "tsx": "^4.23.15",
     "tw-animate-css": "^1.4.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",

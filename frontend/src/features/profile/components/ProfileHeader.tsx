@@ -60,12 +60,12 @@ export function ProfileHeader({ userId }: { userId: string }) {
           {(data.badges.length > 0 || data.badgesToEarn) && (
             <ul aria-label="Badges" className="flex flex-wrap gap-1.5 pt-1">
               {data.badges.map((b) => (
-                <li key={b.path}>
+                <li key={b.pathId}>
                   <button
                     type="button"
                     title={b.hint}
                     aria-label={b.hint}
-                    onClick={() => setBadgePath(b.path)}
+                    onClick={() => setBadgePath(b.pathId)}
                     className="relative grid size-9 place-items-center rounded-md hover:bg-surface-low focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                   >
                     <StackLogo slug={b.icon} className="size-6" />

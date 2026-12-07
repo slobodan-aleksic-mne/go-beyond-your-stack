@@ -74,6 +74,9 @@ async fn only_approved_suggestions_join_the_gap_and_keep_their_reason(pool: PgPo
         [status("Redis", "approved"), status("JWT", "rejected")],
         "the order stays"
     );
+    let list = gap(&app, &user).await["missing"].clone();
+    assert_eq!(list["title"], "9 skills missing for your project");
+    assert_eq!(list["items"][8]["origin"], "Your project");
     post(&app, format!("{user}/paths"), json!({})).await;
     let why: String = sqlx::query_scalar(
         "SELECT p.why FROM user_path_steps p JOIN skills s ON s.id = p.skill_id

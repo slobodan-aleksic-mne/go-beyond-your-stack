@@ -68,12 +68,15 @@ export const searchSkills = (q: string, exclude: string[]) =>
     `${API}/skills${query({ q, exclude: exclude.join(",") || undefined })}`,
   ).then((p) => p.items);
 
-/** POST /api/v1/users: user, skills and goal in one transaction. Every cached query is stale after. */
+/** POST /api/v1/users (user, skills and goal in one transaction), then POST /api/v1/sessions as
+ * them. Every cached query is stale after. */
 export function useCreateUser() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (draft: OnboardingDraft) =>
-      request<CurrentUser>(`${API}/users`, send("POST", draft)),
+    mutationFn: async (draft: OnboardingDraft) => {
+      const { userId } = await request<CurrentUser>(`${API}/users`, send("POST", draft));
+      return request<SessionView>(`${API}/sessions`, send("POST", { userId }));
+    },
     onSuccess: () => client.resetQueries(),
   });
 }

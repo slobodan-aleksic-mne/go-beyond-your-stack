@@ -16,13 +16,7 @@ export function StacksLearned({ stacks, onAddStack }: StacksLearnedProps) {
     >
       <ul aria-label="Stacks learned" className="space-y-2">
         {stacks.map((s) => (
-          <ExperienceItem
-            key={s.id}
-            title={s.name}
-            meta={s.period}
-            skills={s.skills}
-            learning={s.learning}
-          />
+          <ExperienceItem key={s.id} title={s.name} meta={s.period} skills={s.skills} />
         ))}
       </ul>
     </ExperienceGroup>

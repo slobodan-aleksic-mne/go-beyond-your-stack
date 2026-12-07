@@ -129,9 +129,14 @@ async fn with_only_the_capstone_left_and_then_none_the_gap_locks(pool: PgPool) {
         .map(|i| i["id"].as_str().unwrap().to_owned())
         .collect();
     let (capstone, rest) = steps.split_last().unwrap();
-    for id in rest {
+    let title = async || gap(&app, &user).await["missing"]["title"].clone();
+    let (last, most) = rest.split_last().unwrap();
+    for id in most {
         finish_step(&pool, &user, id).await;
     }
+    assert_eq!(title().await, "1 skill missing for Elixir / Phoenix");
+    finish_step(&pool, &user, last).await;
+    assert_eq!(title().await, "No skills missing for Elixir / Phoenix");
     let path = get(app.clone(), &url).await.json();
     assert_eq!(path["weekPlan"], serde_json::Value::Null);
     assert_eq!(path["summary"]["weeksLeft"], "the capstone is left");

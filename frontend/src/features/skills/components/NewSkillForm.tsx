@@ -3,6 +3,7 @@ import { toast } from "sonner";
 
 import { ApiError } from "@/api/client";
 import { Button } from "@/components/ui/button";
+import { skillKey } from "@/lib/skillKey";
 import type { SkillOption } from "@/types";
 
 import { useAddSkill } from "../api";
@@ -39,8 +40,8 @@ export function NewSkillForm({ userId, skill, words, onDone }: NewSkillFormProps
         name,
         category,
         custom,
-        level: rate(skill.skillId).level,
-        years: num(rate(skill.skillId).years),
+        level: rate(skillKey(skill)).level,
+        years: num(rate(skillKey(skill)).years),
         parents: parents.map((p) => ({
           ...p,
           level: rate(p.skillId).level,
@@ -75,16 +76,16 @@ export function NewSkillForm({ userId, skill, words, onDone }: NewSkillFormProps
       )}
       {chain.map((s, i) => (
         <NewSkillRow
-          key={s.skillId}
+          key={skillKey(s)}
           name={s.name}
           note={s === skill && skill.custom ? "Custom skill · saved to your graph" : s.category}
-          years={rate(s.skillId).years}
-          level={rate(s.skillId).level}
+          years={rate(skillKey(s)).years}
+          level={rate(skillKey(s)).level}
           words={words}
           invalid={!!errors.years}
           autoFocus={i === 0}
-          onYears={(years) => change(s.skillId, { years })}
-          onLevel={(level) => change(s.skillId, { level })}
+          onYears={(years) => change(skillKey(s), { years })}
+          onLevel={(level) => change(skillKey(s), { level })}
         />
       ))}
       {add.error && (

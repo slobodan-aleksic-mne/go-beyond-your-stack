@@ -104,7 +104,6 @@ go-beyond-your-stack/
         ├── types/       handwritten types, one per entity (until generated/ replaces them)
         ├── features/    profile/  skills/  gap-analysis/  learning-path/
         │                each: api.ts  components/
-    ├── mock-api/    TEMPORARY json-server stand-in for the Rust API (D12)
         ├── pages/       thin route components
         ├── layouts/     AppLayout
         ├── components/  ui/ (shadcn) + shared
@@ -143,14 +142,11 @@ tests/architecture.rs fails the build if a layer imports what it must not.
 
 ## Build order (follow it)
 
-1. Frontend against the temporary json-server mock API in `frontend/mock-api/` (D12): each
-   feature's `api.ts` calls the real REST paths with `request()`; `npm run dev` proxies `/api` to
-   the mock. Nothing in `frontend/src/` imports `mock-api/`.
+1. Frontend against a temporary json-server mock API (D12), deleted once Rust served every route.
 2. Backend skeleton: Docker Compose, Postgres, config, telemetry, error chain, health route,
    migrations, seeding, ts-rs types, architecture test.
 3. Domain rules with unit tests → ports → repositories → services → handlers, one capability at
-   a time (profile → gap → path → progress → replan). Implement each route at the path its
-   `mock-api/<feature>/routes.ts` uses; once Rust serves them all, delete `frontend/mock-api/`.
+   a time (profile → gap → path → progress → replan), at the paths in `backend/ROUTES.md`.
 4. LLM: port, fake and failing clients, `ResilientLlm`, fallback catalog, then the real client.
    Custom skills and cached step content.
 
@@ -217,11 +213,9 @@ tests/architecture.rs fails the build if a layer imports what it must not.
 - **Skill years are derived when experience gives them:** a skill linked to roles or projects
   gets the years they cover together (overlaps counted once, e.g. 2019–2021 + 2021–now = 7);
   the API ignores years sent for it. Only a skill with no links keeps the years the user types.
-- **Learning for a role or project:** "Learn a skill" on a role or project opens the gap's own
-  "Add skill to gap" (`GET …/skill-options?for=project:<id>`, `POST …/gap-items` with `learnFor`): graph and
-  custom skills (a few suggestions; typed text searches the whole graph like every skill
-  search, with the parent chain; parents are added first), a new path version (on a finished path the step goes after the capstone). When
-  its step is done, the skill is linked to that role or project and shows the learned badge.
+- **The gap page is the requirement on one screen:** the API's `missing` list (learning order,
+  "Lv 1 → 3", hours, where each comes from: the stack, the role, your project, added by you) with
+  Remove on every row and "Add skill" on top; then a project's suggestions, the tree and the order.
 - **Home stack is a chain from a language:** a language from the 16 rows of `STACK_TIERS.md`,
   optionally followed by a framework under it, and one under that ("Python", "Python / Django",
   "JavaScript / Node.js / Express"). Picking a framework picks its parents. Distance is measured
@@ -345,7 +339,7 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   the plan started × hours a day, minus the hours done since (finished steps plus the current
   step's ticked exercise share). A whole missed day shows in the header bell with the new finish
   date; "Recalculate" (`POST …/schedule-restarts`) starts the plan again from today. A new
-  path version or goal starts it again too. Demo: `?missed=2`.
+  path version or goal starts it again too. To show it, set `users.plan_started_on` back two study days.
 - **Resources** are curated links in `seed/resources.json` (video, docs, guide, with skill id and
   length). Never embed players; the LLM only picks a resource by id and never invents URLs.
 
@@ -418,16 +412,14 @@ No authentication (one demo user, a deliberate scope cut), but everything else i
   map to `RepoError::Conflict` (409); the UI reloads and says why.
 - Gap add / remove follow the same lock order.
 
-## Demo data (one source for mocks, fixtures and tests)
+## Demo data (one source for the demo, fixtures and tests)
 
 Ana, home stack Python / Django. Skills (level, years): Python 4 (6), Django 4 (5), PostgreSQL 3 (5),
 Docker 3 (3), Git 4 (6). Jobs: Software Engineer at DataNest
 (2020–2021), Backend Engineer at Shopwave (2021–now) with the project Order management API; their
 years are the skills' years. She rated Elixir syntax 2 and Mix & Hex 3. Goal: new stack Elixir / Phoenix (far). Path version 2: Elixir syntax and
-Mix & Hex done, Ecto in progress; v1 → v2 when she approved the AI suggestion ExUnit.
-In the mock, Ana's path is scripted until her first gap edit after it is built; that edit moves
-it onto the stack engine (same steps, finished work and version history), so any graph or custom
-skill can then be added or removed. The Rust API has no scripted paths.
+Mix & Hex done, Ecto in progress; v1 → v2 when she added ExUnit to the gap.
+Nothing is scripted: signing in to the demo resets her and runs the real use cases.
 
 ## File size and splitting
 
@@ -479,8 +471,7 @@ cd backend && cargo llvm-cov --all-targets --fail-under-lines 100 --fail-under-f
                                                 # Homebrew Rust set LLVM_COV and LLVM_PROFDATA to
                                                 # $(brew --prefix llvm)/bin/llvm-cov and llvm-profdata
 cd backend && cargo sqlx prepare                # after changing any query; commit .sqlx/
-cd frontend && npm run dev                      # Vite on :5173 + temporary json-server mock API (:3001)
-cd frontend && npm run dev:api                  # Vite on :5173, proxies /api to the Rust API on :8080
+cd frontend && npm run dev                      # Vite on :5173, proxies /api to the Rust API on :8080
 cd frontend && npm run lint && npm run typecheck
 cd backend && cargo audit && cd ../frontend && npm audit --audit-level=high   # before submitting
 ```

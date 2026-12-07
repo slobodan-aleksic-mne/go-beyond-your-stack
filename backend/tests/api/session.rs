@@ -195,3 +195,17 @@ async fn the_demo_profile_shows_her_jobs_and_what_the_path_taught(pool: PgPool) 
         (&Value::Null, &json!(false))
     );
 }
+
+#[sqlx::test(migrations = false)]
+async fn what_ana_finished_is_not_missing_for_her_next_goal(pool: PgPool) {
+    let app = pg_app(&pool).await;
+    let session = post(&app, SESSIONS, json!({"demo": true})).await.json();
+    let id = session["user"]["userId"].as_str().unwrap();
+    let ana = format!("/api/v1/users/{id}");
+    let role = json!({"type": "role", "roleId": "Frontend Engineer", "stackId": "elixir"});
+    post(&app, format!("{ana}/goals"), role).await;
+    let gap = get(app, &format!("{ana}/gap-items")).await.json();
+    assert_eq!(gap["action"], "generate", "no path for it yet");
+    let first = gap["missing"]["items"][0]["name"].as_str().unwrap();
+    assert!(first.starts_with("Ecto"), "{first}");
+}

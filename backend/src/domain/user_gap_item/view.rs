@@ -2,6 +2,7 @@
 //! order and the skills that can still be added.
 
 use super::card::GapCard;
+use super::missing::MissingSkill;
 use super::review::GapReview;
 use crate::domain::skill_tree::SkillTree;
 use crate::domain::{SkillId, StackDistance};
@@ -77,6 +78,8 @@ pub struct GapView {
     pub built: bool,
     /// Why edits behave as they do now.
     pub lock_note: Option<String>,
+    /// The goal the list names, and the skills missing for it.
+    pub missing: (String, Vec<MissingSkill>),
     /// The skill tree.
     pub tree: SkillTree,
     /// The open steps in order, "A → B → C", and how it was ordered.

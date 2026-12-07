@@ -7,6 +7,7 @@ mod addable;
 pub mod build;
 pub mod card;
 pub mod edit;
+pub mod missing;
 pub mod review;
 pub mod view;
 
@@ -14,6 +15,7 @@ pub use addable::addable;
 pub use build::{GapFacts, gap_view};
 pub use card::GapCard;
 pub use edit::{GapEditError, GapState};
+pub use missing::{MissingSkill, Origins, missing};
 pub use review::{GapReview, gap_review};
 pub use view::{GapGroup, GapPriority, GapView, Quest, Tone};
 

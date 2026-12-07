@@ -327,6 +327,19 @@ async fn each_role_adds_its_own_skills_to_the_same_stack(pool: PgPool) {
         added.push(names.into_iter().filter(|n| !stack.contains(n)));
     }
     let added: Vec<Vec<String>> = added.into_iter().map(Iterator::collect).collect();
+    let list = gap(&app, &user).await["missing"].clone();
+    assert_eq!(
+        list["title"],
+        "12 skills missing for Frontend Engineer · Elixir / Phoenix"
+    );
+    let first = &list["items"][0];
+    assert_eq!(
+        (&first["rank"], &first["hours"]),
+        (&json!(1), &json!("12 h"))
+    );
+    assert_eq!(first["origin"], "Elixir / Phoenix");
+    assert_eq!(list["items"][11]["origin"], "Frontend Engineer");
+    assert_eq!(list["items"][11]["level"], "New → Lv 3");
     assert_eq!(added[0], ["REST API", "SQL", "Docker"]);
     assert_eq!(added[1], ["JavaScript", "HTML", "CSS", "React.js"]);
     // A role skill is an ordinary gap skill: it can be removed, and the path is built without it.

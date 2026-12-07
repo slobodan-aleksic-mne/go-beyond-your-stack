@@ -49,7 +49,8 @@ export type UserSkills = {
 
 /** A graph skill from search, or a custom one the user names. */
 export type SkillOption = {
-  skillId: string;
+  /** Null for a custom skill: it has no id until it is saved. */
+  skillId: string | null;
   name: string;
   category: string;
   custom?: boolean;
@@ -60,7 +61,7 @@ export type SkillOption = {
   /** The skill with all its ancestors, owned or not ("TypeScript / Angular"), from the API. */
   chain?: string;
   /** Why it can't be picked here ("You have it", "In your path"): listed greyed out. */
-  unavailable?: string;
+  unavailable?: string | null;
 };
 
 export type SkillEdit = { skillId: string; years: number | null; level: number };

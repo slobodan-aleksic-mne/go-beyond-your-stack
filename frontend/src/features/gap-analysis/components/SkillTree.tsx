@@ -1,5 +1,5 @@
-import { Plus, Target } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { Target } from "lucide-react";
+import { useState } from "react";
 
 import { ChangeGoalDialog } from "@/components/change-goal/ChangeGoalDialog";
 import { Button } from "@/components/ui/button";
@@ -12,31 +12,16 @@ import { TreeNode } from "./TreeNode";
 import { TreeNodeDetail } from "./TreeNodeDetail";
 import { HEADER_H, nodeBox, treeHeight } from "./treeLayout";
 
-/** A stack goal can add skills from the tree; a role or project goal adds them below its list. */
-type SkillTreeProps =
-  | {
-      tree: Tree;
-      variant: "stack";
-      /** The API's note on how the gap and the built path relate. */
-      note?: string | null;
-      /** False once the path is built: the gap is read-only and the coach replans. */
-      canAdd: boolean;
-      addOpen: boolean;
-      onToggleAdd: () => void;
-      addPanel: ReactNode;
-      /** The API's cards, shown (with their actions) when their node is clicked. */
-      cards: GapCard[];
-    }
-  | { tree: Tree; variant: "review" };
-
-const subtitle = {
-  stack: "Click a skill to see what it needs and unlocks, and to remove or approve it.",
-  review: "Suggestions show dashed until you approve them; rejected ones leave the tree.",
+type SkillTreeProps = {
+  tree: Tree;
+  /** The API's note on how the gap and the built path relate. */
+  note: string | null;
+  /** The API's cards, shown (with their actions) when their node is clicked. */
+  cards: GapCard[];
 };
 
 /** The API's skill tree. Clicking a skill highlights what it needs and what it unlocks. */
-export function SkillTree(props: SkillTreeProps) {
-  const { tree, variant } = props;
+export function SkillTree({ tree, note, cards }: SkillTreeProps) {
   const user = usePageUser();
   const [selected, setSelected] = useState<string | null>(null);
   const [changing, setChanging] = useState(false);
@@ -51,28 +36,16 @@ export function SkillTree(props: SkillTreeProps) {
           <h2 id="tree-title" className="text-sm font-semibold">
             Skill tree
           </h2>
-          <p className="text-xs text-muted-foreground">{subtitle[variant]}</p>
-          {props.variant === "stack" && props.note && (
-            <p className="text-xs text-brand">{props.note}</p>
-          )}
+          <p className="text-xs text-muted-foreground">
+            The same skills as a map. Click one to see what it needs and unlocks.
+          </p>
+          {note && <p className="text-xs text-brand">{note}</p>}
         </div>
-        {props.variant === "stack" && (
-          <div className="flex flex-wrap items-center gap-2">
-            <Button size="xs" variant="outline" onClick={() => setChanging(true)}>
-              <Target aria-hidden /> Change goal
-            </Button>
-            <Button
-              size="xs"
-              aria-expanded={props.addOpen}
-              disabled={!props.canAdd}
-              onClick={props.onToggleAdd}
-            >
-              <Plus aria-hidden /> Add skill to gap
-            </Button>
-          </div>
-        )}
+        <Button size="xs" variant="outline" onClick={() => setChanging(true)}>
+          <Target aria-hidden /> Change goal
+        </Button>
       </div>
-      <TreeLegend variant={variant} />
+      <TreeLegend />
       {changing && (
         <ChangeGoalDialog
           userId={user.userId}
@@ -80,7 +53,6 @@ export function SkillTree(props: SkillTreeProps) {
           onClose={() => setChanging(false)}
         />
       )}
-      {props.variant === "stack" && props.addOpen && props.addPanel}
       <p className="text-[11px] text-muted-foreground sm:hidden">
         Swipe sideways to see the whole tree.
       </p>
@@ -114,18 +86,13 @@ export function SkillTree(props: SkillTreeProps) {
           ))}
         </div>
       </div>
-      {current && props.variant === "stack" ? (
+      {current && (
         <TreeNodeDetail
           node={current}
-          card={props.cards.find((c) => c.skillId === current.id)}
+          card={cards.find((c) => c.skillId === current.id)}
           needs={current.needs.map(nameOf).join(", ")}
           unlocks={current.unlocks.map(nameOf).join(", ")}
         />
-      ) : (
-        <p role="status" className="min-h-4 text-xs text-muted-foreground">
-          {current &&
-            `${current.name}: needs ${current.needs.map(nameOf).join(", ") || "nothing new"} · unlocks ${current.unlocks.map(nameOf).join(", ") || "nothing further"}.`}
-        </p>
       )}
     </section>
   );
