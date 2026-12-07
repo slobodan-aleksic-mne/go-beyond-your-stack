@@ -52,8 +52,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** Axum JSON API holding all business logic, with a React client that only displays what the API returns.
 - **Why:** a UI makes the five capabilities easy to show in a 3-minute video. Trade-off: a second toolchain, and logic could leak into React; a hook and the reviewer agent check for that.
 - **Agent's role:** the rule is set in the agent instructions committed here; git does not record who proposed it.
-- **Commits:** `8a28ce3`, `9866aba`
-- **Looking back:** TBD
+- **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
 
 ### D2. One crate, hexagonal through modules, checked by a test
 
@@ -64,8 +63,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** one crate; `tests/architecture.rs` fails the build when a layer imports what it must not.
 - **Why:** clean layers without workspace overhead. Trade-off: boundaries are enforced by a test, not by the compiler.
 - **Agent's role:** set in the agent instructions committed here; who proposed it is not recorded. The agent ran fmt, clippy and the architecture test before this commit.
-- **Commits:** `8a28ce3`, `9866aba`
-- **Looking back:** TBD
+- **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
 
 ### D3. Per-user row lock and version check instead of stricter isolation
 
@@ -76,8 +74,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** the second: lock the user row first in every write transaction; a stale path version returns 409 Conflict.
 - **Why:** one lock order means no deadlocks, and newer work is never overwritten. Trade-off: every write for a user is serialized.
 - **Agent's role:** set in the agent instructions committed here; who proposed it is not recorded.
-- **Commits:** `8a28ce3`, `9866aba`
-- **Looking back:** TBD
+- **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
 
 ### D4. Keep the skill graph read-only; missing skills come from custom and AI suggestions
 
@@ -88,8 +85,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** read-only graph seeded with UUID v5 IDs (idempotent reseeding); app data uses UUID v7. AI or fallback suggestions start as `suggested` and count only once approved.
 - **Why:** the taxonomy stays the challenge's own and reseeding never duplicates. Trade-off: missing skills depend on the LLM, the fallback catalog or user input.
 - **Agent's role:** set in the agent instructions and enforced by a hook that blocks edits to the file; who proposed it is not recorded.
-- **Commits:** `8a28ce3`, `9866aba`
-- **Looking back:** TBD
+- **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
 
 ### D5. Every LLM call is bounded and has a labelled fallback
 
@@ -100,8 +96,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** one OpenAI-compatible client plus fake and failing clients (chosen by `LLM_PROVIDER`), all wrapped in `ResilientLlm`: 4 concurrent calls, 10 s per attempt, one retry. Failures use the fallback catalog, labelled `fallback`.
 - **Why:** worst case 25 s stays under the 30 s request timeout, and the failure path can be shown on purpose. Trade-off: fallback content is generic.
 - **Agent's role:** set in the agent instructions committed here; who proposed it is not recorded.
-- **Commits:** `8a28ce3`, `9866aba`
-- **Looking back:** TBD
+- **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
 
 ### D6. Generate step content once and cache it
 
@@ -112,8 +107,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** at most one LLM call per HTTP request; content is cached per skill + level, with a template as the fallback.
 - **Why:** repeat views are instant and cheap. Trade-off: cached content does not change with later profile edits.
 - **Agent's role:** set in the agent instructions committed here; who proposed it is not recorded.
-- **Commits:** `8a28ce3`, `9866aba`
-- **Looking back:** TBD
+- **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
 
 ### D7. One demo user, no authentication, everything else hardened
 
@@ -124,8 +118,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** no authentication, as a deliberate scope cut; input validation, bound SQL parameters, body and time limits, strict headers and generic 5xx messages.
 - **Why:** time goes to the judged features. Trade-off: not usable by several people as is.
 - **Agent's role:** set in the agent instructions committed here; who proposed it is not recorded.
-- **Commits:** `8a28ce3`, `9866aba`
-- **Looking back:** TBD
+- **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
 
 ### D8. One Docker image serves the API and the built UI
 
@@ -136,8 +129,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** a multi-stage Dockerfile and `docker compose up --build`; CORS only for the Vite dev server.
 - **Why:** one command, one origin, and the strict Content-Security-Policy holds. Trade-off: fonts and assets must be self-hosted.
 - **Agent's role:** set in the setup files committed here; who proposed it is not recorded.
-- **Commits:** `8a28ce3`, `9866aba`
-- **Looking back:** TBD
+- **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
 
 ### D9. Enforce agent rules with hooks, tests and skills
 
@@ -148,8 +140,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** the second, plus a "never say it twice" rule: each correction becomes a written rule, committed as `Learn: …`.
 - **Why:** mistakes are caught at edit or commit time. Trade-off: more configuration to maintain.
 - **Agent's role:** I corrected the worklog procedure twice; the agent recorded both as `Learn:` commits and added a commit-msg hook that rejects `Decision:` trailers with no entry.
-- **Commits:** `8a28ce3`, `9866aba`
-- **Looking back:** TBD
+- **Commits:** `8a28ce3`, `9866aba` · **Looking back:** TBD
 
 ### D10. UI first, with feature mocks behind api.ts
 
@@ -159,8 +150,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** mock JSON behind each feature's `api.ts`. Order, next step, blocked flags and path diffs are precomputed in the JSON; mock mutations only store the user's choice or swap in a precomputed result.
 - **Why:** pages and components never see where data comes from, so moving to the real API changes only function bodies in `api.ts`, with no extra dependency. Trade-offs: the mocks don't exercise HTTP, the request helper or real errors; handwritten types can drift from the Rust DTOs until ts-rs types replace them; the mocks only cover the demo story.
 - **Agent's role:** I chose UI-first. The agent wrote the types, the demo mock data and the four `api.ts` files, and proposed precomputed path snapshots so the mocks need no path logic.
-- **Commits:** `eb7fc2e`, `8aeead2`
-- **Looking back:** TBD
+- **Commits:** `eb7fc2e`, `8aeead2` · **Looking back:** TBD
 
 ### D11. The gap API returns display-ready groups and adds custom skills in one call
 
@@ -170,8 +160,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** `GapView` carries `groups` (id, title, description, items) in display order, and `POST /gap/custom-skills` creates the skill and adds it in one call. The separate reject call was dropped; remove covers it.
 - **Why:** the page only renders what it gets, and adding a skill is one atomic write in Rust instead of a two-step flow that can half-fail in the browser. Trade-off: the API now owns presentation groups, so new groups need a backend change.
 - **Agent's role:** the agent proposed and implemented both changes while building the Gap page; I had asked it to log only meaningful UI or architecture choices.
-- **Commits:** `8aeead2`
-- **Looking back:** TBD
+- **Commits:** `8aeead2` · **Looking back:** TBD
 
 ### D12. A temporary json-server mock API instead of mocks inside api.ts
 
@@ -181,8 +170,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** json-server 0.17 in `frontend/mock-api/` (run by `tsx`, started by `npm run dev`, proxied at `/api`). Every route has the path the Rust handler will have; state persists in a gitignored `db.json`. `src/` only calls `request()`. `npm run dev:api` proxies to Rust.
 - **Why:** the client is now final, so swapping to Rust changes no React code, only the proxy target. Trade-offs: four temporary dev dependencies, overriding the "no json-server" rule, and a second mock process. Everything is deleted with `mock-api/` once Rust serves every route.
 - **Agent's role:** I asked for json-server; the agent flagged the rule and proposed a fetch interceptor. I chose json-server as a temporary stand-in; the agent built it on the module API so logic stays out of React.
-- **Commits:** `10db02b`
-- **Looking back:** TBD
+- **Commits:** `10db02b` · **Looking back:** TBD
 
 ### D13. Real framework logos from simple-icons on profile badges
 
@@ -192,8 +180,17 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** `simple-icons`, with only the ~40 needed logos imported by name in `components/StackLogo.tsx`. The API names the logo per stack (a slug, or none for a medal); React only draws it.
 - **Why:** real logos, self-hosted in the bundle, no licence issue, `npm audit` clean. Trade-off: one more runtime dependency, and a logo the API names must also be imported in `StackLogo`.
 - **Agent's role:** the agent stopped before adding the package and asked me to choose between it and monogram tiles; I chose simple-icons.
-- **Commits:** `8b7b9e6`
-- **Looking back:** TBD
+- **Commits:** `8b7b9e6` · **Looking back:** TBD
+
+### D14. One `<parent>_<entity>` name through every backend layer, shared helpers per layer
+
+- **When:** day 5 · **Area:** architecture, data
+- **Context:** before writing Rust, route files were grouped by root entity (22 files) while handlers, services, repositories and tables each used their own names, so one concept had up to four names.
+- **Options considered:** group by root entity; per-segment names without the user as parent; `<parent>_<entity>` with the user counted as parent. For shared code: a generic base repository or a separate crate; a JSONB document store; small shared helpers per layer.
+- **Choice:** `<parent>_<entity>` everywhere: 35 files with the same name in routes, handlers, DTOs, services, domain, repositories, tables (`user_goals`, `user_goal_id`) and tests (`tests/api/user_goal.rs`, `InMemoryUserGoalRepository`). Shared code is written once per layer (`begin_write`, `From<sqlx::Error>`, `ServiceError`, `ApiError`, extractors, `Page<T>`, `harden()`); no base trait, no crate, typed tables with constraints.
+- **Why:** a name found in one layer finds the code in every other, with no collisions as the API grows. Trade-offs: longer names (`UserCustomSkillDraftService`), and the mock's DTO names change when ts-rs types replace the handwritten ones.
+- **Agent's role:** the agent proposed per-entity route files and argued against a base repository and a JSONB column; I insisted on counting the user as a parent and on one name in every layer, tables and tests included. The agent found the `UserPath` extractor clash and renamed it `UserParam`.
+- **Commits:** filled in after committing · **Looking back:** TBD
 
 ## Anything else
 

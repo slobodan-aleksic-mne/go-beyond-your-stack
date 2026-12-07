@@ -51,91 +51,99 @@ labelled fallback before the 30 s request timeout.
 
 ## Mapping
 
+The DTO file is the route's file (`ROUTES.md`, `<parent>_<entity>`); `<Entity>` is that file's
+name in PascalCase (`user_goal.rs` → `UserGoal`, `UserGoalList`, `UserGoalCreate`).
+
 | DTO file | Route # | Request DTOs | Response DTOs | Replaces (frontend) |
 |---|---|---|---|---|
 | `health.rs` | 1 | – | `Health` | `AiStatus` |
 | `paging.rs` | shared | `PageQuery` | `Page<T>` | `OptionPage<T>` |
 | `skill.rs` | 2 | `SkillQuery` | `SkillPage` | `OptionPage<SkillOption>` |
-| | 21 | `UserSkillQuery` | `UserSkillList` | `UserSkills`, `SkillRowView` |
-| | 22 | `UserSkillCreate` | `UserSkillList` | `SkillCreate` |
-| | 23 | `UserSkillUpdate` | `UserSkillList` | `SkillEdit` |
-| | 24 | – | `UserSkillList` | – |
-| | 25 | `SkillOptionQuery` | `SkillOptionPage` | `OptionPage<SkillOption>` |
-| `custom_skill.rs` | 26 | `CustomSkillDraftCreate` | `CustomSkillDraft` | `CustomSkillDraftRequest`, `CustomSkillDraft` |
 | `home_stack.rs` | 3 | `HomeStackQuery` | `HomeStackPage` | `OptionPage<StackOption>` |
 | | 4 | – | `HomeStack` | `HomeStackCard` |
-| `goal.rs` | 5 | `GoalStackQuery` | `GoalStackPage` | `OptionPage<StackOption>` |
-| | 6 | `GoalRoleQuery` | `GoalRolePage` | `OptionPage<SelectOption>` |
-| | 36 | – | `GoalList` | `GoalCard`, `JourneyState` |
-| | 37 | `GoalCreate` | `Goal` | `GoalChoice` |
-| | 38 | – | `GoalOptionList` | `GoalOption[]` |
-| | 39 | `GoalPreviewCreate` | `GoalPreview` | `GoalChoice`, `GoalPreview` |
+| `goal_stack.rs` | 5 | `GoalStackQuery` | `GoalStackPage` | `OptionPage<StackOption>` |
+| `goal_role.rs` | 6 | `GoalRoleQuery` | `GoalRolePage` | `OptionPage<SelectOption>` |
 | `job_title.rs` | 7 | `JobTitleQuery` | `JobTitlePage` | `OptionPage<SelectOption>` |
 | `stack_suggestion.rs` | 8 | `StackSuggestionCreate` | `StackSuggestion` | `StackSuggestions` |
-| `onboarding.rs` | 9 | – | `OnboardingOptionList` | `OnboardingOptions` |
-| | 10 | `OnboardingCheckCreate` | `OnboardingCheck` | `OnboardingDraft`, `OnboardingCheck` |
-| `cv.rs` | 11 | multipart form | `CvAnalysis` | `CvImport` |
-| | 12 | `CvApplicationCreate` | `OnboardingDraft` | `CvApply` |
-| | 35 | `CvImportCreate` | `Experience` | `CvApply` |
+| `onboarding_option.rs` | 9 | – | `OnboardingOptionList` | `OnboardingOptions` |
+| `onboarding_check.rs` | 10 | `OnboardingCheckCreate` | `OnboardingCheck` | `OnboardingDraft`, `OnboardingCheck` |
+| `cv_analysis.rs` | 11 | multipart form | `CvAnalysis` | `CvImport` |
+| `cv_application.rs` | 12 | `CvApplicationCreate` | `CvApplication` (the merged draft) | `CvApply`, `OnboardingDraft` |
 | `user.rs` | 13 | `UserCreate` | `User` | `OnboardingDraft`, `CurrentUser` |
 | | 14 | – | `User` | `Profile` |
 | | 15 | `UserUpdate` | `User` | `Profile` |
 | `session.rs` | 16 | `SessionCreate` | `Session` | `SessionView` |
 | | 17 | – | `Session` | `SessionView` |
 | | 18 | – | – (204) | – |
-| `setting.rs` | 19 | – | `SettingList` | `ScheduleView`, `AiStatus` |
-| | 20 | `SettingUpdate` | `Setting` | `ScheduleUpdate` |
-| `role.rs` | 27 | – | `RoleList` | `ExperienceRole[]` |
-| | 28 | `RoleCreate` | `Role` | `RoleCreate` |
-| | 29 | `RoleUpdate` | `Role` | `RoleUpdate` |
+| `user_setting.rs` | 19 | – | `UserSettingList` | `ScheduleView`, `AiStatus` |
+| | 20 | `UserSettingUpdate` | `UserSetting` | `ScheduleUpdate` |
+| `user_skill.rs` | 21 | `UserSkillQuery` | `UserSkillList` | `UserSkills`, `SkillRowView` |
+| | 22 | `UserSkillCreate` | `UserSkillList` | `SkillCreate` |
+| | 23 | `UserSkillUpdate` | `UserSkillList` | `SkillEdit` |
+| | 24 | – | `UserSkillList` | – |
+| `user_skill_option.rs` | 25 | `UserSkillOptionQuery` | `UserSkillOptionPage` | `OptionPage<SkillOption>` |
+| `user_custom_skill_draft.rs` | 26 | `UserCustomSkillDraftCreate` | `UserCustomSkillDraft` | `CustomSkillDraftRequest`, `CustomSkillDraft` |
+| `user_role.rs` | 27 | – | `UserRoleList` | `ExperienceRole[]` |
+| | 28 | `UserRoleCreate` | `UserRole` | `RoleCreate` |
+| | 29 | `UserRoleUpdate` | `UserRole` | `RoleUpdate` |
 | | 30 | – | – (204) | – |
-| `project.rs` | 31 | – | `ProjectList` | `ExperienceProject[]`, `ExperienceStack[]` |
-| | 32 | `ProjectCreate` | `Project` | `ProjectCreate` |
-| | 33 | `ProjectUpdate` | `Project` | `ProjectUpdate` |
+| `user_project.rs` | 31 | – | `UserProjectList` | `ExperienceProject[]`, `ExperienceStack[]` |
+| | 32 | `UserProjectCreate` | `UserProject` | `ProjectCreate` |
+| | 33 | `UserProjectUpdate` | `UserProject` | `ProjectUpdate` |
 | | 34 | – | – (204) | – |
-| `gap.rs` | 40 | – | `GapItemList` | `GapView`, `SkillTree` |
-| | 41 | `GapItemCreate` | `GapItemList` | `GapSkillAdd` |
-| | 42 | `GapItemUpdate` | `GapItem` | `ReviewItem` |
-| | 43 | – | `GapItemList` | – |
-| | 44 | `GapPreviewCreate` | `GapPreview` | `PathChange` |
-| `path.rs` | 45 | – | `PathList` | – |
-| | 46 | `PathCreate` | `Path` | `PathView` |
-| | 47 | – | `Path` | `PathView` |
-| | 48 | `PathUpdate` | `Path` | – |
-| | 49 | – | `BadgeList` | `PathBadges` |
-| | 50 | – | `ProgressReportList` | `ProgressView`, `ScheduleView` (finish date, behind) |
-| `content.rs` | 51 | – | `ContentList` | `StepContent` |
-| `explanation.rs` | 52 | `ExplanationCreate` | `Explanation` | `ExplainAnswer` |
-| `quiz.rs` | 53 | – | `QuizList` | – |
-| | 54 | `QuizQuery` | `Quiz` | `Quiz` |
-| | 55 | `QuizAttemptCreate` | `QuizAttempt` | `QuizAnswers`, `QuizResult` |
-| `checklist_item.rs` | 56 | – | `ChecklistItemList` | `Checklist` |
-| | 57 | `ChecklistItemUpdate` | `ChecklistItem` | – |
-| `completion.rs` | 58 | `CompletionCreate` | `Completion` | (part of `ProgressView`) |
-| `schedule.rs` | 59 | – | `ScheduleRestart` | `ScheduleView` |
-| `error.rs` | all | – | `ErrorBody` | `ErrorBody` in `client.ts` |
+| `user_cv_import.rs` | 35 | `UserCvImportCreate` | `UserCvImport` (roles and projects after the import) | `CvApply` |
+| `user_goal.rs` | 36 | – | `UserGoalList` | `GoalCard`, `JourneyState` |
+| | 37 | `UserGoalCreate` | `UserGoal` | `GoalChoice` |
+| `user_goal_option.rs` | 38 | – | `UserGoalOptionList` | `GoalOption[]` |
+| `user_goal_preview.rs` | 39 | `UserGoalPreviewCreate` | `UserGoalPreview` | `GoalChoice`, `GoalPreview` |
+| `user_gap_item.rs` | 40 | – | `UserGapItemList` | `GapView`, `SkillTree` |
+| | 41 | `UserGapItemCreate` | `UserGapItemList` | `GapSkillAdd` |
+| | 42 | `UserGapItemUpdate` | `UserGapItem` | `ReviewItem` |
+| | 43 | – | `UserGapItemList` | – |
+| `user_gap_preview.rs` | 44 | `UserGapPreviewCreate` | `UserGapPreview` | `PathChange` |
+| `user_path.rs` | 45 | – | `UserPathList` | – |
+| | 46 | `UserPathCreate` | `UserPath` | `PathView` |
+| | 47 | – | `UserPath` | `PathView` |
+| | 48 | `UserPathUpdate` | `UserPath` | – |
+| `path_badge.rs` | 49 | – | `PathBadgeList` | `PathBadges` |
+| `path_progress_report.rs` | 50 | – | `PathProgressReportList` | `ProgressView`, `ScheduleView` (finish date, behind) |
+| `skill_content.rs` | 51 | – | `SkillContentList` | `StepContent` |
+| `skill_explanation.rs` | 52 | `SkillExplanationCreate` | `SkillExplanation` | `ExplainAnswer` |
+| `skill_quiz.rs` | 53 | – | `SkillQuizList` | – |
+| | 54 | `SkillQuizQuery` | `SkillQuiz` | `Quiz` |
+| `quiz_attempt.rs` | 55 | `QuizAttemptCreate` | `QuizAttempt` | `QuizAnswers`, `QuizResult` |
+| `skill_checklist_item.rs` | 56 | – | `SkillChecklistItemList` | `Checklist` |
+| | 57 | `SkillChecklistItemUpdate` | `SkillChecklistItem` | – |
+| `skill_completion.rs` | 58 | `SkillCompletionCreate` | `SkillCompletion` | (part of `ProgressView`) |
+| `user_schedule_restart.rs` | 59 | – | `UserScheduleRestart` | `ScheduleView` |
+| `error.rs` | all | – | `ErrorBody`, `ErrorCode` | `ErrorBody` in `client.ts` |
 
-Supporting types keep their names: `ContentSource`, `GoalType`, `PathStepStatus`, `TimelineItem`,
-`SkillTreeNode`, `CodeSample`, `Resource`, `LessonSection`, `ExplainKind`, `Badge`, `CarryOver`,
-`DiffRow`, `VersionDiff`, `LevelCheck`, `HomeStackOffer` and the `Cv…` parts.
+Supporting types are named after the entity that holds them (`UserBadge`, `UserFact` in
+`user.rs`) unless they are shared values that keep their own names: `ContentSource`, `GoalType`,
+`PathStepStatus`, `TimelineItem`, `SkillTreeNode`, `CodeSample`, `Resource`, `LessonSection`,
+`ExplainKind`, `CarryOver`, `DiffRow`, `VersionDiff`, `LevelCheck`, `HomeStackOffer` and the
+`Cv…` parts.
 
 Shapes the frontend already reads (mock and `src/types/`):
 - `Session { signedIn, user: User | null, profiles }`; `SessionCreate { userId } | { demo: true }`.
 - `Health { status: "ok", ai: "online" | "unavailable" }`; the chip's "AI off" comes from the
   `ai-assistance` setting.
-- `Setting { id, value, choices }`: `ai-assistance` (bool), `study-hours` (number, hour choices),
-  `study-days` (weekday numbers, 0 = Sunday, choices Monday first). `SettingList { items }`.
-- `ProgressReport` (`ProgressView`) carries `schedule: { perWeek, finish, behind }`.
-- `GoalList { items: Goal[], homeStackOffer }`, newest first; `Goal` = the goal card plus
-  `id`, `isActive`, `pathId` and `finished`.
-- `Path` = the path view plus `id`; `PathList { items: { id, versionNumber, isActive }[] }`;
-  `PathUpdate { isChangeSeen: true }`.
-- `RoleList { items, importNote }`, `ProjectList { items, stacks }`.
-- `ContentList`, `QuizList`, `ProgressReportList`: `{ items }` with one item; `Quiz` has an `id`.
-- `ChecklistItemUpdate { isDone }`; user-skill writes return `UserSkillList`; `UserSkillUpdate`
-  is `{ years, level }` from Profile or `{ level }` from the level dialog.
+- `UserSetting { id, value, choices }`: `ai-assistance` (bool), `study-hours` (number, hour
+  choices), `study-days` (weekday numbers, 0 = Sunday, choices Monday first).
+  `UserSettingList { items }`.
+- `PathProgressReport` (`ProgressView`) carries `schedule: { perWeek, finish, behind }`.
+- `UserGoalList { items: UserGoal[], homeStackOffer }`, newest first; `UserGoal` = the goal card
+  plus `id`, `isActive`, `pathId` and `finished`.
+- `UserPath` = the path view plus `id`; `UserPathList { items: { id, versionNumber, isActive }[] }`;
+  `UserPathUpdate { isChangeSeen: true }`.
+- `UserRoleList { items, importNote }`, `UserProjectList { items, stacks }`.
+- `SkillContentList`, `SkillQuizList`, `PathProgressReportList`: `{ items }` with one item;
+  `SkillQuiz` has an `id`.
+- `SkillChecklistItemUpdate { isDone }`; user-skill writes return `UserSkillList`;
+  `UserSkillUpdate` is `{ years, level }` from Profile or `{ level }` from the level dialog.
+- `User.badges` (`UserBadge`) carries `pathId` (was `path`), which opens `PathBadgeList`.
 
-Merged or moved: `Profile` and `CurrentUser` → `User`; `GoalCard` and `JourneyState` → `Goal` in
-`GoalList`; `AiStatus` and `ScheduleView` → settings (`ai-assistance`, `study-hours`,
-`study-days`), with the finish date and behind state in `ProgressReport`; Mark as done's next step
-and level check → `Completion`.
+Merged or moved: `Profile` and `CurrentUser` → `User`; `GoalCard` and `JourneyState` →
+`UserGoal` in `UserGoalList`; `AiStatus` and `ScheduleView` → user settings (`ai-assistance`,
+`study-hours`, `study-days`), with the finish date and behind state in `PathProgressReport`;
+Mark as done's next step and level check → `SkillCompletion`.

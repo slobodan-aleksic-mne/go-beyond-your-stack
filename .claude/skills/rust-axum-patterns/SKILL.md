@@ -15,7 +15,7 @@ disagree with them, the rules win.
 
 **Real code wins.** Once a real file exists for a layer in `backend/src/`, it is the reference, not
 the example below. After the first real implementation of a layer, replace that section's example
-with a pointer to the file (e.g. "see `src/services/path.rs`") and commit it as `Learn: …`.
+with a pointer to the file (e.g. "see `src/services/user_path.rs`") and commit it as `Learn: …`.
 
 ## 1. Where things go
 
@@ -46,7 +46,7 @@ pub mod repositories;
 pub use clock::Clock;
 pub use fallback_catalog::FallbackCatalog;
 pub use llm::{LlmClient, LlmError, LlmRequest};
-pub use repositories::{PathRepository, RepoError /* , … */};
+pub use repositories::{UserPathRepository, RepoError /* , … */};
 ```
 
 ## 2. Domain: IDs and pure rules
@@ -156,27 +156,16 @@ mod tests {
 
 ## 3. Ports: traits the services need
 
-```rust
-// src/ports/repositories.rs  (+ one file per repository in ports/repositories/)
-#[derive(Debug, thiserror::Error)]
-pub enum RepoError {
-    #[error("storage failure: {0}")]
-    Storage(#[source] Box<dyn std::error::Error + Send + Sync>),
-    #[error("stored data is invalid: {0}")]
-    Corrupt(String),
-    #[error("changed concurrently (expected version {expected})")]
-    Conflict { expected: i32 },
-}
-```
+`RepoError` is real code: see `src/ports/repositories.rs`.
 
 ```rust
-// src/ports/repositories/path.rs
+// src/ports/repositories/user_path.rs
 use async_trait::async_trait;
 use crate::domain::{ids::UserId, path::PathVersion, replan::Replan};
 use super::RepoError;
 
 #[async_trait]
-pub trait PathRepository: Send + Sync + std::fmt::Debug {
+pub trait UserPathRepository: Send + Sync + std::fmt::Debug {
     async fn latest(&self, user: UserId) -> Result<Option<PathVersion>, RepoError>;
     /// Saves the version and all its steps atomically. Fails with `RepoError::Conflict` if the
     /// user's latest version is no longer `expected_version` (someone replanned meanwhile).
@@ -228,54 +217,25 @@ pub trait FallbackCatalog: Send + Sync + std::fmt::Debug {
 
 ## 4. Services: use cases as structs
 
-```rust
-// src/services.rs
-pub mod path;
-// …
-
-#[derive(Debug, thiserror::Error)]
-pub enum ServiceError {
-    #[error("{0} not found")]
-    NotFound(&'static str),
-    #[error("invalid input: {0}")]
-    Invalid(String),
-    #[error("conflict: {0}")]
-    Conflict(String),
-    #[error(transparent)]
-    Repo(RepoError),
-}
-
-impl From<RepoError> for ServiceError {
-    fn from(error: RepoError) -> Self {
-        match error {
-            RepoError::Conflict { expected } => {
-                Self::Conflict(format!("the path changed after version {expected}"))
-            }
-            other => Self::Repo(other),
-        }
-    }
-}
-
-pub type ServiceResult<T> = Result<T, ServiceError>;
-```
+`ServiceError` and `ServiceResult` are real code: see `src/services.rs`.
 
 ```rust
-// src/services/path.rs
+// src/services/user_path.rs
 use std::sync::Arc;
 use crate::{
     domain::{self, ids::UserId, path::PathVersion},
-    ports::PathRepository,
+    ports::UserPathRepository,
 };
 use super::{ServiceError, ServiceResult};
 
 #[derive(Debug)]
-pub struct PathService {
-    paths: Arc<dyn PathRepository>,
+pub struct UserPathService {
+    paths: Arc<dyn UserPathRepository>,
 }
 
-impl PathService {
+impl UserPathService {
     #[must_use]
-    pub fn new(paths: Arc<dyn PathRepository>) -> Self {
+    pub fn new(paths: Arc<dyn UserPathRepository>) -> Self {
         Self { paths }
     }
 
@@ -323,25 +283,21 @@ Prompt builders need no IO and live in `services/prompts.rs` (layer rules: `back
 ## 5. Repositories: ports implemented with sqlx
 
 ```rust
-// src/repositories/postgres/paths.rs
+// src/repositories/postgres/user_path.rs
 use async_trait::async_trait;
 use sqlx::PgPool;
 use uuid::Uuid;
 use crate::{
     domain::{ids::UserId, path::PathVersion, replan::Replan},
-    ports::{PathRepository, RepoError},
+    ports::{UserPathRepository, RepoError},
 };
 
-fn storage(error: sqlx::Error) -> RepoError {
-    RepoError::Storage(Box::new(error))
-}
-
 #[derive(Debug, Clone)]
-pub struct PgPathRepository {
+pub struct PgUserPathRepository {
     pool: PgPool,
 }
 
-impl PgPathRepository {
+impl PgUserPathRepository {
     #[must_use]
     pub fn new(pool: PgPool) -> Self {
         Self { pool }
@@ -349,65 +305,55 @@ impl PgPathRepository {
 }
 
 #[async_trait]
-impl PathRepository for PgPathRepository {
+impl UserPathRepository for PgUserPathRepository {
     async fn latest(&self, user: UserId) -> Result<Option<PathVersion>, RepoError> {
         let row: Option<(i32,)> = sqlx::query_as(
-            "SELECT number FROM path_versions WHERE user_id = $1 ORDER BY number DESC LIMIT 1",
+            "SELECT number FROM user_paths WHERE user_id = $1 ORDER BY number DESC LIMIT 1",
         )
         .bind(user.0)
         .fetch_optional(&self.pool)
-        .await
-        .map_err(storage)?;
+        .await?;
         // load steps, map rows into the domain type …
         Ok(row.map(|(number,)| PathVersion { user, number, steps: Vec::new() }))
     }
 
     async fn save_version(&self, plan: &Replan, expected_version: i32) -> Result<PathVersion, RepoError> {
-        let mut tx = self.pool.begin().await.map_err(storage)?;
-
-        // 1. Lock order: the user's row first, always. Serializes writes for this user.
-        sqlx::query("SELECT 1 FROM users WHERE id = $1 FOR UPDATE")
-            .bind(plan.user.0)
-            .execute(&mut *tx)
-            .await
-            .map_err(storage)?;
+        // 1. Timeouts, then the user's row lock: the fixed order for every write (postgres.rs).
+        let mut tx = super::begin_write(&self.pool, plan.user).await?;
 
         // 2. Optimistic check under the lock: nobody saved a newer version meanwhile.
         let (latest,): (i32,) =
-            sqlx::query_as("SELECT COALESCE(MAX(number), 0) FROM path_versions WHERE user_id = $1")
+            sqlx::query_as("SELECT COALESCE(MAX(number), 0) FROM user_paths WHERE user_id = $1")
                 .bind(plan.user.0)
                 .fetch_one(&mut *tx)
-                .await
-                .map_err(storage)?;
+                .await?;
         if latest != expected_version {
-            return Err(RepoError::Conflict { expected: expected_version }); // tx rolls back on drop
+            return Err(RepoError::Conflict(format!("the path changed after version {expected_version}"))); // tx rolls back on drop
         }
 
         // 3. Writes. UNIQUE (user_id, number) in the migration backs this up.
         let number = latest + 1;
         let version_id = Uuid::now_v7();
-        sqlx::query("INSERT INTO path_versions (id, user_id, number) VALUES ($1, $2, $3)")
+        sqlx::query("INSERT INTO user_paths (id, user_id, number) VALUES ($1, $2, $3)")
             .bind(version_id)
             .bind(plan.user.0)
             .bind(number)
             .execute(&mut *tx)
-            .await
-            .map_err(storage)?;
+            .await?;
 
         for (position, step) in plan.steps.iter().enumerate() {
             let position = i32::try_from(position).map_err(|e| RepoError::Corrupt(e.to_string()))?;
             sqlx::query(
-                "INSERT INTO path_steps (path_version_id, skill_id, position) VALUES ($1, $2, $3)",
+                "INSERT INTO user_path_steps (user_path_id, skill_id, position) VALUES ($1, $2, $3)",
             )
             .bind(version_id)
             .bind(step.skill_id.0)
             .bind(position)
             .execute(&mut *tx)
-            .await
-            .map_err(storage)?;
+            .await?;
         }
 
-        tx.commit().await.map_err(storage)?;
+        tx.commit().await?;
         Ok(plan.to_version(number))
     }
 }
@@ -582,41 +528,10 @@ LLM rules (timeouts, limits, logging, validation): `AGENTS.md` → "LLM rules" a
 
 ## 8. Error chain → HTTP
 
-```rust
-// src/error.rs
-use axum::{Json, http::StatusCode, response::{IntoResponse, Response}};
-use serde_json::json;
-use crate::services::ServiceError;
-
-#[derive(Debug)]
-pub struct ApiError(ServiceError);
-
-impl From<ServiceError> for ApiError {
-    fn from(error: ServiceError) -> Self {
-        Self(error)
-    }
-}
-
-impl IntoResponse for ApiError {
-    fn into_response(self) -> Response {
-        let status = match &self.0 {
-            ServiceError::NotFound(_) => StatusCode::NOT_FOUND,
-            ServiceError::Invalid(_) => StatusCode::UNPROCESSABLE_ENTITY,
-            ServiceError::Conflict(_) => StatusCode::CONFLICT,
-            ServiceError::Repo(_) => StatusCode::INTERNAL_SERVER_ERROR,
-        };
-        let message = if status.is_server_error() {
-            tracing::error!(error = %self.0, "request failed");
-            "internal error".to_owned()
-        } else {
-            self.0.to_string()
-        };
-        (status, Json(json!({ "error": message }))).into_response()
-    }
-}
-
-pub type ApiResult<T> = Result<T, ApiError>;
-```
+Real code: `src/services.rs` (`ServiceError`), `src/error.rs` (`ApiError`, `ErrorBody`,
+`ErrorCode`), `src/api/extract.rs` (`Json`, `Query`, `Path`, `UserParam`: rejections become
+`ErrorBody`), `src/api/paging.rs` (`PageQuery`, `Page<T>`). Repositories use a plain `?` on sqlx
+calls: `From<sqlx::Error> for RepoError` and `begin_write` are in `src/repositories/postgres.rs`.
 
 ## 9. State: the composition root (services only)
 
@@ -624,11 +539,12 @@ pub type ApiResult<T> = Result<T, ApiError>;
 // src/state.rs
 #[derive(Debug, Clone)]
 pub struct AppState {
-    pub users: Arc<UserService>,
-    pub gaps: Arc<GapService>,
-    pub paths: Arc<PathService>,
-    pub completions: Arc<CompletionService>,
-    pub contents: Arc<ContentService>,
+    // one field per service, named like its file (backend/CLAUDE.md "Naming across layers")
+    pub user: Arc<UserService>,
+    pub user_gap_item: Arc<UserGapItemService>,
+    pub user_path: Arc<UserPathService>,
+    pub skill_completion: Arc<SkillCompletionService>,
+    pub skill_content: Arc<SkillContentService>,
     pub provider: LlmProviderName, // shown by /api/health for the demo strip
 }
 
@@ -637,10 +553,10 @@ impl AppState {
     pub fn build(pool: PgPool, config: &Config) -> Result<Self, ConfigError> {
         let llm: Arc<dyn LlmClient> = llm::from_config(config)?; // already ResilientLlm-wrapped
         let fallback: Arc<dyn FallbackCatalog> = Arc::new(FileFallbackCatalog::load(&config.seed_dir)?);
-        let paths: Arc<dyn PathRepository> = Arc::new(PgPathRepository::new(pool.clone()));
+        let paths: Arc<dyn UserPathRepository> = Arc::new(PgUserPathRepository::new(pool.clone()));
         // … other repositories
         Ok(Self {
-            paths: Arc::new(PathService::new(paths)),
+            user_path: Arc::new(UserPathService::new(paths)),
             // … other services, each given only the ports it needs
         })
     }
@@ -653,34 +569,34 @@ impl AppState {
 ## 10. API: routes, thin handlers, DTOs
 
 ```rust
-// src/api/dto/path.rs — DTOs use plain Uuid; the domain stays free of ts-rs
+// src/api/dto/user_path.rs — DTOs use plain Uuid; the domain stays free of ts-rs
 #[derive(Debug, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
-pub struct PathViewDto {
+pub struct UserPath {
     pub version_number: i32,
     pub next_skill_id: Option<Uuid>,
-    pub steps: Vec<PathStepDto>,
+    pub steps: Vec<UserPathStep>,
 }
 
-impl From<PathView> for PathViewDto {
+impl From<PathView> for UserPath {
     fn from(view: PathView) -> Self {
         Self {
             version_number: view.number,
             next_skill_id: view.next_skill.map(|id| id.0),
-            steps: view.steps.into_iter().map(PathStepDto::from).collect(),
+            steps: view.steps.into_iter().map(UserPathStep::from).collect(),
         }
     }
 }
 ```
 
 ```rust
-// src/api/handlers/paths.rs
-pub async fn get_path(
+// src/api/handlers/user_path.rs
+pub async fn get_user_path(
     State(state): State<AppState>,
-    Path(user_id): Path<Uuid>,
-) -> ApiResult<Json<PathViewDto>> {
-    let version = state.paths.current(UserId(user_id)).await?;
+    UserParam(user): UserParam,
+) -> ApiResult<Json<UserPath>> {
+    let version = state.user_path.current(user).await?;
     Ok(Json(version.into()))
 }
 ```
@@ -690,8 +606,8 @@ pub async fn get_path(
 pub fn router() -> Router<AppState> {
     Router::new()
         .route("/health", get(handlers::health::get_health))
-        .route("/v1/users/{user_id}/paths/{path_id}", get(handlers::path::get_path))
-        .route("/v1/users/{user_id}/skills/{skill_id}/completions", post(handlers::completion::create_skill_completion))
+        .route("/v1/users/{user_id}/paths/{path_id}", get(handlers::user_path::get_user_path))
+        .route("/v1/users/{user_id}/skills/{skill_id}/completions", post(handlers::skill_completion::create_skill_completion))
 }
 ```
 
@@ -745,10 +661,10 @@ Test rules: `backend/CLAUDE.md`. `clippy.toml` already allows `unwrap`/`expect` 
 ```rust
 // tests/support/mod.rs — in-memory port (the one allowed mod.rs)
 #[derive(Debug, Default)]
-pub struct InMemoryPaths(Mutex<Vec<PathVersion>>);
+pub struct InMemoryUserPathRepository(Mutex<Vec<PathVersion>>);
 
 #[async_trait]
-impl PathRepository for InMemoryPaths {
+impl UserPathRepository for InMemoryUserPathRepository {
     async fn latest(&self, user: UserId) -> Result<Option<PathVersion>, RepoError> {
         let versions = self.0.lock().map_err(|e| RepoError::Corrupt(e.to_string()))?;
         Ok(versions.iter().filter(|v| v.user == user).max_by_key(|v| v.number).cloned())
@@ -759,7 +675,7 @@ impl PathRepository for InMemoryPaths {
         let count = versions.iter().filter(|v| v.user == plan.user).count();
         let latest = i32::try_from(count).map_err(|e| RepoError::Corrupt(e.to_string()))?;
         if latest != expected_version {
-            return Err(RepoError::Conflict { expected: expected_version });
+            return Err(RepoError::Conflict(format!("the path changed after version {expected_version}")));
         }
         let number = latest + 1;
         let version = plan.to_version(number);
@@ -770,7 +686,7 @@ impl PathRepository for InMemoryPaths {
 ```
 
 ```rust
-// tests/path_api.rs — HTTP through the real router, no database
+// tests/api/user_path.rs — HTTP through the real router, no database
 mod support;
 
 #[tokio::test]
@@ -797,40 +713,8 @@ asserts `source: "fallback"`. `tests/architecture.rs` must keep passing.
 
 ## 13. Security hardening for the router
 
-```rust
-// src/api/hardening.rs — applied once in lib.rs: harden(router, config.dev_cors_origin.as_deref())
-use std::time::Duration;
-use axum::{Router, http::{HeaderName, HeaderValue, Method, StatusCode, header}};
-use tower_http::{
-    cors::CorsLayer, limit::RequestBodyLimitLayer, set_header::SetResponseHeaderLayer,
-    timeout::TimeoutLayer,
-};
-
-pub fn harden(router: Router, dev_cors_origin: Option<&str>) -> Router {
-    let mut router = router
-        .layer(RequestBodyLimitLayer::new(64 * 1024))
-        .layer(TimeoutLayer::with_status_code(StatusCode::REQUEST_TIMEOUT, Duration::from_secs(30)))
-        .layer(SetResponseHeaderLayer::overriding(header::X_CONTENT_TYPE_OPTIONS, HeaderValue::from_static("nosniff")))
-        .layer(SetResponseHeaderLayer::overriding(header::X_FRAME_OPTIONS, HeaderValue::from_static("DENY")))
-        .layer(SetResponseHeaderLayer::overriding(header::REFERRER_POLICY, HeaderValue::from_static("no-referrer")))
-        .layer(SetResponseHeaderLayer::overriding(
-            HeaderName::from_static("content-security-policy"),
-            HeaderValue::from_static(
-                "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'",
-            ),
-        ));
-    // CORS only when explicitly configured (the Vite dev server); same-origin in production.
-    if let Some(origin) = dev_cors_origin.and_then(|o| o.parse::<HeaderValue>().ok()) {
-        router = router.layer(
-            CorsLayer::new()
-                .allow_origin(origin)
-                .allow_methods([Method::GET, Method::POST, Method::PUT, Method::DELETE])
-                .allow_headers([header::CONTENT_TYPE]),
-        );
-    }
-    router
-}
-```
+Real code: `src/api/hardening.rs` (`harden()`); input limits and per-field messages:
+`src/domain/validation.rs` (`FieldErrors`).
 
 Which limits and headers to use: `AGENTS.md` → "Security". Input validation shape (in a service):
 
@@ -870,23 +754,23 @@ Idempotent "mark done" shape:
 
 ```rust
 sqlx::query(
-    "INSERT INTO skill_progress (user_id, skill_id, level_reached, status, done_at)
+    "INSERT INTO skill_completions (user_id, skill_id, level_reached, status, done_at)
      VALUES ($1, $2, $3, 'done', now())
      ON CONFLICT (user_id, skill_id)
-     DO UPDATE SET level_reached = GREATEST(skill_progress.level_reached, EXCLUDED.level_reached),
+     DO UPDATE SET level_reached = GREATEST(skill_completions.level_reached, EXCLUDED.level_reached),
                    status = 'done',
-                   done_at = COALESCE(skill_progress.done_at, EXCLUDED.done_at)",
+                   done_at = COALESCE(skill_completions.done_at, EXCLUDED.done_at)",
 )
 ```
 
 Constraint shapes for a migration (example):
 
 ```sql
-ALTER TABLE path_versions ADD CONSTRAINT path_versions_user_number UNIQUE (user_id, number);
-ALTER TABLE skill_progress ADD CONSTRAINT skill_progress_user_skill UNIQUE (user_id, skill_id);
-CREATE UNIQUE INDEX goals_one_active_per_user ON goals (user_id) WHERE active;
+ALTER TABLE user_paths ADD CONSTRAINT path_versions_user_number UNIQUE (user_id, number);
+ALTER TABLE skill_completions ADD CONSTRAINT skill_progress_user_skill UNIQUE (user_id, skill_id);
+CREATE UNIQUE INDEX user_goals_one_active_per_user ON user_goals (user_id) WHERE active;
 ALTER TABLE user_skills ADD CONSTRAINT user_skills_level CHECK (level BETWEEN 1 AND 5);
-ALTER TABLE skill_progress ADD CONSTRAINT skill_progress_status
+ALTER TABLE skill_completions ADD CONSTRAINT skill_progress_status
     CHECK (status IN ('todo', 'in_progress', 'done', 'skipped'));
 ```
 

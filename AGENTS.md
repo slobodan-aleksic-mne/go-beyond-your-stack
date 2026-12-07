@@ -81,19 +81,21 @@ go-beyond-your-stack/
 │   │                               resources.json, relations, aliases, roles, stacks, stack_tiers
 │   ├── src/
 │   │   ├── main.rs  lib.rs  config.rs  telemetry.rs  state.rs  error.rs
-│   │   ├── domain.rs        domain/        pure rules: ids skill graph goal gap path progress replan content
+│   │   ├── domain.rs        domain/        entity types (<parent>_<entity>) + rules: graph replan paging validation
 │   │   ├── ports.rs         ports/         contracts: repositories/ (one per entity), llm, clock,
 │   │   │                                   fallback_catalog
 │   │   ├── services.rs      services/      use cases as structs, one per route file (backend/
 │   │   │                                   CLAUDE.md "Naming across layers"), + prompts.rs
-│   │   ├── repositories.rs  repositories/  postgres/ (one per entity) + seed.rs
+│   │   ├── repositories.rs  repositories/  postgres/ (one per stored entity) + seed.rs
 │   │   ├── llm.rs           llm/           resilient json openai fake failing fallback
-│   │   └── api.rs           api/           routes.rs handlers/ dto/
+│   │   └── api.rs           api/           routes.rs routes/ handlers/ dto/ (35 files each), extract
+│   │                                       paging hardening
 │   └── tests/
-│       ├── support/mod.rs   in-memory ports, Ana fixtures, test app
 │       ├── architecture.rs  layer rules as a test
-│       ├── domain_rules.rs  cross-module business scenarios
-│       └── profile_api.rs  gap_api.rs  path_api.rs  replan_api.rs  llm_fallback_api.rs
+│       ├── domain_rules.rs  cross-entity business scenarios
+│       ├── llm_fallback.rs  every AI spot with the failing client
+│       ├── api.rs  api/     one API test binary, one file per route file (user_goal.rs …)
+│       └── support/         mod.rs (test app), ana.rs, in_memory/ (InMemory<Name>Repository)
 └── frontend/
     ├── CLAUDE.md  package.json  tsconfig.json  vite.config.ts
     └── src/
@@ -305,8 +307,10 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   every resource segment plural, kebab-case for two words (`checklist-items`), each id named
   after its entity in the singular (`{user_id}`, `{skill_id}`), no singular segments. An id may use
   the last word of a dashed segment when it is the same entity (`checklist-items/{item_id}`,
-  `home-stacks/{stack_id}`). Route files group a root entity with its dashed family (`goals` and
-  `goal-…` in `goal.rs`; see backend/CLAUDE.md). An id after a collection is always that collection's
+  `home-stacks/{stack_id}`). Every layer names a route's file `<parent>_<entity>` after the nearest id in
+  its path, the user included (`…/users/{user_id}/goals` → `user_goal.rs`, `…/goal-previews` →
+  `user_goal_preview.rs`, `/v1/goal-stacks` → `goal_stack.rs`): handlers, DTOs, services,
+  repositories, tables and tests use that same name (backend/CLAUDE.md "Naming across layers"). An id after a collection is always that collection's
   own id; a resource that belongs to another entity nests under it
   (`…/paths/{path_id}/progress-reports`, never `…/progress-reports/{path_id}`). Everything
   about a skill the user learns hangs under that skill: `/api/v1/users/{user_id}/skills/{skill_id}/contents`,
