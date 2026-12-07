@@ -52,7 +52,9 @@ Every folder has a sibling file with only `mod` / `pub use` lines (`domain.rs`, 
 `api/routes/`, `api/handlers/` and `api/dto/` have one file per root entity, named in the
 singular: every path family that starts with that entity lives there (`goal.rs` holds
 `/v1/goal-stacks`, `/v1/goal-roles`, `…/goals`, `…/goal-options`, `…/goal-previews`). Never group
-routes by "public" or "catalog" (the user rejected it).
+routes by "public", "catalog" or "learning" (the user rejected them): a group name must be an
+entity in the path. A resource nested under another entity's id gets its own file named after its
+own segment (`…/skills/{skill_id}/contents` → `content.rs`, `…/checklist-items` → `checklist_item.rs`).
 
 ## Layer rules (enforced by tests/architecture.rs)
 
