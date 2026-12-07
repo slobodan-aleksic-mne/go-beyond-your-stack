@@ -1,0 +1,59 @@
+//! One adapter per port, chosen here and shared by every service that needs it.
+
+use std::sync::Arc;
+
+use sqlx::PgPool;
+
+use crate::domain::stack_catalog::StackCatalog;
+use crate::ports::{
+    Clock, JobTitleRepository, SessionRepository, SkillRepository, UserProjectRepository,
+    UserRepository, UserRoleRepository, UserSettingRepository, UserSkillRepository,
+};
+use crate::repositories::postgres::{
+    PgJobTitleRepository, PgSessionRepository, PgSkillRepository, PgUserProjectRepository,
+    PgUserRepository, PgUserRoleRepository, PgUserSettingRepository, PgUserSkillRepository,
+};
+
+/// One adapter per port (the repositories and the clock), shared by every service that needs it.
+#[derive(Debug, Clone)]
+pub struct Repositories {
+    /// `users`.
+    pub users: Arc<dyn UserRepository>,
+    /// The settings columns of `users`.
+    pub user_settings: Arc<dyn UserSettingRepository>,
+    /// `user_skills`.
+    pub user_skills: Arc<dyn UserSkillRepository>,
+    /// `sessions`.
+    pub sessions: Arc<dyn SessionRepository>,
+    /// `skills`.
+    pub skills: Arc<dyn SkillRepository>,
+    /// `job_titles`.
+    pub job_titles: Arc<dyn JobTitleRepository>,
+    /// `user_roles`.
+    pub user_roles: Arc<dyn UserRoleRepository>,
+    /// `user_projects`.
+    pub user_projects: Arc<dyn UserProjectRepository>,
+    /// The date (tests fix it).
+    pub clock: Arc<dyn Clock>,
+    /// The stack catalog, read from the seed files at startup.
+    pub catalog: Arc<StackCatalog>,
+}
+
+impl Repositories {
+    /// Postgres repositories over `pool`, with `clock` and `catalog`.
+    #[must_use]
+    pub fn postgres(pool: &PgPool, clock: Arc<dyn Clock>, catalog: Arc<StackCatalog>) -> Self {
+        Self {
+            users: Arc::new(PgUserRepository::new(pool.clone())),
+            user_settings: Arc::new(PgUserSettingRepository::new(pool.clone())),
+            user_skills: Arc::new(PgUserSkillRepository::new(pool.clone())),
+            sessions: Arc::new(PgSessionRepository::new(pool.clone())),
+            skills: Arc::new(PgSkillRepository::new(pool.clone())),
+            job_titles: Arc::new(PgJobTitleRepository::new(pool.clone())),
+            user_roles: Arc::new(PgUserRoleRepository::new(pool.clone())),
+            user_projects: Arc::new(PgUserProjectRepository::new(pool.clone())),
+            clock,
+            catalog,
+        }
+    }
+}

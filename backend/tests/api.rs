@@ -4,7 +4,10 @@
 mod support;
 
 mod api {
+    mod goal_role;
+    mod goal_stack;
     mod health;
+    mod home_stack;
     mod job_title;
     mod session;
     mod skill;

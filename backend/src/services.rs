@@ -2,7 +2,10 @@
 //! and the one error type they all return.
 
 pub mod experience;
+pub mod goal_role;
+pub mod goal_stack;
 pub mod health;
+pub mod home_stack;
 pub mod job_title;
 pub mod session;
 pub mod skill;
@@ -13,7 +16,10 @@ pub mod user_setting;
 pub mod user_skill;
 pub mod user_skill_option;
 
+pub use goal_role::GoalRoleService;
+pub use goal_stack::GoalStackService;
 pub use health::HealthService;
+pub use home_stack::HomeStackService;
 pub use job_title::JobTitleService;
 pub use session::SessionService;
 pub use skill::SkillService;

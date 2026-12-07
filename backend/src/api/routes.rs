@@ -1,6 +1,9 @@
 //! Every resource router, merged in ROUTES.md order. Axum 0.8 `{param}` syntax.
 
+pub mod goal_role;
+pub mod goal_stack;
 pub mod health;
+pub mod home_stack;
 pub mod job_title;
 pub mod session;
 pub mod skill;
@@ -21,6 +24,9 @@ pub fn router() -> Router<AppState> {
     Router::new()
         .merge(health::router())
         .merge(skill::router())
+        .merge(home_stack::router())
+        .merge(goal_stack::router())
+        .merge(goal_role::router())
         .merge(job_title::router())
         .merge(user::router())
         .merge(session::router())

@@ -17,6 +17,16 @@ impl StackDistance {
     /// Every distance, nearest first.
     pub const ALL: [Self; 3] = [Self::Close, Self::Medium, Self::Far];
 
+    /// The word the client shows ("Close").
+    #[must_use]
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Close => "Close",
+            Self::Medium => "Medium",
+            Self::Far => "Far",
+        }
+    }
+
     /// The text stored in `stack_distances.distance` and used as the key in `stack_tiers.json`.
     #[must_use]
     pub fn as_str(self) -> &'static str {
@@ -62,6 +72,7 @@ mod tests {
                 Some(distance)
             );
             assert_eq!(distance.to_string(), distance.as_str());
+            assert_eq!(distance.label().to_lowercase(), distance.as_str());
         }
         let unknown = "near".parse::<StackDistance>().unwrap_err();
         assert_eq!(unknown.to_string(), "unknown stack distance: near");

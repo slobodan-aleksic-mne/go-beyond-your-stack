@@ -8,6 +8,7 @@ use uuid::Uuid;
 use crate::domain::SkillId;
 
 pub mod content;
+pub mod fit;
 pub mod from_graph;
 mod graph_step;
 pub mod language;

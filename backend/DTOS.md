@@ -62,10 +62,10 @@ name in PascalCase (`user_goal.rs` → `UserGoal`, `UserGoalList`, `UserGoalCrea
 | `health.rs` | 1 | – | `Health` | `AiStatus` |
 | `paging.rs` | shared | `PageQuery` | `Page<T>` | `OptionPage<T>` |
 | `skill.rs` | 2 | `SkillQuery` | `SkillPage` | `OptionPage<SkillOption>` |
-| `home_stack.rs` | 3 | `HomeStackQuery` | `HomeStackPage` | `OptionPage<StackOption>` |
+| `home_stack.rs` | 3 | – (`PageQuery`) | `HomeStackPage` | `OptionPage<StackOption>` |
 | | 4 | – | `HomeStack` | `HomeStackCard` |
 | `goal_stack.rs` | 5 | `GoalStackQuery` | `GoalStackPage` | `OptionPage<StackOption>` |
-| `goal_role.rs` | 6 | `GoalRoleQuery` | `GoalRolePage` | `OptionPage<SelectOption>` |
+| `goal_role.rs` | 6 | – (`PageQuery`) | `GoalRolePage` | `OptionPage<SelectOption>` |
 | `job_title.rs` | 7 | – (`PageQuery`) | `JobTitlePage` | `OptionPage<SelectOption>` |
 | `stack_suggestion.rs` | 8 | `StackSuggestionCreate` | `StackSuggestion` | `StackSuggestions` |
 | `onboarding_option.rs` | 9 | – | `OnboardingOptionList` | `OnboardingOptions` |

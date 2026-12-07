@@ -40,9 +40,9 @@ pub fn catalog(dir: &Path) -> Result<StackCatalog, RepoError> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::domain::SkillSource;
     use crate::domain::graph::Category;
     use crate::domain::stack_catalog::{StackCatalog, goal_label, graph_key};
+    use crate::domain::{SkillSource, StackDistance};
     use crate::repositories::seed::files::tests::seed_dir_with;
 
     fn catalog_with(replaced: &[(&str, &str)]) -> Result<StackCatalog, String> {
@@ -224,5 +224,133 @@ mod tests {
             include_str!("../../../seed/language_goals.json").replace("\"go\": {", "\"gone\": {");
         let catalog = catalog_with(&[("language_goals.json", &goals)]).unwrap();
         assert!(catalog.plans.contains_key("go") && !catalog.plans.contains_key("go-lang"));
+    }
+
+    #[test]
+    fn home_stacks_read_older_labels_and_show_their_distances() {
+        let catalog = catalog_with(&[]).unwrap();
+        let label = |raw: &str| catalog.home_chain(raw).map(|c| c.label.as_str());
+        assert_eq!(label("Python / Django"), Some("Python / Django"));
+        assert_eq!(
+            label("TypeScript / Angular"),
+            Some("JavaScript / TypeScript / Angular")
+        );
+        assert_eq!(
+            label("Node.js / Express"),
+            Some("JavaScript / Node.js / Express.js")
+        );
+        assert_eq!(label("C# (.NET)"), Some("C#"));
+        assert_eq!(label(""), None);
+        assert_eq!(label("Cobol"), None);
+        let choices = catalog.home_choices();
+        let js = &choices[0];
+        assert_eq!(
+            js.description,
+            "Close to Python, PHP · far from Rust, Elixir"
+        );
+        assert_eq!((js.hint.as_deref(), js.depth), (Some("Language"), 0));
+        let express = choices
+            .iter()
+            .find(|c| c.label.ends_with("Express.js"))
+            .unwrap();
+        assert_eq!(express.detail, "JavaScript → Node.js → Express.js");
+        assert_eq!(express.hint, None);
+        let card = catalog.home_card("Python / Django").unwrap();
+        assert_eq!(card.kind, "Framework on Python");
+        assert_eq!(
+            card.summary,
+            "Close: TypeScript (Node.js), PHP · Medium: Java, Kotlin, Go · Far: Rust, Elixir"
+        );
+        assert_eq!(card.skills.len(), 2);
+        let rust = catalog.home_card("Rust").unwrap();
+        assert!(rust.description.starts_with("The language you know best"));
+        assert!(catalog.home_card("Cobol").is_none());
+        let empty = catalog_with(&[("stack_tiers.json", "{}")]).unwrap();
+        let ruby = empty.home_card("Ruby").unwrap();
+        assert!(ruby.summary.contains("Close: —"), "{}", ruby.summary);
+    }
+
+    #[test]
+    fn goal_stacks_leave_out_the_home_row_and_rank_by_distance() {
+        let catalog = catalog_with(&[]).unwrap();
+        let goals = catalog.goal_choices("Python / Django");
+        assert!(goals.iter().all(|g| !g.label.starts_with("Python")));
+        let find = |value: &str| goals.iter().find(|g| g.value == value).unwrap();
+        let elixir = find("elixir");
+        assert_eq!(
+            elixir.hint.as_deref(),
+            Some("Framework · Far · 38% head start")
+        );
+        assert_eq!(
+            elixir.description,
+            "Phoenix on Elixir, with carry-over notes from your stack."
+        );
+        assert!(
+            elixir
+                .detail
+                .starts_with("38% head start · 8 core skills · Elixir syntax")
+        );
+        assert_eq!(
+            find("rust-lang").hint.as_deref(),
+            Some("Language · Far · 26% head start")
+        );
+        assert_eq!(
+            find("g-javascript-typescript").hint.as_deref(),
+            Some("Language · Close · 0% head start")
+        );
+        assert_eq!(
+            find("g-ruby").description,
+            "Ruby on its own: the language, its tests and a small tool."
+        );
+        assert_eq!(
+            find("g-php-wordpress").description,
+            "WordPress on PHP, from the skill graph."
+        );
+        let at = |value: &str| goals.iter().position(|g| g.value == value).unwrap();
+        assert!(at("php") < at("java") && at("java") < at("elixir"));
+        let all = catalog.goal_choices("");
+        assert_eq!(
+            all.iter()
+                .find(|g| g.value == "elixir")
+                .unwrap()
+                .hint
+                .as_deref(),
+            Some("Framework · 38% head start")
+        );
+        assert!(all.iter().any(|g| g.label == "Python / Django"));
+        let one = catalog.goal_choices("JavaScript");
+        assert_eq!(
+            one.iter()
+                .find(|g| g.value == "php")
+                .unwrap()
+                .hint
+                .as_deref(),
+            Some("Framework · Close · 0% head start")
+        );
+    }
+
+    #[test]
+    fn distances_follow_the_tiers_table() {
+        let catalog = catalog_with(&[]).unwrap();
+        assert_eq!(
+            catalog
+                .distance("TypeScript (Node.js)", "g-javascript")
+                .map(StackDistance::label),
+            Some("Close")
+        );
+        assert_eq!(
+            catalog
+                .distance("Python", "g-ruby")
+                .map(StackDistance::label),
+            Some("Far"),
+            "unlisted is far"
+        );
+        assert_eq!(
+            catalog.distance("", "rust"),
+            None,
+            "no home stack, no distance"
+        );
+        assert_eq!(catalog.distance("Python", "nope"), None);
+        assert_eq!(catalog.goal_row("elixir"), Some("Elixir"));
     }
 }

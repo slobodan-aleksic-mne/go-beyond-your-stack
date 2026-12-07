@@ -14,6 +14,7 @@ src/
   telemetry.rs       tracing subscriber setup
   clock.rs           SystemClock: the Clock adapter (tests use a FixedClock)
   state.rs           AppState (services only) + AppState::build(): the composition root
+    repositories.rs  Repositories: one adapter per port, plus the StackCatalog
   error.rs           ApiError: ServiceError → HTTP status + JSON body
   domain/            pure rules and types; unit tests at the bottom of each file
     entity types, <parent>_<entity> like every layer: ids skill user user_skill user_role
@@ -22,6 +23,10 @@ src/
     graph replan paging validation stack_tier demo (Ana, the one demo source), span (role and
     project years), experience (skill links, profile merge), skill_use (derived skill years)
     graph/           check.rs (GraphError, cycles) combine.rs (skills + kinds → Graph) kinds.rs
+    stack_plan/      plan types (seed/stack_plans.json), language-only plans, graph-built
+                     plans, head start (fit.rs), order reasons (why.rs)
+    stack_catalog/   built once at startup from seed/ (D16): stack + plan skills, chains,
+                     every goal's plan, home and goal stack choices, distances
   ports/             contracts the services need
     repositories/    one file per repository (see "Naming across layers") + RepoError
     llm.rs           trait LlmClient, LlmError, LlmRequest/LlmResponse

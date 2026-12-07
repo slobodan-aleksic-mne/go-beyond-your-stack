@@ -192,7 +192,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** `seed/stack_plans.json` and `seed/language_goals.json` (copied from the mock); a plan skill the graph has links to it by name (`graph`), any other is a `plan` skill with a UUID v5 from `plan:<stack>:<id>`. Chains without a plan get one built from the graph.
 - **Why:** keeps the demo and the curated notes, no new tables, idempotent reseeding. Trade-off: plans are edited as JSON, and every plan is written from a Python / Django home.
 - **Agent's role:** the agent found the graph cannot carry the demo and proposed the catalog; the user had already asked for curated content and graph-built plans in AGENTS.md.
-- **Commits:** `cd20b1e` · **Looking back:** TBD
+- **Commits:** `cd20b1e`, `05b8e87` · **Looking back:** TBD
 
 ## Anything else
 

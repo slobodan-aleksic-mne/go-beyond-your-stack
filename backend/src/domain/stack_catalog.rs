@@ -11,10 +11,15 @@ use crate::domain::stack_plan::{StackPlan, from_graph::graph_plan};
 use crate::domain::{SkillSource, StackDistance};
 
 pub mod chain;
+pub mod choice;
+mod distance;
 pub mod file;
+pub mod goal;
+pub mod home;
 mod resolve;
 
 pub use chain::{StackChain, StackRow, chain_children, chains, graph_key};
+pub use choice::{HomeStackCard, StackChoice};
 pub use file::{PlanFile, StackSkillRow};
 
 /// The suffix of a language-only goal: "rust" → "rust-lang".

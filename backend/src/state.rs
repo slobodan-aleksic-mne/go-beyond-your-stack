@@ -1,4 +1,5 @@
 //! The composition root: the only module that chooses adapters and builds services.
+
 use std::sync::Arc;
 
 use sqlx::PgPool;
@@ -6,18 +7,15 @@ use sqlx::PgPool;
 use crate::clock::SystemClock;
 use crate::config::{Config, LlmProvider};
 use crate::domain::stack_catalog::StackCatalog;
-use crate::ports::{
-    Clock, JobTitleRepository, SessionRepository, SkillRepository, UserProjectRepository,
-    UserRepository, UserRoleRepository, UserSettingRepository, UserSkillRepository,
-};
-use crate::repositories::postgres::{
-    PgJobTitleRepository, PgSessionRepository, PgSkillRepository, PgUserProjectRepository,
-    PgUserRepository, PgUserRoleRepository, PgUserSettingRepository, PgUserSkillRepository,
-};
 use crate::services::{
-    HealthService, JobTitleService, SessionService, SkillService, UserProjectService,
-    UserRoleService, UserService, UserSettingService, UserSkillOptionService, UserSkillService,
+    GoalRoleService, GoalStackService, HealthService, HomeStackService, JobTitleService,
+    SessionService, SkillService, UserProjectService, UserRoleService, UserService,
+    UserSettingService, UserSkillOptionService, UserSkillService,
 };
+
+mod repositories;
+
+pub use repositories::Repositories;
 
 /// What every handler receives: services only, one field per route file, named like the file
 /// (backend/CLAUDE.md "Naming across layers").
@@ -27,6 +25,12 @@ pub struct AppState {
     pub health: Arc<HealthService>,
     /// `/api/v1/skills`.
     pub skill: Arc<SkillService>,
+    /// `/api/v1/home-stacks`.
+    pub home_stack: Arc<HomeStackService>,
+    /// `/api/v1/goal-stacks`.
+    pub goal_stack: Arc<GoalStackService>,
+    /// `/api/v1/goal-roles`.
+    pub goal_role: Arc<GoalRoleService>,
     /// `/api/v1/job-titles`.
     pub job_title: Arc<JobTitleService>,
     /// `/api/v1/users`.
@@ -45,50 +49,6 @@ pub struct AppState {
     pub user_project: Arc<UserProjectService>,
 }
 
-/// One adapter per port (the repositories and the clock), shared by every service that needs it.
-#[derive(Debug, Clone)]
-pub struct Repositories {
-    /// `users`.
-    pub users: Arc<dyn UserRepository>,
-    /// The settings columns of `users`.
-    pub user_settings: Arc<dyn UserSettingRepository>,
-    /// `user_skills`.
-    pub user_skills: Arc<dyn UserSkillRepository>,
-    /// `sessions`.
-    pub sessions: Arc<dyn SessionRepository>,
-    /// `skills`.
-    pub skills: Arc<dyn SkillRepository>,
-    /// `job_titles`.
-    pub job_titles: Arc<dyn JobTitleRepository>,
-    /// `user_roles`.
-    pub user_roles: Arc<dyn UserRoleRepository>,
-    /// `user_projects`.
-    pub user_projects: Arc<dyn UserProjectRepository>,
-    /// The date (tests fix it).
-    pub clock: Arc<dyn Clock>,
-    /// The stack catalog, read from the seed files at startup.
-    pub catalog: Arc<StackCatalog>,
-}
-
-impl Repositories {
-    /// Postgres repositories over `pool`, with `clock` and `catalog`.
-    #[must_use]
-    pub fn postgres(pool: &PgPool, clock: Arc<dyn Clock>, catalog: Arc<StackCatalog>) -> Self {
-        Self {
-            users: Arc::new(PgUserRepository::new(pool.clone())),
-            user_settings: Arc::new(PgUserSettingRepository::new(pool.clone())),
-            user_skills: Arc::new(PgUserSkillRepository::new(pool.clone())),
-            sessions: Arc::new(PgSessionRepository::new(pool.clone())),
-            skills: Arc::new(PgSkillRepository::new(pool.clone())),
-            job_titles: Arc::new(PgJobTitleRepository::new(pool.clone())),
-            user_roles: Arc::new(PgUserRoleRepository::new(pool.clone())),
-            user_projects: Arc::new(PgUserProjectRepository::new(pool.clone())),
-            clock,
-            catalog,
-        }
-    }
-}
-
 impl AppState {
     /// Every service on Postgres over `pool`, with the system clock and `catalog`.
     #[must_use]
@@ -103,6 +63,7 @@ impl AppState {
     #[must_use]
     pub fn with(config: &Config, r: Repositories) -> Self {
         let is_ai_configured = config.llm.provider != LlmProvider::Failing;
+        let job_title = Arc::new(JobTitleService::new(r.job_titles.clone()));
         let user = Arc::new(UserService::new(
             r.users.clone(),
             r.user_skills.clone(),
@@ -111,7 +72,10 @@ impl AppState {
         Self {
             health: Arc::new(HealthService::new(is_ai_configured)),
             skill: Arc::new(SkillService::new(r.skills.clone())),
-            job_title: Arc::new(JobTitleService::new(r.job_titles.clone())),
+            home_stack: Arc::new(HomeStackService::new(r.catalog.clone())),
+            goal_stack: Arc::new(GoalStackService::new(r.catalog.clone())),
+            goal_role: Arc::new(GoalRoleService::new(job_title.clone())),
+            job_title,
             user_role: Arc::new(UserRoleService::new(
                 r.users.clone(),
                 r.user_roles.clone(),

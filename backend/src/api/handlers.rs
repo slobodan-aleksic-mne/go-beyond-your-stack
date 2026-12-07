@@ -1,6 +1,9 @@
 //! Thin handlers, one file per route file: extract, call one service, convert to a DTO.
 
+pub mod goal_role;
+pub mod goal_stack;
 pub mod health;
+pub mod home_stack;
 pub mod job_title;
 pub mod session;
 pub mod skill;
