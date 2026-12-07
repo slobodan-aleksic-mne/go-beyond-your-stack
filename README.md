@@ -10,13 +10,30 @@ developer already knows, and the app keeps working when the LLM fails.
 
 ## The five capabilities
 
-| Capability | Where to see it | Where it lives |
+| Capability | Where to see it | Where it lives (`backend/src/`) |
 | --- | --- | --- |
-| Skill profile | Onboarding wizard, Profile, Change goal | `backend/src/services/profile.rs`, `services/goal.rs` |
-| Gap analysis | Gap page: skill tree, add and remove, role and project goals | `backend/src/domain/gap.rs`, `services/gap.rs` |
-| Learning path | Path page | `backend/src/domain/path.rs`, `services/path.rs` |
-| Progress check | Progress page: done, level dialog, what comes next, version diff | `domain/progress.rs`, `domain/replan.rs` |
-| Agent feature | AI on/off in the header chip; on Progress the step's AI lesson, explain-more answers and the level quiz; transfer notes, suggested skills; labelled fallbacks when off | `services/content.rs`, `services/quiz.rs`, `backend/src/llm/` |
+| Skill profile | Onboarding wizard; Profile: skills, levels, jobs and projects, the goal | `domain/user_skill.rs`, `domain/user_goal.rs`, `services/user.rs`, `services/user_goal.rs` |
+| Gap analysis | Gap: the list of missing skills (add, remove), a project's suggestions, the skill tree | `domain/graph/`, `domain/user_gap_item/`, `services/user_gap_item.rs` |
+| Learning path | Path: timeline, steps with the reason for their place, week plan | `domain/stack_plan/`, `domain/user_path/`, `services/user_path.rs` |
+| Progress check | Progress: step done, level check, what comes next, what a new path version changes | `domain/path_progress_report/`, `services/path_progress_report.rs` |
+| Agent feature | The table below; the "AI online" chip in the header switches it off | `llm/`, `services/prompts.rs`, `services/skill_content.rs`, `services/project_skill.rs` |
+
+The goal type decides the skills: a **new stack** brings its plan, a **role** adds 2–5 skills of its
+own, and a **project** gets skills suggested from its description, which you approve.
+
+### What the AI changes
+
+| Where | With the AI | Switched off or failing |
+| --- | --- | --- |
+| A step's notes | Explains the new skill through what you know, with a lesson | A labelled template |
+| Explain more | Answers three fixed questions | Not offered; a failed call says why |
+| Level check | A five-question quiz suggests your level | You pick the level |
+| Project goal | Suggests skills from the description | Matches its words, labelled |
+| Choosing a stack | Up to three stacks with reasons | Matches the words, labelled |
+| Custom skill | Drafts it with a checklist | A labelled template |
+
+Every reply is checked before it is used, and suggested skills must exist in the skill graph. The
+model never scores a quiz, never writes a link and never runs code.
 
 ## Extensions
 
@@ -38,14 +55,13 @@ To use a real model, set in `.env` (any OpenAI-compatible API, including a local
 ```
 LLM_PROVIDER=real
 LLM_BASE_URL=https://api.anthropic.com/v1/   # Claude; or https://api.openai.com/v1, or Ollama
-LLM_MODEL=claude-sonnet-5-5                  # or claude-haiku-5-5, or your provider's model
+LLM_MODEL=claude-haiku-5-5                   # or your provider's model
 LLM_API_KEY=<key>
 ```
 
 To see the fallback, open the "AI online" chip in the header and switch the AI off (the chip then
-says "AI off"): every AI feature falls back to deterministic content, labelled in the UI, and the
-level quiz becomes a level picker. The switch is a demo control, enabled by config. Without it, set
-`LLM_PROVIDER=failing` and restart for the same effect.
+says "AI off"): every AI feature falls back to fixed content, labelled in the UI, and the level quiz
+becomes a level picker. Setting `LLM_PROVIDER=failing` and restarting shows a full outage.
 
 ## Development
 
@@ -93,5 +109,13 @@ Built with Claude Code. Agent configuration is in the repo: `AGENTS.md`, `CLAUDE
 - English only.
 - Stack plans, code comparisons and quiz fallbacks cover the stacks in the seed data; other graph
   chains get a plan generated from the skill graph.
-- Curated resources are a small hand-checked list in `backend/seed/resources.json`.
-- The AI on/off switch is a demo control, not a production feature.
+- Curated links and the skills each role adds are hand-picked lists in `backend/seed/`.
+- AI suggestions are limited to the skill graph's 100 skills; anything else is added as a custom
+  skill.
+- `cargo audit` lists two entries: SQLite (only in the lock file, never compiled) and `chrono`
+  (unmaintained, no known vulnerability).
+
+## What's next
+
+- A second AI provider as an automatic fallback: one more `Provider` next to the current ones.
+- CV import, learning a skill for one specific job, accounts.

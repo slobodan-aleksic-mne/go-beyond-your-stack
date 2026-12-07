@@ -60,7 +60,7 @@ layers, CI/CD, deployment or a multi-crate workspace. Do not add those.
 
 ## Stack
 
-- `backend/`: Rust (edition 2024), Axum 0.8, sqlx 0.9 (PostgreSQL), tokio, serde, schemars 1,
+- `backend/`: Rust (edition 2024), Axum 0.8, sqlx 0.9 (PostgreSQL), tokio, serde,
   uuid (v5, v7), thiserror, async-trait, tracing, reqwest 0.13, ts-rs 12, tower-http 0.7.
 - `frontend/`: React, Vite, TypeScript, TanStack Query, React Router, Tailwind, shadcn/ui.
 - PostgreSQL 17 and the app run in Docker Compose: `docker compose up --build` runs everything.
