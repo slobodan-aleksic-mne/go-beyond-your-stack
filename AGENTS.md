@@ -300,6 +300,12 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   (`GET /api/goal-roles`), the stack from the goal stack list (a language, or a framework under
   it); "Backend Engineer" + Django is the role goal "Backend Engineer · Python / Django" on that
   stack's graph. There are no fixed stack-specific roles.
+- **REST paths follow one pattern:** `/api/v1/<entities>/{<entity>_id}/<entities>/{<entity>_id}…`:
+  every resource segment plural, kebab-case for two words (`checklist-items`), each id named
+  after its entity in the singular (`{user_id}`, `{skill_id}`), no singular segments. Everything
+  about a skill the user learns hangs under that skill: `/api/v1/users/{user_id}/skills/{skill_id}/contents`,
+  `…/quizzes`, `…/checklist-items`, `…/explanations`. Never `/path/steps/…` or `/progress-steps/…`
+  (the user rejected both).
 - **Dropdown options are paged:** every list a dropdown shows has an endpoint taking `q`, `cursor`
   and `limit` (1–50) that searches and returns `{ items, nextCursor, total }`.
 - **A finished goal joins the profile:** skills finished on a path show on Profile → Skills
