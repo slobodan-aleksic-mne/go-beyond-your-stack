@@ -192,7 +192,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** recompute: steps = catalog plan + gap edits, fitted to the profile and to skills finished on other goals; a step is done when its skill's reached level meets the target. Versions count per goal and store their diff; steps are still saved per version for history.
 - **Why:** one source of truth for the order, so a seed fix reaches every user; switching back is free. Trade-off: a plan change in the seed can change a running path.
 - **Agent's role:** the agent proposed porting the mock's engine and the per-goal numbering (migration 0003); the user asked for it to run in Rust route by route.
-- **Commits:** filled in after committing · **Looking back:** TBD
+- **Commits:** `4fed7ea` · **Looking back:** TBD
 
 ## Anything else
 
