@@ -1,16 +1,13 @@
-import { PageHeader } from "@/components/PageHeader";
-import { GapList } from "@/features/gap-analysis/components/GapList";
-import { useCurrentUser } from "@/hooks/useCurrentUser";
+import { GapView } from "@/features/gap-analysis/components/GapView";
+import { JourneyGate } from "@/features/journey/components/JourneyGate";
+import { usePageUser } from "@/hooks/usePageUser";
 
+/** Gap analysis for the active goal. */
 export function GapPage() {
-  const userId = useCurrentUser();
+  const { userId } = usePageUser();
   return (
-    <>
-      <PageHeader
-        title="Skill gap"
-        description="The skills between you and your goal. Approve suggestions, remove what you don't need, and add what's missing."
-      />
-      <GapList userId={userId} />
-    </>
+    <JourneyGate userId={userId}>
+      <GapView userId={userId} />
+    </JourneyGate>
   );
 }
