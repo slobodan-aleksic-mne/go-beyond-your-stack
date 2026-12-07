@@ -174,6 +174,8 @@ Other ports: `LlmClient`, `FallbackCatalog`, `Clock`.
 - Log calls stay on one line (`tracing::info!(?report, "seeded")`): their field lines only run
   when a subscriber listens, so a split call leaves lines uncovered.
 - An async block a test never polls counts as uncovered: pass `std::future::ready(())`.
+- A DTO branch only a lib unit test reaches still counts as missed (the API test binary
+  compiles it uncovered and the merge keeps the miss): test DTO conversions from `tests/api/`.
 
 ## Rust rules
 

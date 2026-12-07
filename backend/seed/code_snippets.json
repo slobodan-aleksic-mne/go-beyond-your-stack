@@ -1,0 +1,79 @@
+{
+  "_comment": "Fixed code shown in step notes when a step has no hand-written pair: one small task (keep the even numbers, double them) per STACK_TIERS row, and one /health feature per graph framework (a server answers it, a UI shows it). The model never writes or runs code.",
+  "languages": {
+    "TypeScript (Node.js)": "function evensDoubled(xs: number[]): number[] {\n  return xs\n    .filter((x) => x % 2 === 0)\n    .map((x) => x * 2);\n}",
+    "JavaScript (Node.js)": "function evensDoubled(xs) {\n  return xs\n    .filter((x) => x % 2 === 0)\n    .map((x) => x * 2);\n}",
+    "Python": "def evens_doubled(xs: list[int]):\n    return [x * 2 for x in xs if x % 2 == 0]",
+    "PHP": "function evensDoubled(array $xs): array {\n    return array_map(fn($x) => $x * 2,\n        array_filter($xs, fn($x) => $x % 2 === 0));\n}",
+    "Ruby": "def evens_doubled(xs)\n  xs.select(&:even?).map { |x| x * 2 }\nend",
+    "Java": "List<Integer> evensDoubled(List<Integer> xs) {\n    return xs.stream().filter(x -> x % 2 == 0)\n        .map(x -> x * 2).toList();\n}",
+    "C# (.NET)": "List<int> EvensDoubled(List<int> xs) =>\n    xs.Where(x => x % 2 == 0)\n      .Select(x => x * 2)\n      .ToList();",
+    "Kotlin": "fun evensDoubled(xs: List<Int>): List<Int> =\n    xs.filter { it % 2 == 0 }.map { it * 2 }",
+    "Scala": "def evensDoubled(xs: List[Int]): List[Int] =\n  xs.filter(_ % 2 == 0).map(_ * 2)",
+    "Swift": "func evensDoubled(_ xs: [Int]) -> [Int] {\n    xs.filter { $0 % 2 == 0 }.map { $0 * 2 }\n}",
+    "Dart": "List<int> evensDoubled(List<int> xs) =>\n    xs.where((x) => x.isEven)\n      .map((x) => x * 2)\n      .toList();",
+    "Go": "func evensDoubled(xs []int) []int {\n\tout := []int{}\n\tfor _, x := range xs {\n\t\tif x%2 == 0 {\n\t\t\tout = append(out, x*2)\n\t\t}\n\t}\n\treturn out\n}",
+    "Rust": "fn evens_doubled(xs: &[i32]) -> Vec<i32> {\n    xs.iter()\n        .filter(|x| *x % 2 == 0)\n        .map(|x| x * 2)\n        .collect()\n}",
+    "C / C++": "std::vector<int> evensDoubled(const std::vector<int>& xs) {\n  std::vector<int> out;\n  for (int x : xs) if (x % 2 == 0) out.push_back(x * 2);\n  return out;\n}",
+    "Elixir": "def evens_doubled(xs) do\n  xs\n  |> Enum.filter(&(rem(&1, 2) == 0))\n  |> Enum.map(&(&1 * 2))\nend",
+    "Clojure": "(defn evens-doubled [xs]\n  (->> xs (filter even?) (map #(* 2 %))))"
+  },
+  "frameworks": {
+    "Node.js": {
+      "kind": "server",
+      "code": "import { createServer } from \"node:http\";\n\ncreateServer((req, res) => {\n  if (req.url === \"/health\") {\n    res.setHeader(\"Content-Type\", \"application/json\");\n    return res.end(JSON.stringify({ status: \"ok\" }));\n  }\n  res.statusCode = 404;\n  res.end();\n}).listen(3000);"
+    },
+    "Express.js": {
+      "kind": "server",
+      "code": "const app = express();\n\napp.get(\"/health\", (req, res) => {\n  res.json({ status: \"ok\" });\n});\n\napp.listen(3000);"
+    },
+    "Nest.js": {
+      "kind": "server",
+      "code": "@Controller(\"health\")\nexport class HealthController {\n  @Get()\n  check() {\n    return { status: \"ok\" };\n  }\n}"
+    },
+    "Django": {
+      "kind": "server",
+      "code": "def health(request):\n    return JsonResponse({\"status\": \"ok\"})\n\nurlpatterns = [path(\"health\", health)]"
+    },
+    "Flask": {
+      "kind": "server",
+      "code": "app = Flask(__name__)\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}"
+    },
+    "FastAPI": {
+      "kind": "server",
+      "code": "app = FastAPI()\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}"
+    },
+    "Spring Boot": {
+      "kind": "server",
+      "code": "@RestController\nclass HealthController {\n    @GetMapping(\"/health\")\n    Map<String, String> health() {\n        return Map.of(\"status\", \"ok\");\n    }\n}"
+    },
+    "Laravel": {
+      "kind": "server",
+      "code": "Route::get('/health', function () {\n    return response()->json(['status' => 'ok']);\n});"
+    },
+    "Next.js": {
+      "kind": "server",
+      "code": "// app/api/health/route.ts\nexport function GET() {\n  return Response.json({ status: \"ok\" });\n}"
+    },
+    "React.js": {
+      "kind": "ui",
+      "code": "function Health() {\n  const [status, setStatus] = useState(\"…\");\n  useEffect(() => {\n    fetch(\"/health\").then((r) => r.json()).then((d) => setStatus(d.status));\n  }, []);\n  return <p>API: {status}</p>;\n}"
+    },
+    "Angular": {
+      "kind": "ui",
+      "code": "@Component({ selector: \"app-health\", template: `<p>API: {{ status() }}</p>` })\nexport class HealthComponent {\n  status = toSignal(\n    inject(HttpClient).get<{ status: string }>(\"/health\").pipe(map((d) => d.status)),\n  );\n}"
+    },
+    "Vue.js": {
+      "kind": "ui",
+      "code": "<script setup>\nconst status = ref(\"…\");\nonMounted(async () => {\n  status.value = (await (await fetch(\"/health\")).json()).status;\n});\n</script>\n\n<template><p>API: {{ status }}</p></template>"
+    },
+    "Flutter": {
+      "kind": "ui",
+      "code": "FutureBuilder(\n  future: http.get(Uri.parse('/health')),\n  builder: (context, snap) => Text(\n    'API: ${snap.hasData ? jsonDecode(snap.data!.body)['status'] : '…'}',\n  ),\n)"
+    }
+  },
+  "aliases": {
+    "laravel-routing": "Laravel",
+    "spring-web": "Spring Boot"
+  }
+}

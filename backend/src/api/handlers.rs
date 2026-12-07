@@ -11,6 +11,7 @@ pub mod session;
 pub mod skill;
 pub mod skill_checklist_item;
 pub mod skill_completion;
+pub mod skill_content;
 pub mod user;
 pub mod user_gap_item;
 pub mod user_gap_preview;

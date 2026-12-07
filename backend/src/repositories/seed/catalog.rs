@@ -26,6 +26,7 @@ impl SeedFiles {
                 .collect(),
             plans: self.plans.clone(),
             language_goals: self.language_goals.clone(),
+            snippets: self.snippets.clone(),
         })
         .map_err(|error| RepoError::Corrupt(error.to_string()))?;
         Ok((graph, catalog))

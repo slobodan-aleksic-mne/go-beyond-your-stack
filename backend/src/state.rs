@@ -6,9 +6,9 @@ use crate::config::{Config, LlmProvider};
 use crate::services::{
     GoalRoleService, GoalStackService, HealthService, HomeStackService, JobTitleService,
     PathBadgeService, PathProgressReportService, SessionService, SkillChecklistItemService,
-    SkillCompletionService, SkillService, UserGapItemService, UserGapPreviewService,
-    UserGoalOptionService, UserGoalPreviewService, UserGoalService, UserPathService,
-    UserProjectService, UserRoleService, UserScheduleRestartService, UserService,
+    SkillCompletionService, SkillContentService, SkillService, UserGapItemService,
+    UserGapPreviewService, UserGoalOptionService, UserGoalPreviewService, UserGoalService,
+    UserPathService, UserProjectService, UserRoleService, UserScheduleRestartService, UserService,
     UserSettingService, UserSkillOptionService, UserSkillService,
 };
 
@@ -52,6 +52,8 @@ pub struct AppState {
     pub user_goal_option: Arc<UserGoalOptionService>,
     /// `…/skills/{skill_id}/checklist-items`.
     pub skill_checklist_item: Arc<SkillChecklistItemService>,
+    /// `…/skills/{skill_id}/contents`.
+    pub skill_content: Arc<SkillContentService>,
     /// `…/skills/{skill_id}/completions`.
     pub skill_completion: Arc<SkillCompletionService>,
     /// `/api/v1/users/{user_id}/goal-previews`.
@@ -89,6 +91,7 @@ impl AppState {
             r.clock.clone(),
         ));
         Self {
+            skill_content: Arc::new(SkillContentService::new(journeys.clone())),
             path_badge: Arc::new(PathBadgeService::new(journeys.clone())),
             user_schedule_restart: Arc::new(UserScheduleRestartService::new(
                 journeys.clone(),

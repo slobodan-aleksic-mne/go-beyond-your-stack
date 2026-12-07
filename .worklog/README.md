@@ -188,7 +188,7 @@ The first command should list the commits for that decision. The second should s
 
 ### D18. A level the user sets for a learned skill is kept apart from progress
 
-- **When:** day 5 · **Area:** data · **Commits:** TBD · **Looking back:** TBD
+- **When:** day 5 · **Area:** data · **Commits:** `ef4212f` · **Looking back:** TBD
 - **Context:** the level dialog after a step saves the user's level for a skill the path taught; Profile's `PATCH …/skills/{skill_id}` only knew profile skills (404).
 - **Options considered:** add the skill to `user_skills`; raise `skill_completions.level_reached`; a separate `skill_completions.level_set`.
 - **Choice:** `level_set` (migration 0004); the profile PATCH falls back to it for a skill whose step is done.

@@ -10,6 +10,7 @@ use std::collections::BTreeMap;
 
 use crate::domain::StackDistance;
 use crate::domain::graph::{GraphRow, SkillKinds};
+use crate::domain::skill_content::CodeSnippets;
 use crate::domain::stack_catalog::PlanFile;
 use crate::domain::stack_plan::language::LanguageGoal;
 use crate::ports::RepoError;
@@ -31,6 +32,8 @@ pub(super) struct SeedFiles {
     pub plans: PlanFile,
     /// `language_goals.json`, by stack key.
     pub language_goals: BTreeMap<String, LanguageGoal>,
+    /// `code_snippets.json`.
+    pub snippets: CodeSnippets,
 }
 
 /// `language_goals.json` (its `about` text is ignored).
@@ -129,6 +132,7 @@ impl SeedFiles {
             job_titles: read(dir, "job_titles.json")?,
             plans: read(dir, "stack_plans.json")?,
             language_goals: read::<GoalsFile>(dir, "language_goals.json")?.goals,
+            snippets: read(dir, "code_snippets.json")?,
         })
     }
 }
@@ -178,6 +182,7 @@ pub(super) mod tests {
             "job_titles.json",
             "stack_plans.json",
             "language_goals.json",
+            "code_snippets.json",
         ] {
             fs::copy(real.join(name), dir.join(name)).unwrap();
         }

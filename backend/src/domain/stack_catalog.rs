@@ -6,6 +6,7 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 use crate::domain::graph::{Graph, GraphNode, SkillGraph};
+use crate::domain::skill_content::CodeSnippets;
 use crate::domain::stack_plan::language::LanguageGoal;
 use crate::domain::stack_plan::{StackPlan, from_graph::graph_plan};
 use crate::domain::{SkillSource, StackDistance};
@@ -38,6 +39,8 @@ pub struct CatalogInput {
     pub plans: PlanFile,
     /// `language_goals.json`, by stack key.
     pub language_goals: BTreeMap<String, LanguageGoal>,
+    /// `code_snippets.json`.
+    pub snippets: CodeSnippets,
 }
 
 /// Seed files that do not fit together.
@@ -60,6 +63,8 @@ pub struct StackCatalog {
     pub plans: BTreeMap<String, StackPlan>,
     /// The goal picker's text for a language-only goal, by its key ("rust-lang").
     pub descriptions: BTreeMap<String, String>,
+    /// The fixed code comparisons.
+    pub snippets: CodeSnippets,
 }
 
 impl StackCatalog {
@@ -112,6 +117,7 @@ impl StackCatalog {
             chains,
             plans,
             descriptions,
+            snippets: input.snippets,
         })
     }
 
