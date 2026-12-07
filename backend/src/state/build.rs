@@ -8,7 +8,7 @@ use crate::clock::SystemClock;
 use crate::config::Config;
 use crate::domain::stack_catalog::StackCatalog;
 use crate::services::journey::Journeys;
-use crate::services::{SkillContentService, UserProjectService, UserRoleService};
+use crate::services::{SkillContentService, SkillQuizService, UserProjectService, UserRoleService};
 use crate::state::llm::llm_client;
 use crate::state::{AppState, Repositories};
 
@@ -44,6 +44,12 @@ impl Repositories {
     #[must_use]
     pub fn skill_content(&self, journeys: Arc<Journeys>) -> SkillContentService {
         SkillContentService::new(journeys, self.llm.clone(), self.skill_contents.clone())
+    }
+
+    /// The level quiz service: the journeys, the model and the stored quizzes.
+    #[must_use]
+    pub fn skill_quiz(&self, journeys: Arc<Journeys>) -> SkillQuizService {
+        SkillQuizService::new(journeys, self.llm.clone(), self.skill_quizzes.clone())
     }
 }
 

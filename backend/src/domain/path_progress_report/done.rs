@@ -1,9 +1,9 @@
 //! The step just finished: its banner, and the level check that follows a skill step
 //! (completion is not mastery: the level is the user's to set).
 
-use crate::domain::SkillId;
 use std::collections::HashMap;
 
+use crate::domain::SkillId;
 use crate::domain::stack_plan::states::StepState;
 
 /// The banner after a step is done.
@@ -15,46 +15,6 @@ pub struct DoneBanner {
     pub text: String,
     /// "Badge earned: Into the BEAM".
     pub badge: Option<String>,
-}
-
-/// The level dialog after a skill step is done.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct LevelCheck {
-    /// The skill.
-    pub skill_id: SkillId,
-    /// Its short name.
-    pub name: String,
-    /// The user's level now.
-    pub current: u8,
-    /// The step's target.
-    pub target: u8,
-    /// Whether the AI level quiz is offered.
-    pub quiz: bool,
-    /// The quiz's offer, or why the user picks the level instead.
-    pub quiz_text: String,
-}
-
-impl LevelCheck {
-    /// "Was 1 · step target 3".
-    #[must_use]
-    pub fn note(&self) -> String {
-        format!("Was {} · step target {}", self.current, self.target)
-    }
-
-    /// Levels 1–5 with their buttons: up to the current one keeps it.
-    #[must_use]
-    pub fn options(&self) -> Vec<(u8, String)> {
-        (1..=5)
-            .map(|l| {
-                let action = if l <= self.current {
-                    format!("Keep level {}", self.current)
-                } else {
-                    format!("Set {} to level {l}", self.name)
-                };
-                (l, action)
-            })
-            .collect()
-    }
 }
 
 /// A level the user set for a skill this path taught.
@@ -126,22 +86,6 @@ pub fn done_banner(
     })
 }
 
-/// The level check for the skill step before `done`; `None` after the capstone.
-#[must_use]
-pub fn level_check(states: &[StepState], done: usize, level: Option<u8>) -> Option<LevelCheck> {
-    let last = &states.get(done.checked_sub(1)?)?.step;
-    let s = last.skill.as_ref()?;
-    Some(LevelCheck {
-        skill_id: last.skill_id,
-        name: last.short.clone(),
-        current: level.unwrap_or(s.base),
-        target: s.target,
-        // The AI quiz comes with the LLM routes; until then the user picks the level.
-        quiz: false,
-        quiz_text: "Pick the level that feels right.".into(),
-    })
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -170,20 +114,6 @@ mod tests {
         assert_eq!(cap.title, "Build it is done");
         let last = done_banner(&s, 5, None, None).unwrap();
         assert!(last.text.ends_with("your path is complete."));
-    }
-
-    #[test]
-    fn only_a_skill_step_asks_for_the_level() {
-        let s = states();
-        assert_eq!(level_check(&s, 0, None), None);
-        assert_eq!(level_check(&s, 4, None), None, "the capstone has no level");
-        let check = level_check(&s, 1, Some(2)).unwrap();
-        assert_eq!((check.current, check.target, check.quiz), (2, 3, false));
-        assert_eq!(check.note(), "Was 2 · step target 3");
-        let options = check.options();
-        assert_eq!(options[1], (2, "Keep level 2".into()));
-        assert_eq!(options[2], (3, "Set a to level 3".into()));
-        assert_eq!(level_check(&s, 1, None).unwrap().current, 0);
     }
 
     #[test]

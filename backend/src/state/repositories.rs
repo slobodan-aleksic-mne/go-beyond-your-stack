@@ -7,15 +7,15 @@ use sqlx::PgPool;
 use crate::domain::stack_catalog::StackCatalog;
 use crate::ports::{
     Clock, JobTitleRepository, LlmClient, SessionRepository, SkillCompletionRepository,
-    SkillContentRepository, SkillRepository, UserGapItemRepository, UserGoalRepository,
-    UserPathRepository, UserProjectRepository, UserRepository, UserRoleRepository,
-    UserSettingRepository, UserSkillRepository,
+    SkillContentRepository, SkillQuizRepository, SkillRepository, UserGapItemRepository,
+    UserGoalRepository, UserPathRepository, UserProjectRepository, UserRepository,
+    UserRoleRepository, UserSettingRepository, UserSkillRepository,
 };
 use crate::repositories::postgres::{
     PgJobTitleRepository, PgSessionRepository, PgSkillCompletionRepository,
-    PgSkillContentRepository, PgSkillRepository, PgUserGapItemRepository, PgUserGoalRepository,
-    PgUserPathRepository, PgUserProjectRepository, PgUserRepository, PgUserRoleRepository,
-    PgUserSettingRepository, PgUserSkillRepository,
+    PgSkillContentRepository, PgSkillQuizRepository, PgSkillRepository, PgUserGapItemRepository,
+    PgUserGoalRepository, PgUserPathRepository, PgUserProjectRepository, PgUserRepository,
+    PgUserRoleRepository, PgUserSettingRepository, PgUserSkillRepository,
 };
 use crate::services::journey::Journeys;
 
@@ -48,6 +48,8 @@ pub struct Repositories {
     pub skill_completions: Arc<dyn SkillCompletionRepository>,
     /// `skill_contents`: the AI's step notes.
     pub skill_contents: Arc<dyn SkillContentRepository>,
+    /// `skill_quizzes`: the AI's level quizzes.
+    pub skill_quizzes: Arc<dyn SkillQuizRepository>,
     /// The date (tests fix it).
     pub clock: Arc<dyn Clock>,
     /// The stack catalog, read from the seed files at startup.
@@ -79,6 +81,7 @@ impl Repositories {
             user_paths: Arc::new(PgUserPathRepository::new(pool.clone())),
             skill_completions: Arc::new(PgSkillCompletionRepository::new(pool.clone())),
             skill_contents: Arc::new(PgSkillContentRepository::new(pool.clone())),
+            skill_quizzes: Arc::new(PgSkillQuizRepository::new(pool.clone())),
             clock,
             catalog,
             llm,

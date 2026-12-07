@@ -12,6 +12,7 @@ pub mod skill;
 pub mod skill_checklist_item;
 pub mod skill_completion;
 pub mod skill_content;
+pub mod skill_quiz;
 pub mod skill_tree;
 pub mod skill_use;
 pub mod span;
@@ -31,7 +32,7 @@ pub mod user_skill;
 pub mod validation;
 
 pub use experience::{LinkedSkill, SkillLink, SkillMerge};
-pub use ids::{SkillId, UserGoalId, UserId, UserPathId, UserProjectId, UserRoleId};
+pub use ids::{SkillId, SkillQuizId, UserGoalId, UserId, UserPathId, UserProjectId, UserRoleId};
 pub use paging::{Page, PageRequest};
 pub use skill::{RelationKind, SkillKind, SkillSource};
 pub use span::Span;

@@ -5,12 +5,14 @@ use crate::domain::SkillId;
 use crate::domain::stack_plan::steps::Step;
 
 pub mod change;
-pub mod done;
+mod check;
+mod done;
 pub mod steps;
 pub mod versions;
 
 pub use change::path_change;
-pub use done::{DoneBanner, LevelChange, LevelCheck, done_banner, level_changes, level_check};
+pub use check::{LevelCheck, QuizOffer, level_check};
+pub use done::{DoneBanner, LevelChange, done_banner, level_changes};
 pub use steps::{after_steps, next_step};
 pub use versions::{DiffRow, VersionDiff, version_diffs};
 

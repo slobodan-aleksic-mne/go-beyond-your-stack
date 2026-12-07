@@ -40,8 +40,13 @@ pub async fn pg_repositories(pool: &PgPool, llm: Arc<dyn LlmClient>) -> Reposito
 
 /// The whole app on `repositories`.
 pub fn app_on(repositories: Repositories) -> Router {
+    app_with(repositories, &[])
+}
+
+/// The whole app on `repositories`, configured from `vars`.
+pub fn app_with(repositories: Repositories, vars: &[(&str, &str)]) -> Router {
     app(
-        AppState::with(&config(&[]), repositories),
+        AppState::with(&config(vars), repositories),
         &static_dir(),
         None,
     )

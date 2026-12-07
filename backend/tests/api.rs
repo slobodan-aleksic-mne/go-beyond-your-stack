@@ -11,11 +11,13 @@ mod api {
     mod job_title;
     mod path_badge;
     mod path_progress_report;
+    mod quiz_attempt;
     mod session;
     mod skill;
     mod skill_checklist_item;
     mod skill_completion;
     mod skill_content;
+    mod skill_quiz;
     mod user;
     mod user_gap_item;
     mod user_gap_preview;

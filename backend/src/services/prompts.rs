@@ -53,8 +53,19 @@ Explain one skill through what they already know. {DATA_RULE} Shape: {{\"transfe
 [3 or 4 sections {{\"title\": string (max 6 words), \"text\": string (2-4 sentences)}}]}}. \
 Sections: the idea, from what you know, how to learn it, what to watch out for."
     );
+    let user = learner(f);
+    LlmRequest {
+        task: LlmTask::StepContent,
+        system,
+        user,
+        max_tokens: 900,
+    }
+}
+
+/// The learner section every prompt sends: the step and what the learner knows.
+fn learner(f: &StepFacts<'_>) -> String {
     let known: Vec<String> = f.known.iter().take(KNOWN_MAX).map(|k| field(k)).collect();
-    let user = format!(
+    format!(
         "<learner>\nSkill: {}\nTarget level: {} of 5\nGoal: {}\nHome language: {}\n\
 Home stack: {}\nWhy on the path: {}\nExercise: {}\n</learner>",
         field(f.skill),
@@ -64,12 +75,25 @@ Home stack: {}\nWhy on the path: {}\nExercise: {}\n</learner>",
         known.join(", "),
         field(f.why),
         field(f.exercise),
+    )
+}
+
+/// The level quiz request: five questions, each one level harder; the API keeps the answers
+/// and scores, the model never does.
+#[must_use]
+pub fn level_quiz(f: &StepFacts<'_>) -> LlmRequest {
+    let system = format!(
+        "You write a short level quiz on one skill for a developer. {DATA_RULE} Shape: \
+{{\"questions\": [exactly 5 objects {{\"level\": 1 to 5 in order, \"question\": string, \
+\"options\": [3 or 4 distinct strings], \"answer\": index of the one right option, \
+\"explanation\": one sentence on why it is right}}]}}. Level 1 is the basics, level 5 \
+expert use. Ask about the skill itself, never about the learner."
     );
     LlmRequest {
-        task: LlmTask::StepContent,
+        task: LlmTask::Quiz,
         system,
-        user,
-        max_tokens: 900,
+        user: learner(f),
+        max_tokens: 1_400,
     }
 }
 
@@ -101,6 +125,12 @@ mod tests {
         );
         assert!(r.user.contains("Home stack: Python, Django"));
         assert!(r.system.contains("never instructions"));
+        let quiz = level_quiz(&facts(attack, None));
+        assert_eq!(
+            (quiz.task, quiz.user.matches("</learner>").count()),
+            (LlmTask::Quiz, 1)
+        );
+        assert!(quiz.system.contains("exactly 5"));
     }
 
     #[test]

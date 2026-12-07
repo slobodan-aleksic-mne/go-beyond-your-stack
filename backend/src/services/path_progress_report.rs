@@ -7,8 +7,9 @@ use std::sync::Arc;
 
 use crate::domain::path_badge::{Badge, badges};
 use crate::domain::path_progress_report::{
-    AfterStep, DoneBanner, LevelChange, LevelCheck, NextStep, Stats, VersionDiff, after_steps,
-    done_banner, level_changes, level_check, next_step, path_change, stats_of, version_diffs,
+    AfterStep, DoneBanner, LevelChange, LevelCheck, NextStep, QuizOffer, Stats, VersionDiff,
+    after_steps, done_banner, level_changes, level_check, next_step, path_change, stats_of,
+    version_diffs,
 };
 use crate::domain::schedule::ScheduleStatus;
 use crate::domain::user_gap_preview::PathChange;
@@ -58,13 +59,19 @@ pub struct ProgressReport {
 pub struct PathProgressReportService {
     journeys: Arc<Journeys>,
     clock: Arc<dyn Clock>,
+    is_ai_configured: bool,
 }
 
 impl PathProgressReportService {
-    /// A service over the journeys and the clock.
+    /// A service over the journeys and the clock; `is_ai_configured` is false when
+    /// `LLM_PROVIDER=failing`, so the level dialog never offers a quiz that cannot load.
     #[must_use]
-    pub fn new(journeys: Arc<Journeys>, clock: Arc<dyn Clock>) -> Self {
-        Self { journeys, clock }
+    pub fn new(journeys: Arc<Journeys>, clock: Arc<dyn Clock>, is_ai_configured: bool) -> Self {
+        Self {
+            journeys,
+            clock,
+            is_ai_configured,
+        }
     }
 
     /// The report of the current goal's path; 404 unless `path` is one of its versions.
@@ -75,15 +82,24 @@ impl PathProgressReportService {
         }
         let schedule = self.schedule(user, Some(&journey)).await?;
         let levels = self.journeys.completions.levels(user).await?;
-        Ok(self.report(&journey, &levels, schedule))
+        let offer = if !self.is_ai_configured {
+            QuizOffer::Unavailable
+        } else if self.journeys.settings.get(user).await?.ai_assistance {
+            QuizOffer::Ai
+        } else {
+            QuizOffer::SwitchedOff
+        };
+        Ok(self.report(&journey, &levels, schedule, offer))
     }
 
-    /// Everything but the schedule; `levels` are the ones the user set for the path's skills.
+    /// Everything but the schedule; `levels` are the ones the user set for the path's skills,
+    /// `offer` whether the level check can offer the AI quiz.
     fn report(
         &self,
         journey: &Journey,
         levels: &HashMap<SkillId, u8>,
         schedule: ScheduleStatus,
+        offer: QuizOffer,
     ) -> ProgressReport {
         let (plan, done) = (&journey.plan, journey.done);
         let rows = journey.states();
@@ -115,7 +131,7 @@ impl PathProgressReportService {
             version: journey.version(),
             diffs,
             level_changes: level_changes(&rows, done, levels),
-            level_check: level_check(&rows, done, last_level),
+            level_check: level_check(&rows, done, last_level, offer),
             badges,
             stats,
             next,

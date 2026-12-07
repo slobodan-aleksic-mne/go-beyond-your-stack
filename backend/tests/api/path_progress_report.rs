@@ -68,7 +68,30 @@ async fn a_step_done_asks_for_the_level_and_a_new_version_shows_once(pool: PgPoo
             .contains("is done")
     );
     assert_eq!(r["levelCheck"]["options"].as_array().unwrap().len(), 5);
-    assert_eq!(r["levelCheck"]["quiz"]["available"], false);
+    assert_eq!(
+        r["levelCheck"]["quiz"]["available"], true,
+        "AI assistance is on"
+    );
+    patch(
+        &app,
+        format!("{user}/settings/ai-assistance"),
+        json!({"value": false}),
+    )
+    .await;
+    let off = report(&app, &user).await["levelCheck"]["quiz"].clone();
+    assert_eq!(off["available"], false);
+    assert!(
+        off["text"]
+            .as_str()
+            .unwrap()
+            .starts_with("AI assistance is off")
+    );
+    patch(
+        &app,
+        format!("{user}/settings/ai-assistance"),
+        json!({"value": true}),
+    )
+    .await;
     assert_eq!(r["stats"]["stepsDone"], 1);
     let level = patch(
         &app,

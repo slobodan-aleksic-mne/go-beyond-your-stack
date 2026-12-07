@@ -8,6 +8,9 @@ pub mod llm;
 pub mod pg;
 
 pub use http::{delete, get, patch, post, put};
+// `app_with` serves tests/llm_fallback.rs; the api binary never configures a provider.
+#[allow(unused_imports)]
+pub use pg::app_with;
 pub use pg::{app_on, lazy_pool, pg_app, pg_app_with, pg_repositories};
 
 use std::{
@@ -22,7 +25,8 @@ use backend::llm::{FakeProvider, Limits, ResilientLlm};
 use backend::ports::Clock;
 use backend::ports::LlmClient;
 use backend::repositories::postgres::{
-    PgSkillContentRepository, PgUserGapItemRepository, PgUserGoalRepository, PgUserPathRepository,
+    PgSkillContentRepository, PgSkillQuizRepository, PgUserGapItemRepository, PgUserGoalRepository,
+    PgUserPathRepository,
 };
 use backend::state::{AppState, Repositories};
 use backend::{app, config::Config};
@@ -104,6 +108,7 @@ pub fn test_state(vars: &[(&str, &str)], store: &Store) -> AppState {
         user_paths: Arc::new(PgUserPathRepository::new(lazy_pool())),
         skill_completions: Arc::new(InMemorySkillCompletionRepository),
         skill_contents: Arc::new(PgSkillContentRepository::new(lazy_pool())),
+        skill_quizzes: Arc::new(PgSkillQuizRepository::new(lazy_pool())),
         clock: Arc::new(FixedClock),
         catalog: catalog(),
         llm: fake_llm(),

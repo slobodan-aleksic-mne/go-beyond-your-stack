@@ -74,6 +74,10 @@ app_id!(
     /// One version of a goal's path.
     UserPathId
 );
+app_id!(
+    /// A stored level quiz.
+    SkillQuizId
+);
 
 #[cfg(test)]
 mod tests {
@@ -86,6 +90,7 @@ mod tests {
         assert_eq!(SkillId::from_graph_id(75).0.get_version_num(), 5);
         assert_eq!(UserRoleId::default().0.get_version_num(), 7);
         assert_ne!(UserProjectId::default(), UserProjectId::new());
+        assert_ne!(SkillQuizId::default(), SkillQuizId::new());
     }
 
     #[test]

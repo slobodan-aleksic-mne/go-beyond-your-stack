@@ -26,11 +26,11 @@ fn reply(task: LlmTask) -> &'static str {
         }
         LlmTask::Quiz => {
             r#"{"questions": [
- {"level": 1, "question": "What is it for?", "options": ["Its main job", "Styling pages", "Sending email"], "answer": 0},
- {"level": 2, "question": "Which is the usual first step?", "options": ["Delete the project", "Set it up", "Rewrite the app", "Skip tests"], "answer": 1},
- {"level": 3, "question": "What does it give you over doing it by hand?", "options": ["Nothing", "Slower builds", "Less repeated code"], "answer": 2},
- {"level": 4, "question": "Where does it usually go wrong?", "options": ["Edge cases it hides", "Never", "Only on Fridays"], "answer": 0},
- {"level": 5, "question": "When would an expert not use it?", "options": ["Always", "When its trade-offs outweigh the gain", "Never", "Only in tests"], "answer": 1}
+ {"level": 1, "question": "What is it for?", "options": ["Its main job", "Styling pages", "Sending email"], "answer": 0, "explanation": "It is what the skill is for."},
+ {"level": 2, "question": "Which is the usual first step?", "options": ["Delete the project", "Set it up", "Rewrite the app", "Skip tests"], "answer": 1, "explanation": "Setup comes before anything else."},
+ {"level": 3, "question": "What does it give you over doing it by hand?", "options": ["Nothing", "Slower builds", "Less repeated code"], "answer": 2, "explanation": "It removes repeated code."},
+ {"level": 4, "question": "Where does it usually go wrong?", "options": ["Edge cases it hides", "Never", "Only on Fridays"], "answer": 0, "explanation": "What it hides is where bugs hide."},
+ {"level": 5, "question": "When would an expert not use it?", "options": ["Always", "When its trade-offs outweigh the gain", "Never", "Only in tests"], "answer": 1, "explanation": "Every tool has a cost."}
 ]}"#
         }
         LlmTask::ProjectSkills => r#"{"skills": []}"#,

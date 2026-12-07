@@ -14,13 +14,16 @@ use sqlx::PgPool;
 
 use support::ana::ana_draft;
 use support::in_memory::Store;
-use support::{get, pg_app_with, post};
+use support::{app_with, get, pg_repositories, post, put};
 
 /// Ana with the Elixir goal and a built path, on an app whose model always fails; returns the
 /// app, her URL and the path's step ids.
 async fn ana(pool: &PgPool) -> (Router, String, Vec<String>) {
     let llm = Arc::new(ResilientLlm::new(FailingProvider, Limits::default()));
-    let app = pg_app_with(pool, llm).await;
+    let app = app_with(
+        pg_repositories(pool, llm).await,
+        &[("LLM_PROVIDER", "failing")],
+    );
     let user = post(&app, "/api/v1/users", ana_draft(&Store::seeded()))
         .await
         .json();
@@ -59,4 +62,49 @@ async fn step_notes_fall_back_to_the_labelled_template(pool: PgPool) {
             "the exercise is unchanged"
         );
     }
+}
+
+#[sqlx::test(migrations = false)]
+async fn the_level_quiz_answers_503_and_the_dialog_offers_picking(pool: PgPool) {
+    let (app, user, steps) = ana(&pool).await;
+    let reply = get(app.clone(), &format!("{user}/skills/{}/quizzes", steps[0])).await;
+    assert_eq!(reply.status, StatusCode::SERVICE_UNAVAILABLE);
+    let reason = reply.json()["error"].as_str().unwrap().to_owned();
+    assert!(reason.starts_with("The AI quiz is unavailable"), "{reason}");
+    // After a step is done, the level dialog opens on picking the level, saying why.
+    let items = get(
+        app.clone(),
+        &format!("{user}/skills/{}/checklist-items", steps[0]),
+    )
+    .await;
+    for item in 0..items.json()["checked"].as_array().unwrap().len() {
+        let url = format!("{user}/skills/{}/checklist-items/{item}", steps[0]);
+        put(&app, url, json!({"isDone": true})).await;
+    }
+    let done = post(
+        &app,
+        format!("{user}/skills/{}/completions", steps[0]),
+        json!({}),
+    )
+    .await;
+    assert_eq!(done.status, StatusCode::CREATED);
+    let paths = get(app.clone(), &format!("{user}/paths")).await.json();
+    let path = paths["items"].as_array().unwrap().last().unwrap()["id"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    let report = get(
+        app.clone(),
+        &format!("{user}/paths/{path}/progress-reports"),
+    )
+    .await
+    .json();
+    let quiz = &report["items"][0]["levelCheck"]["quiz"];
+    assert_eq!(quiz["available"], false);
+    assert!(
+        quiz["text"]
+            .as_str()
+            .unwrap()
+            .starts_with("The AI quiz is unavailable")
+    );
 }

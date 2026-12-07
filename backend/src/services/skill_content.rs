@@ -13,6 +13,7 @@ use crate::domain::{SkillId, UserId};
 use crate::ports::{ContentKey, LlmClient, SkillContentRepository};
 use crate::services::journey::Journeys;
 use crate::services::prompts::{StepFacts, step_notes};
+use crate::services::step_ask::StepAsk;
 use crate::services::{ServiceError, ServiceResult};
 
 /// The step notes use case.
@@ -65,38 +66,20 @@ impl SkillContentService {
             return Ok(template_content(&journey.plan, step, code, SWITCHED_OFF));
         }
         let template = template_content(&journey.plan, step, code, UNAVAILABLE);
-        // The notes are shared by everyone with the same home chain, so the prompt names only
-        // that chain: nothing one user typed reaches another user's notes.
-        let chain = home_stack.and_then(|h| catalog.home_chain(h));
-        let home = chain.and_then(|c| c.names.first().cloned());
-        let key = ContentKey {
-            skill,
-            target: step.target,
-            home: chain.map(|c| c.names.join(" / ")).unwrap_or_default(),
-        };
+        let ask = StepAsk::of(&journey, step, catalog);
+        let (key, home) = (&ask.key, ask.home.as_deref());
         // The cache is a shortcut: when it fails, the notes are written again.
-        let cached = (self.cache.get(&key).await)
+        let cached = (self.cache.get(key).await)
             .inspect_err(|error| tracing::warn!(%error, "step notes cache unreadable"))
             .ok()
             .flatten();
         let notes = if cached.is_some() {
             cached
         } else {
-            let facts = StepFacts {
-                skill: name,
-                target: step.target,
-                goal: &journey.plan.target,
-                home: home.as_deref(),
-                known: chain
-                    .map(|c| c.names.iter().map(String::as_str).collect())
-                    .unwrap_or_default(),
-                why: &template.why,
-                exercise: &template.exercise.prompt,
-            };
-            self.write(&key, &facts).await
+            self.write(key, &ask.facts()).await
         };
         Ok(match notes {
-            Some(notes) => with_ai(template, notes, home.as_deref()),
+            Some(notes) => with_ai(template, notes, home),
             None => template,
         })
     }
