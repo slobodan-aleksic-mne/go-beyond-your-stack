@@ -181,7 +181,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** json-server 0.17 in `frontend/mock-api/` (run by `tsx`, started by `npm run dev`, proxied at `/api`). Every route has the path the Rust handler will have; state persists in a gitignored `db.json`. `src/` only calls `request()`. `npm run dev:api` proxies to Rust.
 - **Why:** the client is now final, so swapping to Rust changes no React code, only the proxy target. Trade-offs: four temporary dev dependencies, overriding the "no json-server" rule, and a second mock process. Everything is deleted with `mock-api/` once Rust serves every route.
 - **Agent's role:** I asked for json-server; the agent flagged the rule and proposed a fetch interceptor. I chose json-server as a temporary stand-in; the agent built it on the module API so logic stays out of React.
-- **Commits:** TBD
+- **Commits:** `10db02b`
 - **Looking back:** TBD
 
 ### D13. Real framework logos from simple-icons on profile badges
@@ -192,7 +192,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** `simple-icons`, with only the ~40 needed logos imported by name in `components/StackLogo.tsx`. The API names the logo per stack (a slug, or none for a medal); React only draws it.
 - **Why:** real logos, self-hosted in the bundle, no licence issue, `npm audit` clean. Trade-off: one more runtime dependency, and a logo the API names must also be imported in `StackLogo`.
 - **Agent's role:** the agent stopped before adding the package and asked me to choose between it and monogram tiles; I chose simple-icons.
-- **Commits:** TBD
+- **Commits:** `8b7b9e6`
 - **Looking back:** TBD
 
 ## Anything else
