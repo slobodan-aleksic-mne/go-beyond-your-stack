@@ -14,6 +14,7 @@ pub mod user_gap_item;
 pub mod user_gap_preview;
 pub mod user_goal;
 pub mod user_goal_option;
+pub mod user_goal_preview;
 pub mod user_path;
 pub mod user_project;
 pub mod user_role;

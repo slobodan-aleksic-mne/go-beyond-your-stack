@@ -16,6 +16,7 @@ mod api {
     mod user_gap_preview;
     mod user_goal;
     mod user_goal_option;
+    mod user_goal_preview;
     mod user_path;
     mod user_project;
     mod user_role;

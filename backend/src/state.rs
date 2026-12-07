@@ -7,12 +7,11 @@ use sqlx::PgPool;
 use crate::clock::SystemClock;
 use crate::config::{Config, LlmProvider};
 use crate::domain::stack_catalog::StackCatalog;
-use crate::services::journey::Journeys;
 use crate::services::{
     GoalRoleService, GoalStackService, HealthService, HomeStackService, JobTitleService,
     SessionService, SkillService, UserGapItemService, UserGapPreviewService, UserGoalOptionService,
-    UserGoalService, UserPathService, UserProjectService, UserRoleService, UserService,
-    UserSettingService, UserSkillOptionService, UserSkillService,
+    UserGoalPreviewService, UserGoalService, UserPathService, UserProjectService, UserRoleService,
+    UserService, UserSettingService, UserSkillOptionService, UserSkillService,
 };
 
 mod repositories;
@@ -53,6 +52,8 @@ pub struct AppState {
     pub user_goal: Arc<UserGoalService>,
     /// `/api/v1/users/{user_id}/goal-options`.
     pub user_goal_option: Arc<UserGoalOptionService>,
+    /// `/api/v1/users/{user_id}/goal-previews`.
+    pub user_goal_preview: Arc<UserGoalPreviewService>,
     /// `/api/v1/users/{user_id}/gap-items`.
     pub user_gap_item: Arc<UserGapItemService>,
     /// `/api/v1/users/{user_id}/gap-previews`.
@@ -81,23 +82,17 @@ impl AppState {
             r.user_skills.clone(),
             r.skills.clone(),
         ));
-        let journeys = Arc::new(Journeys {
-            users: r.users.clone(),
-            settings: r.user_settings.clone(),
-            user_skills: r.user_skills.clone(),
-            skills: r.skills.clone(),
-            goals: r.user_goals,
-            gap_items: r.user_gap_items,
-            paths: r.user_paths,
-            completions: r.skill_completions,
-            catalog: r.catalog.clone(),
-        });
+        let journeys = Arc::new(r.journeys());
         let user_path = Arc::new(UserPathService::new(journeys.clone()));
         let user_gap_item = Arc::new(UserGapItemService::new(journeys.clone(), user_path.clone()));
         Self {
             user_gap_preview: Arc::new(UserGapPreviewService::new(user_gap_item.clone())),
             user_gap_item,
             user_path,
+            user_goal_preview: Arc::new(UserGoalPreviewService::new(
+                journeys.clone(),
+                r.job_titles.clone(),
+            )),
             user_goal: Arc::new(UserGoalService::new(journeys, r.job_titles.clone())),
             user_goal_option: Arc::new(UserGoalOptionService::new(
                 r.users.clone(),

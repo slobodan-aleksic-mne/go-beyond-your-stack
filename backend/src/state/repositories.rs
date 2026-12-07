@@ -15,6 +15,7 @@ use crate::repositories::postgres::{
     PgUserGapItemRepository, PgUserGoalRepository, PgUserPathRepository, PgUserProjectRepository,
     PgUserRepository, PgUserRoleRepository, PgUserSettingRepository, PgUserSkillRepository,
 };
+use crate::services::journey::Journeys;
 
 /// One adapter per port (the repositories and the clock), shared by every service that needs it.
 #[derive(Debug, Clone)]
@@ -68,6 +69,22 @@ impl Repositories {
             skill_completions: Arc::new(PgSkillCompletionRepository::new(pool.clone())),
             clock,
             catalog,
+        }
+    }
+
+    /// The ports every journey service reads through.
+    #[must_use]
+    pub fn journeys(&self) -> Journeys {
+        Journeys {
+            users: self.users.clone(),
+            settings: self.user_settings.clone(),
+            user_skills: self.user_skills.clone(),
+            skills: self.skills.clone(),
+            goals: self.user_goals.clone(),
+            gap_items: self.user_gap_items.clone(),
+            paths: self.user_paths.clone(),
+            completions: self.skill_completions.clone(),
+            catalog: self.catalog.clone(),
         }
     }
 }
