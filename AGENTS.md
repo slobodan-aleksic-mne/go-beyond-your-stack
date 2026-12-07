@@ -302,7 +302,10 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   stack's graph. There are no fixed stack-specific roles.
 - **REST paths follow one pattern:** `/api/v1/<entities>/{<entity>_id}/<entities>/{<entity>_id}…`:
   every resource segment plural, kebab-case for two words (`checklist-items`), each id named
-  after its entity in the singular (`{user_id}`, `{skill_id}`), no singular segments. Everything
+  after its entity in the singular (`{user_id}`, `{skill_id}`), no singular segments. An id may use
+  the last word of a dashed segment when it is the same entity (`checklist-items/{item_id}`,
+  `home-stacks/{stack_id}`). Route files group a root entity with its dashed family (`goals` and
+  `goal-…` in `goal.rs`; see backend/CLAUDE.md). Everything
   about a skill the user learns hangs under that skill: `/api/v1/users/{user_id}/skills/{skill_id}/contents`,
   `…/quizzes`, `…/checklist-items`, `…/explanations`. Never `/path/steps/…` or `/progress-steps/…`
   (the user rejected both). PUT, PATCH and DELETE always end in the entity's own id
