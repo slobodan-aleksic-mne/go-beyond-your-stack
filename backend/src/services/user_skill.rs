@@ -7,7 +7,10 @@ use crate::domain::graph::SkillGraph;
 use crate::domain::user_skill::check_inputs;
 use crate::domain::validation::NAME_MAX;
 use crate::domain::{FieldErrors, SkillId, SkillSort, UserId, UserSkillInput};
-use crate::ports::{SkillRepository, UserRepository, UserSkillRepository};
+use crate::ports::{
+    Clock, SkillRepository, UserProjectRepository, UserRepository, UserRoleRepository,
+    UserSkillRepository,
+};
 use crate::services::{ServiceError, ServiceResult};
 
 mod edit;
@@ -43,20 +46,30 @@ pub struct UserSkillService {
     users: Arc<dyn UserRepository>,
     user_skills: Arc<dyn UserSkillRepository>,
     skills: Arc<dyn SkillRepository>,
+    roles: Arc<dyn UserRoleRepository>,
+    projects: Arc<dyn UserProjectRepository>,
+    clock: Arc<dyn Clock>,
 }
 
 impl UserSkillService {
-    /// A service over the user, profile skill and skill repositories.
+    /// A service over the user, profile skill, skill, role and project repositories, and the
+    /// clock (linked skills take their years from roles and projects).
     #[must_use]
     pub fn new(
         users: Arc<dyn UserRepository>,
         user_skills: Arc<dyn UserSkillRepository>,
         skills: Arc<dyn SkillRepository>,
+        roles: Arc<dyn UserRoleRepository>,
+        projects: Arc<dyn UserProjectRepository>,
+        clock: Arc<dyn Clock>,
     ) -> Self {
         Self {
             users,
             user_skills,
             skills,
+            roles,
+            projects,
+            clock,
         }
     }
 

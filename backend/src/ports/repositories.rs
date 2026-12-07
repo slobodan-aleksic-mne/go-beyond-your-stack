@@ -1,15 +1,21 @@
 //! Repository ports, one file per stored entity (backend/CLAUDE.md "Naming across layers"),
 //! and the one error type they all return.
 
+pub mod job_title;
 pub mod session;
 pub mod skill;
 pub mod user;
+pub mod user_project;
+pub mod user_role;
 pub mod user_setting;
 pub mod user_skill;
 
+pub use job_title::JobTitleRepository;
 pub use session::SessionRepository;
 pub use skill::SkillRepository;
 pub use user::UserRepository;
+pub use user_project::UserProjectRepository;
+pub use user_role::UserRoleRepository;
 pub use user_setting::UserSettingRepository;
 pub use user_skill::UserSkillRepository;
 

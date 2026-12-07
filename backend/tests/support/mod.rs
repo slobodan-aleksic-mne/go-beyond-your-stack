@@ -5,7 +5,7 @@ pub mod ana;
 pub mod http;
 pub mod in_memory;
 
-pub use http::{delete, get, patch, post};
+pub use http::{delete, get, patch, post, put};
 
 use std::{
     fs,
@@ -14,14 +14,29 @@ use std::{
 };
 
 use axum::Router;
+use backend::ports::Clock;
 use backend::state::{AppState, Repositories};
 use backend::{app, config::Config};
 use sqlx::PgPool;
 
 use in_memory::{
-    InMemorySessionRepository, InMemorySkillRepository, InMemoryUserRepository,
+    InMemoryJobTitleRepository, InMemorySessionRepository, InMemorySkillRepository,
+    InMemoryUserProjectRepository, InMemoryUserRepository, InMemoryUserRoleRepository,
     InMemoryUserSettingRepository, InMemoryUserSkillRepository, Store,
 };
+
+/// The year every test runs in, so year checks and "now" never drift.
+pub const THIS_YEAR: u16 = 2026;
+
+/// A clock stopped in [`THIS_YEAR`].
+#[derive(Debug)]
+pub struct FixedClock;
+
+impl Clock for FixedClock {
+    fn this_year(&self) -> u16 {
+        THIS_YEAR
+    }
+}
 
 /// A configuration from the given variables plus a dummy database URL.
 pub fn config(vars: &[(&str, &str)]) -> Config {
@@ -57,6 +72,10 @@ pub fn test_state(vars: &[(&str, &str)], store: &Store) -> AppState {
         user_skills: Arc::new(InMemoryUserSkillRepository(store.clone())),
         sessions: Arc::new(InMemorySessionRepository(store.clone())),
         skills: Arc::new(InMemorySkillRepository(store.clone())),
+        job_titles: Arc::new(InMemoryJobTitleRepository(store.clone())),
+        user_roles: Arc::new(InMemoryUserRoleRepository(store.clone())),
+        user_projects: Arc::new(InMemoryUserProjectRepository(store.clone())),
+        clock: Arc::new(FixedClock),
     };
     AppState::with(&config(vars), repositories)
 }
@@ -80,5 +99,10 @@ pub async fn pg_app(pool: &PgPool) -> Router {
     backend::repositories::seed::run(pool, seed.as_ref())
         .await
         .unwrap();
-    app(AppState::build(&config(&[]), pool), &static_dir(), None)
+    let repositories = Repositories::postgres(pool, Arc::new(FixedClock));
+    app(
+        AppState::with(&config(&[]), repositories),
+        &static_dir(),
+        None,
+    )
 }

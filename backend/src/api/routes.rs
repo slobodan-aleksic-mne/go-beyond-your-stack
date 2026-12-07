@@ -1,9 +1,12 @@
 //! Every resource router, merged in ROUTES.md order. Axum 0.8 `{param}` syntax.
 
 pub mod health;
+pub mod job_title;
 pub mod session;
 pub mod skill;
 pub mod user;
+pub mod user_project;
+pub mod user_role;
 pub mod user_setting;
 pub mod user_skill;
 pub mod user_skill_option;
@@ -18,10 +21,13 @@ pub fn router() -> Router<AppState> {
     Router::new()
         .merge(health::router())
         .merge(skill::router())
+        .merge(job_title::router())
         .merge(user::router())
         .merge(session::router())
         .merge(user_setting::router())
         .merge(user_skill::router())
         .merge(user_skill_option::router())
+        .merge(user_role::router())
+        .merge(user_project::router())
         .fallback(|| async { ApiError::route_not_found() })
 }

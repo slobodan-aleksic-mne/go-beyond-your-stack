@@ -5,9 +5,12 @@ mod support;
 
 mod api {
     mod health;
+    mod job_title;
     mod session;
     mod skill;
     mod user;
+    mod user_project;
+    mod user_role;
     mod user_setting;
     mod user_skill;
     mod user_skill_option;

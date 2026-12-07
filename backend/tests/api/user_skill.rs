@@ -289,3 +289,84 @@ async fn postgres_adds_changes_and_removes_skills(pool: PgPool) {
         "Django"
     );
 }
+
+/// Every row of the panel by name.
+fn rows(list: &Value) -> Vec<Value> {
+    let groups = list["groups"].as_array().unwrap();
+    groups
+        .iter()
+        .flat_map(|g| g["skills"].as_array().unwrap().clone())
+        .collect()
+}
+
+#[tokio::test]
+async fn linked_skills_take_their_years_from_roles_and_projects() {
+    let store = Store::seeded();
+    let app = memory_app(&store);
+    let uri = ana(&app, &store).await;
+    let user = uri.trim_end_matches("/skills");
+    let link = |name: &str| json!({"skillId": id(&store, name), "name": name, "level": 4});
+    let role = json!({"title": "Backend Engineer", "company": "Shopwave", "startYear": 2021,
+        "endYear": null, "skills": [link("Django"), link("Git")], "projects": []});
+    post(&app, format!("{user}/roles"), role).await;
+    let project = json!({"name": "Old shop", "startYear": 2010, "endYear": 2012,
+        "roleId": null, "skills": [link("Python"), link("Docker")]});
+    post(&app, format!("{user}/projects"), project).await;
+    let list = get(app.clone(), &format!("{uri}?sort=recent")).await.json();
+    let all = rows(&list);
+    let row = |name: &str| all.iter().find(|r| r["name"] == name).unwrap().clone();
+    let python = row("Python");
+    assert_eq!(
+        (&python["years"], &python["detail"]),
+        (&json!(7), &json!("7 years"))
+    );
+    assert_eq!(python["yearsEditable"], false);
+    let tags: Vec<_> = python["usedIn"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|u| u["kind"].clone())
+        .collect();
+    assert_eq!(tags, [json!("role"), json!("project")]);
+    assert_eq!(
+        row("Django")["usedIn"][0]["label"],
+        "Backend Engineer · Shopwave"
+    );
+    let names: Vec<_> = all.iter().map(|r| r["name"].clone()).collect();
+    let at = |name: &str| names.iter().position(|n| n == name).unwrap();
+    assert!(
+        at("Git") < at("Docker"),
+        "Git was used later, though Docker was added later"
+    );
+    let django = format!("{uri}/{}", id(&store, "Django"));
+    let list = patch(&app, &django, json!({"level": 5, "years": 30}))
+        .await
+        .json();
+    let django = rows(&list)
+        .into_iter()
+        .find(|r| r["name"] == "Django")
+        .unwrap();
+    assert_eq!(
+        (&django["years"], &django["level"]),
+        (&json!(5), &json!(5)),
+        "derived years win"
+    );
+    let docker = format!("{uri}/{}", id(&store, "Docker"));
+    let list = patch(&app, &docker, json!({"level": 3, "years": 30}))
+        .await
+        .json();
+    let docker = rows(&list)
+        .into_iter()
+        .find(|r| r["name"] == "Docker")
+        .unwrap();
+    assert_eq!(docker["years"], 2, "a project gives Docker its years");
+    let one = json!({"title": "QA Engineer", "startYear": 2026, "endYear": 2026,
+        "skills": [link("Redis")], "projects": []});
+    post(&app, format!("{user}/roles"), one).await;
+    let list = get(app.clone(), &uri).await.json();
+    let redis = rows(&list)
+        .into_iter()
+        .find(|r| r["name"] == "Redis")
+        .unwrap();
+    assert_eq!(redis["detail"], "1 year");
+}

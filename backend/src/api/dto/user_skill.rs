@@ -1,7 +1,7 @@
 //! DTOs for `/api/v1/users/{user_id}/skills` (routes 21–24). Every write answers with the whole
 //! list: removing a skill can remove the skills built on it.
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 use uuid::Uuid;
 
@@ -9,10 +9,20 @@ use crate::domain::{SkillId, UserSkillInput};
 use crate::services::user_skill::{NewSkill, UserSkillCreate as Create};
 
 mod list;
+mod row;
 
-pub use list::{
-    SkillChoice, SkillRowView, SkillUse, UserSkillGroup, UserSkillList, UserSkillQuickAdd,
-};
+pub use list::{SkillChoice, UserSkillGroup, UserSkillList, UserSkillQuickAdd};
+pub use row::{SkillRowView, SkillUse, SkillUseKind};
+
+/// The green badge on anything a finished learning path gave the user.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[ts(export)]
+pub struct LearnedBadge {
+    /// The short text on the badge.
+    pub label: String,
+    /// Its hover text.
+    pub hint: String,
+}
 
 /// `?sort=recent|years|level` (anything else is `recent`).
 #[derive(Debug, Clone, Default, Deserialize)]

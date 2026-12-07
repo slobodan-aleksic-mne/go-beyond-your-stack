@@ -12,13 +12,15 @@ src/
   config.rs          typed Config::from_env() (Secret hides values from Debug); fails fast
     llm.rs           LlmProvider, LlmConfig (LLM_*)
   telemetry.rs       tracing subscriber setup
+  clock.rs           SystemClock: the Clock adapter (tests use a FixedClock)
   state.rs           AppState (services only) + AppState::build(): the composition root
   error.rs           ApiError: ServiceError → HTTP status + JSON body
   domain/            pure rules and types; unit tests at the bottom of each file
     entity types, <parent>_<entity> like every layer: ids skill user user_skill user_role
     user_project user_goal user_gap_item user_path skill_completion skill_checklist_item
     skill_content skill_explanation skill_quiz; cross-entity rules keep rule names:
-    graph replan paging validation stack_tier demo (Ana, the one demo source)
+    graph replan paging validation stack_tier demo (Ana, the one demo source), span (role and
+    project years), experience (skill links, profile merge), skill_use (derived skill years)
     graph/           check.rs (GraphError, cycles) combine.rs (skills + kinds → Graph) kinds.rs
   ports/             contracts the services need
     repositories/    one file per repository (see "Naming across layers") + RepoError
@@ -28,6 +30,7 @@ src/
   services/          use cases as structs, one per route file: <Name>Service (+ ServiceError
                      in services.rs); a replan is a UserPathService method
     prompts.rs       prompt text as pure functions (user text delimited and capped)
+    experience.rs    what the role and project services share (link input, resolving links)
   repositories/
     postgres/        Pg<Name>Repository, one per port, sqlx only here (+ shared helpers
                      in postgres.rs: begin_write, From<sqlx::Error>, paging, search)

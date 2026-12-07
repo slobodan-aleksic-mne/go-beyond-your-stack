@@ -1,15 +1,21 @@
 //! Postgres adapters, one file per stored entity, plus what they all share: the write
 //! transaction in the fixed lock order, the error mapping, and paging and search helpers.
 
+pub mod job_title;
 pub mod session;
 pub mod skill;
 pub mod user;
+pub mod user_project;
+pub mod user_role;
 pub mod user_setting;
 pub mod user_skill;
 
+pub use job_title::PgJobTitleRepository;
 pub use session::PgSessionRepository;
 pub use skill::PgSkillRepository;
 pub use user::PgUserRepository;
+pub use user_project::PgUserProjectRepository;
+pub use user_role::PgUserRoleRepository;
 pub use user_setting::PgUserSettingRepository;
 pub use user_skill::PgUserSkillRepository;
 
@@ -17,7 +23,7 @@ use std::time::Duration;
 
 use sqlx::{PgPool, Postgres, Transaction, postgres::PgPoolOptions};
 
-use crate::domain::{PageRequest, UserId};
+use crate::domain::{PageRequest, Span, UserId};
 use crate::ports::RepoError;
 
 /// Every sqlx error becomes a `RepoError`, so repositories can use a plain `?`.
@@ -90,6 +96,25 @@ pub fn small(value: i16) -> Result<u8, RepoError> {
     u8::try_from(value).map_err(|e| RepoError::Corrupt(e.to_string()))
 }
 
+/// A stored year as a `u16`; a negative one is corrupt data.
+pub fn year(value: i16) -> Result<u16, RepoError> {
+    u16::try_from(value).map_err(|e| RepoError::Corrupt(e.to_string()))
+}
+
+/// A year to store (`u16` years past 32767 never pass validation).
+#[must_use]
+pub fn year_column(year: u16) -> i16 {
+    i16::try_from(year).unwrap_or(i16::MAX)
+}
+
+/// A stored role's or project's years.
+pub fn span(start: i16, end: Option<i16>) -> Result<Span, RepoError> {
+    Ok(Span {
+        start: year(start)?,
+        end: end.map(year).transpose()?,
+    })
+}
+
 /// A case-insensitive "contains" pattern for `ILIKE $n ESCAPE '\'`: the user's `%`, `_` and
 /// `\` match themselves, never as wildcards.
 #[must_use]
@@ -130,6 +155,9 @@ mod tests {
     fn small_columns_fit_a_byte_or_are_corrupt() {
         assert_eq!(small(60).unwrap(), 60);
         assert!(matches!(small(-1), Err(RepoError::Corrupt(_))));
+        assert_eq!(span(2019, Some(2021)).unwrap().end, Some(2021));
+        assert!(matches!(span(2019, Some(-1)), Err(RepoError::Corrupt(_))));
+        assert_eq!((year_column(2026), year_column(u16::MAX)), (2026, i16::MAX));
     }
 
     #[test]

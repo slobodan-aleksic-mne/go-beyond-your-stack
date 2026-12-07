@@ -8,8 +8,9 @@ use crate::domain::{FieldErrors, SkillId, SkillSort, UserId};
 use crate::services::{ServiceError, ServiceResult};
 
 impl UserSkillService {
-    /// Sets a skill's level, and its years when given; 422 for invalid values, 404 when the
-    /// user does not have it.
+    /// Sets a skill's level, and its years when given and no role or project gives them (those
+    /// years are derived, so sent ones are ignored); 422 for invalid values, 404 when the user
+    /// does not have it.
     pub async fn update(
         &self,
         user: UserId,
@@ -17,6 +18,11 @@ impl UserSkillService {
         level: u8,
         years: Option<u8>,
     ) -> ServiceResult<UserSkillView> {
+        let roles = self.roles.list(user).await?;
+        let projects = self.projects.list(user).await?;
+        let linked = roles.iter().any(|r| r.skills.contains(&skill))
+            || projects.iter().any(|p| p.skills.contains(&skill));
+        let years = years.filter(|_| !linked);
         let mut errors = FieldErrors::default();
         errors.level("level", level);
         if let Some(years) = years {

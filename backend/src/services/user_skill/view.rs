@@ -7,6 +7,7 @@ use super::UserSkillService;
 use crate::domain::graph::category::GROUPS;
 use crate::domain::graph::quick_add::{home_chain, quick_add};
 use crate::domain::graph::{Category, SkillGraph, SkillRef};
+use crate::domain::skill_use::{Usage, usage};
 use crate::domain::user_skill::remove_warning;
 use crate::domain::{SkillId, SkillSort, UserId, UserSkill};
 use crate::services::ServiceResult;
@@ -20,6 +21,8 @@ pub struct SkillRow {
     pub category: Category,
     /// Set when held skills build on it: removing it removes them too.
     pub remove_warning: Option<String>,
+    /// The roles and projects that used it; their years replace the typed ones in `skill`.
+    pub usage: Usage,
 }
 
 /// One Profile group ("Languages") with its rows.
@@ -57,13 +60,26 @@ impl UserSkillService {
     /// The panel for `user` with rows in `sort` order; 404 for an unknown user.
     pub async fn list(&self, user: UserId, sort: SkillSort) -> ServiceResult<UserSkillView> {
         let profile = self.users.get(user).await?;
-        let mut skills = self.user_skills.list(user).await?;
+        let skills = self.user_skills.list(user).await?;
         let graph = SkillGraph::new(self.skills.graph().await?);
+        let (roles, projects) = (
+            self.roles.list(user).await?,
+            self.projects.list(user).await?,
+        );
+        let this_year = self.clock.this_year();
         let held_ids: Vec<SkillId> = skills.iter().map(|s| s.skill_id).collect();
         let held: HashSet<SkillId> = held_ids.iter().copied().collect();
-        // No roles or projects yet: nothing was used later than another.
-        sort.sort(&mut skills, |_| 0);
-        let rows = skills.into_iter().map(|skill| {
+        let mut by_use: Vec<(UserSkill, Usage)> = skills
+            .into_iter()
+            .map(|mut skill| {
+                let found = usage(skill.skill_id, &roles, &projects, this_year);
+                // Years a role or project gives replace the typed ones.
+                skill.years = found.years.unwrap_or(skill.years);
+                (skill, found)
+            })
+            .collect();
+        sort.sort(&mut by_use, |(skill, _)| skill, |(_, u)| u.last_year);
+        let rows = by_use.into_iter().map(|(skill, usage)| {
             let below = graph.descendants_in(skill.skill_id, &held_ids);
             let names: Vec<&str> = below
                 .iter()
@@ -73,6 +89,7 @@ impl UserSkillService {
             SkillRow {
                 category: graph.category(skill.skill_id),
                 remove_warning: remove_warning(&names),
+                usage,
                 skill,
             }
         });

@@ -77,6 +77,19 @@ impl<T> Page<T> {
         }
     }
 
+    /// The page `request` asks for out of every match, in order.
+    #[must_use]
+    pub fn slice(all: Vec<T>, request: &PageRequest) -> Self {
+        let total = all.len() as u64;
+        let start = usize::try_from(request.offset).unwrap_or(usize::MAX);
+        let items = all
+            .into_iter()
+            .skip(start)
+            .take(request.limit as usize)
+            .collect();
+        Self::new(items, total, request)
+    }
+
     /// The same page with every item converted (domain → DTO).
     pub fn map<U>(self, f: impl FnMut(T) -> U) -> Page<U> {
         Page {
@@ -127,5 +140,12 @@ mod tests {
         let last = Page::new(vec![0; 5], 25, &request);
         assert_eq!(last.next_cursor, None);
         assert_eq!(Page::new(Vec::<u8>::new(), 0, &request).map(|x| x).total, 0);
+        let sliced = Page::slice((0..45).collect(), &request);
+        assert_eq!(
+            (sliced.items[0], sliced.items.len(), sliced.total),
+            (20, 20, 45)
+        );
+        let past = PageRequest::parse(None, Some("90"), Some(20)).unwrap();
+        assert_eq!(Page::slice(vec![1, 2], &past).items.len(), 0);
     }
 }

@@ -41,6 +41,11 @@ pub async fn patch(app: &Router, uri: impl Into<String>, json: serde_json::Value
     send(app.clone(), "PATCH", uri, Some(json)).await
 }
 
+/// `PUT uri` with a JSON body.
+pub async fn put(app: &Router, uri: impl Into<String>, json: serde_json::Value) -> Reply {
+    send(app.clone(), "PUT", uri, Some(json)).await
+}
+
 /// `DELETE uri`.
 pub async fn delete(app: &Router, uri: impl Into<String>) -> Reply {
     send(app.clone(), "DELETE", uri, None).await

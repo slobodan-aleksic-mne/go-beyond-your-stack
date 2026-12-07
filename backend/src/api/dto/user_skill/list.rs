@@ -3,12 +3,13 @@
 
 use serde::Serialize;
 use ts_rs::TS;
-use uuid::Uuid;
 
 use crate::api::dto::skill::SkillOption;
 use crate::domain::SkillSort;
 use crate::domain::user_skill::level_word;
-use crate::services::user_skill::{SkillGroup, SkillRow, UserSkillView};
+use crate::services::user_skill::{SkillGroup, UserSkillView};
+
+use super::row::SkillRowView;
 
 /// The whole panel.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
@@ -49,47 +50,6 @@ pub struct UserSkillGroup {
     pub skills: Vec<SkillRowView>,
 }
 
-/// One skill row.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
-#[serde(rename_all = "camelCase")]
-#[ts(export)]
-pub struct SkillRowView {
-    /// The skill.
-    pub skill_id: Uuid,
-    /// Its name.
-    pub name: String,
-    /// "profile".
-    pub source: String,
-    /// Years from experience and what the skill carries over to; empty for none.
-    pub detail: String,
-    /// The roles and projects it is linked to.
-    pub used_in: Vec<SkillUse>,
-    /// Years of experience.
-    pub years: u8,
-    /// The user types the years (no role or project gives them).
-    pub years_editable: bool,
-    /// 1 to 5.
-    pub level: u8,
-    /// "Strong".
-    pub level_word: String,
-    /// Profile skills can be removed.
-    pub removable: bool,
-    /// Set when other skills build on it: removing it removes them too.
-    pub remove_warning: Option<String>,
-}
-
-/// A role or project a skill was used in.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
-#[ts(export)]
-pub struct SkillUse {
-    /// The role's or project's id.
-    pub id: Uuid,
-    /// "role" or "project".
-    pub kind: String,
-    /// "Backend Engineer · Shopwave".
-    pub label: String,
-}
-
 /// Quick-add's label and skills.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 #[ts(export)]
@@ -98,24 +58,6 @@ pub struct UserSkillQuickAdd {
     pub label: String,
     /// Up to four skills, each with its missing parents.
     pub skills: Vec<SkillOption>,
-}
-
-impl From<SkillRow> for SkillRowView {
-    fn from(row: SkillRow) -> Self {
-        Self {
-            skill_id: row.skill.skill_id.0,
-            name: row.skill.name,
-            source: "profile".into(),
-            detail: String::new(),
-            used_in: Vec::new(),
-            years: row.skill.years,
-            years_editable: true,
-            level: row.skill.level,
-            level_word: level_word(row.skill.level).into(),
-            removable: true,
-            remove_warning: row.remove_warning,
-        }
-    }
 }
 
 impl From<SkillGroup> for UserSkillGroup {

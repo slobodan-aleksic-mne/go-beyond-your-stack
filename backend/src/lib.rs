@@ -2,6 +2,7 @@
 //! backend/CLAUDE.md). `tests/architecture.rs` keeps the dependencies pointing inward.
 
 pub mod api;
+pub mod clock;
 pub mod config;
 pub mod domain;
 pub mod error;

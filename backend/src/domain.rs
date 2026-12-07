@@ -1,21 +1,30 @@
 //! Pure rules and types. Imports nothing outside itself (see `tests/architecture.rs`).
 
 pub mod demo;
+pub mod experience;
 pub mod graph;
 pub mod ids;
 pub mod paging;
 pub mod skill;
+pub mod skill_use;
+pub mod span;
 pub mod stack_tier;
 pub mod user;
+pub mod user_project;
+pub mod user_role;
 pub mod user_setting;
 pub mod user_skill;
 pub mod validation;
 
-pub use ids::{SkillId, UserId};
+pub use experience::{LinkedSkill, SkillLink, SkillMerge};
+pub use ids::{SkillId, UserId, UserProjectId, UserRoleId};
 pub use paging::{Page, PageRequest};
 pub use skill::{RelationKind, SkillKind};
+pub use span::Span;
 pub use stack_tier::StackDistance;
 pub use user::{User, UserFact};
+pub use user_project::UserProject;
+pub use user_role::UserRole;
 pub use user_setting::{SettingId, SettingValue, UserSettings};
 pub use user_skill::{SkillSort, UserSkill, UserSkillInput};
 pub use validation::FieldErrors;

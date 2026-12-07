@@ -108,16 +108,7 @@ pub fn search(graph: &SkillGraph, scope: &SearchScope, request: &PageRequest) ->
             unavailable: None,
         });
     }
-    let total = hits.len() as u64;
-    let start = usize::try_from(request.offset)
-        .unwrap_or(usize::MAX)
-        .min(hits.len());
-    let items = hits
-        .into_iter()
-        .skip(start)
-        .take(request.limit as usize)
-        .collect();
-    Page::new(items, total, request)
+    Page::slice(hits, request)
 }
 
 #[cfg(test)]

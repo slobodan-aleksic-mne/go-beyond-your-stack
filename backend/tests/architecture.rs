@@ -77,6 +77,19 @@ const RULES: &[(&str, &[&str])] = &[
         ],
     ),
     (
+        "clock",
+        &[
+            "sqlx",
+            "axum",
+            "reqwest",
+            "crate::services",
+            "crate::api",
+            "crate::repositories",
+            "crate::llm",
+            "crate::state",
+        ],
+    ),
+    (
         "llm",
         &[
             "sqlx",

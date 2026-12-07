@@ -1,8 +1,11 @@
 //! Contracts the services need. Traits and their error types only; no adapters.
 
+pub mod clock;
 pub mod repositories;
 
+pub use clock::Clock;
+
 pub use repositories::{
-    RepoError, SessionRepository, SkillRepository, UserRepository, UserSettingRepository,
-    UserSkillRepository,
+    JobTitleRepository, RepoError, SessionRepository, SkillRepository, UserProjectRepository,
+    UserRepository, UserRoleRepository, UserSettingRepository, UserSkillRepository,
 };

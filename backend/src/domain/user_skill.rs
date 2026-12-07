@@ -83,19 +83,28 @@ impl SkillSort {
             .map_or_else(Self::default, |(sort, _, _)| *sort)
     }
 
-    /// Sorts `skills` (in the order they were added) by this order; `last_used` gives the last
-    /// year a role or project used a skill (0 for never).
-    pub fn sort(self, skills: &mut [UserSkill], last_used: impl Fn(&UserSkill) -> u16) {
-        let years = |s: &UserSkill| (s.years, s.level);
-        let level = |s: &UserSkill| (s.level, s.years);
+    /// Sorts `items` (in the order their skills were added) by this order; `skill` gives each
+    /// item's skill and `last_used` the last year a role or project used it (0 for never).
+    pub fn sort<T>(
+        self,
+        items: &mut [T],
+        skill: impl Fn(&T) -> &UserSkill,
+        last_used: impl Fn(&T) -> u16,
+    ) {
         match self {
             // A stable sort on the reversed list puts the newest added first among equals.
             Self::Recent => {
-                skills.reverse();
-                skills.sort_by_key(|s| std::cmp::Reverse(last_used(s)));
+                items.reverse();
+                items.sort_by_key(|item| std::cmp::Reverse(last_used(item)));
             }
-            Self::Years => skills.sort_by_key(|s| std::cmp::Reverse(years(s))),
-            Self::Level => skills.sort_by_key(|s| std::cmp::Reverse(level(s))),
+            Self::Years => items.sort_by_key(|item| {
+                let s = skill(item);
+                std::cmp::Reverse((s.years, s.level))
+            }),
+            Self::Level => items.sort_by_key(|item| {
+                let s = skill(item);
+                std::cmp::Reverse((s.level, s.years))
+            }),
         }
     }
 }
@@ -150,7 +159,7 @@ mod tests {
         ];
         let names = |sort: SkillSort, last_used: fn(&UserSkill) -> u16| {
             let mut skills = added.clone();
-            sort.sort(&mut skills, last_used);
+            sort.sort(&mut skills, |s| s, last_used);
             skills.into_iter().map(|s| s.name).collect::<Vec<_>>()
         };
         assert_eq!(names(SkillSort::Years, |_| 0), ["Docker", "Git", "Python"]);

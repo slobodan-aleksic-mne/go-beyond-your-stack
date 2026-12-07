@@ -29,24 +29,42 @@ impl SkillId {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[serde(transparent)]
-/// A user's id (v7).
-pub struct UserId(pub Uuid);
+/// Declares an id for rows the app creates: a UUID v7, so ids sort by creation time.
+macro_rules! app_id {
+    ($(#[$doc:meta])* $name:ident) => {
+        $(#[$doc])*
+        #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+        #[serde(transparent)]
+        pub struct $name(pub Uuid);
 
-impl UserId {
-    #[must_use]
-    /// A new user id.
-    pub fn new() -> Self {
-        Self(Uuid::now_v7())
-    }
+        impl $name {
+            /// A new id.
+            #[must_use]
+            pub fn new() -> Self {
+                Self(Uuid::now_v7())
+            }
+        }
+
+        impl Default for $name {
+            fn default() -> Self {
+                Self::new()
+            }
+        }
+    };
 }
 
-impl Default for UserId {
-    fn default() -> Self {
-        Self::new()
-    }
-}
+app_id!(
+    /// A user's id.
+    UserId
+);
+app_id!(
+    /// A role on a user's Experience.
+    UserRoleId
+);
+app_id!(
+    /// A project on a user's Experience.
+    UserProjectId
+);
 
 #[cfg(test)]
 mod tests {
@@ -57,6 +75,8 @@ mod tests {
         assert_eq!(SkillId::from_graph_id(75), SkillId::from_graph_id(75));
         assert_ne!(SkillId::from_graph_id(75), SkillId::from_graph_id(7));
         assert_eq!(SkillId::from_graph_id(75).0.get_version_num(), 5);
+        assert_eq!(UserRoleId::default().0.get_version_num(), 7);
+        assert_ne!(UserProjectId::default(), UserProjectId::new());
     }
 
     #[test]

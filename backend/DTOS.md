@@ -66,7 +66,7 @@ name in PascalCase (`user_goal.rs` → `UserGoal`, `UserGoalList`, `UserGoalCrea
 | | 4 | – | `HomeStack` | `HomeStackCard` |
 | `goal_stack.rs` | 5 | `GoalStackQuery` | `GoalStackPage` | `OptionPage<StackOption>` |
 | `goal_role.rs` | 6 | `GoalRoleQuery` | `GoalRolePage` | `OptionPage<SelectOption>` |
-| `job_title.rs` | 7 | `JobTitleQuery` | `JobTitlePage` | `OptionPage<SelectOption>` |
+| `job_title.rs` | 7 | – (`PageQuery`) | `JobTitlePage` | `OptionPage<SelectOption>` |
 | `stack_suggestion.rs` | 8 | `StackSuggestionCreate` | `StackSuggestion` | `StackSuggestions` |
 | `onboarding_option.rs` | 9 | – | `OnboardingOptionList` | `OnboardingOptions` |
 | `onboarding_check.rs` | 10 | `OnboardingCheckCreate` | `OnboardingCheck` | `OnboardingDraft`, `OnboardingCheck` |
@@ -87,12 +87,12 @@ name in PascalCase (`user_goal.rs` → `UserGoal`, `UserGoalList`, `UserGoalCrea
 | `user_skill_option.rs` | 25 | `UserSkillOptionQuery` | `UserSkillOptionPage` | `OptionPage<SkillOption>` |
 | `user_custom_skill_draft.rs` | 26 | `UserCustomSkillDraftCreate` | `UserCustomSkillDraft` | `CustomSkillDraftRequest`, `CustomSkillDraft` |
 | `user_role.rs` | 27 | – | `UserRoleList` | `ExperienceRole[]` |
-| | 28 | `UserRoleCreate` | `UserRole` | `RoleCreate` |
-| | 29 | `UserRoleUpdate` | `UserRole` | `RoleUpdate` |
+| | 28 | `UserRoleCreate` | `UserRoleSaved` (201) | `RoleCreate`, `ExperienceSaved` |
+| | 29 | `UserRoleUpdate` | `UserRoleSaved` | `RoleUpdate`, `ExperienceSaved` |
 | | 30 | – | – (204) | – |
 | `user_project.rs` | 31 | – | `UserProjectList` | `ExperienceProject[]`, `ExperienceStack[]` |
-| | 32 | `UserProjectCreate` | `UserProject` | `ProjectCreate` |
-| | 33 | `UserProjectUpdate` | `UserProject` | `ProjectUpdate` |
+| | 32 | `UserProjectCreate` | `UserProjectSaved` (201) | `ProjectCreate`, `ExperienceSaved` |
+| | 33 | `UserProjectUpdate` | `UserProjectSaved` | `ProjectUpdate`, `ExperienceSaved` |
 | | 34 | – | – (204) | – |
 | `user_cv_import.rs` | 35 | `UserCvImportCreate` | `UserCvImport` (roles and projects after the import) | `CvApply` |
 | `user_goal.rs` | 36 | – | `UserGoalList` | `GoalCard`, `JourneyState` |

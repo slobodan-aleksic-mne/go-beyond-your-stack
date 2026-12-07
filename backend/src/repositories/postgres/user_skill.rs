@@ -1,11 +1,11 @@
 //! `PgUserSkillRepository`: `user_skills`, with each skill's name.
 
 use async_trait::async_trait;
-use sqlx::PgPool;
+use sqlx::{PgPool, Postgres, Transaction};
 use uuid::Uuid;
 
 use super::{begin_write, small};
-use crate::domain::{SkillId, UserId, UserSkill, UserSkillInput};
+use crate::domain::{SkillId, SkillMerge, UserId, UserSkill, UserSkillInput};
 use crate::ports::{RepoError, UserSkillRepository};
 
 /// Profile skills in Postgres.
@@ -101,4 +101,40 @@ impl UserSkillRepository for PgUserSkillRepository {
             .await?;
         Ok(tx.commit().await?)
     }
+}
+
+/// Adds `rows` to the profile inside a role's or project's write: a new skill as given, a held
+/// one only ever raised (the higher level and the higher years win).
+pub(super) async fn merge(
+    tx: &mut Transaction<'static, Postgres>,
+    user: UserId,
+    rows: &[UserSkillInput],
+) -> Result<SkillMerge, RepoError> {
+    let ids: Vec<Uuid> = rows.iter().map(|s| s.skill_id.0).collect();
+    let levels: Vec<i16> = rows.iter().map(|s| i16::from(s.level)).collect();
+    let years: Vec<i16> = rows.iter().map(|s| i16::from(s.years)).collect();
+    // RETURNING skips conflicting rows the WHERE left alone; xmax = 0 marks an insert.
+    let changed: Vec<bool> = sqlx::query_scalar(
+        "INSERT INTO user_skills (user_id, skill_id, level, years, added_at)
+         SELECT $1, skill, level, years, clock_timestamp()
+         FROM UNNEST($2::uuid[], $3::smallint[], $4::smallint[]) WITH ORDINALITY
+              AS t(skill, level, years, position)
+         ORDER BY position
+         ON CONFLICT (user_id, skill_id) DO UPDATE
+         SET level = GREATEST(user_skills.level, EXCLUDED.level),
+             years = GREATEST(user_skills.years, EXCLUDED.years)
+         WHERE EXCLUDED.level > user_skills.level OR EXCLUDED.years > user_skills.years
+         RETURNING xmax = 0",
+    )
+    .bind(user.0)
+    .bind(&ids)
+    .bind(&levels)
+    .bind(&years)
+    .fetch_all(&mut **tx)
+    .await?;
+    let added = changed.iter().filter(|inserted| **inserted).count();
+    Ok(SkillMerge {
+        added,
+        updated: changed.len() - added,
+    })
 }

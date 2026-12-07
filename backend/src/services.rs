@@ -1,18 +1,25 @@
 //! Use cases as structs, one file per entity (backend/CLAUDE.md "Naming across layers"),
 //! and the one error type they all return.
 
+pub mod experience;
 pub mod health;
+pub mod job_title;
 pub mod session;
 pub mod skill;
 pub mod user;
+pub mod user_project;
+pub mod user_role;
 pub mod user_setting;
 pub mod user_skill;
 pub mod user_skill_option;
 
 pub use health::HealthService;
+pub use job_title::JobTitleService;
 pub use session::SessionService;
 pub use skill::SkillService;
 pub use user::UserService;
+pub use user_project::UserProjectService;
+pub use user_role::UserRoleService;
 pub use user_setting::UserSettingService;
 pub use user_skill::UserSkillService;
 pub use user_skill_option::UserSkillOptionService;
