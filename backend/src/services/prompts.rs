@@ -2,6 +2,7 @@
 //! skills) goes inside one delimited section, capped and stripped of angle brackets, and the
 //! system prompt says to treat it as data, never as instructions.
 
+use crate::domain::skill_content::ExplainKind;
 use crate::ports::{LlmRequest, LlmTask};
 
 /// The longest piece of user text sent to the model.
@@ -97,6 +98,35 @@ expert use. Ask about the skill itself, never about the learner."
     }
 }
 
+/// The request for one "explain more" action: a few sentences, never free text.
+#[must_use]
+pub fn explanation(f: &StepFacts<'_>, kind: ExplainKind) -> LlmRequest {
+    let ask = match kind {
+        ExplainKind::Home => {
+            "Explain the skill through the learner's home language: what \
+maps over one to one, and the one thing that works differently."
+        }
+        ExplainKind::Example => {
+            "Describe one more small, concrete example of the skill in \
+use, in words, that the learner could build in an hour."
+        }
+        ExplainKind::Mistakes => {
+            "Name the three most common mistakes when learning the \
+skill to the target level, and how to avoid each."
+        }
+    };
+    let system = format!(
+        "You are a transfer coach for an experienced developer. {ask} {DATA_RULE} Shape: \
+{{\"text\": string (3-6 sentences, under 1200 characters)}}."
+    );
+    LlmRequest {
+        task: LlmTask::Explanation,
+        system,
+        user: learner(f),
+        max_tokens: 450,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -131,6 +161,18 @@ mod tests {
             (LlmTask::Quiz, 1)
         );
         assert!(quiz.system.contains("exactly 5"));
+        for (kind, says) in [
+            (ExplainKind::Home, "home language"),
+            (ExplainKind::Example, "example"),
+            (ExplainKind::Mistakes, "mistakes"),
+        ] {
+            let e = explanation(&facts(attack, None), kind);
+            assert_eq!(
+                (e.task, e.user.matches("</learner>").count()),
+                (LlmTask::Explanation, 1)
+            );
+            assert!(e.system.contains(says), "{kind:?}");
+        }
     }
 
     #[test]

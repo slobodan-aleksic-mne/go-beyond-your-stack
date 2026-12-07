@@ -17,6 +17,7 @@ mod api {
     mod skill_checklist_item;
     mod skill_completion;
     mod skill_content;
+    mod skill_explanation;
     mod skill_quiz;
     mod user;
     mod user_gap_item;

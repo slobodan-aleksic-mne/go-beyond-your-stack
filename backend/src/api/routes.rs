@@ -13,6 +13,7 @@ pub mod skill;
 pub mod skill_checklist_item;
 pub mod skill_completion;
 pub mod skill_content;
+pub mod skill_explanation;
 pub mod skill_quiz;
 pub mod user;
 pub mod user_gap_item;
@@ -54,6 +55,7 @@ pub fn router() -> Router<AppState> {
         .merge(skill_checklist_item::router())
         .merge(skill_completion::router())
         .merge(skill_content::router())
+        .merge(skill_explanation::router())
         .merge(skill_quiz::router())
         .merge(quiz_attempt::router())
         .merge(user_schedule_restart::router())

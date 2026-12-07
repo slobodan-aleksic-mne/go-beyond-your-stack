@@ -108,3 +108,13 @@ async fn the_level_quiz_answers_503_and_the_dialog_offers_picking(pool: PgPool) 
             .starts_with("The AI quiz is unavailable")
     );
 }
+
+#[sqlx::test(migrations = false)]
+async fn explain_more_answers_503_with_a_plain_reason(pool: PgPool) {
+    let (app, user, steps) = ana(&pool).await;
+    let url = format!("{user}/skills/{}/explanations", steps[0]);
+    let reply = post(&app, url, json!({"kind": "example"})).await;
+    assert_eq!(reply.status, StatusCode::SERVICE_UNAVAILABLE);
+    let reason = reply.json()["error"].as_str().unwrap().to_owned();
+    assert!(reason.starts_with("The AI could not answer"), "{reason}");
+}

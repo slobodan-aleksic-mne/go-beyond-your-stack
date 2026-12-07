@@ -25,8 +25,8 @@ use backend::llm::{FakeProvider, Limits, ResilientLlm};
 use backend::ports::Clock;
 use backend::ports::LlmClient;
 use backend::repositories::postgres::{
-    PgSkillContentRepository, PgSkillQuizRepository, PgUserGapItemRepository, PgUserGoalRepository,
-    PgUserPathRepository,
+    PgSkillContentRepository, PgSkillExplanationRepository, PgSkillQuizRepository,
+    PgUserGapItemRepository, PgUserGoalRepository, PgUserPathRepository,
 };
 use backend::state::{AppState, Repositories};
 use backend::{app, config::Config};
@@ -108,6 +108,7 @@ pub fn test_state(vars: &[(&str, &str)], store: &Store) -> AppState {
         user_paths: Arc::new(PgUserPathRepository::new(lazy_pool())),
         skill_completions: Arc::new(InMemorySkillCompletionRepository),
         skill_contents: Arc::new(PgSkillContentRepository::new(lazy_pool())),
+        skill_explanations: Arc::new(PgSkillExplanationRepository::new(lazy_pool())),
         skill_quizzes: Arc::new(PgSkillQuizRepository::new(lazy_pool())),
         clock: Arc::new(FixedClock),
         catalog: catalog(),

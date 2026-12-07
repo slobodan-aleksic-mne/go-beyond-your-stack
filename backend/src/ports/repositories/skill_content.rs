@@ -24,6 +24,7 @@ pub trait SkillContentRepository: Send + Sync + std::fmt::Debug {
     /// The AI's notes for `key`, if they were written before.
     async fn get(&self, key: &ContentKey) -> Result<Option<AiNotes>, RepoError>;
 
-    /// Keeps `notes` for `key`; the first write wins, so two at once are harmless.
+    /// Keeps `notes` for `key`, replacing any row there (two valid notes are equally good, and
+    /// a corrupt row must not make every later view call the model again).
     async fn put(&self, key: &ContentKey, notes: &AiNotes) -> Result<(), RepoError>;
 }

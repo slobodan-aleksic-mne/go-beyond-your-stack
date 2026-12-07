@@ -15,6 +15,7 @@ pub mod skill;
 pub mod skill_checklist_item;
 pub mod skill_completion;
 pub mod skill_content;
+pub mod skill_explanation;
 pub mod skill_quiz;
 pub mod user;
 pub mod user_gap_item;

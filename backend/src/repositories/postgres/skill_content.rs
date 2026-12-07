@@ -43,7 +43,7 @@ impl SkillContentRepository for PgSkillContentRepository {
         sqlx::query(
             "INSERT INTO skill_contents (skill_id, target_level, home_key, source, content)
              VALUES ($1, $2, $3, 'ai', $4)
-             ON CONFLICT (skill_id, target_level, home_key) DO NOTHING",
+             ON CONFLICT (skill_id, target_level, home_key) DO UPDATE SET content = EXCLUDED.content",
         )
         .bind(key.skill.0)
         .bind(i16::from(key.target))
@@ -79,7 +79,7 @@ mod tests {
     }
 
     #[sqlx::test]
-    async fn the_first_notes_stay(pool: PgPool) {
+    async fn a_newer_note_replaces_the_stored_one(pool: PgPool) {
         let (repo, key) = (
             PgSkillContentRepository::new(pool.clone()),
             key(&pool).await,
@@ -94,7 +94,11 @@ mod tests {
         };
         repo.put(&key, &notes("first")).await.unwrap();
         repo.put(&key, &notes("second")).await.unwrap();
-        assert_eq!(repo.get(&key).await.unwrap(), Some(notes("first")));
+        assert_eq!(
+            repo.get(&key).await.unwrap(),
+            Some(notes("second")),
+            "a newer write replaces"
+        );
     }
 
     #[sqlx::test]

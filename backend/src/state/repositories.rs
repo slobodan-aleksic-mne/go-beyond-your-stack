@@ -7,15 +7,16 @@ use sqlx::PgPool;
 use crate::domain::stack_catalog::StackCatalog;
 use crate::ports::{
     Clock, JobTitleRepository, LlmClient, SessionRepository, SkillCompletionRepository,
-    SkillContentRepository, SkillQuizRepository, SkillRepository, UserGapItemRepository,
-    UserGoalRepository, UserPathRepository, UserProjectRepository, UserRepository,
-    UserRoleRepository, UserSettingRepository, UserSkillRepository,
+    SkillContentRepository, SkillExplanationRepository, SkillQuizRepository, SkillRepository,
+    UserGapItemRepository, UserGoalRepository, UserPathRepository, UserProjectRepository,
+    UserRepository, UserRoleRepository, UserSettingRepository, UserSkillRepository,
 };
 use crate::repositories::postgres::{
     PgJobTitleRepository, PgSessionRepository, PgSkillCompletionRepository,
-    PgSkillContentRepository, PgSkillQuizRepository, PgSkillRepository, PgUserGapItemRepository,
-    PgUserGoalRepository, PgUserPathRepository, PgUserProjectRepository, PgUserRepository,
-    PgUserRoleRepository, PgUserSettingRepository, PgUserSkillRepository,
+    PgSkillContentRepository, PgSkillExplanationRepository, PgSkillQuizRepository,
+    PgSkillRepository, PgUserGapItemRepository, PgUserGoalRepository, PgUserPathRepository,
+    PgUserProjectRepository, PgUserRepository, PgUserRoleRepository, PgUserSettingRepository,
+    PgUserSkillRepository,
 };
 use crate::services::journey::Journeys;
 
@@ -48,6 +49,8 @@ pub struct Repositories {
     pub skill_completions: Arc<dyn SkillCompletionRepository>,
     /// `skill_contents`: the AI's step notes.
     pub skill_contents: Arc<dyn SkillContentRepository>,
+    /// `skill_explanations`: the AI's "explain more" answers.
+    pub skill_explanations: Arc<dyn SkillExplanationRepository>,
     /// `skill_quizzes`: the AI's level quizzes.
     pub skill_quizzes: Arc<dyn SkillQuizRepository>,
     /// The date (tests fix it).
@@ -81,6 +84,7 @@ impl Repositories {
             user_paths: Arc::new(PgUserPathRepository::new(pool.clone())),
             skill_completions: Arc::new(PgSkillCompletionRepository::new(pool.clone())),
             skill_contents: Arc::new(PgSkillContentRepository::new(pool.clone())),
+            skill_explanations: Arc::new(PgSkillExplanationRepository::new(pool.clone())),
             skill_quizzes: Arc::new(PgSkillQuizRepository::new(pool.clone())),
             clock,
             catalog,
