@@ -1,6 +1,10 @@
 //! `SessionService`: who is signed in, signing in as a saved profile or the demo user, and
 //! signing out (routes 16–18). No accounts yet: the one session's id is `current`.
 
+mod demo;
+
+pub use demo::DemoJourney;
+
 use std::sync::Arc;
 
 use crate::domain::demo::ANA;
@@ -35,13 +39,22 @@ pub struct SessionView {
 pub struct SessionService {
     sessions: Arc<dyn SessionRepository>,
     users: Arc<UserService>,
+    demo: DemoJourney,
 }
 
 impl SessionService {
-    /// A service over the session repository and the profile use cases.
+    /// A service over the session repository, the profile use cases and the demo journey.
     #[must_use]
-    pub fn new(sessions: Arc<dyn SessionRepository>, users: Arc<UserService>) -> Self {
-        Self { sessions, users }
+    pub fn new(
+        sessions: Arc<dyn SessionRepository>,
+        users: Arc<UserService>,
+        demo: DemoJourney,
+    ) -> Self {
+        Self {
+            sessions,
+            users,
+            demo,
+        }
     }
 
     /// The session `id` (only `current` exists); 404 for any other id.
@@ -66,6 +79,7 @@ impl SessionService {
             }
             SessionStart::Demo => {
                 self.users.reset_demo().await?;
+                self.demo.build().await?;
                 ANA
             }
         };

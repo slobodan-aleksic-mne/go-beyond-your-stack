@@ -48,7 +48,7 @@ pub use onboarding_option::OnboardingOptionService;
 pub use path_badge::PathBadgeService;
 pub use path_progress_report::PathProgressReportService;
 pub use quiz_attempt::QuizAttemptService;
-pub use session::SessionService;
+pub use session::{DemoJourney, SessionService};
 pub use skill::SkillService;
 pub use skill_checklist_item::SkillChecklistItemService;
 pub use skill_completion::SkillCompletionService;

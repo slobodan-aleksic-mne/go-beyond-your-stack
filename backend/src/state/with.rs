@@ -4,13 +4,13 @@ use std::sync::Arc;
 
 use crate::config::{Config, LlmProvider};
 use crate::services::{
-    GoalRoleService, GoalStackService, HealthService, HomeStackService, JobTitleService,
-    OnboardingCheckService, OnboardingOptionService, PathBadgeService, PathProgressReportService,
-    QuizAttemptService, SessionService, SkillChecklistItemService, SkillCompletionService,
-    SkillService, StackSuggestionService, UserGapItemService, UserGapPreviewService,
-    UserGoalOptionService, UserGoalPreviewService, UserGoalService, UserPathService,
-    UserScheduleRestartService, UserService, UserSettingService, UserSkillOptionService,
-    UserSkillService,
+    DemoJourney, GoalRoleService, GoalStackService, HealthService, HomeStackService,
+    JobTitleService, OnboardingCheckService, OnboardingOptionService, PathBadgeService,
+    PathProgressReportService, QuizAttemptService, SessionService, SkillChecklistItemService,
+    SkillCompletionService, SkillService, StackSuggestionService, UserGapItemService,
+    UserGapPreviewService, UserGoalOptionService, UserGoalPreviewService, UserGoalService,
+    UserPathService, UserScheduleRestartService, UserService, UserSettingService,
+    UserSkillOptionService, UserSkillService,
 };
 use crate::state::{AppState, Repositories};
 
@@ -36,6 +36,19 @@ impl AppState {
             r.clock.clone(),
             is_ai_configured,
         ));
+        let user_goal = Arc::new(UserGoalService::new(journeys.clone(), r.job_titles.clone()));
+        let skill_completion = Arc::new(SkillCompletionService::new(
+            journeys.clone(),
+            r.user_projects.clone(),
+            r.clock.clone(),
+        ));
+        let demo = DemoJourney {
+            journeys: journeys.clone(),
+            goals: user_goal.clone(),
+            gap: user_gap_item.clone(),
+            paths: user_path.clone(),
+            completions: skill_completion.clone(),
+        };
         Self {
             skill_content: Arc::new(r.skill_content(journeys.clone())),
             skill_explanation: Arc::new(r.skill_explanation(journeys.clone())),
@@ -52,16 +65,12 @@ impl AppState {
             user_gap_item,
             user_path,
             skill_checklist_item: Arc::new(SkillChecklistItemService::new(journeys.clone())),
-            skill_completion: Arc::new(SkillCompletionService::new(
-                journeys.clone(),
-                r.user_projects.clone(),
-                r.clock.clone(),
-            )),
+            skill_completion,
             user_goal_preview: Arc::new(UserGoalPreviewService::new(
-                journeys.clone(),
+                journeys,
                 r.job_titles.clone(),
             )),
-            user_goal: Arc::new(UserGoalService::new(journeys, r.job_titles.clone())),
+            user_goal,
             user_goal_option: Arc::new(UserGoalOptionService::new(
                 r.users.clone(),
                 r.catalog.clone(),
@@ -85,7 +94,7 @@ impl AppState {
             job_title,
             user_role: Arc::new(r.user_role()),
             user_project: Arc::new(r.user_project()),
-            session: Arc::new(SessionService::new(r.sessions, user.clone())),
+            session: Arc::new(SessionService::new(r.sessions, user.clone(), demo)),
             user_setting: Arc::new(UserSettingService::new(r.user_settings)),
             user_skill: Arc::new(UserSkillService::new(
                 r.users.clone(),

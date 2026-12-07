@@ -20,9 +20,9 @@ async fn a_first_visit_has_no_one_signed_in() {
     assert_eq!(session.json(), expected);
 }
 
-#[tokio::test]
-async fn the_demo_signs_in_as_ana_and_starts_over_each_time() {
-    let app = memory_app(&Store::seeded());
+#[sqlx::test(migrations = false)]
+async fn the_demo_signs_in_as_ana_and_starts_over_each_time(pool: PgPool) {
+    let app = pg_app(&pool).await;
     let reply = post(&app, SESSIONS, json!({"demo": true})).await;
     assert_eq!(reply.status, StatusCode::CREATED);
     assert_eq!(reply.headers["location"], CURRENT);
@@ -41,9 +41,9 @@ async fn the_demo_signs_in_as_ana_and_starts_over_each_time() {
     assert_eq!(again["profiles"].as_array().unwrap().len(), 1);
 }
 
-#[tokio::test]
-async fn signing_out_keeps_the_profile_to_sign_back_in() {
-    let app = memory_app(&Store::seeded());
+#[sqlx::test(migrations = false)]
+async fn signing_out_keeps_the_profile_to_sign_back_in(pool: PgPool) {
+    let app = pg_app(&pool).await;
     let created = post(&app, "/api/v1/users", json!({"name": "Sam"})).await;
     let id = created.json()["userId"].clone();
     post(&app, SESSIONS, json!({"demo": true})).await;
@@ -96,4 +96,34 @@ async fn postgres_keeps_the_newest_open_session(pool: PgPool) {
     assert_eq!(back["profiles"].as_array().unwrap().len(), 2);
     assert_eq!(delete(&app, CURRENT).await.status, StatusCode::NO_CONTENT);
     assert_eq!(get(app, CURRENT).await.json()["signedIn"], false);
+}
+
+#[sqlx::test(migrations = false)]
+async fn the_demo_is_on_version_two_with_ecto_in_progress(pool: PgPool) {
+    let app = pg_app(&pool).await;
+    // Twice: the second sign-in starts the whole journey over.
+    post(&app, SESSIONS, json!({"demo": true})).await;
+    let reply = post(&app, SESSIONS, json!({"demo": true})).await;
+    assert_eq!(reply.status, StatusCode::CREATED, "{:?}", reply.json());
+    let id = reply.json()["user"]["userId"].clone();
+    let ana = format!("/api/v1/users/{}", id.as_str().unwrap());
+    let goals = get(app.clone(), &format!("{ana}/goals")).await.json();
+    let goal = &goals["items"][0];
+    assert_eq!(goal["title"], "Elixir / Phoenix");
+    assert_eq!(goal["progressLabel"], "Path version 2");
+    assert_eq!(goal["progressCount"], "2 of 9 steps");
+    assert!(goal["nextText"].as_str().unwrap().starts_with("Next: Ecto"));
+    let (ticked, unseen): (i64, i64) = sqlx::query_as(
+        "SELECT (SELECT count(*) FROM skill_checklist_items i JOIN skills s ON s.id = i.skill_id
+                 WHERE s.name ILIKE 'ecto%'),
+                (SELECT count(*) FROM user_paths WHERE NOT is_change_seen)",
+    )
+    .fetch_one(&pool)
+    .await
+    .unwrap();
+    assert_eq!(
+        (ticked, unseen),
+        (1, 0),
+        "one Ecto item ticked, no new change"
+    );
 }

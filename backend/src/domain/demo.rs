@@ -19,6 +19,14 @@ pub const ANA_SKILLS: [(&str, u8, u8); 5] = [
     ("Docker", 3, 3),
     ("Git", 4, 6),
 ];
+/// Ana's goal stack: Elixir / Phoenix.
+pub const ANA_GOAL: &str = "elixir";
+/// The plan skill (`ExUnit`) she leaves out of version 1 and adds for version 2.
+pub const ANA_ADDED: &str = "exunit";
+/// Her finished steps: Elixir syntax, then Mix & Hex.
+pub const ANA_DONE: usize = 2;
+/// The exercise items ticked on her current step, Ecto.
+pub const ANA_TICKED: u8 = 1;
 
 #[cfg(test)]
 mod tests {
