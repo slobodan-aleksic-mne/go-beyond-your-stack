@@ -6,8 +6,10 @@ use chrono::{DateTime, Utc};
 use crate::domain::{GoalKind, UserGoal, UserPathId, UserSkill};
 
 mod icon;
+mod taught;
 
 pub use icon::stack_icon;
+pub use taught::{Taught, taught};
 
 /// A stack goal whose path is finished.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -68,6 +70,16 @@ impl Learned {
             None => self.skills.push(skill),
         }
     }
+
+    /// Adds a path's badges, if it has any; a goal chosen again keeps the entry with more.
+    pub fn earn(&mut self, badges: EarnedBadges) {
+        match (self.badges.iter_mut()).find(|b| b.title == badges.title) {
+            Some(known) if known.badges.len() >= badges.badges.len() => {}
+            Some(known) => *known = badges,
+            None if badges.badges.is_empty() => {}
+            None => self.badges.push(badges),
+        }
+    }
 }
 
 /// What `goal` on `stack` ("Elixir / Phoenix") means for a user from `home`.
@@ -126,6 +138,22 @@ mod tests {
         assert_eq!(of(&project, None), working);
         stack.finished_at = Some(Utc::now());
         assert_eq!(of(&stack, None), Aim::Finished("Elixir / Phoenix".into()));
+    }
+
+    #[test]
+    fn a_goal_chosen_again_shows_its_badges_once() {
+        let mut learned = Learned::default();
+        let earned = |badges: &[&str]| EarnedBadges {
+            path: UserPathId::new(),
+            title: "Rust".into(),
+            stack: "Rust".into(),
+            badges: badges.iter().map(|b| (*b).to_owned()).collect(),
+        };
+        for badges in [&[][..], &["Boss"], &[], &["Bridge", "Boss"]] {
+            learned.earn(earned(badges));
+        }
+        assert_eq!(learned.badges.len(), 1);
+        assert_eq!(learned.badges[0].badges, ["Bridge", "Boss"]);
     }
 
     #[test]

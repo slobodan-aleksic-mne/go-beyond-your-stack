@@ -1,12 +1,14 @@
 //! `LearnedService`: what the user's learning paths gave them, for the Profile services (header,
-//! skills, experience). Read from every goal's journey; nothing is stored. No route of its own.
+//! skills, experience). Read from every goal's saved path; nothing more is stored. No route of its own.
 
 use std::collections::HashSet;
 use std::sync::Arc;
 
-use crate::domain::learned::{EarnedBadges, Learned, LearnedStack, aim};
+use crate::domain::graph::SkillGraph;
+use crate::domain::learned::{EarnedBadges, Learned, LearnedStack, aim, taught};
 use crate::domain::path_badge::badges;
 use crate::domain::stack_catalog::goal_label;
+use crate::domain::stack_plan::fit::Have;
 use crate::domain::{GoalKind, SkillId, User, UserId, UserSkill};
 use crate::services::ServiceResult;
 use crate::services::journey::Journeys;
@@ -42,52 +44,65 @@ impl LearnedService {
         Ok(reached.into_keys().collect())
     }
 
-    /// Everything the paths gave the user; 404 for an unknown user.
+    /// Everything the paths gave the user, from the versions saved at the time; 404 for an
+    /// unknown user. A goal whose stack the catalog lost is logged and left out.
     pub async fn get(&self, id: UserId) -> ServiceResult<Learned> {
         let user = self.user(id).await?;
         let goals = self.journeys.goals.list(id).await?;
+        if goals.is_empty() {
+            return Ok(Learned::default());
+        }
+        let reached = self.journeys.completions.reached(id).await?;
         let levels = self.journeys.completions.levels(id).await?;
+        let profile = self.journeys.user_skills.list(id).await?;
+        let have: Have = profile.iter().map(|s| s.skill_id).collect();
+        let graph = SkillGraph::new(self.journeys.skills.graph().await?);
         let mut learned = Learned::default();
-        for goal in &goals {
+        // Oldest first, so a skill keeps the place it was first learned at.
+        for goal in goals.iter().rev() {
             let stack = goal_label(&self.journeys.catalog.plans, &goal.goal.stack);
             if goal.is_active {
                 learned.aim = Some(aim(goal, &stack, user.home_stack.as_deref()));
             }
-            let journey = (self.journeys)
-                .of(user.clone(), goal.clone(), &goals)
-                .await?;
-            let Some(version) = journey.versions.last() else {
+            let Some(version) = self.journeys.paths.list(goal.id).await?.pop() else {
                 continue;
             };
-            // Completion is not mastery: the level is the one the user set, or carried over.
-            let skills: Vec<UserSkill> = (journey.steps[..journey.done].iter())
-                .filter_map(|step| {
-                    let skill = step.skill.as_ref()?;
-                    let level = levels.get(&step.skill_id).copied();
-                    Some(UserSkill {
-                        skill_id: step.skill_id,
-                        name: step.short.clone(),
-                        level: level.unwrap_or(skill.base),
-                        years: 0,
-                    })
+            let Ok(base) = self.journeys.plan(goal, &graph, &Have::new(), &reached) else {
+                tracing::warn!(stack = goal.goal.stack, "no plan for a stored goal");
+                continue;
+            };
+            let saved = self.journeys.paths.steps(version.id).await?;
+            let path = taught(&base, &saved, &graph, &have, &reached);
+            // Completion is not mastery: the level is the one the user set, or the plan's
+            // carry-over.
+            let level = |id: SkillId| {
+                let carried = base.skills.iter().find(|s| s.skill_id == id);
+                let set = levels.get(&id).copied();
+                set.unwrap_or_else(|| carried.map_or(0, |s| s.base))
+            };
+            let skills: Vec<UserSkill> = (path.steps[..path.done].iter())
+                .filter(|step| step.skill.is_some())
+                .map(|step| UserSkill {
+                    skill_id: step.skill_id,
+                    name: step.short.clone(),
+                    level: level(step.skill_id),
+                    years: 0,
                 })
                 .collect();
             for skill in skills.iter().filter(|s| s.level > 0) {
                 learned.add(skill.clone());
             }
-            let all = badges(&journey.plan, &journey.steps, journey.done);
+            let all = badges(&path.plan, &path.steps, path.done);
             let (earned, open): (Vec<_>, Vec<_>) = all.into_iter().partition(|b| b.earned);
             if goal.is_open() {
                 learned.to_earn = open.len();
             }
-            if !earned.is_empty() {
-                learned.badges.push(EarnedBadges {
-                    path: version.id,
-                    title: goal.goal.title.clone(),
-                    stack: stack.clone(),
-                    badges: earned.into_iter().map(|b| b.title).collect(),
-                });
-            }
+            learned.earn(EarnedBadges {
+                path: version.id,
+                title: goal.goal.title.clone(),
+                stack: stack.clone(),
+                badges: earned.into_iter().map(|b| b.title).collect(),
+            });
             if let (GoalKind::Stack, Some(finished_at)) = (goal.goal.kind, goal.finished_at) {
                 learned.stacks.push(LearnedStack {
                     key: goal.goal.stack.clone(),
@@ -97,6 +112,8 @@ impl LearnedService {
                 });
             }
         }
+        learned.badges.reverse();
+        learned.stacks.reverse();
         Ok(learned)
     }
 }

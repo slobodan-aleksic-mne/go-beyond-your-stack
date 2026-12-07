@@ -69,7 +69,7 @@ impl AppState {
             skill_checklist_item: Arc::new(SkillChecklistItemService::new(journeys.clone())),
             skill_completion,
             user_goal_preview: Arc::new(UserGoalPreviewService::new(
-                journeys,
+                journeys.clone(),
                 r.job_titles.clone(),
             )),
             user_goal,
@@ -111,6 +111,7 @@ impl AppState {
                 r.users,
                 r.user_skills,
                 r.skills,
+                journeys,
             )),
             user,
         }

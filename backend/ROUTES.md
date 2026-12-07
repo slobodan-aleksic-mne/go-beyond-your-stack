@@ -33,7 +33,7 @@ Numbers 11, 12 and 35 (CV import) were cut (D22); the others keep theirs: 56 rou
 | 18 | DELETE | `/api/v1/sessions/{session_id}` | session | `delete_session` |
 | 19 | GET | `/api/v1/users/{user_id}/settings` | user_setting | `list_user_settings` |
 | 20 | PATCH | `/api/v1/users/{user_id}/settings/{setting_id}` | user_setting | `update_user_setting` |
-| 21 | GET | `/api/v1/users/{user_id}/skills?sort=` | user_skill | `list_user_skills` |
+| 21 | GET | `/api/v1/users/{user_id}/skills?filter=&sort=` | user_skill | `list_user_skills` |
 | 22 | POST | `/api/v1/users/{user_id}/skills` | user_skill | `create_user_skill` |
 | 23 | PATCH | `/api/v1/users/{user_id}/skills/{skill_id}` | user_skill | `update_user_skill` |
 | 24 | DELETE | `/api/v1/users/{user_id}/skills/{skill_id}` | user_skill | `delete_user_skill` |

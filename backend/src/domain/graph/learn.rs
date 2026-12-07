@@ -3,7 +3,7 @@
 use std::collections::HashSet;
 
 use super::SkillGraph;
-use crate::domain::{SkillId, SkillKind};
+use crate::domain::SkillId;
 
 impl SkillGraph {
     /// Whether the user has a skill that builds on `id` (`PostgreSQL` covers SQL).
@@ -17,8 +17,7 @@ impl SkillGraph {
     }
 
     /// The parents to learn before `id`, outermost first: the missing ones up to the nearest in
-    /// `known` (the user's skills and the plan's steps), without groups (only a category) and
-    /// without those a skill in `have` (the user's own) covers.
+    /// `known` (the user's skills and the plan's steps), without those a skill in `have` (the user's own) covers.
     #[must_use]
     #[allow(
         clippy::implicit_hasher,
@@ -30,9 +29,8 @@ impl SkillGraph {
         known: &HashSet<SkillId>,
         have: &HashSet<SkillId>,
     ) -> Vec<SkillId> {
-        let group = |p: SkillId| self.get(p).is_some_and(|n| n.kind == SkillKind::Group);
         (self.missing_parents(id, known).into_iter())
-            .filter(|p| !group(*p) && !self.is_covered(*p, have))
+            .filter(|p| !self.is_covered(*p, have))
             .collect()
     }
 }

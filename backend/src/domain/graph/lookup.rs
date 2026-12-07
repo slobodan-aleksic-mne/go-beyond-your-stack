@@ -73,12 +73,14 @@ impl SkillGraph {
     }
 
     /// The ancestors the user lacks, outermost first, up to the nearest one they have
-    /// (Express → JavaScript, Node.js; with JavaScript held: Node.js).
+    /// (Express → JavaScript, Node.js; with JavaScript held: Node.js). Never a group: "DevOps" is
+    /// only a category.
     #[must_use]
     pub fn missing_parents(&self, id: SkillId, have: &HashSet<SkillId>) -> Vec<SkillId> {
-        let mut up = self.ancestors(id);
-        let held = up.iter().rposition(|p| have.contains(p));
-        held.map_or(up.clone(), |at| up.split_off(at + 1))
+        let up = self.ancestors(id);
+        let from = (up.iter().rposition(|p| have.contains(p))).map_or(0, |at| at + 1);
+        let group = |p: &SkillId| self.get(*p).is_some_and(|n| n.kind == SkillKind::Group);
+        up[from..].iter().copied().filter(|p| !group(p)).collect()
     }
 
     /// "JavaScript / TypeScript / Angular": the skill with all its ancestors.

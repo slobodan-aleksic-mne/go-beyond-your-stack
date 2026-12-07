@@ -1,6 +1,8 @@
 //! Routes 21–24, `/api/v1/users/{user_id}/skills`: the Profile skills panel; adding a skill
 //! brings the parents it builds on, removing one removes what builds on it.
 
+mod learned;
+
 use axum::{Router, http::StatusCode};
 use serde_json::{Value, json};
 use sqlx::PgPool;

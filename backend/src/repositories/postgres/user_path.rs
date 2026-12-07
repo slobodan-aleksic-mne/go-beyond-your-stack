@@ -7,9 +7,13 @@ use sqlx::types::Json;
 use sqlx::{PgPool, Postgres, Transaction};
 use uuid::Uuid;
 
+mod steps;
+
+pub(super) use steps::insert_version;
+
 use super::begin_write;
 use super::user_goal::own_goal;
-use crate::domain::{NewPath, PathDiff, UserGoalId, UserId, UserPath, UserPathId};
+use crate::domain::{NewPath, PathDiff, SkillId, UserGoalId, UserId, UserPath, UserPathId};
 use crate::ports::{RepoError, UserPathRepository};
 
 /// Paths in Postgres.
@@ -46,45 +50,6 @@ pub(super) async fn check_version(
     Ok(latest)
 }
 
-pub(super) async fn insert_version(
-    tx: &mut Transaction<'static, Postgres>,
-    user: UserId,
-    goal: UserGoalId,
-    path: &NewPath,
-    expected: u32,
-) -> Result<UserPathId, RepoError> {
-    let latest = check_version(tx, goal, expected).await?;
-    let id = UserPathId::new();
-    sqlx::query(
-        "INSERT INTO user_paths (id, user_id, user_goal_id, number, reason, order_source, diff)
-         VALUES ($1, $2, $3, $4, $5, 'graph', $6)",
-    )
-    .bind(id.0)
-    .bind(user.0)
-    .bind(goal.0)
-    .bind(latest + 1)
-    .bind(&path.reason)
-    .bind(Json(&path.diff))
-    .execute(&mut **tx)
-    .await?;
-    let steps = &path.steps;
-    sqlx::query(
-        "INSERT INTO user_path_steps (user_path_id, position, skill_id, target_level, tier, hours, why)
-         SELECT $1, position::smallint, skill, target, tier, hours, why
-         FROM UNNEST($2::uuid[], $3::smallint[], $4::smallint[], $5::numeric[], $6::text[])
-              WITH ORDINALITY AS s(skill, target, tier, hours, why, position)",
-    )
-    .bind(id.0)
-    .bind(steps.iter().map(|s| s.skill_id.0).collect::<Vec<_>>())
-    .bind(steps.iter().map(|s| i16::from(s.target)).collect::<Vec<_>>())
-    .bind(steps.iter().map(|s| i16::from(s.tier)).collect::<Vec<_>>())
-    .bind(steps.iter().map(|s| f64::from(s.hours)).collect::<Vec<_>>())
-    .bind(steps.iter().map(|s| s.why.as_str()).collect::<Vec<_>>())
-    .execute(&mut **tx)
-    .await?;
-    Ok(id)
-}
-
 /// A `user_paths` row.
 type PathRow = (Uuid, Uuid, i32, Json<PathDiff>, bool, DateTime<Utc>);
 
@@ -111,6 +76,10 @@ impl UserPathRepository for PgUserPathRepository {
         .fetch_all(&self.pool)
         .await?;
         Ok(rows.into_iter().map(version).collect())
+    }
+
+    async fn steps(&self, path: UserPathId) -> Result<Vec<SkillId>, RepoError> {
+        steps::list(&self.pool, path).await
     }
 
     async fn create(

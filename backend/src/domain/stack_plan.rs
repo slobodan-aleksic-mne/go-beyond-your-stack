@@ -12,7 +12,7 @@ pub mod content;
 pub mod edits;
 pub mod fit;
 pub mod from_graph;
-mod graph_step;
+pub(crate) mod graph_step;
 pub mod language;
 pub mod owned;
 pub mod role;

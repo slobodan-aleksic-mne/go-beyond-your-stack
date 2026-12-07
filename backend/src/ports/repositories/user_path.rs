@@ -2,7 +2,7 @@
 
 use async_trait::async_trait;
 
-use crate::domain::{NewPath, UserGoalId, UserId, UserPath, UserPathId};
+use crate::domain::{NewPath, SkillId, UserGoalId, UserId, UserPath, UserPathId};
 use crate::ports::RepoError;
 
 /// Reads and saves path versions.
@@ -10,6 +10,9 @@ use crate::ports::RepoError;
 pub trait UserPathRepository: Send + Sync + std::fmt::Debug {
     /// The goal's versions, oldest first.
     async fn list(&self, goal: UserGoalId) -> Result<Vec<UserPath>, RepoError>;
+
+    /// The skills of the version's steps as they were saved, in order (the capstone too).
+    async fn steps(&self, path: UserPathId) -> Result<Vec<SkillId>, RepoError>;
 
     /// Saves version 1 of the goal's path; a version saved meanwhile is a conflict.
     async fn create(
