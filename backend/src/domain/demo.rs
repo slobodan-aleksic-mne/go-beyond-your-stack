@@ -19,12 +19,47 @@ pub const ANA_SKILLS: [(&str, u8, u8); 5] = [
     ("Docker", 3, 3),
     ("Git", 4, 6),
 ];
+/// One of Ana's jobs: title, company, first and last year (`None`: still there), skills used.
+pub type DemoRole = (
+    &'static str,
+    &'static str,
+    u16,
+    Option<u16>,
+    &'static [&'static str],
+);
+
+/// Ana's jobs, oldest first. Their years give each skill the years in `ANA_SKILLS`. `PostgreSQL` is not
+/// linked: its parent SQL would join her five skills.
+pub const ANA_ROLES: [DemoRole; 2] = [
+    (
+        "Software Engineer",
+        "DataNest",
+        2020,
+        Some(2021),
+        &["Python", "Git"],
+    ),
+    (
+        "Backend Engineer",
+        "Shopwave",
+        2021,
+        None,
+        &["Python", "Django", "Git"],
+    ),
+];
+/// The project Ana built at her current job: name, summary, years and skills.
+pub const ANA_PROJECT: (&str, &str, u16, u16, &[&str]) = (
+    "Order management API",
+    "REST API for 40k orders a day, with background jobs and reporting.",
+    2021,
+    2024,
+    &["Python", "Django"],
+);
 /// Ana's goal stack: Elixir / Phoenix.
 pub const ANA_GOAL: &str = "elixir";
 /// The plan skill (`ExUnit`) she leaves out of version 1 and adds for version 2.
 pub const ANA_ADDED: &str = "exunit";
-/// Her finished steps: Elixir syntax, then Mix & Hex.
-pub const ANA_DONE: usize = 2;
+/// The levels she set for her finished steps: Elixir syntax, then Mix & Hex.
+pub const ANA_DONE: [u8; 2] = [2, 3];
 /// The exercise items ticked on her current step, Ecto.
 pub const ANA_TICKED: u8 = 1;
 

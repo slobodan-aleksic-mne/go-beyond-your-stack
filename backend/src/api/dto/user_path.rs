@@ -101,7 +101,7 @@ impl From<PathPage> for UserPath {
             goal_title: p.goal_title,
             updated: format!("updated {}", p.version.created_at.format("%-d %b")),
             order_source: "graph".into(),
-            notes_source: "template".into(),
+            notes_source: if p.ai_notes { "ai" } else { "template" }.into(),
             summary: PathSummary {
                 done_steps: done,
                 total_steps: total,

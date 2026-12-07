@@ -46,6 +46,8 @@ pub struct Journey {
     pub have: Have,
     /// The profile.
     pub profile: Vec<UserSkill>,
+    /// The user's AI assistance switch.
+    pub ai: bool,
     /// Study hours a week.
     pub per_week: f32,
     /// Every stored skill.

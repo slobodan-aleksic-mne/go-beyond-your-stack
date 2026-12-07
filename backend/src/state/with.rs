@@ -5,11 +5,11 @@ use std::sync::Arc;
 use crate::config::{Config, LlmProvider};
 use crate::services::{
     DemoJourney, GoalRoleService, GoalStackService, HealthService, HomeStackService,
-    JobTitleService, OnboardingCheckService, OnboardingOptionService, PathBadgeService,
-    PathProgressReportService, QuizAttemptService, SessionService, SkillChecklistItemService,
-    SkillCompletionService, SkillService, StackSuggestionService, UserGapItemService,
-    UserGapPreviewService, UserGoalOptionService, UserGoalPreviewService, UserGoalService,
-    UserPathService, UserScheduleRestartService, UserService, UserSettingService,
+    JobTitleService, LearnedService, OnboardingCheckService, OnboardingOptionService,
+    PathBadgeService, PathProgressReportService, QuizAttemptService, SessionService,
+    SkillChecklistItemService, SkillCompletionService, SkillService, StackSuggestionService,
+    UserGapItemService, UserGapPreviewService, UserGoalOptionService, UserGoalPreviewService,
+    UserGoalService, UserPathService, UserScheduleRestartService, UserSettingService,
     UserSkillOptionService, UserSkillService,
 };
 use crate::state::{AppState, Repositories};
@@ -21,16 +21,10 @@ impl AppState {
         let is_ai_configured = config.llm.provider != LlmProvider::Failing;
         let job_title = Arc::new(JobTitleService::new(r.job_titles.clone()));
         let projects = Arc::new(r.project_skill());
-        let user = Arc::new(UserService::new(
-            r.users.clone(),
-            r.user_skills.clone(),
-            r.skills.clone(),
-            r.job_titles.clone(),
-            r.catalog.clone(),
-            projects.clone(),
-        ));
         let journeys = Arc::new(r.journeys());
-        let user_path = Arc::new(UserPathService::new(journeys.clone()));
+        let learned = Arc::new(LearnedService::new(journeys.clone()));
+        let user = Arc::new(r.user(projects.clone(), learned.clone()));
+        let user_path = Arc::new(UserPathService::new(journeys.clone(), is_ai_configured));
         let user_gap_item = Arc::new(UserGapItemService::new(journeys.clone(), user_path.clone()));
         let quizzes = Arc::new(r.skill_quiz(journeys.clone()));
         let reports = Arc::new(PathProgressReportService::new(
@@ -48,7 +42,9 @@ impl AppState {
             r.user_projects.clone(),
             r.clock.clone(),
         ));
+        let user_role = Arc::new(r.user_role(learned.clone()));
         let demo = DemoJourney {
+            roles: user_role.clone(),
             journeys: journeys.clone(),
             goals: user_goal.clone(),
             gap: user_gap_item.clone(),
@@ -98,8 +94,8 @@ impl AppState {
             )),
             goal_role: Arc::new(GoalRoleService::new(job_title.clone())),
             job_title,
-            user_role: Arc::new(r.user_role()),
-            user_project: Arc::new(r.user_project()),
+            user_role,
+            user_project: Arc::new(r.user_project(learned.clone())),
             session: Arc::new(SessionService::new(r.sessions, user.clone(), demo)),
             user_setting: Arc::new(UserSettingService::new(r.user_settings)),
             user_skill: Arc::new(UserSkillService::new(
@@ -108,7 +104,7 @@ impl AppState {
                 r.skills.clone(),
                 r.user_roles,
                 r.user_projects,
-                r.skill_completions,
+                learned,
                 r.clock,
             )),
             user_skill_option: Arc::new(UserSkillOptionService::new(

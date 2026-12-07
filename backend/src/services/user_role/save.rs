@@ -19,7 +19,7 @@ impl UserRoleService {
         user: UserId,
         input: UserRoleInput,
     ) -> ServiceResult<(UserRoleId, String)> {
-        self.users.get(user).await?;
+        self.learned.user(user).await?;
         let id = UserRoleId::new();
         Ok((id, self.save(user, id, input, true).await?))
     }
@@ -33,7 +33,7 @@ impl UserRoleService {
         role: UserRoleId,
         input: UserRoleInput,
     ) -> ServiceResult<String> {
-        self.users.get(user).await?;
+        self.learned.user(user).await?;
         self.save(user, role, input, false).await
     }
 

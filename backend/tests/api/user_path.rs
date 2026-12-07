@@ -29,7 +29,7 @@ async fn building_the_path_saves_version_one_once(pool: PgPool) {
     );
     assert_eq!(path["versionNumber"], 1);
     assert_eq!(path["orderSource"], "graph");
-    assert_eq!(path["notesSource"], "template");
+    assert_eq!(path["notesSource"], "ai");
     assert_eq!(path["summary"]["doneSteps"], 0);
     assert_eq!(path["summary"]["totalSteps"], 9);
     assert_eq!(path["changeNote"], serde_json::Value::Null);

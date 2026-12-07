@@ -8,6 +8,10 @@ import type { UserSkillQuickAdd } from "./UserSkillQuickAdd";
  */
 export type UserSkillList = { 
 /**
+ * The filters the menu offers.
+ */
+filters: Array<SkillChoice>, 
+/**
  * The orders the sort menu offers.
  */
 sorts: Array<SkillChoice>, 

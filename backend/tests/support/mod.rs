@@ -26,16 +26,16 @@ use backend::ports::Clock;
 use backend::ports::LlmClient;
 use backend::repositories::postgres::{
     PgSkillContentRepository, PgSkillExplanationRepository, PgSkillQuizRepository,
-    PgUserCustomSkillDraftRepository, PgUserGapItemRepository, PgUserGoalRepository,
-    PgUserPathRepository,
+    PgUserCustomSkillDraftRepository, PgUserGapItemRepository, PgUserPathRepository,
 };
 use backend::state::{AppState, Repositories};
 use backend::{app, config::Config};
 
 use in_memory::{
     InMemoryJobTitleRepository, InMemorySessionRepository, InMemorySkillCompletionRepository,
-    InMemorySkillRepository, InMemoryUserProjectRepository, InMemoryUserRepository,
-    InMemoryUserRoleRepository, InMemoryUserSettingRepository, InMemoryUserSkillRepository, Store,
+    InMemorySkillRepository, InMemoryUserGoalRepository, InMemoryUserProjectRepository,
+    InMemoryUserRepository, InMemoryUserRoleRepository, InMemoryUserSettingRepository,
+    InMemoryUserSkillRepository, Store,
 };
 
 /// The year every test runs in, so year checks and "now" never drift.
@@ -104,7 +104,7 @@ pub fn test_state(vars: &[(&str, &str)], store: &Store) -> AppState {
         job_titles: Arc::new(InMemoryJobTitleRepository(store.clone())),
         user_roles: Arc::new(InMemoryUserRoleRepository(store.clone())),
         user_projects: Arc::new(InMemoryUserProjectRepository(store.clone())),
-        user_goals: Arc::new(PgUserGoalRepository::new(lazy_pool())),
+        user_goals: Arc::new(InMemoryUserGoalRepository),
         user_gap_items: Arc::new(PgUserGapItemRepository::new(lazy_pool())),
         user_paths: Arc::new(PgUserPathRepository::new(lazy_pool())),
         skill_completions: Arc::new(InMemorySkillCompletionRepository),

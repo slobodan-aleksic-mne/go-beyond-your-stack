@@ -123,6 +123,7 @@ impl Journeys {
             edits,
             have,
             profile,
+            ai: settings.ai_assistance,
             per_week,
             graph,
         })

@@ -7,29 +7,13 @@ use crate::domain::graph::SkillGraph;
 use crate::domain::onboarding_check::{Draft, check_draft};
 use crate::domain::stack_catalog::StackCatalog;
 use crate::domain::user::{self, HOME_STACK_MAX};
-use crate::domain::{FieldErrors, User, UserFact, UserId, UserSettings};
+use crate::domain::{FieldErrors, User, UserId, UserSettings};
 use crate::ports::{JobTitleRepository, SkillRepository, UserRepository, UserSkillRepository};
-use crate::services::{ProjectSkillService, ServiceError, ServiceResult};
+use crate::services::{LearnedService, ProjectSkillService, ServiceError, ServiceResult};
 
-/// A change to the profile header: a new name, or a new home stack (`Some(None)` clears it).
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum UserChange {
-    /// Rename.
-    Name(String),
-    /// Set or clear the home stack.
-    HomeStack(Option<String>),
-}
+mod profile;
 
-/// A user as the profile header shows them.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct UserProfile {
-    /// The stored user.
-    pub user: User,
-    /// What the profile drives.
-    pub tagline: String,
-    /// Experience, home skills, learned on the path, strongest skill.
-    pub facts: Vec<UserFact>,
-}
+pub use profile::{UserChange, UserProfile};
 
 /// The profile use cases.
 #[derive(Debug)]
@@ -40,11 +24,12 @@ pub struct UserService {
     titles: Arc<dyn JobTitleRepository>,
     catalog: Arc<StackCatalog>,
     projects: Arc<ProjectSkillService>,
+    learned: Arc<LearnedService>,
 }
 
 impl UserService {
-    /// A service over the given repositories, the role titles, the stack catalog and
-    /// the project suggestions.
+    /// A service over the given repositories, the role titles, the stack catalog,
+    /// the project suggestions and what the paths taught.
     #[must_use]
     pub fn new(
         users: Arc<dyn UserRepository>,
@@ -53,6 +38,7 @@ impl UserService {
         titles: Arc<dyn JobTitleRepository>,
         catalog: Arc<StackCatalog>,
         projects: Arc<ProjectSkillService>,
+        learned: Arc<LearnedService>,
     ) -> Self {
         Self {
             users,
@@ -61,6 +47,7 @@ impl UserService {
             titles,
             catalog,
             projects,
+            learned,
         }
     }
 
@@ -99,9 +86,12 @@ impl UserService {
     pub async fn get(&self, id: UserId) -> ServiceResult<UserProfile> {
         let user = self.users.get(id).await?;
         let skills = self.user_skills.list(id).await?;
+        let learned = self.learned.get(id).await?;
         Ok(UserProfile {
-            facts: user::facts(&user, &skills, 0),
-            tagline: user::tagline(None),
+            facts: user::facts(&user, &skills, learned.skills.len()),
+            tagline: user::tagline(learned.aim.as_ref()),
+            badges: learned.badges,
+            to_earn: learned.to_earn,
             user,
         })
     }

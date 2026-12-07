@@ -421,7 +421,9 @@ No authentication (one demo user, a deliberate scope cut), but everything else i
 ## Demo data (one source for mocks, fixtures and tests)
 
 Ana, home stack Python / Django. Skills (level, years): Python 4 (6), Django 4 (5), PostgreSQL 3 (5),
-Docker 3 (3), Git 4 (6). Goal: new stack Elixir / Phoenix (far). Path version 2: Elixir syntax and
+Docker 3 (3), Git 4 (6). Jobs: Software Engineer at DataNest
+(2020–2021), Backend Engineer at Shopwave (2021–now) with the project Order management API; their
+years are the skills' years. She rated Elixir syntax 2 and Mix & Hex 3. Goal: new stack Elixir / Phoenix (far). Path version 2: Elixir syntax and
 Mix & Hex done, Ecto in progress; v1 → v2 when she approved the AI suggestion ExUnit.
 In the mock, Ana's path is scripted until her first gap edit after it is built; that edit moves
 it onto the stack engine (same steps, finished work and version history), so any graph or custom

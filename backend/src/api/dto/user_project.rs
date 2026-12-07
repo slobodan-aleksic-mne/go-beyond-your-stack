@@ -10,6 +10,10 @@ use crate::api::dto::user_skill::LearnedBadge;
 use crate::domain::{Span, UserProjectId, UserRoleId};
 use crate::services::user_project::{ProjectView, UserProjectInput};
 
+mod stack;
+
+pub use stack::LearnedStack;
+
 /// `GET …/projects`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 #[ts(export)]
@@ -49,25 +53,6 @@ pub struct UserProject {
     pub learning: Vec<LearningSkill>,
     /// Set when finishing a learning path added it.
     pub origin: Option<LearnedBadge>,
-}
-
-/// A stack whose learning path is finished.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
-#[serde(rename_all = "camelCase")]
-#[ts(export)]
-pub struct LearnedStack {
-    /// The stack's key.
-    pub id: String,
-    /// "Elixir / Phoenix".
-    pub name: String,
-    /// When it was finished.
-    pub period: String,
-    /// Its skills.
-    pub skills: Vec<LinkedSkill>,
-    /// Skills being learned for it.
-    pub learning: Vec<LearningSkill>,
-    /// Only the active goal's stack can grow.
-    pub can_learn: bool,
 }
 
 /// `POST …/projects`: in a role (inside its years) or a side project.

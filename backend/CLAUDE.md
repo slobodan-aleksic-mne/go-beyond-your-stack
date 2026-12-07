@@ -24,7 +24,7 @@ src/
     cross-entity rules keep rule names:
     graph replan paging validation words (whole-word matching) stack_tier demo (Ana, the one demo source), span (role and
     project years), experience (skill links, profile merge), skill_use (derived skill years),
-    schedule (the study plan's finish date and missed days)
+    schedule (the study plan's finish date and missed days), learned (what the paths taught)
     graph/           check.rs (GraphError, cycles) combine.rs (skills + kinds → Graph) kinds.rs
     stack_plan/      plan types (seed/stack_plans.json), language-only plans, graph-built
                      plans, role skills (role.rs), head start (fit.rs), order reasons (why.rs)
@@ -40,6 +40,7 @@ src/
     prompts.rs       prompt text as pure functions (user text delimited and capped)
     experience.rs    what the role and project services share (link input, resolving links)
     project_skill.rs a project goal's suggestions, for the goal and user services
+    learned.rs       finished skills, stacks and badges, for the Profile services
   repositories/
     postgres/        Pg<Name>Repository, one per port, sqlx only here (+ shared helpers
                      in postgres.rs: From<sqlx::Error>, paging, search; write.rs: begin_write, begin_timed)

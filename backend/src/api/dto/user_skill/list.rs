@@ -5,8 +5,8 @@ use serde::Serialize;
 use ts_rs::TS;
 
 use crate::api::dto::skill::SkillOption;
-use crate::domain::SkillSort;
 use crate::domain::user_skill::level_word;
+use crate::domain::{SkillFilter, SkillSort};
 use crate::services::user_skill::{SkillGroup, UserSkillView};
 
 use super::row::SkillRowView;
@@ -16,6 +16,8 @@ use super::row::SkillRowView;
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
 pub struct UserSkillList {
+    /// The filters the menu offers.
+    pub filters: Vec<SkillChoice>,
     /// The orders the sort menu offers.
     pub sorts: Vec<SkillChoice>,
     /// Non-empty groups in display order.
@@ -75,12 +77,17 @@ impl From<SkillGroup> for UserSkillGroup {
 
 impl From<UserSkillView> for UserSkillList {
     fn from(view: UserSkillView) -> Self {
-        let sorts = SkillSort::ALL.iter().map(|(_, id, label)| SkillChoice {
-            id: (*id).into(),
-            label: (*label).into(),
-        });
+        let choice = |id: &str, label: &str| SkillChoice {
+            id: id.into(),
+            label: label.into(),
+        };
         Self {
-            sorts: sorts.collect(),
+            filters: (SkillFilter::ALL.iter())
+                .map(|(_, id, label)| choice(id, label))
+                .collect(),
+            sorts: (SkillSort::ALL.iter())
+                .map(|(_, id, label)| choice(id, label))
+                .collect(),
             groups: view.groups.into_iter().map(Into::into).collect(),
             level_words: (1..=5).map(|level| level_word(level).to_owned()).collect(),
             quick_add: UserSkillQuickAdd {

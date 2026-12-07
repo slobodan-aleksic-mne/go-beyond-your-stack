@@ -27,6 +27,6 @@ skills: Array<LinkedSkill>,
  */
 learning: Array<LearningSkill>, 
 /**
- * Only the active goal's stack can grow.
+ * Always false: a finished stack grows by choosing a new goal.
  */
 canLearn: boolean, };

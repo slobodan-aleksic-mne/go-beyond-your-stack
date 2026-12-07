@@ -180,6 +180,25 @@ async fn a_finished_path_offers_its_stack_as_home(pool: PgPool) {
         (Value::Null, json!(false))
     );
     assert_eq!(r["homeStackOffer"]["stack"], "Rust");
+    // The finished stack and its badge are on Profile, and the header asks for the next goal.
+    let profile = get(app.clone(), &user).await.json();
+    let tagline = profile["tagline"].as_str().unwrap();
+    assert!(tagline.starts_with("Rust is complete."), "{tagline}");
+    assert_eq!(profile["badgesToEarn"], Value::Null);
+    let badge = &profile["badges"][0];
+    assert_eq!(
+        (&badge["title"], &badge["icon"]),
+        (&json!("Rust"), &json!("rust"))
+    );
+    assert!(badge["hint"].as_str().unwrap().contains("Boss: "));
+    let experience = get(app.clone(), &format!("{user}/projects")).await.json();
+    let stack = &experience["stacks"][0];
+    assert_eq!(
+        (&stack["name"], &stack["canLearn"]),
+        (&json!("Rust"), &json!(false))
+    );
+    assert!(stack["period"].as_str().unwrap().starts_with("Finished "));
+    assert_eq!(stack["skills"][0]["learned"]["label"], "Learned on path");
     assert_eq!(r["schedule"]["finish"]["date"], "Done");
     assert_eq!(r["levelCheck"], Value::Null, "the capstone has no level");
     assert!(

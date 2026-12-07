@@ -7,18 +7,20 @@ use crate::api::dto::user_skill::{
     UserSkillCreate, UserSkillList, UserSkillQuery, UserSkillUpdate,
 };
 use crate::api::extract::{Created, Json, Path, Query, UserParam};
-use crate::domain::{SkillId, SkillSort};
+use crate::domain::{SkillFilter, SkillId, SkillSort};
 use crate::error::ApiResult;
 use crate::state::AppState;
 
-/// `GET /api/v1/users/{user_id}/skills?sort=`: the skills panel.
+/// `GET /api/v1/users/{user_id}/skills?filter=&sort=`: the skills panel.
 pub async fn list_user_skills(
     State(state): State<AppState>,
     UserParam(user): UserParam,
     Query(query): Query<UserSkillQuery>,
 ) -> ApiResult<Json<UserSkillList>> {
+    let filter = SkillFilter::parse(query.filter.as_deref());
     let sort = SkillSort::parse(query.sort.as_deref());
-    Ok(Json(state.user_skill.list(user, sort).await?.into()))
+    let view = state.user_skill.list(user, filter, sort).await?;
+    Ok(Json(view.into()))
 }
 
 /// `POST /api/v1/users/{user_id}/skills`: a skill and the parents it builds on (201).

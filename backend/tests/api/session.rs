@@ -127,3 +127,71 @@ async fn the_demo_is_on_version_two_with_ecto_in_progress(pool: PgPool) {
         "one Ecto item ticked, no new change"
     );
 }
+
+#[sqlx::test(migrations = false)]
+async fn the_demo_profile_shows_her_jobs_and_what_the_path_taught(pool: PgPool) {
+    let app = pg_app(&pool).await;
+    let session = post(&app, SESSIONS, json!({"demo": true})).await.json();
+    let user = &session["user"];
+    let ana = format!("/api/v1/users/{}", user["userId"].as_str().unwrap());
+    let tagline = user["tagline"].as_str().unwrap();
+    assert!(tagline.starts_with("Moving from Django to Phoenix."));
+    let facts: Vec<&str> = (user["facts"].as_array().unwrap().iter())
+        .map(|f| f["value"].as_str().unwrap())
+        .collect();
+    assert_eq!(facts[..3], ["6 years", "5", "2"]);
+    let roles = get(app.clone(), &format!("{ana}/roles")).await.json();
+    let jobs: Vec<&str> = (roles["items"].as_array().unwrap().iter())
+        .map(|r| r["company"].as_str().unwrap())
+        .collect();
+    assert_eq!(jobs, ["Shopwave", "DataNest"]);
+    let projects = get(app.clone(), &format!("{ana}/projects")).await.json();
+    assert_eq!(projects["items"][0]["context"], "At Shopwave");
+    assert_eq!(projects["stacks"], json!([]), "nothing finished yet");
+    // The years her jobs give are the ones in the demo data.
+    let list = async |filter: &str| {
+        let url = format!("{ana}/skills?filter={filter}&sort=level");
+        let view = get(app.clone(), &url).await.json();
+        let groups = view["groups"].as_array().unwrap().clone();
+        let rows = groups
+            .into_iter()
+            .flat_map(|g| g["skills"].as_array().unwrap().clone());
+        let row = |s: Value| {
+            (
+                s["name"].as_str().unwrap().to_owned(),
+                s["level"].as_u64(),
+                s["years"].as_u64(),
+            )
+        };
+        let mut rows: Vec<_> = rows.map(row).collect();
+        rows.sort();
+        rows
+    };
+    let own = |name: &str, level, years| (name.to_owned(), Some(level), Some(years));
+    let experience = [
+        own("Django", 4, 5),
+        own("Docker", 3, 3),
+        own("Git", 4, 6),
+        own("PostgreSQL", 3, 5),
+        own("Python", 4, 6),
+    ];
+    assert_eq!(list("experience").await, experience);
+    let taught: Vec<String> = list("path")
+        .await
+        .into_iter()
+        .map(|(name, ..)| name)
+        .collect();
+    assert_eq!(taught, ["Elixir syntax", "Mix & Hex"]);
+    assert_eq!(list("all").await.len(), 7);
+    let view = get(app, &format!("{ana}/skills?filter=path")).await.json();
+    assert_eq!(view["filters"][2]["label"], "Learned on path");
+    let row = &view["groups"][0]["skills"][0];
+    assert_eq!(
+        (&row["source"], &row["removable"]),
+        (&json!("path"), &json!(false))
+    );
+    assert_eq!(
+        (&row["years"], &row["yearsEditable"]),
+        (&Value::Null, &json!(false))
+    );
+}

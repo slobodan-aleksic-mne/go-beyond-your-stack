@@ -5,7 +5,8 @@ use axum::http::StatusCode;
 use uuid::Uuid;
 
 use crate::api::dto::user_project::{
-    UserProject, UserProjectCreate, UserProjectList, UserProjectSaved, UserProjectUpdate,
+    LearnedStack, UserProject, UserProjectCreate, UserProjectList, UserProjectSaved,
+    UserProjectUpdate,
 };
 use crate::api::extract::{Created, Json, Path, UserParam};
 use crate::domain::UserProjectId;
@@ -18,9 +19,10 @@ pub async fn list_user_projects(
     UserParam(user): UserParam,
 ) -> ApiResult<Json<UserProjectList>> {
     let projects = state.user_project.list(user).await?;
+    let stacks = state.user_project.stacks(user).await?;
     Ok(Json(UserProjectList {
         items: projects.into_iter().map(UserProject::from).collect(),
-        stacks: Vec::new(),
+        stacks: stacks.into_iter().map(LearnedStack::from).collect(),
     }))
 }
 

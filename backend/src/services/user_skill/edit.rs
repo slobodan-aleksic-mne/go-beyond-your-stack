@@ -4,7 +4,7 @@ use std::collections::HashSet;
 
 use super::{UserSkillService, UserSkillView};
 use crate::domain::graph::SkillGraph;
-use crate::domain::{FieldErrors, SkillId, SkillSort, UserId};
+use crate::domain::{FieldErrors, SkillFilter, SkillId, SkillSort, UserId};
 use crate::ports::RepoError;
 use crate::services::{ServiceError, ServiceResult};
 
@@ -32,10 +32,11 @@ impl UserSkillService {
         }
         errors.finish()?;
         match self.user_skills.update(user, skill, level, years).await {
-            Err(RepoError::NotFound(_)) => self.completions.set_level(user, skill, level).await?,
+            Err(RepoError::NotFound(_)) => self.learned.set_level(user, skill, level).await?,
             other => other?,
         }
-        self.list(user, SkillSort::default()).await
+        self.list(user, SkillFilter::default(), SkillSort::default())
+            .await
     }
 
     /// Removes a skill and every held skill that builds on it; 404 when the user lacks it.
@@ -48,7 +49,8 @@ impl UserSkillService {
         let mut gone = graph.descendants_in(skill, &held);
         gone.push(skill);
         self.user_skills.remove(user, &gone).await?;
-        self.list(user, SkillSort::default()).await
+        self.list(user, SkillFilter::default(), SkillSort::default())
+            .await
     }
 
     /// The ids of the user's skills; 404 for an unknown user.

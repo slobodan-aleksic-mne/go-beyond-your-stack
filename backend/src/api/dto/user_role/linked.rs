@@ -47,7 +47,7 @@ impl From<Linked> for LinkedSkill {
             on_profile: skill.level.is_some(),
             depth: skill.depth,
             level: skill.level,
-            learned: None,
+            learned: skill.learned.then(LearnedBadge::skill),
         }
     }
 }

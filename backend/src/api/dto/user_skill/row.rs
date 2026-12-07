@@ -5,6 +5,7 @@ use serde::Serialize;
 use ts_rs::TS;
 use uuid::Uuid;
 
+use crate::api::dto::user_skill::LearnedBadge;
 use crate::domain::skill_use::{SkillUse as Used, UseKind};
 use crate::domain::user_skill::level_word;
 use crate::services::user_skill::SkillRow;
@@ -18,14 +19,16 @@ pub struct SkillRowView {
     pub skill_id: Uuid,
     /// Its name.
     pub name: String,
-    /// "profile".
+    /// "profile", or "path" for one only a learning path taught.
     pub source: String,
     /// Years from experience and what the skill carries over to; empty for none.
     pub detail: String,
     /// The roles and projects it is linked to.
     pub used_in: Vec<SkillUse>,
-    /// Years of experience.
-    pub years: u8,
+    /// The badge when a learning path taught it.
+    pub learned: Option<LearnedBadge>,
+    /// Years of experience; null for a skill only a path taught.
+    pub years: Option<u8>,
     /// The user types the years (no role or project gives them).
     pub years_editable: bool,
     /// 1 to 5.
@@ -82,18 +85,19 @@ impl From<SkillRow> for SkillRowView {
         Self {
             skill_id: row.skill.skill_id.0,
             name: row.skill.name,
-            source: "profile".into(),
+            source: if row.on_profile { "profile" } else { "path" }.into(),
             detail: if derived {
                 format!("{years} {unit}")
             } else {
                 String::new()
             },
             used_in: row.usage.uses.into_iter().map(SkillUse::from).collect(),
-            years,
-            years_editable: !derived,
+            learned: row.learned.then(LearnedBadge::skill),
+            years: (row.on_profile || derived).then_some(years),
+            years_editable: row.on_profile && !derived,
             level: row.skill.level,
             level_word: level_word(row.skill.level).into(),
-            removable: true,
+            removable: row.on_profile,
             remove_warning: row.remove_warning,
         }
     }

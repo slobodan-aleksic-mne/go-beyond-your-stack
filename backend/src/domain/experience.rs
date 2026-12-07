@@ -111,12 +111,23 @@ pub struct LinkedSkill {
     pub depth: u8,
     /// The profile's level; `None` when the skill is not on the profile.
     pub level: Option<u8>,
+    /// A learning path taught it.
+    pub learned: bool,
 }
 
 /// `ids` as Experience shows them: parents before children (ordered by chain), each with the
-/// profile's level. Unknown ids are left out.
+/// profile's level and whether a path taught it (`learned`). Unknown ids are left out.
 #[must_use]
-pub fn linked(graph: &SkillGraph, ids: &[SkillId], profile: &[UserSkill]) -> Vec<LinkedSkill> {
+#[allow(
+    clippy::implicit_hasher,
+    reason = "the learned ids come as the plain set"
+)]
+pub fn linked(
+    graph: &SkillGraph,
+    ids: &[SkillId],
+    profile: &[UserSkill],
+    learned: &HashSet<SkillId>,
+) -> Vec<LinkedSkill> {
     let set: HashSet<SkillId> = ids.iter().copied().collect();
     let mut out: Vec<(String, LinkedSkill)> = ids
         .iter()
@@ -128,6 +139,7 @@ pub fn linked(graph: &SkillGraph, ids: &[SkillId], profile: &[UserSkill]) -> Vec
                 name: node.name.clone(),
                 depth: u8::try_from(above.count()).unwrap_or(u8::MAX),
                 level: profile.iter().find(|s| s.skill_id == id).map(|s| s.level),
+                learned: learned.contains(&id),
             };
             Some((graph.chain_label(id).to_lowercase(), skill))
         })
@@ -237,7 +249,8 @@ mod tests {
             level: 4,
             years: 2,
         }];
-        let shown = linked(&graph, &ids, &profile);
+        let shown = linked(&graph, &ids, &profile, &HashSet::from([id("Git")]));
+        assert!(shown[0].learned && !shown[1].learned);
         let names: Vec<_> = shown
             .iter()
             .map(|s| (s.name.as_str(), s.depth, s.level))

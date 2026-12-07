@@ -18,13 +18,17 @@ pub use page::{PathPage, PathSummary, page_of};
 #[derive(Debug)]
 pub struct UserPathService {
     journeys: Arc<Journeys>,
+    is_ai_configured: bool,
 }
 
 impl UserPathService {
-    /// A service over the journeys.
+    /// A service over the journeys; `is_ai_configured` is false when no provider can answer.
     #[must_use]
-    pub fn new(journeys: Arc<Journeys>) -> Self {
-        Self { journeys }
+    pub fn new(journeys: Arc<Journeys>, is_ai_configured: bool) -> Self {
+        Self {
+            journeys,
+            is_ai_configured,
+        }
     }
 
     /// Saves `edits` to the journey's gap; on a built path also the next version, checked
@@ -98,7 +102,8 @@ impl UserPathService {
         let known = path.is_none_or(|id| journey.versions.iter().any(|v| v.id == id));
         let latest = journey.versions.last().filter(|_| known).cloned();
         let latest = latest.ok_or(ServiceError::NotFound("path"))?;
-        Ok(page_of(&journey, &self.journeys.catalog, latest))
+        let ai_notes = journey.ai && self.is_ai_configured;
+        Ok(page_of(&journey, &self.journeys.catalog, latest, ai_notes))
     }
 
     /// Marks the path's change as seen; idempotent. 404 for another user's path.

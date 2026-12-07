@@ -9,18 +9,37 @@ use crate::config::Config;
 use crate::domain::stack_catalog::StackCatalog;
 use crate::services::journey::Journeys;
 use crate::services::{
-    ProjectSkillService, SkillContentService, SkillExplanationService, SkillQuizService,
-    UserCustomSkillDraftService, UserProjectService, UserRoleService,
+    LearnedService, ProjectSkillService, SkillContentService, SkillExplanationService,
+    SkillQuizService, UserCustomSkillDraftService, UserProjectService, UserRoleService,
+    UserService,
 };
 use crate::state::llm::llm_client;
 use crate::state::{AppState, Repositories};
 
 impl Repositories {
-    /// The job (role) service.
+    /// The profile service: it suggests a first project's skills and shows what was `learned`.
     #[must_use]
-    pub fn user_role(&self) -> UserRoleService {
-        UserRoleService::new(
+    pub fn user(
+        &self,
+        projects: Arc<ProjectSkillService>,
+        learned: Arc<LearnedService>,
+    ) -> UserService {
+        UserService::new(
             self.users.clone(),
+            self.user_skills.clone(),
+            self.skills.clone(),
+            self.job_titles.clone(),
+            self.catalog.clone(),
+            projects,
+            learned,
+        )
+    }
+
+    /// The job (role) service; `learned` marks the skills a path taught.
+    #[must_use]
+    pub fn user_role(&self, learned: Arc<LearnedService>) -> UserRoleService {
+        UserRoleService::new(
+            learned,
             self.user_roles.clone(),
             self.user_projects.clone(),
             self.user_skills.clone(),
@@ -30,11 +49,11 @@ impl Repositories {
         )
     }
 
-    /// The project service.
+    /// The project service; `learned` gives the stacks learned.
     #[must_use]
-    pub fn user_project(&self) -> UserProjectService {
+    pub fn user_project(&self, learned: Arc<LearnedService>) -> UserProjectService {
         UserProjectService::new(
-            self.users.clone(),
+            learned,
             self.user_roles.clone(),
             self.user_projects.clone(),
             self.user_skills.clone(),

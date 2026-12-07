@@ -19,7 +19,7 @@ impl UserProjectService {
         user: UserId,
         input: UserProjectInput,
     ) -> ServiceResult<(UserProjectId, String)> {
-        self.users.get(user).await?;
+        self.learned.user(user).await?;
         let id = UserProjectId::new();
         Ok((id, self.save(user, id, input, true).await?))
     }
@@ -32,7 +32,7 @@ impl UserProjectService {
         id: UserProjectId,
         input: UserProjectInput,
     ) -> ServiceResult<String> {
-        self.users.get(user).await?;
+        self.learned.user(user).await?;
         self.save(user, id, input, false).await
     }
 

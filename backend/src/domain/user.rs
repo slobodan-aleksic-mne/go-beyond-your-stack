@@ -1,6 +1,7 @@
 //! A user (no accounts: a saved profile) and what the profile header says about them.
 
 use crate::domain::UserId;
+use crate::domain::learned::Aim;
 use crate::domain::user_skill::{UserSkill, level_word, strongest};
 use crate::domain::validation::{FieldErrors, NAME_MAX};
 
@@ -76,11 +77,16 @@ pub fn facts(user: &User, skills: &[UserSkill], learned: usize) -> Vec<UserFact>
 }
 
 /// The header line: what the user aims for ("Moving from Django to Phoenix."), or an invitation
-/// to choose a goal when there is none.
+/// to choose a goal, the first or the next.
 #[must_use]
-pub fn tagline(aim: Option<&str>) -> String {
+pub fn tagline(aim: Option<&Aim>) -> String {
     match aim {
-        Some(aim) => format!("{aim} Your profile drives the gap, the path and the coach."),
+        Some(Aim::Open(aim)) => {
+            format!("{aim} Your profile drives the gap, the path and the coach.")
+        }
+        Some(Aim::Finished(title)) => {
+            format!("{title} is complete. Choose your next goal to keep going beyond your stack.")
+        }
         None => "Choose a goal: your profile drives the gap, the path and the coach.".into(),
     }
 }
@@ -147,7 +153,10 @@ mod tests {
 
     #[test]
     fn the_tagline_follows_the_goal() {
-        assert!(tagline(Some("Moving from Django to Phoenix.")).starts_with("Moving from"));
+        let moving = Aim::Open("Moving from Django to Phoenix.".into());
+        assert!(tagline(Some(&moving)).starts_with("Moving from Django to Phoenix. Your"));
+        let done = Aim::Finished("Rust / Axum".into());
+        assert!(tagline(Some(&done)).starts_with("Rust / Axum is complete. Choose"));
         assert!(tagline(None).starts_with("Choose a goal"));
     }
 }

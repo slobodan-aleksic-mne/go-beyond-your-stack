@@ -37,6 +37,8 @@ pub struct PathPage {
     pub version: UserPath,
     /// "Python / Django → Elixir / Phoenix".
     pub goal_title: String,
+    /// The AI writes the steps' notes (it is on and can answer); else the template.
+    pub ai_notes: bool,
     /// "Your path changed just now: version 1 → 2."; `None` once seen.
     pub change_note: Option<String>,
     /// The numbers.
@@ -51,9 +53,14 @@ pub struct PathPage {
     pub timeline: Vec<TimelineItem>,
 }
 
-/// The page of `journey` at `version`, its latest.
+/// The page of `journey` at `version`, its latest; `ai_notes` says who writes the notes.
 #[must_use]
-pub fn page_of(journey: &Journey, catalog: &StackCatalog, version: UserPath) -> PathPage {
+pub fn page_of(
+    journey: &Journey,
+    catalog: &StackCatalog,
+    version: UserPath,
+    ai_notes: bool,
+) -> PathPage {
     let states = journey.states();
     let gap = gap_of(journey, catalog);
     let finished: Vec<_> = states
@@ -75,6 +82,7 @@ pub fn page_of(journey: &Journey, catalog: &StackCatalog, version: UserPath) -> 
     });
     PathPage {
         goal_title: gap.quest.title.clone(),
+        ai_notes,
         change_note,
         summary: PathSummary {
             done: journey.done,

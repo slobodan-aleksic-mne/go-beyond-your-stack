@@ -8,12 +8,12 @@ use crate::domain::experience::linked;
 use crate::domain::graph::SkillGraph;
 use crate::domain::{Span, UserId, UserProject, UserRole, UserRoleId};
 use crate::ports::{
-    Clock, JobTitleRepository, SkillRepository, UserProjectRepository, UserRepository,
-    UserRoleRepository, UserSkillRepository,
+    Clock, JobTitleRepository, SkillRepository, UserProjectRepository, UserRoleRepository,
+    UserSkillRepository,
 };
-use crate::services::ServiceResult;
 use crate::services::experience::{LinkInput, Linked};
 use crate::services::user_project::UserProjectInput;
+use crate::services::{LearnedService, ServiceResult};
 
 mod save;
 
@@ -44,7 +44,7 @@ pub struct RoleView {
 /// The role use cases.
 #[derive(Debug)]
 pub struct UserRoleService {
-    users: Arc<dyn UserRepository>,
+    learned: Arc<LearnedService>,
     roles: Arc<dyn UserRoleRepository>,
     projects: Arc<dyn UserProjectRepository>,
     user_skills: Arc<dyn UserSkillRepository>,
@@ -54,10 +54,10 @@ pub struct UserRoleService {
 }
 
 impl UserRoleService {
-    /// A service over the repositories it reads and writes, and the clock.
+    /// A service over what the paths taught, the repositories it reads and writes, and the clock.
     #[must_use]
     pub fn new(
-        users: Arc<dyn UserRepository>,
+        learned: Arc<LearnedService>,
         roles: Arc<dyn UserRoleRepository>,
         projects: Arc<dyn UserProjectRepository>,
         user_skills: Arc<dyn UserSkillRepository>,
@@ -66,7 +66,7 @@ impl UserRoleService {
         clock: Arc<dyn Clock>,
     ) -> Self {
         Self {
-            users,
+            learned,
             roles,
             projects,
             user_skills,
@@ -79,14 +79,15 @@ impl UserRoleService {
     /// The user's roles: current first, then by end year and start year, newest first.
     /// 404 for an unknown user.
     pub async fn list(&self, user: UserId) -> ServiceResult<Vec<RoleView>> {
-        self.users.get(user).await?;
+        self.learned.user(user).await?;
         let mut roles = self.roles.list(user).await?;
         let projects = self.projects.list(user).await?;
         let profile = self.user_skills.list(user).await?;
+        let learned = self.learned.finished(user).await?;
         let graph = SkillGraph::new(self.skills.graph().await?);
         roles.sort_by_key(|r| Reverse((r.span.end.unwrap_or(u16::MAX), r.span.start)));
         let view = |project: &UserProject| Linked {
-            skills: linked(&graph, &project.skills, &profile),
+            skills: linked(&graph, &project.skills, &profile, &learned),
             item: project.clone(),
         };
         Ok(roles
@@ -98,7 +99,7 @@ impl UserRoleService {
                     .map(view)
                     .collect(),
                 role: Linked {
-                    skills: linked(&graph, &role.skills, &profile),
+                    skills: linked(&graph, &role.skills, &profile, &learned),
                     item: role,
                 },
             })

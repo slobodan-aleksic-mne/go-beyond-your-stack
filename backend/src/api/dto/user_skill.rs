@@ -24,9 +24,22 @@ pub struct LearnedBadge {
     pub hint: String,
 }
 
-/// `?sort=recent|years|level` (anything else is `recent`).
+impl LearnedBadge {
+    /// The badge of a skill whose step is done.
+    #[must_use]
+    pub fn skill() -> Self {
+        Self {
+            label: "Learned on path".into(),
+            hint: "You finished this skill's step on a learning path".into(),
+        }
+    }
+}
+
+/// `?filter=all|experience|path&sort=recent|years|level` (anything else is the first).
 #[derive(Debug, Clone, Default, Deserialize)]
 pub struct UserSkillQuery {
+    /// Which skills are listed.
+    pub filter: Option<String>,
     /// The order inside each group.
     pub sort: Option<String>,
 }

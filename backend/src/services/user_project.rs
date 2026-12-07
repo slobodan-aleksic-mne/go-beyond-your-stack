@@ -5,13 +5,13 @@ use std::sync::Arc;
 
 use crate::domain::experience::linked;
 use crate::domain::graph::SkillGraph;
-use crate::domain::{Span, UserId, UserProject, UserProjectId, UserRole, UserRoleId};
+use crate::domain::learned::LearnedStack;
+use crate::domain::{SkillId, Span, UserId, UserProject, UserProjectId, UserRole, UserRoleId};
 use crate::ports::{
-    Clock, SkillRepository, UserProjectRepository, UserRepository, UserRoleRepository,
-    UserSkillRepository,
+    Clock, SkillRepository, UserProjectRepository, UserRoleRepository, UserSkillRepository,
 };
-use crate::services::ServiceResult;
 use crate::services::experience::{LinkInput, Linked};
+use crate::services::{LearnedService, ServiceResult};
 
 mod save;
 
@@ -44,7 +44,7 @@ pub struct ProjectView {
 /// The project use cases.
 #[derive(Debug)]
 pub struct UserProjectService {
-    users: Arc<dyn UserRepository>,
+    learned: Arc<LearnedService>,
     roles: Arc<dyn UserRoleRepository>,
     projects: Arc<dyn UserProjectRepository>,
     user_skills: Arc<dyn UserSkillRepository>,
@@ -53,10 +53,10 @@ pub struct UserProjectService {
 }
 
 impl UserProjectService {
-    /// A service over the repositories it reads and writes, and the clock.
+    /// A service over what the paths taught, the repositories it reads and writes, and the clock.
     #[must_use]
     pub fn new(
-        users: Arc<dyn UserRepository>,
+        learned: Arc<LearnedService>,
         roles: Arc<dyn UserRoleRepository>,
         projects: Arc<dyn UserProjectRepository>,
         user_skills: Arc<dyn UserSkillRepository>,
@@ -64,7 +64,7 @@ impl UserProjectService {
         clock: Arc<dyn Clock>,
     ) -> Self {
         Self {
-            users,
+            learned,
             roles,
             projects,
             user_skills,
@@ -75,11 +75,12 @@ impl UserProjectService {
 
     /// The user's projects, oldest first. 404 for an unknown user.
     pub async fn list(&self, user: UserId) -> ServiceResult<Vec<ProjectView>> {
-        self.users.get(user).await?;
+        self.learned.user(user).await?;
         let (roles, profile) = (
             self.roles.list(user).await?,
             self.user_skills.list(user).await?,
         );
+        let learned = self.learned.finished(user).await?;
         let graph = SkillGraph::new(self.skills.graph().await?);
         let role_of = |project: &UserProject| roles.iter().find(|r| Some(r.id) == project.role);
         Ok(self
@@ -90,11 +91,26 @@ impl UserProjectService {
             .map(|project| ProjectView {
                 context: role_of(&project).map(UserRole::context),
                 project: Linked {
-                    skills: linked(&graph, &project.skills, &profile),
+                    skills: linked(&graph, &project.skills, &profile, &learned),
                     item: project,
                 },
             })
             .collect())
+    }
+
+    /// The stacks the user finished, newest first, with the skills each path taught.
+    pub async fn stacks(&self, user: UserId) -> ServiceResult<Vec<Linked<LearnedStack>>> {
+        let taught = self.learned.finished(user).await?;
+        let graph = SkillGraph::new(self.skills.graph().await?);
+        let view = |stack: LearnedStack| {
+            let ids: Vec<SkillId> = stack.skills.iter().map(|s| s.skill_id).collect();
+            Linked {
+                skills: linked(&graph, &ids, &stack.skills, &taught),
+                item: stack,
+            }
+        };
+        let learned = self.learned.get(user).await?;
+        Ok(learned.stacks.into_iter().map(view).collect())
     }
 
     /// Removes the project; idempotent. 404 for an unknown user.

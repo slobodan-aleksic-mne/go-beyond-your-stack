@@ -165,3 +165,12 @@ async fn project_skills_fall_back_to_the_labelled_words(pool: PgPool) {
         (&json!("Redis"), &json!("fallback"))
     );
 }
+
+#[sqlx::test(migrations = false)]
+async fn the_path_says_its_notes_are_the_template(pool: PgPool) {
+    let (app, url, _) = ana(&pool).await;
+    let paths = get(app.clone(), &format!("{url}/paths")).await.json();
+    let id = paths["items"][0]["id"].as_str().unwrap();
+    let path = get(app, &format!("{url}/paths/{id}")).await.json();
+    assert_eq!(path["notesSource"], "template");
+}

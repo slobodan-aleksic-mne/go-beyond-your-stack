@@ -6,12 +6,12 @@ use std::sync::Arc;
 use crate::domain::graph::SkillGraph;
 use crate::domain::user_skill::check_inputs;
 use crate::domain::validation::NAME_MAX;
-use crate::domain::{FieldErrors, SkillId, SkillSort, UserId, UserSkillInput};
+use crate::domain::{FieldErrors, SkillFilter, SkillId, SkillSort, UserId, UserSkillInput};
 use crate::ports::{
-    Clock, SkillCompletionRepository, SkillRepository, UserProjectRepository, UserRepository,
-    UserRoleRepository, UserSkillRepository,
+    Clock, SkillRepository, UserProjectRepository, UserRepository, UserRoleRepository,
+    UserSkillRepository,
 };
-use crate::services::{ServiceError, ServiceResult};
+use crate::services::{LearnedService, ServiceError, ServiceResult};
 
 mod edit;
 mod view;
@@ -48,13 +48,13 @@ pub struct UserSkillService {
     skills: Arc<dyn SkillRepository>,
     roles: Arc<dyn UserRoleRepository>,
     projects: Arc<dyn UserProjectRepository>,
-    completions: Arc<dyn SkillCompletionRepository>,
+    learned: Arc<LearnedService>,
     clock: Arc<dyn Clock>,
 }
 
 impl UserSkillService {
-    /// A service over the user, profile skill, skill, role, project and completion
-    /// repositories, and the clock (linked skills take their years from roles and projects).
+    /// A service over the user, profile skill, skill, role and
+    /// project repositories, what the paths taught, and the clock (linked skills take their years from roles and projects).
     #[must_use]
     pub fn new(
         users: Arc<dyn UserRepository>,
@@ -62,7 +62,7 @@ impl UserSkillService {
         skills: Arc<dyn SkillRepository>,
         roles: Arc<dyn UserRoleRepository>,
         projects: Arc<dyn UserProjectRepository>,
-        completions: Arc<dyn SkillCompletionRepository>,
+        learned: Arc<LearnedService>,
         clock: Arc<dyn Clock>,
     ) -> Self {
         Self {
@@ -71,7 +71,7 @@ impl UserSkillService {
             skills,
             roles,
             projects,
-            completions,
+            learned,
             clock,
         }
     }
@@ -126,6 +126,7 @@ impl UserSkillService {
             .collect();
         rows.push(own(skill));
         self.user_skills.add(user, &rows).await?;
-        self.list(user, SkillSort::default()).await
+        self.list(user, SkillFilter::default(), SkillSort::default())
+            .await
     }
 }

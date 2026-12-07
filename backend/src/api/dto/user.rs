@@ -5,6 +5,7 @@ use ts_rs::TS;
 use uuid::Uuid;
 
 use crate::domain::UserFact as Fact;
+use crate::domain::learned::{EarnedBadges, stack_icon};
 use crate::services::user::{UserChange, UserProfile};
 
 mod create;
@@ -95,6 +96,20 @@ impl From<Fact> for UserFact {
     }
 }
 
+impl From<EarnedBadges> for UserBadge {
+    fn from(e: EarnedBadges) -> Self {
+        let count = e.badges.len();
+        let unit = if count == 1 { "badge" } else { "badges" };
+        Self {
+            path_id: e.path.0,
+            icon: stack_icon(&e.stack).map(str::to_owned),
+            earned: u32::try_from(count).unwrap_or(u32::MAX),
+            hint: format!("{} · {count} {unit}: {}", e.title, e.badges.join(", ")),
+            title: e.title,
+        }
+    }
+}
+
 impl From<UserProfile> for User {
     fn from(profile: UserProfile) -> Self {
         Self {
@@ -102,8 +117,9 @@ impl From<UserProfile> for User {
             display_name: profile.user.name,
             home_stack: profile.user.home_stack.unwrap_or_default(),
             tagline: profile.tagline,
-            badges: Vec::new(),
-            badges_to_earn: None,
+            badges: profile.badges.into_iter().map(UserBadge::from).collect(),
+            badges_to_earn: (profile.to_earn > 0)
+                .then(|| format!("{} more to earn on Progress", profile.to_earn)),
             facts: profile.facts.into_iter().map(UserFact::from).collect(),
         }
     }
