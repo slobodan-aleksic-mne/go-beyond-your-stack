@@ -1,49 +1,96 @@
 import { NavLink, Outlet } from "react-router";
 
-import { ProviderStrip } from "@/components/ProviderStrip";
-import { useHealth } from "@/features/provider/api";
+import { BrandMark } from "@/components/BrandMark";
+import { ErrorState } from "@/components/ErrorState";
+import { LoadingState } from "@/components/LoadingState";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { AiMenu } from "@/features/ai/components/AiMenu";
+import { FirstVisitCard } from "@/features/onboarding/components/FirstVisitCard";
+import { ScheduleBell } from "@/features/schedule/components/ScheduleBell";
+import { SignOutButton } from "@/features/onboarding/components/SignOutButton";
+import { useJourney } from "@/features/journey/api";
+import { useMe } from "@/features/onboarding/api";
 import { cn } from "@/lib/utils";
 
-const navItems = [
-  { to: "/profile", label: "Profile" },
+import { JourneySteps } from "./JourneySteps";
+
+const steps = [
   { to: "/gap", label: "Gap" },
   { to: "/path", label: "Path" },
-  { to: "/history", label: "History" },
-] as const;
+  { to: "/progress", label: "Progress" },
+];
 
+/** Header (navigation, the AI chip with its on/off menu, user) and the page. */
 export function AppLayout() {
-  const health = useHealth();
+  const me = useMe();
+  const user = me.data;
+  const journey = useJourney(user?.userId);
+  const active = journey.data?.active === true;
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b">
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-2 px-4 py-3 sm:px-6">
-          <span className="font-semibold whitespace-nowrap">Go Beyond Your Stack</span>
-          <nav aria-label="Main" className="-mx-3 flex flex-wrap gap-1 sm:mx-0">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  cn(
-                    "rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground hover:text-foreground",
-                    isActive && "bg-muted text-foreground",
-                  )
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
+    <>
+      <header className="sticky top-0 z-30 border-b bg-card shadow-[0_1px_3px_rgb(0_0_0/0.04)]">
+        {/* Top row: the product mark, then AI status and the user (portal look). */}
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6">
+          <BrandMark />
+          <div className="flex items-center gap-2 sm:gap-3">
+            {user && active && <ScheduleBell userId={user.userId} />}
+            {user && <AiMenu />}
+            {user ? (
+              <div className="flex items-center gap-0.5 rounded-full border bg-card py-0.5 pr-0.5 pl-0.5 sm:pl-1">
+                <span
+                  aria-hidden
+                  className="grid size-8 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground"
+                >
+                  {user.displayName.charAt(0).toUpperCase()}
+                </span>
+                <span className="hidden max-w-32 truncate pr-1.5 pl-1 text-sm font-medium sm:inline">
+                  {user.displayName}
+                </span>
+                <ThemeToggle />
+                <SignOutButton />
+              </div>
+            ) : (
+              <ThemeToggle />
+            )}
+          </div>
         </div>
-        <ProviderStrip
-          loading={health.isPending}
-          provider={health.data?.provider}
-          model={health.data?.model ?? undefined}
-        />
+        {/* Second row: Profile as a tab, and Gap → Path → Progress as a wizard in the centre. */}
+        {user && (
+          <div className="border-t">
+            <div className="mx-auto grid h-12 max-w-[1200px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 sm:px-6">
+              <nav aria-label="Main">
+                <NavLink
+                  to="/profile"
+                  className={({ isActive }) =>
+                    cn(
+                      "rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                      isActive
+                        ? "bg-primary-soft text-brand"
+                        : "text-muted-foreground hover:text-foreground",
+                    )
+                  }
+                >
+                  Profile
+                </NavLink>
+              </nav>
+              {/* Gap, Path and Progress belong to an active goal; the API says whether there is one. */}
+              {active ? <JourneySteps steps={steps} /> : <span />}
+              <span />
+            </div>
+          </div>
+        )}
       </header>
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-        <Outlet />
+      <main className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-8">
+        {me.isPending ? (
+          <LoadingState label="Loading" />
+        ) : me.error ? (
+          <ErrorState error={me.error} onRetry={() => me.refetch()} />
+        ) : user ? (
+          <Outlet context={user} />
+        ) : (
+          <FirstVisitCard />
+        )}
       </main>
-    </div>
+    </>
   );
 }
