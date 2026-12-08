@@ -207,7 +207,8 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   (written once by the LLM, validated: five questions with levels 1–5 in order, 3–4 options,
   exactly one right, stored with its answers) and `POST …/quizzes/{quiz_id}/attempts {answers}`, scored by the API:
   one level per right answer, never below 1; the model never scores. The level can be saved at
-  once; "Try again" is optional and unlimited (same questions in order, options moved).
+  once; "Try again" is optional and unlimited (same questions in order, options moved). The API
+  mixes the options on the first try too (models write the right one first); never show the stored order.
   "Decide later" keeps the current level. Only when the AI is unavailable (outage or switched
   off) does the dialog fall back to the user picking the level.
 - **Skill years are derived when experience gives them:** a skill linked to roles or projects

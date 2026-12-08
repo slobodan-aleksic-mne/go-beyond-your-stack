@@ -44,7 +44,8 @@ async fn a_step_gets_five_questions_written_once(pool: PgPool) {
         .map(|q| &q["level"])
         .collect();
     assert_eq!(levels, [1, 2, 3, 4, 5]);
-    assert_eq!(q["questions"][0]["options"][0]["id"], "q1-o0");
+    let first_id = q["questions"][0]["options"][0]["id"].as_str().unwrap();
+    assert!(first_id.starts_with("q1-o"), "{first_id}");
     assert!(
         q["questions"][0].get("answer").is_none(),
         "answers stay in the API"

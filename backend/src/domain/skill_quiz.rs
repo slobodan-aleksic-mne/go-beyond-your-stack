@@ -1,7 +1,7 @@
 //! The level quiz: five multiple-choice questions written once by the AI, each one level harder
 //! (1 basics … 5 expert), checked and stored with their answers. The API scores an attempt: one
-//! level per right answer, never below 1. A retry shows the same questions with the options
-//! moved, so the right answer is never where it was the first time.
+//! level per right answer, never below 1. The options are mixed for every quiz, and a retry
+//! moves them again (`order.rs`).
 
 use std::collections::HashMap;
 
@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::domain::{SkillId, SkillQuizId};
 
+mod order;
 mod score;
 
 pub use score::{QuizItem, QuizScore, score};
@@ -95,28 +96,26 @@ fn option_id(i: usize, j: usize) -> String {
     format!("q{}-o{j}", i + 1)
 }
 
-/// The questions for attempt `attempt` (1 is the stored order; later ones rotate every
-/// question's options by a step that is never zero).
+/// The questions for attempt `attempt`, options mixed; a retry moves every right answer.
 #[must_use]
 pub fn view(questions: &[QuizQuestion], attempt: u32) -> Vec<QuizView> {
-    (questions.iter().enumerate())
-        .map(|(i, q)| {
-            let mut options: Vec<(String, String)> = (q.options.iter().enumerate())
-                .map(|(j, o)| (option_id(i, j), o.clone()))
-                .collect();
-            if attempt > 1 {
-                let n = options.len();
-                let turn = (attempt as usize + i - 2) % (n - 1) + 1;
-                options.rotate_left(turn);
-            }
-            QuizView {
-                id: question_id(i),
-                level: q.level,
-                text: q.question.clone(),
-                options,
-            }
-        })
-        .collect()
+    (questions
+        .iter()
+        .zip(order::turns(questions, attempt))
+        .enumerate())
+    .map(|(i, (q, turn))| {
+        let mut options: Vec<(String, String)> = (q.options.iter().enumerate())
+            .map(|(j, o)| (option_id(i, j), o.clone()))
+            .collect();
+        options.rotate_right(turn);
+        QuizView {
+            id: question_id(i),
+            level: q.level,
+            text: q.question.clone(),
+            options,
+        }
+    })
+    .collect()
 }
 
 /// A quiz as one attempt shows it.
@@ -221,10 +220,7 @@ pub(crate) mod tests {
     #[test]
     fn a_retry_moves_every_right_answer() {
         let first = view(&quiz().questions, 1);
-        assert_eq!(
-            (first[0].id.as_str(), first[0].options[0].0.as_str()),
-            ("q1", "q1-o0")
-        );
+        assert_eq!(first[0].id, "q1");
         for attempt in 2..6 {
             let again = view(&quiz().questions, attempt);
             for (i, q) in again.iter().enumerate() {
