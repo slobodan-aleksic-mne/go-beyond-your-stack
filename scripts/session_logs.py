@@ -8,6 +8,7 @@ account and request data, and summaries that repeat the conversation.
 import json
 import os
 import re
+import socket
 import subprocess
 import sys
 from pathlib import Path
@@ -34,6 +35,9 @@ def rules(root, ids):
     names = [n for n in re.split(r"\s+", git("user.name")) if len(n) > 2]
     # Short forms too, from five letters on.
     names = [n[:i] for n in names for i in range(len(n), min(len(n), 5) - 1, -1)]
+    host = socket.gethostname().split(".")[0]
+    # "Anas-MBP": a Mac is named after its owner.
+    hosts = [re.escape(host)] + [rf"{re.escape(n)}s-[\w-]+" for n in names]
     found = [
         (re.escape(root), "<repo>"),
         (rf"(/private)?/tmp/claude-{path}", "<temp>"),
@@ -45,6 +49,7 @@ def rules(root, ids):
         (r"\b(gh[pousr]_|github_pat_|AKIA|AIza)[A-Za-z0-9_-]{12,}", "<redacted-key>"),
         (r"(?i)(bearer\s+)[a-z0-9._-]{20,}", r"\1<redacted-key>"),
         *((re.escape(i), "<id>") for i in sorted(ids)),
+        *((rf"(?i)(?<![a-z]){h}(?![a-z])", "<computer>") for h in hosts if h),
         (rf"(?i){re.escape(user)}", "<user>"),
         # An output cut in the middle of a path leaves only the start of the user name.
         (rf"(?<=[/-]Users[/-])(?:{cut})(?![a-z])", "<user>"),
