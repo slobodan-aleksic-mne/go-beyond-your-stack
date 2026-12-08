@@ -160,6 +160,25 @@ fn layers_only_depend_inward() {
     );
 }
 
+/// Every route's file has the same name in each layer (`backend/CLAUDE.md`, "Naming across
+/// layers").
+#[test]
+fn every_handler_file_has_its_dto_service_and_test_file() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let missing: Vec<String> = rust_files(&root.join("src/api/handlers"))
+        .iter()
+        .filter_map(|handler| handler.file_name()?.to_str())
+        .flat_map(|name| {
+            ["src/api/dto", "src/services", "tests/api"].map(|layer| format!("{layer}/{name}"))
+        })
+        .filter(|file| !root.join(file).is_file())
+        .collect();
+    assert!(
+        missing.is_empty(),
+        "missing files (see backend/CLAUDE.md, 'Naming across layers'): {missing:?}"
+    );
+}
+
 /// All `.rs` files under `dir`, recursively. A missing folder simply yields nothing.
 fn rust_files(dir: &Path) -> Vec<PathBuf> {
     let Ok(entries) = fs::read_dir(dir) else {

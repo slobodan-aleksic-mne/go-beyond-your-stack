@@ -118,6 +118,9 @@ included**; a resource with no id before it has a bare name. Every layer has the
 | table | `migrations/` | `user_goals`; a reference to it is `user_goal_id` |
 | test | `tests/api/<name>.rs`, `tests/support/in_memory/<name>.rs` | `InMemoryUserGoalRepository` |
 
+- **The names stay when the code shrinks:** a route's file exists in `handlers/`, `dto/`,
+  `services/` and `tests/api/` under its one name; never delete, merge or rename it to save files
+  (checked by `tests/architecture.rs`).
 - **Handlers:** `<action>_<name>` with `list_`, `get_`, `create_`, `update_`, `delete_` (plus
   `search_skills`); a list is plural (`list_skill_quizzes`). A PATCH or PUT is always `update_`
   (never `approve_`); a POST to a collection is always `create_` (never a verb like `complete_`).
