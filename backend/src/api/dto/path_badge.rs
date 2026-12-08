@@ -3,8 +3,8 @@
 use serde::Serialize;
 use ts_rs::TS;
 
-use crate::domain::path_badge::Badge;
 use crate::services::path_badge::PathBadges;
+use crate::views::path_badge::Badge;
 
 /// One badge (`Badge` in the client).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]

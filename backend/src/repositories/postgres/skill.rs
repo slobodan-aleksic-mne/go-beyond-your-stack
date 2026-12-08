@@ -31,22 +31,21 @@ fn kind_of(text: &str) -> Result<SkillKind, RepoError> {
 #[async_trait]
 impl SkillRepository for PgSkillRepository {
     async fn graph(&self, viewer: Option<UserId>) -> Result<Vec<GraphNode>, RepoError> {
-        type Row = (Uuid, String, String, Option<Uuid>, String, Option<String>);
-        let rows: Vec<Row> = sqlx::query_as(
+        let rows = sqlx::query!(
             "SELECT id, name, kind, parent_id, source, category FROM skills
              WHERE source <> 'custom' OR created_by = $1",
+            viewer.map(|v| v.0)
         )
-        .bind(viewer.map(|v| v.0))
         .fetch_all(&self.pool)
         .await?;
         rows.into_iter()
-            .map(|(id, name, kind, parent, source, category)| {
+            .map(|row| {
                 Ok(GraphNode {
-                    id: SkillId(id),
-                    name,
-                    kind: kind_of(&kind)?,
-                    parent: parent.map(SkillId),
-                    source: SkillSource::parse(&source, category.as_deref())
+                    id: SkillId(row.id),
+                    name: row.name,
+                    kind: kind_of(&row.kind)?,
+                    parent: row.parent_id.map(SkillId),
+                    source: SkillSource::parse(&row.source, row.category.as_deref())
                         .map_err(|e| RepoError::Corrupt(e.to_string()))?,
                 })
             })
@@ -56,25 +55,25 @@ impl SkillRepository for PgSkillRepository {
     async fn find_or_create_custom(&self, name: &str, user: UserId) -> Result<SkillId, RepoError> {
         // A shared skill of that name wins. The unique index on the creator's names makes a second
         // insert a no-op, also under a race.
-        sqlx::query(
+        sqlx::query!(
             "INSERT INTO skills (id, name, source, created_by)
              SELECT $1, $2, 'custom', $3
              WHERE NOT EXISTS (SELECT 1 FROM skills
                                WHERE source <> 'custom' AND lower(name) = lower($2))
              ON CONFLICT (created_by, lower(name)) WHERE source = 'custom' DO NOTHING",
+            SkillId::new_custom().0,
+            name,
+            user.0
         )
-        .bind(SkillId::new_custom().0)
-        .bind(name)
-        .bind(user.0)
         .execute(&self.pool)
         .await?;
-        let id: Uuid = sqlx::query_scalar(
+        let id: Uuid = sqlx::query_scalar!(
             "SELECT id FROM skills
              WHERE lower(name) = lower($1) AND (source <> 'custom' OR created_by = $2)
              ORDER BY source = 'custom' LIMIT 1",
+            name,
+            user.0
         )
-        .bind(name)
-        .bind(user.0)
         .fetch_one(&self.pool)
         .await?;
         Ok(SkillId(id))

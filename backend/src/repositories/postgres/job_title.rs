@@ -22,7 +22,7 @@ impl PgJobTitleRepository {
 #[async_trait]
 impl JobTitleRepository for PgJobTitleRepository {
     async fn list(&self) -> Result<Vec<String>, RepoError> {
-        let titles = sqlx::query_scalar("SELECT title FROM job_titles ORDER BY position")
+        let titles = sqlx::query_scalar!("SELECT title FROM job_titles ORDER BY position")
             .fetch_all(&self.pool)
             .await?;
         Ok(titles)

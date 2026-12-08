@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET plan_started_on = (now() AT TIME ZONE 'UTC')::date WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d62524202feb7277a8692fa6fb3c7e66bb2cb3bf9047dcb9125224cc20c3d851"
+}

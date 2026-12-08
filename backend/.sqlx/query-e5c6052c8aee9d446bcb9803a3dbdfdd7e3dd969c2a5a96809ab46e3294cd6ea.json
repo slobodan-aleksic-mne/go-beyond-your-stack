@@ -1,0 +1,136 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, name, source, description, prerequisite_ids, prerequisite_names,\n             prerequisite_reasons, hours, transfer_note, checklist\n         FROM user_custom_skill_drafts WHERE id = ANY($1)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "user_custom_skill_drafts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "user_custom_skill_drafts",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "source",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "user_custom_skill_drafts",
+            "name": "source"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "description",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "user_custom_skill_drafts",
+            "name": "description"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "prerequisite_ids",
+        "type_info": "UuidArray",
+        "origin": {
+          "Table": {
+            "table": "user_custom_skill_drafts",
+            "name": "prerequisite_ids"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "prerequisite_names",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "user_custom_skill_drafts",
+            "name": "prerequisite_names"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "prerequisite_reasons",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "user_custom_skill_drafts",
+            "name": "prerequisite_reasons"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "hours",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "user_custom_skill_drafts",
+            "name": "hours"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "transfer_note",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "user_custom_skill_drafts",
+            "name": "transfer_note"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "checklist",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "user_custom_skill_drafts",
+            "name": "checklist"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "e5c6052c8aee9d446bcb9803a3dbdfdd7e3dd969c2a5a96809ab46e3294cd6ea"
+}

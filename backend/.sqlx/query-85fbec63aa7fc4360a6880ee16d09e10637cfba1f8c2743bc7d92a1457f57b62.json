@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE skills SET parent_id = p.parent_id\n         FROM UNNEST($1::uuid[], $2::uuid[]) AS p(id, parent_id)\n         WHERE skills.id = p.id AND skills.source = 'graph'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "85fbec63aa7fc4360a6880ee16d09e10637cfba1f8c2743bc7d92a1457f57b62"
+}

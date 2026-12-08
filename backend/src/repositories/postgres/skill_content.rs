@@ -24,31 +24,31 @@ impl PgSkillContentRepository {
 #[async_trait]
 impl SkillContentRepository for PgSkillContentRepository {
     async fn get(&self, key: &ContentKey) -> Result<Option<AiNotes>, RepoError> {
-        let row: Option<(Json<serde_json::Value>,)> = sqlx::query_as(
+        let row = sqlx::query_scalar!(
             "SELECT content FROM skill_contents
              WHERE skill_id = $1 AND target_level = $2 AND home_key = $3 AND source = 'ai'",
+            key.skill.0,
+            i16::from(key.target),
+            &key.home
         )
-        .bind(key.skill.0)
-        .bind(i16::from(key.target))
-        .bind(&key.home)
         .fetch_optional(&self.pool)
         .await?;
-        row.map(|(Json(value),)| {
+        row.map(|value| {
             serde_json::from_value(value).map_err(|e| RepoError::Corrupt(e.to_string()))
         })
         .transpose()
     }
 
     async fn put(&self, key: &ContentKey, notes: &AiNotes) -> Result<(), RepoError> {
-        sqlx::query(
+        sqlx::query!(
             "INSERT INTO skill_contents (skill_id, target_level, home_key, source, content)
              VALUES ($1, $2, $3, 'ai', $4)
              ON CONFLICT (skill_id, target_level, home_key) DO UPDATE SET content = EXCLUDED.content",
+            key.skill.0,
+            i16::from(key.target),
+            &key.home,
+            Json(notes) as _
         )
-        .bind(key.skill.0)
-        .bind(i16::from(key.target))
-        .bind(&key.home)
-        .bind(Json(notes))
         .execute(&self.pool)
         .await?;
         Ok(())

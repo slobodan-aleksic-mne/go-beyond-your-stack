@@ -4,11 +4,11 @@
 use std::sync::Arc;
 
 use crate::domain::user_goal::GoalChoice;
-use crate::domain::user_goal_preview::{GoalPreview, PreviewSide, goal_preview};
 use crate::domain::{GoalKind, UserGoal, UserGoalId, UserId};
 use crate::ports::JobTitleRepository;
 use crate::services::ServiceResult;
 use crate::services::journey::{Journey, Journeys};
+use crate::views::user_goal_preview::{GoalPreview, PreviewSide, goal_preview};
 
 /// The goal preview use case.
 #[derive(Debug)]

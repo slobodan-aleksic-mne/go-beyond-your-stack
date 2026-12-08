@@ -1,0 +1,54 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, skill_id, questions FROM skill_quizzes\n             WHERE skill_id = $1 AND target_level = $2 AND home_key = $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "skill_quizzes",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "skill_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "skill_quizzes",
+            "name": "skill_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "questions",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "skill_quizzes",
+            "name": "questions"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int2",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "dd07a2a03872c31eaa50a3fda905f921590af6032acf772ef5b1d776208292b0"
+}

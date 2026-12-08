@@ -89,8 +89,8 @@ pub struct HomeStackOffer {
     pub action: String,
 }
 
-impl From<crate::domain::user_goal::HomeStackOffer> for HomeStackOffer {
-    fn from(o: crate::domain::user_goal::HomeStackOffer) -> Self {
+impl From<crate::views::user_goal::HomeStackOffer> for HomeStackOffer {
+    fn from(o: crate::views::user_goal::HomeStackOffer) -> Self {
         Self {
             stack: o.stack,
             title: o.title,

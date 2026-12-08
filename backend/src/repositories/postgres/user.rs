@@ -28,15 +28,20 @@ impl PgUserRepository {
     }
 }
 
-/// A `users` row as read.
-pub(super) type UserRow = (Uuid, String, Option<String>);
+/// A `users` row.
+pub(super) struct UserRow {
+    pub(super) id: Uuid,
+    pub(super) name: String,
+    pub(super) home_stack: Option<String>,
+}
 
-/// The domain user of a row.
-pub(super) fn user((id, name, home_stack): UserRow) -> User {
-    User {
-        id: UserId(id),
-        name,
-        home_stack,
+impl From<UserRow> for User {
+    fn from(row: UserRow) -> Self {
+        Self {
+            id: UserId(row.id),
+            name: row.name,
+            home_stack: row.home_stack,
+        }
     }
 }
 
@@ -47,16 +52,16 @@ async fn insert(
     settings: &UserSettings,
 ) -> Result<(), RepoError> {
     let days: Vec<i16> = settings.study_days.iter().map(|&d| i16::from(d)).collect();
-    sqlx::query(
+    sqlx::query!(
         "INSERT INTO users (id, name, home_stack, ai_assistance, study_hours, study_days)
          VALUES ($1, $2, $3, $4, $5, $6)",
+        user.id.0,
+        &user.name,
+        user.home_stack.as_deref(),
+        settings.ai_assistance,
+        settings.study_hours,
+        &days
     )
-    .bind(user.id.0)
-    .bind(&user.name)
-    .bind(&user.home_stack)
-    .bind(settings.ai_assistance)
-    .bind(settings.study_hours)
-    .bind(&days)
     .execute(tx)
     .await?;
     Ok(())
@@ -77,17 +82,17 @@ impl UserRepository for PgUserRepository {
         let ids: Vec<Uuid> = skills.iter().map(|s| s.skill_id.0).collect();
         let levels: Vec<i16> = skills.iter().map(|s| i16::from(s.level)).collect();
         let years: Vec<i16> = skills.iter().map(|s| i16::from(s.years)).collect();
-        sqlx::query(
+        sqlx::query!(
             "INSERT INTO user_skills (user_id, skill_id, level, years, added_at)
              SELECT $1, skill, level, years, clock_timestamp()
              FROM UNNEST($2::uuid[], $3::smallint[], $4::smallint[]) WITH ORDINALITY
                   AS t(skill, level, years, position)
              ORDER BY position",
+            user.id.0,
+            &ids,
+            &levels,
+            &years
         )
-        .bind(user.id.0)
-        .bind(&ids)
-        .bind(&levels)
-        .bind(&years)
         .execute(&mut *tx)
         .await?;
         if let Some(start) = start {
@@ -98,22 +103,26 @@ impl UserRepository for PgUserRepository {
     }
 
     async fn get(&self, id: UserId) -> Result<User, RepoError> {
-        let row: Option<UserRow> =
-            sqlx::query_as("SELECT id, name, home_stack FROM users WHERE id = $1")
-                .bind(id.0)
-                .fetch_optional(&self.pool)
-                .await?;
-        row.map(user).ok_or(RepoError::NotFound("user"))
+        let row = sqlx::query_as!(
+            UserRow,
+            "SELECT id, name, home_stack FROM users WHERE id = $1",
+            id.0
+        )
+        .fetch_optional(&self.pool)
+        .await?;
+        row.map(User::from).ok_or(RepoError::NotFound("user"))
     }
 
     async fn update(&self, user: &User) -> Result<(), RepoError> {
         let mut tx = begin_write(&self.pool, user.id).await?;
-        sqlx::query("UPDATE users SET name = $2, home_stack = $3 WHERE id = $1")
-            .bind(user.id.0)
-            .bind(&user.name)
-            .bind(&user.home_stack)
-            .execute(&mut *tx)
-            .await?;
+        sqlx::query!(
+            "UPDATE users SET name = $2, home_stack = $3 WHERE id = $1",
+            user.id.0,
+            &user.name,
+            user.home_stack.as_deref()
+        )
+        .execute(&mut *tx)
+        .await?;
         Ok(tx.commit().await?)
     }
 

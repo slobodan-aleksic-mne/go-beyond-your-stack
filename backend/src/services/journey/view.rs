@@ -6,7 +6,7 @@ use crate::domain::project_skill::ProjectSkill;
 use crate::domain::stack_catalog::{StackCatalog, goal_label};
 use crate::domain::stack_plan::StackPlan;
 use crate::domain::user_gap_item::GapState;
-use crate::domain::user_goal::HomeStackOffer;
+use crate::views::user_goal::HomeStackOffer;
 use std::collections::HashMap;
 
 use crate::domain::stack_plan::edits::{GapEdits, edited};

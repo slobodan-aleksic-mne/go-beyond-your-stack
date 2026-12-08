@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE user_goals SET finished_at = now()\n         WHERE id = $1 AND user_id = $2 AND finished_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "36fc549f4734958c675215b5fff44dfa5f76b2c8c7bcf72add0f9d1652a1a865"
+}

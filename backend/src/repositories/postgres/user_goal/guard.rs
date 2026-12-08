@@ -12,13 +12,14 @@ pub(in crate::repositories::postgres) async fn own_goal(
     user: UserId,
     goal: UserGoalId,
 ) -> Result<(), RepoError> {
-    let active: bool =
-        sqlx::query_scalar("SELECT active FROM user_goals WHERE id = $1 AND user_id = $2")
-            .bind(goal.0)
-            .bind(user.0)
-            .fetch_optional(&mut **tx)
-            .await?
-            .ok_or(RepoError::NotFound("goal"))?;
+    let active: bool = sqlx::query_scalar!(
+        "SELECT active FROM user_goals WHERE id = $1 AND user_id = $2",
+        goal.0,
+        user.0
+    )
+    .fetch_optional(&mut **tx)
+    .await?
+    .ok_or(RepoError::NotFound("goal"))?;
     active
         .then_some(())
         .ok_or_else(|| RepoError::Conflict("Your goal changed meanwhile.".into()))

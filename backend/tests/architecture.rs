@@ -1,6 +1,6 @@
 //! Architecture rules as an executable test.
 //!
-//! Dependencies must point inward: `api → services → domain`, services use `ports`,
+//! Dependencies must point inward: `api → services → domain`, services use `views` and `ports`,
 //! and only the adapters (`repositories`, `llm`) touch sqlx / reqwest.
 //! `cargo test --test architecture` fails if any layer imports something it must not.
 
@@ -19,6 +19,24 @@ const RULES: &[(&str, &[&str])] = &[
             "reqwest",
             "tokio",
             "tower_http",
+            "crate::views",
+            "crate::ports",
+            "crate::services",
+            "crate::repositories",
+            "crate::llm",
+            "crate::api",
+            "crate::state",
+            "crate::config",
+        ],
+    ),
+    (
+        "views",
+        &[
+            "sqlx",
+            "axum",
+            "reqwest",
+            "tokio",
+            "tower_http",
             "crate::ports",
             "crate::services",
             "crate::repositories",
@@ -31,6 +49,7 @@ const RULES: &[(&str, &[&str])] = &[
     (
         "ports",
         &[
+            "crate::views",
             "sqlx",
             "axum",
             "reqwest",
@@ -68,6 +87,7 @@ const RULES: &[(&str, &[&str])] = &[
     (
         "repositories",
         &[
+            "crate::views",
             "axum",
             "reqwest",
             "crate::services",
@@ -92,6 +112,7 @@ const RULES: &[(&str, &[&str])] = &[
     (
         "llm",
         &[
+            "crate::views",
             "sqlx",
             "axum",
             "crate::services",

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT plan_started_on FROM users WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "plan_started_on",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "plan_started_on"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "e2d93a4fb8116d11d2f2411205f828a27e06ce349747a0cea66af4ca74ee2231"
+}

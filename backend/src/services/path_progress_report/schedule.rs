@@ -5,7 +5,7 @@ use chrono::NaiveDate;
 
 use super::PathProgressReportService;
 use crate::domain::UserId;
-use crate::domain::path_progress_report::plan_hours;
+use crate::domain::schedule::plan_hours;
 use crate::domain::schedule::{ScheduleStatus, StudyPlan, schedule_status};
 use crate::domain::skill_checklist_item::items_of;
 use crate::services::ServiceResult;

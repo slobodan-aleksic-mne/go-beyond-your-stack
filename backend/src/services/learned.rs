@@ -6,13 +6,13 @@ use std::sync::Arc;
 
 use crate::domain::graph::SkillGraph;
 use crate::domain::learned::{EarnedBadges, Learned, LearnedStack, Taught, aim, taught};
-use crate::domain::path_badge::badges;
 use crate::domain::stack_catalog::goal_label;
 use crate::domain::stack_plan::StackPlan;
 use crate::domain::stack_plan::fit::Have;
 use crate::domain::{GoalKind, SkillId, User, UserGoal, UserId, UserPathId, UserSkill};
 use crate::services::ServiceResult;
 use crate::services::journey::Journeys;
+use crate::views::path_badge::badges;
 
 /// Reads what the paths taught.
 #[derive(Debug)]

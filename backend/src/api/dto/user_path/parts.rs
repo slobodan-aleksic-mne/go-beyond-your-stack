@@ -5,7 +5,7 @@ use ts_rs::TS;
 use uuid::Uuid;
 
 use crate::domain::stack_plan::states::StepStatus;
-use crate::domain::user_path::view as path;
+use crate::views::user_path::view as path;
 
 /// Where a step is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]

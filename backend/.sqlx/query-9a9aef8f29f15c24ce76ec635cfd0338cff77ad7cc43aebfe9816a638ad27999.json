@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM user_skills WHERE user_id = $1 AND skill_id = ANY($2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9a9aef8f29f15c24ce76ec635cfd0338cff77ad7cc43aebfe9816a638ad27999"
+}

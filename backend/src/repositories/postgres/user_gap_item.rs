@@ -30,36 +30,35 @@ impl PgUserGapItemRepository {
     }
 }
 
-/// An edit as read: skill, name, status, after the capstone, draft, a suggestion's reason.
-type EditRow = (Uuid, String, String, bool, Option<Uuid>, Option<String>);
-
 #[async_trait]
 impl UserGapItemRepository for PgUserGapItemRepository {
     async fn edits(&self, goal: UserGoalId) -> Result<GapEdits, RepoError> {
         let mut conn = self.pool.acquire().await?;
-        let rows: Vec<EditRow> = sqlx::query_as(
+        let rows = sqlx::query!(
             "SELECT g.skill_id, s.name, g.status, g.after_capstone, g.user_custom_skill_draft_id,
-                 CASE WHEN g.source IN ('ai', 'fallback') THEN g.reason END
+                 CASE WHEN g.source IN ('ai', 'fallback') THEN g.reason END AS suggested_for
              FROM user_gap_items g JOIN skills s ON s.id = g.skill_id
              WHERE g.user_goal_id = $1 AND g.status IN ('removed', 'approved')
              ORDER BY g.created_at, g.id",
+            goal.0
         )
-        .bind(goal.0)
         .fetch_all(&mut *conn)
         .await?;
-        let ids: Vec<Uuid> = rows.iter().filter_map(|r| r.4).collect();
+        let ids: Vec<Uuid> = (rows.iter())
+            .filter_map(|r| r.user_custom_skill_draft_id)
+            .collect();
         let mut drafts = by_ids(&mut conn, &ids).await?;
         let mut edits = GapEdits::default();
-        for (skill, name, status, after_capstone, draft, reason) in rows {
-            if status == "removed" {
-                edits.removed.push(SkillId(skill));
+        for row in rows {
+            if row.status == "removed" {
+                edits.removed.push(SkillId(row.skill_id));
             } else {
                 edits.added.push(AddedSkill {
-                    skill_id: SkillId(skill),
-                    name,
-                    after_capstone,
-                    reason,
-                    custom: draft.and_then(|id| drafts.remove(&id)),
+                    skill_id: SkillId(row.skill_id),
+                    name: row.name,
+                    after_capstone: row.after_capstone,
+                    reason: row.suggested_for,
+                    custom: (row.user_custom_skill_draft_id).and_then(|id| drafts.remove(&id)),
                 });
             }
         }
@@ -85,11 +84,11 @@ impl UserGapItemRepository for PgUserGapItemRepository {
             let (skill, status, source, after, draft) = match edit {
                 GapEdit::Restore(skill) => {
                     // A restored plan skill is back in its place: it has no row.
-                    sqlx::query(
+                    sqlx::query!(
                         "DELETE FROM user_gap_items WHERE user_goal_id = $1 AND skill_id = $2",
+                        goal.0,
+                        skill.0
                     )
-                    .bind(goal.0)
-                    .bind(skill.0)
                     .execute(&mut *tx)
                     .await?;
                     continue;
@@ -114,7 +113,7 @@ impl UserGapItemRepository for PgUserGapItemRepository {
             // Re-adding a removed skill (or removing an added one) updates its one row and keeps
             // where it came from; a suggestion always stays one. The clock time (not
             // the transaction's) keeps parents before the skill they were saved with.
-            sqlx::query(
+            sqlx::query!(
                 "INSERT INTO user_gap_items (id, user_goal_id, skill_id, target_level, status, source,
                      after_capstone, user_custom_skill_draft_id, created_at)
                  VALUES ($1, $2, $3, 3, $4, $5, $6, $7, clock_timestamp())
@@ -125,14 +124,14 @@ impl UserGapItemRepository for PgUserGapItemRepository {
                      user_custom_skill_draft_id = COALESCE(EXCLUDED.user_custom_skill_draft_id,
                          user_gap_items.user_custom_skill_draft_id),
                      created_at = EXCLUDED.created_at",
+                Uuid::now_v7(),
+                goal.0,
+                skill.0,
+                status,
+                source,
+                after,
+                draft
             )
-            .bind(Uuid::now_v7())
-            .bind(goal.0)
-            .bind(skill.0)
-            .bind(status)
-            .bind(source)
-            .bind(after)
-            .bind(draft)
             .execute(&mut *tx)
             .await?;
         }

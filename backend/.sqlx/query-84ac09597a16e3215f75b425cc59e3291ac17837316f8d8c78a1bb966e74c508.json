@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO skill_explanations (skill_id, target_level, home_key, kind, answer)\n             VALUES ($1, $2, $3, $4, $5)\n             ON CONFLICT (skill_id, target_level, home_key, kind) DO UPDATE SET answer = EXCLUDED.answer",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int2",
+        "Text",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "84ac09597a16e3215f75b425cc59e3291ac17837316f8d8c78a1bb966e74c508"
+}

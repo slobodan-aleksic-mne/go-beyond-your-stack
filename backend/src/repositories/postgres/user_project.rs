@@ -27,9 +27,6 @@ impl PgUserProjectRepository {
     }
 }
 
-/// A `user_projects` row.
-type ProjectRow = (Uuid, Option<Uuid>, String, String, i16, Option<i16>);
-
 /// Writes the project and sets its links to exactly its skills: a new one when `create`, else
 /// only over the user's own stored row. `false` when nothing was written (no such project).
 pub(super) async fn upsert(
@@ -38,7 +35,7 @@ pub(super) async fn upsert(
     project: &UserProject,
     create: bool,
 ) -> Result<bool, RepoError> {
-    let saved = sqlx::query(
+    let saved = sqlx::query!(
         "INSERT INTO user_projects (id, user_id, user_role_id, name, summary, start_year, end_year)
          SELECT $1, $2, $3, $4, $5, $6, $7
          WHERE $8 OR EXISTS (SELECT 1 FROM user_projects WHERE id = $1 AND user_id = $2)
@@ -46,30 +43,32 @@ pub(super) async fn upsert(
              name = EXCLUDED.name, summary = EXCLUDED.summary,
              start_year = EXCLUDED.start_year, end_year = EXCLUDED.end_year
          WHERE user_projects.user_id = EXCLUDED.user_id",
+        project.id.0,
+        user.0,
+        project.role.map(|role| role.0),
+        &project.name,
+        &project.summary,
+        year_column(project.span.start),
+        project.span.end.map(year_column),
+        create
     )
-    .bind(project.id.0)
-    .bind(user.0)
-    .bind(project.role.map(|role| role.0))
-    .bind(&project.name)
-    .bind(&project.summary)
-    .bind(year_column(project.span.start))
-    .bind(project.span.end.map(year_column))
-    .bind(create)
     .execute(&mut **tx)
     .await?;
     // A row that was not written (no such project of this user) keeps its links untouched.
     let written = saved.rows_affected() > 0;
     if written {
         let skills: Vec<Uuid> = project.skills.iter().map(|s| s.0).collect();
-        sqlx::query("DELETE FROM user_project_skills WHERE user_project_id = $1")
-            .bind(project.id.0)
-            .execute(&mut **tx)
-            .await?;
-        sqlx::query(
-            "INSERT INTO user_project_skills (user_project_id, skill_id) SELECT $1, UNNEST($2::uuid[])",
+        sqlx::query!(
+            "DELETE FROM user_project_skills WHERE user_project_id = $1",
+            project.id.0
         )
-        .bind(project.id.0)
-        .bind(&skills)
+        .execute(&mut **tx)
+        .await?;
+        sqlx::query!(
+            "INSERT INTO user_project_skills (user_project_id, skill_id) SELECT $1, UNNEST($2::uuid[])",
+            project.id.0,
+            &skills
+        )
         .execute(&mut **tx)
         .await?;
     }
@@ -79,33 +78,35 @@ pub(super) async fn upsert(
 #[async_trait]
 impl UserProjectRepository for PgUserProjectRepository {
     async fn list(&self, user: UserId) -> Result<Vec<UserProject>, RepoError> {
-        let rows: Vec<ProjectRow> = sqlx::query_as(
+        let rows = sqlx::query!(
             "SELECT id, user_role_id, name, summary, start_year, end_year
              FROM user_projects WHERE user_id = $1 ORDER BY id",
+            user.0
         )
-        .bind(user.0)
         .fetch_all(&self.pool)
         .await?;
-        let links: Vec<(Uuid, Uuid)> = sqlx::query_as(
+        let links = sqlx::query!(
             "SELECT ps.user_project_id, ps.skill_id FROM user_project_skills ps
              JOIN user_projects p ON p.id = ps.user_project_id WHERE p.user_id = $1",
+            user.0
         )
-        .bind(user.0)
         .fetch_all(&self.pool)
         .await?;
         let mut skills: HashMap<Uuid, Vec<SkillId>> = HashMap::new();
-        for (project, skill) in links {
-            skills.entry(project).or_default().push(SkillId(skill));
+        for link in links {
+            (skills.entry(link.user_project_id).or_default()).push(SkillId(link.skill_id));
         }
         rows.into_iter()
-            .map(|(id, role, name, summary, start, end)| {
+            .map(|row| {
+                let start = (row.start_year)
+                    .ok_or_else(|| RepoError::Corrupt(format!("project {} has no year", row.id)))?;
                 Ok(UserProject {
-                    id: UserProjectId(id),
-                    role: role.map(UserRoleId),
-                    name,
-                    summary,
-                    span: span(start, end)?,
-                    skills: skills.remove(&id).unwrap_or_default(),
+                    id: UserProjectId(row.id),
+                    role: row.user_role_id.map(UserRoleId),
+                    name: row.name,
+                    summary: row.summary,
+                    span: span(start, row.end_year)?,
+                    skills: skills.remove(&row.id).unwrap_or_default(),
                 })
             })
             .collect()
@@ -129,11 +130,41 @@ impl UserProjectRepository for PgUserProjectRepository {
 
     async fn delete(&self, user: UserId, project: UserProjectId) -> Result<(), RepoError> {
         let mut tx = begin_write(&self.pool, user).await?;
-        sqlx::query("DELETE FROM user_projects WHERE id = $1 AND user_id = $2")
-            .bind(project.0)
-            .bind(user.0)
-            .execute(&mut *tx)
-            .await?;
+        sqlx::query!(
+            "DELETE FROM user_projects WHERE id = $1 AND user_id = $2",
+            project.0,
+            user.0
+        )
+        .execute(&mut *tx)
+        .await?;
         Ok(tx.commit().await?)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::repositories::postgres::testing::journey;
+
+    #[sqlx::test]
+    async fn a_project_without_a_year_is_corrupt_data(pool: PgPool) {
+        let (user, _, _) = journey(&pool).await;
+        let projects = PgUserProjectRepository::new(pool.clone());
+        let insert =
+            "INSERT INTO user_projects (id, user_id, name, start_year) VALUES ($1, $2, 'Shop', $3)";
+        let add = async |year: Option<i16>| {
+            let query = sqlx::query(insert).bind(Uuid::now_v7()).bind(user.0);
+            query.bind(year).execute(&pool).await.unwrap();
+        };
+        add(Some(2021)).await;
+        let listed = projects.list(user).await.unwrap();
+        assert!(
+            listed
+                .iter()
+                .any(|p| p.name == "Shop" && p.span.start == 2021)
+        );
+        add(None).await;
+        let broken = projects.list(user).await;
+        assert!(matches!(broken, Err(RepoError::Corrupt(_))));
     }
 }

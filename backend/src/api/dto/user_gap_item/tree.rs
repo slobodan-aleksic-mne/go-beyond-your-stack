@@ -4,7 +4,7 @@ use serde::Serialize;
 use ts_rs::TS;
 use uuid::Uuid;
 
-use crate::domain::skill_tree::{self as tree, EdgeKind, NodeState};
+use crate::views::skill_tree::{self as tree, EdgeKind, NodeState};
 
 /// How a node is drawn.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]

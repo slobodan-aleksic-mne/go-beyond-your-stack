@@ -4,8 +4,8 @@ use serde::Serialize;
 use ts_rs::TS;
 use uuid::Uuid;
 
-use crate::domain::user_goal as goal;
 use crate::services::user_goal::{GoalItem, GoalList};
+use crate::views::user_goal as goal;
 
 mod card;
 mod create;

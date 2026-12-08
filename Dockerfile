@@ -8,7 +8,7 @@ RUN npm ci
 COPY frontend/ ./
 RUN npm run build
 
-# 2. Backend (no query! macros, so no database is needed at build time)
+# 2. Backend (SQL is checked against the committed .sqlx/, so no database is needed at build time)
 FROM rust:1-bookworm AS api
 WORKDIR /app
 COPY backend/ ./

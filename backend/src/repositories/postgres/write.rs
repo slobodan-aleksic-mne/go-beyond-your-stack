@@ -26,8 +26,7 @@ pub async fn begin_write(
     user: UserId,
 ) -> Result<Transaction<'static, Postgres>, RepoError> {
     let mut tx = begin_timed(pool).await?;
-    sqlx::query("SELECT 1 FROM users WHERE id = $1 FOR UPDATE")
-        .bind(user.0)
+    sqlx::query!("SELECT id FROM users WHERE id = $1 FOR UPDATE", user.0)
         .fetch_optional(&mut *tx)
         .await?
         .ok_or(RepoError::NotFound("user"))?;

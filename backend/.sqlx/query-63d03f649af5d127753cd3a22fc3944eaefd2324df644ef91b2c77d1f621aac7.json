@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM skill_relations r\n         USING skills a, skills b\n         WHERE a.id = r.from_skill_id AND b.id = r.to_skill_id\n           AND a.source = 'graph' AND b.source = 'graph'\n           AND (r.from_skill_id, r.to_skill_id) NOT IN\n               (SELECT * FROM UNNEST($1::uuid[], $2::uuid[]))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "63d03f649af5d127753cd3a22fc3944eaefd2324df644ef91b2c77d1f621aac7"
+}

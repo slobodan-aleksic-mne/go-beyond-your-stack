@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT item FROM skill_checklist_items\n             WHERE user_id = $1 AND skill_id = $2 ORDER BY item",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "item",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "skill_checklist_items",
+            "name": "item"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "0ccaea1dba8fb38bc8b30fa942fa228f14ebe6b64043e4bc709c65276e9ffb3e"
+}

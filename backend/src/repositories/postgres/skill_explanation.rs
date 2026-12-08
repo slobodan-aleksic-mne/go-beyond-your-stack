@@ -29,17 +29,17 @@ impl SkillExplanationRepository for PgSkillExplanationRepository {
         key: &ContentKey,
         kind: ExplainKind,
     ) -> Result<Option<AiAnswer>, RepoError> {
-        let row: Option<(Json<serde_json::Value>,)> = sqlx::query_as(
+        let row = sqlx::query_scalar!(
             "SELECT answer FROM skill_explanations
              WHERE skill_id = $1 AND target_level = $2 AND home_key = $3 AND kind = $4",
+            key.skill.0,
+            i16::from(key.target),
+            &key.home,
+            kind.as_str()
         )
-        .bind(key.skill.0)
-        .bind(i16::from(key.target))
-        .bind(&key.home)
-        .bind(kind.as_str())
         .fetch_optional(&self.pool)
         .await?;
-        row.map(|(Json(value),)| {
+        row.map(|value| {
             serde_json::from_value(value).map_err(|e| RepoError::Corrupt(e.to_string()))
         })
         .transpose()
@@ -51,16 +51,16 @@ impl SkillExplanationRepository for PgSkillExplanationRepository {
         kind: ExplainKind,
         answer: &AiAnswer,
     ) -> Result<(), RepoError> {
-        sqlx::query(
+        sqlx::query!(
             "INSERT INTO skill_explanations (skill_id, target_level, home_key, kind, answer)
              VALUES ($1, $2, $3, $4, $5)
              ON CONFLICT (skill_id, target_level, home_key, kind) DO UPDATE SET answer = EXCLUDED.answer",
+            key.skill.0,
+            i16::from(key.target),
+            &key.home,
+            kind.as_str(),
+            Json(answer) as _
         )
-        .bind(key.skill.0)
-        .bind(i16::from(key.target))
-        .bind(&key.home)
-        .bind(kind.as_str())
-        .bind(Json(answer))
         .execute(&self.pool)
         .await?;
         Ok(())

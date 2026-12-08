@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT skill_id FROM skill_completions\n             WHERE user_id = $1 AND (done_at AT TIME ZONE 'UTC')::date >= $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "skill_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "skill_completions",
+            "name": "skill_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "c52335c27cf6777b3364fa01332cbdcdfb143ef0cf715b80cb5bd431eee9fa38"
+}

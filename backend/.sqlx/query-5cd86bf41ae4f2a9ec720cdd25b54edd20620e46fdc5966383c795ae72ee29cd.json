@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO skill_relations (from_skill_id, to_skill_id, kind)\n         SELECT * FROM UNNEST($1::uuid[], $2::uuid[], $3::text[])\n         ON CONFLICT (from_skill_id, to_skill_id) DO UPDATE SET kind = EXCLUDED.kind",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "UuidArray",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5cd86bf41ae4f2a9ec720cdd25b54edd20620e46fdc5966383c795ae72ee29cd"
+}

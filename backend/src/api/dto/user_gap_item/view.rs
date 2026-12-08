@@ -4,7 +4,7 @@ use super::{
     EmptyGap, GapAddable, GapCard, GapGroup, GapMissing, GapOrder, GapQuest, GapStart, StackGap,
     UserGapItemList,
 };
-use crate::domain::user_gap_item::{self as gap, tier_label};
+use crate::views::user_gap_item::{self as gap, tier_label};
 
 impl From<Option<gap::GapView>> for UserGapItemList {
     fn from(view: Option<gap::GapView>) -> Self {

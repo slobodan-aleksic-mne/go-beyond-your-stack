@@ -25,21 +25,21 @@ impl PgUserSkillRepository {
 #[async_trait]
 impl UserSkillRepository for PgUserSkillRepository {
     async fn list(&self, user: UserId) -> Result<Vec<UserSkill>, RepoError> {
-        let rows: Vec<(Uuid, String, i16, i16)> = sqlx::query_as(
+        let rows = sqlx::query!(
             "SELECT s.id, s.name, us.level, us.years FROM user_skills us
              JOIN skills s ON s.id = us.skill_id
              WHERE us.user_id = $1 ORDER BY us.added_at, lower(s.name)",
+            user.0
         )
-        .bind(user.0)
         .fetch_all(&self.pool)
         .await?;
         rows.into_iter()
-            .map(|(id, name, level, years)| {
+            .map(|row| {
                 Ok(UserSkill {
-                    skill_id: SkillId(id),
-                    name,
-                    level: small(level)?,
-                    years: small(years)?,
+                    skill_id: SkillId(row.id),
+                    name: row.name,
+                    level: small(row.level)?,
+                    years: small(row.years)?,
                 })
             })
             .collect()
@@ -51,17 +51,17 @@ impl UserSkillRepository for PgUserSkillRepository {
         let levels: Vec<i16> = skills.iter().map(|s| i16::from(s.level)).collect();
         let years: Vec<i16> = skills.iter().map(|s| i16::from(s.years)).collect();
         // clock_timestamp() moves on per row, so the list keeps the order they were given in.
-        sqlx::query(
+        sqlx::query!(
             "INSERT INTO user_skills (user_id, skill_id, level, years, added_at)
              SELECT $1, skill, level, years, clock_timestamp()
              FROM UNNEST($2::uuid[], $3::smallint[], $4::smallint[]) WITH ORDINALITY
                   AS t(skill, level, years, position)
              ORDER BY position",
+            user.0,
+            &ids,
+            &levels,
+            &years
         )
-        .bind(user.0)
-        .bind(&ids)
-        .bind(&levels)
-        .bind(&years)
         .execute(&mut *tx)
         .await?;
         Ok(tx.commit().await?)
@@ -75,14 +75,14 @@ impl UserSkillRepository for PgUserSkillRepository {
         years: Option<u8>,
     ) -> Result<(), RepoError> {
         let mut tx = begin_write(&self.pool, user).await?;
-        let updated = sqlx::query(
+        let updated = sqlx::query!(
             "UPDATE user_skills SET level = $3, years = COALESCE($4, years)
              WHERE user_id = $1 AND skill_id = $2",
+            user.0,
+            skill.0,
+            i16::from(level),
+            years.map(i16::from)
         )
-        .bind(user.0)
-        .bind(skill.0)
-        .bind(i16::from(level))
-        .bind(years.map(i16::from))
         .execute(&mut *tx)
         .await?;
         if updated.rows_affected() == 0 {
@@ -94,11 +94,13 @@ impl UserSkillRepository for PgUserSkillRepository {
     async fn remove(&self, user: UserId, skills: &[SkillId]) -> Result<(), RepoError> {
         let mut tx = begin_write(&self.pool, user).await?;
         let ids: Vec<Uuid> = skills.iter().map(|s| s.0).collect();
-        sqlx::query("DELETE FROM user_skills WHERE user_id = $1 AND skill_id = ANY($2)")
-            .bind(user.0)
-            .bind(&ids)
-            .execute(&mut *tx)
-            .await?;
+        sqlx::query!(
+            "DELETE FROM user_skills WHERE user_id = $1 AND skill_id = ANY($2)",
+            user.0,
+            &ids
+        )
+        .execute(&mut *tx)
+        .await?;
         Ok(tx.commit().await?)
     }
 }
@@ -114,8 +116,8 @@ pub(super) async fn merge(
     let levels: Vec<i16> = rows.iter().map(|s| i16::from(s.level)).collect();
     let years: Vec<i16> = rows.iter().map(|s| i16::from(s.years)).collect();
     // RETURNING skips conflicting rows the WHERE left alone; xmax = 0 marks an insert.
-    let changed: Vec<bool> = sqlx::query_scalar(
-        "INSERT INTO user_skills (user_id, skill_id, level, years, added_at)
+    let changed: Vec<bool> = sqlx::query_scalar!(
+        r#"INSERT INTO user_skills (user_id, skill_id, level, years, added_at)
          SELECT $1, skill, level, years, clock_timestamp()
          FROM UNNEST($2::uuid[], $3::smallint[], $4::smallint[]) WITH ORDINALITY
               AS t(skill, level, years, position)
@@ -124,12 +126,12 @@ pub(super) async fn merge(
          SET level = GREATEST(user_skills.level, EXCLUDED.level),
              years = GREATEST(user_skills.years, EXCLUDED.years)
          WHERE EXCLUDED.level > user_skills.level OR EXCLUDED.years > user_skills.years
-         RETURNING xmax = 0",
+         RETURNING xmax = 0 AS "inserted!""#,
+        user.0,
+        &ids,
+        &levels,
+        &years
     )
-    .bind(user.0)
-    .bind(&ids)
-    .bind(&levels)
-    .bind(&years)
     .fetch_all(&mut **tx)
     .await?;
     let added = changed.iter().filter(|inserted| **inserted).count();

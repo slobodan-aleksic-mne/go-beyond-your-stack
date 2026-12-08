@@ -5,7 +5,7 @@ use serde::Serialize;
 use ts_rs::TS;
 
 use crate::api::dto::user_gap_preview::UserGapPreview;
-use crate::domain::user_goal_preview::{GoalPreview, RowKind};
+use crate::views::user_goal_preview::{GoalPreview, RowKind};
 
 /// What a preview line says.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]

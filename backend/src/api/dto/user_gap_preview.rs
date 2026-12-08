@@ -4,9 +4,9 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::api::dto::user_gap_item::UserGapItemCreate;
-use crate::domain::user_gap_preview::PathChange;
 use crate::domain::validation::FieldErrors;
 use crate::services::user_gap_preview::GapChange;
+use crate::views::user_gap_preview::PathChange;
 
 /// The edit to preview.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, TS)]

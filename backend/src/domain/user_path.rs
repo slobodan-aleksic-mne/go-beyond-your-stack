@@ -8,11 +8,8 @@ use serde::{Deserialize, Serialize};
 use crate::domain::{SkillId, UserGoalId, UserPathId};
 
 pub mod change;
-pub mod timeline;
-pub mod view;
-pub mod week;
 
-pub use change::{first_version, hours_of, next_version, signed_hours};
+pub use change::{first_version, hours_of, next_version, signed_hours, weeks_text};
 
 /// What made a version.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

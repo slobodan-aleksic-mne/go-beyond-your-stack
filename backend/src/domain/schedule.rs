@@ -5,8 +5,10 @@
 use chrono::{Datelike, NaiveDate};
 
 mod behind;
+mod hours;
 
 use behind::behind_of;
+pub use hours::plan_hours;
 
 /// The plan: hours a day, study days (0 = Sunday) and the day it started.
 #[derive(Debug, Clone, PartialEq)]

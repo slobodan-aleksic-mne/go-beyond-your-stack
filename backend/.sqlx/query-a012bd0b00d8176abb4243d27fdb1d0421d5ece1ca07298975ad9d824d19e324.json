@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT answer FROM skill_explanations\n             WHERE skill_id = $1 AND target_level = $2 AND home_key = $3 AND kind = $4",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "answer",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "skill_explanations",
+            "name": "answer"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int2",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a012bd0b00d8176abb4243d27fdb1d0421d5ece1ca07298975ad9d824d19e324"
+}

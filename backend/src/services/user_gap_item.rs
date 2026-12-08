@@ -5,11 +5,12 @@
 use std::sync::Arc;
 
 use crate::domain::stack_plan::edits::GapEdit;
-use crate::domain::user_gap_item::{GapEditError, GapView};
+use crate::domain::user_gap_item::GapEditError;
 use crate::domain::validation::FieldErrors;
 use crate::domain::{SkillId, UserId};
 use crate::services::journey::Journeys;
 use crate::services::{ServiceError, ServiceResult, UserPathService};
+use crate::views::user_gap_item::GapView;
 
 mod adding;
 mod custom;

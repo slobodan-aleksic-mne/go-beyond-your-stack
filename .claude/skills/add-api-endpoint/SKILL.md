@@ -12,6 +12,7 @@ same in every layer (`backend/CLAUDE.md` "Naming across layers"). Then work thro
 
 - Write or extend the pure function that holds the rule (gap, ordering, diff, ...).
 - Plain Rust types only: serde derives at most; no sqlx, axum, reqwest, tokio or ts-rs.
+- Texts, labels and layout for a screen go in `backend/src/views/` (pure, imports only the domain).
 - Unit tests at the bottom of the file: the normal case and at least one edge case.
 
 ## 2. Port and repository
@@ -34,7 +35,8 @@ same in every layer (`backend/CLAUDE.md` "Naming across layers"). Then work thro
   `#[serde(rename_all = "camelCase")]`, plain `Uuid` fields, `From<DomainType>`. The response holds
   everything the page shows, already computed and ordered.
 - Handler in `backend/src/api/handlers/<name>.rs`: extract → call the service from `AppState` →
-  map to DTO. Register it in `backend/src/api/routes/<name>.rs` (Axum 0.8 `{param}`).
+  map to DTO. Add its line to `backend/src/api/routes.rs`, or `routes/user.rs` for a
+  `{user_id}` path (Axum 0.8 `{param}`).
 
 ## 3b. Security and concurrency check
 

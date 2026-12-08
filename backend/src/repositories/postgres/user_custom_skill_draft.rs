@@ -29,24 +29,25 @@ impl PgUserCustomSkillDraftRepository {
 }
 
 /// A row as read.
-type Row = (
-    Uuid,
-    String,
-    String,
-    String,
-    Vec<Uuid>,
-    Vec<String>,
-    Vec<String>,
-    i16,
-    String,
-    Vec<String>,
-);
+struct DraftRow {
+    id: Uuid,
+    name: String,
+    source: String,
+    description: String,
+    prerequisite_ids: Vec<Uuid>,
+    prerequisite_names: Vec<String>,
+    prerequisite_reasons: Vec<String>,
+    hours: i16,
+    transfer_note: String,
+    checklist: Vec<String>,
+}
 
 /// The draft of a row; a source or hours the checks should have kept out is `Corrupt`.
-fn draft(row: Row) -> Result<CustomDraft, RepoError> {
-    let (id, name, source, description, ids, names, reasons, hours, transfer_note, checklist) = row;
-    let corrupt = || RepoError::Corrupt(format!("custom skill draft {id}"));
-    let prerequisites = (ids.into_iter().zip(names).zip(reasons))
+fn draft(row: DraftRow) -> Result<CustomDraft, RepoError> {
+    let corrupt = || RepoError::Corrupt(format!("custom skill draft {}", row.id));
+    let prerequisites = (row.prerequisite_ids.into_iter())
+        .zip(row.prerequisite_names)
+        .zip(row.prerequisite_reasons)
         .map(|((id, name), reason)| DraftPrerequisite {
             skill_id: SkillId(id),
             name,
@@ -54,15 +55,15 @@ fn draft(row: Row) -> Result<CustomDraft, RepoError> {
         })
         .collect();
     Ok(CustomDraft {
-        id: UserCustomSkillDraftId(id),
-        name,
-        source: DraftSource::parse(&source).ok_or_else(corrupt)?,
+        id: UserCustomSkillDraftId(row.id),
+        name: row.name,
+        source: DraftSource::parse(&row.source).ok_or_else(corrupt)?,
         details: CustomDetails {
-            description,
+            description: row.description,
             prerequisites,
-            hours: u8::try_from(hours).ok().ok_or_else(corrupt)?,
-            transfer_note,
-            checklist,
+            hours: u8::try_from(row.hours).ok().ok_or_else(corrupt)?,
+            transfer_note: row.transfer_note,
+            checklist: row.checklist,
         },
     })
 }
@@ -72,17 +73,17 @@ pub(super) async fn by_ids(
     conn: &mut PgConnection,
     ids: &[Uuid],
 ) -> Result<HashMap<Uuid, CustomDraft>, RepoError> {
-    let rows: Vec<Row> = sqlx::query_as(
+    let rows = sqlx::query_as!(
+        DraftRow,
         "SELECT id, name, source, description, prerequisite_ids, prerequisite_names,
              prerequisite_reasons, hours, transfer_note, checklist
          FROM user_custom_skill_drafts WHERE id = ANY($1)",
+        ids
     )
-    .bind(ids)
     .fetch_all(conn)
     .await?;
-    rows.into_iter()
-        .map(|row| draft(row).map(|d| (d.id.0, d)))
-        .collect()
+    let drafts = rows.into_iter().map(draft);
+    drafts.map(|d| d.map(|d| (d.id.0, d))).collect()
 }
 
 #[async_trait]
@@ -92,13 +93,14 @@ impl UserCustomSkillDraftRepository for PgUserCustomSkillDraftRepository {
         user: UserId,
         id: UserCustomSkillDraftId,
     ) -> Result<CustomDraft, RepoError> {
-        let row: Option<Row> = sqlx::query_as(
+        let row = sqlx::query_as!(
+            DraftRow,
             "SELECT id, name, source, description, prerequisite_ids, prerequisite_names,
                  prerequisite_reasons, hours, transfer_note, checklist
              FROM user_custom_skill_drafts WHERE id = $1 AND user_id = $2",
+            id.0,
+            user.0
         )
-        .bind(id.0)
-        .bind(user.0)
         .fetch_optional(&self.pool)
         .await?;
         draft(row.ok_or(RepoError::NotFound("draft"))?)
@@ -109,8 +111,7 @@ impl UserCustomSkillDraftRepository for PgUserCustomSkillDraftRepository {
         if !insert(&mut tx, user, draft).await? {
             return Err(RepoError::Conflict("That draft is already stored.".into()));
         }
-        tx.commit().await?;
-        Ok(())
+        Ok(tx.commit().await?)
     }
 }
 
@@ -125,24 +126,24 @@ pub(super) async fn insert(
     let ids: Vec<Uuid> = p.iter().map(|p| p.skill_id.0).collect();
     let names: Vec<&str> = p.iter().map(|p| p.name.as_str()).collect();
     let reasons: Vec<&str> = p.iter().map(|p| p.reason.as_str()).collect();
-    let saved = sqlx::query(
+    let saved = sqlx::query!(
         "INSERT INTO user_custom_skill_drafts (id, user_id, name, source, description,
              prerequisite_ids, prerequisite_names, prerequisite_reasons, hours, transfer_note,
              checklist)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
          ON CONFLICT (id) DO NOTHING",
+        d.id.0,
+        user.0,
+        &d.name,
+        d.source.as_str(),
+        &d.details.description,
+        &ids,
+        &names as &[&str],
+        &reasons as &[&str],
+        i16::from(d.details.hours),
+        &d.details.transfer_note,
+        &d.details.checklist
     )
-    .bind(d.id.0)
-    .bind(user.0)
-    .bind(&d.name)
-    .bind(d.source.as_str())
-    .bind(&d.details.description)
-    .bind(&ids)
-    .bind(&names)
-    .bind(&reasons)
-    .bind(i16::from(d.details.hours))
-    .bind(&d.details.transfer_note)
-    .bind(&d.details.checklist)
     .execute(conn)
     .await?;
     Ok(saved.rows_affected() == 1)

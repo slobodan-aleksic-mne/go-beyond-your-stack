@@ -1,0 +1,88 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, user_goal_id, number, diff AS \"diff: Json<PathDiff>\", is_change_seen, created_at\n               FROM user_paths WHERE user_goal_id = $1 ORDER BY number",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "user_paths",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "user_goal_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "user_paths",
+            "name": "user_goal_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "number",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "user_paths",
+            "name": "number"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "diff: Json<PathDiff>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "user_paths",
+            "name": "diff"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "is_change_seen",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "user_paths",
+            "name": "is_change_seen"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "user_paths",
+            "name": "created_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "7af6aa0ad60cca3085ee886f790a5881ea9b0097f076aaac987aadf0becdb38f"
+}

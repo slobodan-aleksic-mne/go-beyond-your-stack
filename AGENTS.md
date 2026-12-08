@@ -83,18 +83,19 @@ go-beyond-your-stack/
 │   ├── src/
 │   │   ├── main.rs  lib.rs  config.rs  telemetry.rs  state.rs  error.rs
 │   │   ├── domain.rs        domain/        entity types (<parent>_<entity>) + rules: graph stack_plan paging validation
+│   │   ├── views.rs         views/         what the screens show: texts, labels, layout (pure)
 │   │   ├── ports.rs         ports/         contracts: repositories/ (one per entity), llm, clock
 │   │   ├── services.rs      services/      use cases as structs, one per route file (backend/
 │   │   │                                   CLAUDE.md "Naming across layers"), + prompts.rs
 │   │   ├── repositories.rs  repositories/  postgres/ (one per stored entity) + seed.rs
 │   │   ├── llm.rs           llm/           resilient json openai fake failing
-│   │   └── api.rs           api/           routes.rs routes/ handlers/ dto/ (32 files each), extract
+│   │   └── api.rs           api/           routes.rs (one table) handlers/ dto/ (32 files each), extract
 │   │                                       paging hardening
 │   └── tests/
 │       ├── architecture.rs  layer rules as a test
 │       ├── domain_rules.rs  cross-entity business scenarios
 │       ├── llm_fallback.rs  every AI spot with the failing client
-│       ├── api.rs  api/     one API test binary, one file per route file (user_goal.rs …)
+│       ├── api.rs  api/     one API test binary, one file per handler file (user_goal.rs …)
 │       └── support/         mod.rs (test app), ana.rs, in_memory/ (InMemory<Name>Repository)
 └── frontend/
     ├── CLAUDE.md  package.json  tsconfig.json  vite.config.ts
@@ -116,7 +117,7 @@ go-beyond-your-stack/
 One crate, hexagonal (ports and adapters) through modules:
 
 ```
-api (handlers, dto)  →  services (use cases)  →  domain (pure rules)
+api (handlers, dto)  →  services (use cases)  →  views (screen texts)  →  domain (pure rules)
                               │
                               ▼
                        ports (traits)  ◄──  repositories/postgres, llm  (adapters)
@@ -126,6 +127,8 @@ tests/architecture.rs fails the build if a layer imports what it must not.
 ```
 
 - `domain/` imports nothing outside itself: no axum, sqlx, reqwest, tokio, ports or services.
+- `views/` turns the domain's facts into what a screen shows (texts, labels, layout): pure functions
+  that import only `domain/`. `domain/` never imports `views/`. A rule never goes in a view.
 - `ports/` defines traits and their error types. No adapters.
 - `services/` are structs built with the ports they need (`Arc<dyn …>`). They never import sqlx,
   reqwest, `repositories/` or `llm/`. Prompt text lives in `services/prompts.rs` (pure functions),
@@ -483,6 +486,7 @@ cd backend && cargo run                         # API on :8080 (reads .env from 
 cd backend && cargo test                        # all tests; also regenerates ts-rs types
 cd backend && cargo test --test architecture    # layer rules only (no database needed)
 cd backend && cargo clippy --all-targets -- -D warnings
+scripts/sqlx-prepare.sh                         # after changing a query or a migration; commit .sqlx/
 cd backend && cargo llvm-cov --all-targets --fail-under-lines 100 --fail-under-functions 100
                                                 # coverage; needs `docker compose up -d db`; with
                                                 # Homebrew Rust set LLVM_COV and LLVM_PROFDATA to

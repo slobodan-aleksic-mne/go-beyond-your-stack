@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO user_skills (user_id, skill_id, level, years, added_at)\n             SELECT $1, skill, level, years, clock_timestamp()\n             FROM UNNEST($2::uuid[], $3::smallint[], $4::smallint[]) WITH ORDINALITY\n                  AS t(skill, level, years, position)\n             ORDER BY position",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray",
+        "Int2Array",
+        "Int2Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "968c8bb3c14891e84f29cdbfc083264ac2435d6360b4ba43144b9b2561febb75"
+}

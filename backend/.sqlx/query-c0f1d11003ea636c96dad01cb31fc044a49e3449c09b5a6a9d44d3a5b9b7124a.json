@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO skills (id, name, kind, source, category, parent_id)\n         SELECT * FROM UNNEST($1::uuid[], $2::text[], $3::text[], $4::text[], $5::text[],\n                              $6::uuid[])\n         ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, kind = EXCLUDED.kind,\n             category = EXCLUDED.category, parent_id = EXCLUDED.parent_id\n         WHERE skills.source IN ('stack', 'plan')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "TextArray",
+        "TextArray",
+        "TextArray",
+        "TextArray",
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c0f1d11003ea636c96dad01cb31fc044a49e3449c09b5a6a9d44d3a5b9b7124a"
+}

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO skills (id, name, source, created_by)\n             SELECT $1, $2, 'custom', $3\n             WHERE NOT EXISTS (SELECT 1 FROM skills\n                               WHERE source <> 'custom' AND lower(name) = lower($2))\n             ON CONFLICT (created_by, lower(name)) WHERE source = 'custom' DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "be836f1f97f37d46d688730535e4e79582790bb7c16f3b66272a0b7e222d0ce1"
+}

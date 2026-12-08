@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO user_project_skills (user_project_id, skill_id) SELECT $1, UNNEST($2::uuid[])",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6e47bebe1a8e856104844bdf21a598f0bb346edeb5a2c39bc3ff6992b0b5e71a"
+}

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE skill_completions SET level_set = $3\n             WHERE user_id = $1 AND skill_id = $2 AND done_at IS NOT NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int2"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "62ba4d2eb11e09399a3c76bc67c10f0717c86c7945129ef88076f8251b1c6b80"
+}

@@ -1,6 +1,6 @@
 //! `OnboardingOptionService`: what the wizard needs before the user types anything (route 9).
 
-use crate::domain::user_goal::PROJECT_EXAMPLES;
+use crate::views::user_goal::PROJECT_EXAMPLES;
 
 /// The wizard's fixed options.
 #[derive(Debug, Clone, PartialEq, Eq)]

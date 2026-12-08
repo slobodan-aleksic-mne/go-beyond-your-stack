@@ -5,7 +5,7 @@ use serde::Serialize;
 use ts_rs::TS;
 use uuid::Uuid;
 
-use crate::domain::path_progress_report::{LevelChange as Change, LevelCheck as Check};
+use crate::views::path_progress_report::{LevelChange as Change, LevelCheck as Check};
 
 /// One level button.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]

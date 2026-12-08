@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE user_goals SET active = false WHERE user_id = $1 AND active",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "744da1cd53163ef694d9e032c3dc1e04c0290d8d09a7564ec5a8c2222c8a35ef"
+}
