@@ -96,6 +96,26 @@ api (Axum handlers, DTOs)  →  services (use cases)  →  domain (pure rules)
 - Every LLM call goes through `ResilientLlm` (timeout, retry, validation) and has a labelled,
   deterministic fallback.
 
+### Where to start reading
+
+Six files in `backend/` show how the service works, from the rules to the failure handling:
+
+| File | What it shows |
+| --- | --- |
+| [`src/domain/user_gap_item/missing.rs`](backend/src/domain/user_gap_item/missing.rs) | A pure domain rule: which skills are missing, and where each one comes from |
+| [`src/services/user_path.rs`](backend/src/services/user_path.rs) | A use case: building the path, and replanning without losing finished steps |
+| [`src/repositories/postgres/user_path.rs`](backend/src/repositories/postgres/user_path.rs) | Path versions in Postgres: one transaction, and a conflict when the path changed meanwhile |
+| [`src/llm/resilient.rs`](backend/src/llm/resilient.rs) | The wrapper around every LLM call: a limit on calls at once, a timeout and one retry |
+| [`src/services/skill_content.rs`](backend/src/services/skill_content.rs) | An AI feature from start to end: ask, check, cache, or show the labelled template |
+| [`tests/llm_fallback.rs`](backend/tests/llm_fallback.rs) | Every AI feature with a provider that always fails |
+
+There are many files because each entity (a skill, a goal, a path) has its own small file in each
+layer. The same name leads you through the layers: `user_path` is in `domain/`, `services/`,
+`repositories/postgres/` and `api/`.
+
+SQL is written as plain `sqlx::query` calls with bound parameters instead of the `query!` macros, so
+the project builds without a database. The database code is tested against a real Postgres.
+
 Details and reasoning: [`.worklog/README.md`](.worklog/README.md) (decision log) and
 [`AGENTS.md`](AGENTS.md) (rules the coding agent follows).
 
