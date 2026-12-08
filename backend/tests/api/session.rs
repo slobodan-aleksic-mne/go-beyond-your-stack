@@ -50,6 +50,18 @@ async fn the_demo_signs_in_as_ana_and_starts_over_each_time(pool: PgPool) {
 }
 
 #[sqlx::test(migrations = false)]
+async fn the_demo_starts_over_after_a_custom_skill_joined_her_path(pool: PgPool) {
+    let app = pg_app(&pool).await;
+    let session = post(&app, SESSIONS, json!({"demo": true})).await.json();
+    let ana = session["user"]["userId"].as_str().unwrap();
+    let item = json!({"name": "Zig", "custom": true});
+    let added = post(&app, format!("/api/v1/users/{ana}/gap-items"), item).await;
+    assert_eq!(added.status, StatusCode::CREATED);
+    let again = post(&app, SESSIONS, json!({"demo": true})).await;
+    assert_eq!(again.status, StatusCode::CREATED);
+}
+
+#[sqlx::test(migrations = false)]
 async fn signing_out_keeps_the_profile_to_sign_back_in(pool: PgPool) {
     let app = pg_app(&pool).await;
     let created = post(&app, "/api/v1/users", json!({"name": "Sam"})).await;

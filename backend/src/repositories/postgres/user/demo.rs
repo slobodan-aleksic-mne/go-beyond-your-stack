@@ -10,7 +10,14 @@ use crate::ports::RepoError;
 /// Deletes Ana and everything she owns, then stores her again with her skills.
 pub(super) async fn reset(pool: &PgPool) -> Result<(), RepoError> {
     let mut tx = begin_timed(pool).await?;
-    // Deleting cascades to everything Ana owns, so the demo always starts the same way.
+    sqlx::query!("SELECT id FROM users WHERE id = $1 FOR UPDATE", ANA.0)
+        .fetch_optional(&mut *tx)
+        .await?;
+    // Her goals go first, with their paths: a step may name a custom skill, which leaves with her.
+    sqlx::query!("DELETE FROM user_goals WHERE user_id = $1", ANA.0)
+        .execute(&mut *tx)
+        .await?;
+    // Deleting cascades to everything else Ana owns, so the demo always starts the same way.
     sqlx::query!("DELETE FROM users WHERE id = $1", ANA.0)
         .execute(&mut *tx)
         .await?;
