@@ -142,4 +142,23 @@ mod tests {
         let p = goal_preview(false, None, target, 10.0);
         assert!(p.change.unwrap().ahead.starts_with("1 step ·"));
     }
+
+    #[test]
+    fn a_skill_on_both_paths_is_not_named_twice() {
+        let steps = sample();
+        let side = |steps, done| PreviewSide {
+            title: "A",
+            steps,
+            done,
+            version: 1,
+        };
+        let same = goal_preview(false, Some(side(&steps, 2)), side(&steps, 2), 10.0);
+        let change = same.change.unwrap();
+        assert_eq!(change.kept, shorts(&steps[..2]));
+        assert_eq!((change.added.len(), change.removed.len()), (0, 0));
+        // The target lacks the last step: only that one is put aside.
+        let shorter = &steps[..steps.len() - 1];
+        let change = goal_preview(false, Some(side(&steps, 2)), side(shorter, 2), 10.0).change;
+        assert_eq!(change.unwrap().removed, shorts(&steps[steps.len() - 1..]));
+    }
 }

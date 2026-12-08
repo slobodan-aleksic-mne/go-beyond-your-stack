@@ -75,7 +75,12 @@ export function ProgressCheck({ userId, askLevel, onLevelClosed, onStepDone }: P
       </div>
       <ProgressSidebar view={data} userId={userId} />
       {askLevel && data.levelCheck && (
-        <LevelDialog check={data.levelCheck} onClose={onLevelClosed} />
+        // A dialog of its own per skill: it never starts with the level of the step before.
+        <LevelDialog
+          key={data.levelCheck.skillId}
+          check={data.levelCheck}
+          onClose={onLevelClosed}
+        />
       )}
     </div>
   );
