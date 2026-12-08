@@ -81,14 +81,16 @@ export const useCreateUser = () =>
 export const useSession = () => useQuery({ queryKey: keys.session, queryFn: fetchSession });
 
 /** A session write: the profile is kept; every cached query resets. */
-function useSessionWrite<T = void>(fn: (input: T) => Promise<unknown>) {
+function useSessionWrite<T = void, R = unknown>(fn: (input: T) => Promise<R>) {
   const client = useQueryClient();
   return useMutation({ mutationFn: fn, onSuccess: () => client.resetQueries() });
 }
 
 /** POST /api/v1/sessions { userId }: back in as one of this browser's profiles. */
 export const useSignIn = () =>
-  useSessionWrite((body: { userId: string }) => request(`${API}/sessions`, send("POST", body)));
+  useSessionWrite((body: { userId: string }) =>
+    request<SessionView>(`${API}/sessions`, send("POST", body)),
+  );
 /** POST /api/v1/sessions { demo: true }: "Skip to demo profile" signs in as Ana. */
 export const useLoadDemo = () =>
   useSessionWrite(() => request(`${API}/sessions`, send("POST", { demo: true })));

@@ -201,6 +201,9 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   cached per step and kind. Off or failing: `lesson: null`, no actions, the labelled template
   note; the explain route answers 503 with a plain reason. There is no coach panel (removed:
   the user chose inline AI over proposals).
+- **Where the app opens:** the session's `startPage`: Progress while the current goal has an
+  unfinished path, else Profile (no path yet, goal finished), the wizard for nobody. The demo opens
+  on Profile.
 - **Level quiz:** the AI is normally on, so the level dialog opens on the AI quiz
   (`levelCheck.quiz {available, text}`), a wizard of five multiple-choice questions, each one
   level harder (level 1 basics … level 5 expert): `GET …/skills/{skill_id}/quizzes/{quiz_id}?attempt=n`

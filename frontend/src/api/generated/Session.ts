@@ -17,4 +17,8 @@ user: User | null,
 /**
  * The profiles this browser can sign in as.
  */
-profiles: Array<SessionProfile>, };
+profiles: Array<SessionProfile>, 
+/**
+ * Where the app opens: "/start", "/profile", or "/progress" in the middle of a path.
+ */
+startPage: string, };

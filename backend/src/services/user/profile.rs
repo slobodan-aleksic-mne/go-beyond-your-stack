@@ -25,4 +25,6 @@ pub struct UserProfile {
     pub badges: Vec<EarnedBadges>,
     /// Badges still to earn on the open path.
     pub to_earn: usize,
+    /// In the middle of a path.
+    pub is_learning: bool,
 }

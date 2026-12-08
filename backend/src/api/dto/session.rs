@@ -19,6 +19,8 @@ pub struct Session {
     pub user: Option<User>,
     /// The profiles this browser can sign in as.
     pub profiles: Vec<SessionProfile>,
+    /// Where the app opens: "/start", "/profile", or "/progress" in the middle of a path.
+    pub start_page: &'static str,
 }
 
 /// A saved profile to sign in as.
@@ -74,6 +76,7 @@ impl From<domain::User> for SessionProfile {
 impl From<SessionView> for Session {
     fn from(view: SessionView) -> Self {
         Self {
+            start_page: view.start_page(),
             signed_in: view.user.is_some(),
             user: view.user.map(User::from),
             profiles: view

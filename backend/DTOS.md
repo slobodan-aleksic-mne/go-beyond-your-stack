@@ -126,7 +126,7 @@ Supporting types are named after the entity that holds them (`UserBadge`, `UserF
 `HomeStackOffer`.
 
 Shapes the frontend already reads (`src/types/`):
-- `Session { signedIn, user: User | null, profiles }`; `SessionCreate { userId } | { demo: true }`.
+- `Session { signedIn, user: User | null, profiles, startPage }`; `SessionCreate { userId } | { demo: true }`.
 - `Health { status: "ok", ai: "online" | "unavailable" }`; the chip's "AI off" comes from the
   `ai-assistance` setting.
 - `UserSetting { id, value, choices }`: `ai-assistance` (bool), `study-hours` (number, hour

@@ -10,6 +10,8 @@ use serde_json::{Value, json};
 use sqlx::PgPool;
 use uuid::Uuid;
 
+use crate::api::skill_checklist_item::mark_done;
+use crate::support::ana::new_user;
 use crate::support::in_memory::Store;
 use crate::support::{delete, get, memory_app, pg_app, post};
 
@@ -20,7 +22,7 @@ const CURRENT: &str = "/api/v1/sessions/current";
 async fn a_first_visit_has_no_one_signed_in() {
     let session = get(memory_app(&Store::seeded()), CURRENT).await;
     assert_eq!(session.status, StatusCode::OK);
-    let expected = json!({"signedIn": false, "user": null, "profiles": []});
+    let expected = json!({"signedIn": false, "user": null, "profiles": [], "startPage": "/start"});
     assert_eq!(session.json(), expected);
     let out = delete(&memory_app(&Store::seeded()), CURRENT).await;
     assert_eq!(out.status, StatusCode::NO_CONTENT, "nothing to end");
@@ -214,4 +216,33 @@ async fn what_ana_finished_is_not_missing_for_her_next_goal(pool: PgPool) {
     assert_eq!(gap["action"], "generate", "no path for it yet");
     let first = gap["missing"]["items"][0]["name"].as_str().unwrap();
     assert!(first.starts_with("Ecto"), "{first}");
+}
+
+#[sqlx::test(migrations = false)]
+async fn the_app_opens_on_progress_in_the_middle_of_a_path(pool: PgPool) {
+    let app = pg_app(&pool).await;
+    let start_page = async || get(app.clone(), CURRENT).await.json()["startPage"].clone();
+    let user = new_user(&app, "Mia").await;
+    assert_eq!(start_page().await, "/profile", "no goal yet");
+    let goal = json!({"type": "stack", "stackId": "go-lang"});
+    post(&app, format!("{user}/goals"), goal).await;
+    assert_eq!(start_page().await, "/profile", "no path yet");
+    let path = post(&app, format!("{user}/paths"), json!({})).await.json();
+    assert_eq!(start_page().await, "/progress");
+    let steps = path["timeline"].as_array().unwrap().iter();
+    for step in steps.filter(|i| i["isStep"] == true) {
+        let id = step["id"].as_str().unwrap();
+        assert_eq!(mark_done(&app, &user, id).await, StatusCode::CREATED);
+    }
+    assert_eq!(start_page().await, "/profile", "the goal is finished");
+    let other = json!({"type": "stack", "stackId": "rust-lang"});
+    post(&app, format!("{user}/goals"), other).await;
+    assert_eq!(
+        start_page().await,
+        "/profile",
+        "the next one has no path yet"
+    );
+    // Signing in says it too, so the client opens the right page at once.
+    let demo = post(&app, SESSIONS, json!({"demo": true})).await.json();
+    assert_eq!(demo["startPage"], "/progress");
 }

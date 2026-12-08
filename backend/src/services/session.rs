@@ -4,39 +4,23 @@
 //! is `current`.
 
 mod demo;
+mod view;
 
 pub use demo::DemoJourney;
+pub use view::{SessionStart, SessionView};
 
 use std::sync::Arc;
 
 use tokio::sync::Mutex;
 
 use crate::domain::demo::ANA;
-use crate::domain::{SessionToken, User, UserId};
+use crate::domain::{SessionToken, UserId};
 use crate::ports::SessionRepository;
-use crate::services::user::{UserProfile, UserService};
+use crate::services::user::UserService;
 use crate::services::{ServiceError, ServiceResult};
 
 /// A browser only ever names its own session.
 const CURRENT: &str = "current";
-
-/// How to sign in.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum SessionStart {
-    /// As a profile this browser has signed in as before.
-    User(UserId),
-    /// As the demo user, reset to the demo data.
-    Demo,
-}
-
-/// Who is signed in, and who could sign in.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct SessionView {
-    /// The signed-in user; `None` on a first visit or after signing out.
-    pub user: Option<UserProfile>,
-    /// The profiles this browser can sign in as.
-    pub profiles: Vec<User>,
-}
 
 /// The session use cases.
 #[derive(Debug)]

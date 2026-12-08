@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 
 import { useLoadDemo } from "../api";
 
-/** The demo backup: loads Ana's profile and path, then opens the Profile. */
+/** The demo backup: loads Ana's profile and path, then opens the Profile (the demo starts
+ * there, not on Progress). */
 export function SkipToDemoButton({ variant = "link" }: { variant?: "link" | "ghost" }) {
   const demo = useLoadDemo();
   const navigate = useNavigate();

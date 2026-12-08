@@ -111,7 +111,8 @@ Code shapes (examples): the `react-client-patterns` skill.
   separate error page.
 - One primary action per card or screen (e.g. "Start this step", "Continue my path"); secondary
   actions are outline buttons or links.
-- The first visit (no profile) opens the onboarding wizard; afterwards the app opens on Profile.
+- The app opens, and signing in leads, where the API's `startPage` says: the wizard on a first visit,
+  Progress in the middle of a path, Profile otherwise. "Skip to demo profile" always opens Profile.
 - Badges, XP, head start, lock states, the tree layout (column and row per node) and the next step
   all come from the API. The client never computes them.
 - Anything a finished learning path gave the user (skill rows, linked skill chips, experience items)

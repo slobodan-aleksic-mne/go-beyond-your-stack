@@ -58,6 +58,8 @@ pub struct Learned {
     pub badges: Vec<EarnedBadges>,
     /// Badges still to earn on the open path.
     pub to_earn: usize,
+    /// The current goal has a path that is not finished.
+    pub is_learning: bool,
     /// The current goal; `None` before the first.
     pub aim: Option<Aim>,
 }

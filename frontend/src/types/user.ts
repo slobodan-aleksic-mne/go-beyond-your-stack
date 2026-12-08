@@ -8,4 +8,6 @@ export type SessionView = {
   user: CurrentUser | null;
   /** This browser's profiles: sign back in as any of them. */
   profiles: { userId: string; name: string; homeStack: string }[];
+  /** Where the app opens: the wizard, Profile, or Progress in the middle of a path. */
+  startPage: string;
 };

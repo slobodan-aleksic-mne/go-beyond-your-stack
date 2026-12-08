@@ -83,6 +83,7 @@ impl LearnedService {
             let Some(version) = self.journeys.paths.list(goal.id).await?.pop() else {
                 continue;
             };
+            learned.is_learning |= goal.is_open();
             let read = self.taught(goal, version.id, &graph, &have, &reached).await;
             let Ok((base, path)) = read else {
                 tracing::warn!(stack = goal.goal.stack, "no plan for a stored goal");

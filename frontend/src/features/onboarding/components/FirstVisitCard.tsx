@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { SkipToDemoButton } from "./SkipToDemoButton";
 export function FirstVisitCard() {
   const session = useSession();
   const signIn = useSignIn();
+  const navigate = useNavigate();
   const profiles = session.data?.profiles ?? [];
   if (profiles.length)
     return (
@@ -26,7 +27,13 @@ export function FirstVisitCard() {
                 type="button"
                 disabled={signIn.isPending}
                 onClick={() =>
-                  signIn.mutate({ userId: p.userId }, { onError: (e) => toast.error(e.message) })
+                  signIn.mutate(
+                    { userId: p.userId },
+                    {
+                      onSuccess: (s) => void navigate(s.startPage),
+                      onError: (e) => toast.error(e.message),
+                    },
+                  )
                 }
                 className="flex w-full items-center gap-3 rounded-lg border bg-card px-3 py-2 text-left hover:bg-surface-low focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-60"
               >

@@ -24,6 +24,7 @@ export const keys = {
 
 /** Every query a path change touches (a finished goal also joins experience); invalidated together. */
 export const journeyKeys = [
+  ["session"], // startPage: Progress once a path is built
   ["gap"],
   ["path"],
   ["progress"],

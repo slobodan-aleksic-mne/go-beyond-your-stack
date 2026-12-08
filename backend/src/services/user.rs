@@ -92,6 +92,7 @@ impl UserService {
             tagline: user::tagline(learned.aim.as_ref()),
             badges: learned.badges,
             to_earn: learned.to_earn,
+            is_learning: learned.is_learning,
             user,
         })
     }
