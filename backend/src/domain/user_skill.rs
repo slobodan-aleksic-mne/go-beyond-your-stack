@@ -5,6 +5,7 @@ mod order;
 pub use order::{SkillFilter, SkillSort};
 
 use crate::domain::SkillId;
+use crate::domain::graph::SkillGraph;
 use crate::domain::validation::FieldErrors;
 
 /// One profile skill, with the skill's name for display.
@@ -56,6 +57,22 @@ pub fn check_inputs(inputs: &[UserSkillInput], errors: &mut FieldErrors) {
             errors.add("skills", "Each skill can be added once.");
         }
     }
+}
+
+/// `inputs` with each skill's missing ancestors right before it, at its level and years
+/// (Laravel brings PHP).
+#[must_use]
+pub fn with_parents(graph: &SkillGraph, inputs: &[UserSkillInput]) -> Vec<UserSkillInput> {
+    let mut have = inputs.iter().map(|input| input.skill_id).collect();
+    let mut rows = Vec::new();
+    for input in inputs {
+        for skill_id in graph.missing_parents(input.skill_id, &have) {
+            have.insert(skill_id);
+            rows.push(UserSkillInput { skill_id, ..*input });
+        }
+        rows.push(*input);
+    }
+    rows
 }
 
 /// The warning a removal needs ("Django and Flask build on it and will be removed too.");

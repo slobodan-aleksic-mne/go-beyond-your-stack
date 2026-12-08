@@ -33,8 +33,17 @@ export function StepSkills({
     query,
     skills.map((s) => s.skillId),
   );
+  // The API's missing parents come first (PHP for Laravel), each with its own years and level.
   const add = (s: SkillOption) =>
-    onChange([...skills, { skillId: skillKey(s), name: s.name, years: 1, level: 3 }]);
+    onChange([
+      ...skills,
+      ...[...(s.parents ?? []), { skillId: skillKey(s), name: s.name }].map((x) => ({
+        skillId: x.skillId,
+        name: x.name,
+        years: 1,
+        level: 3,
+      })),
+    ]);
   return (
     <div className="space-y-3">
       <div className="flex items-start justify-between gap-3">

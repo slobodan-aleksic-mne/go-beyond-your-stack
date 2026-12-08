@@ -49,6 +49,28 @@ async fn a_newcomer_needs_only_a_name() {
 }
 
 #[tokio::test]
+async fn a_skill_brings_the_parents_it_builds_on() {
+    let store = Store::seeded();
+    let app = memory_app(&store);
+    let (js, express) = {
+        let s = store.lock();
+        (s.skill_named("JavaScript").0, s.skill_named("Express.js").0)
+    };
+    let skills = json!([{"skillId": express, "level": 4, "years": 2},
+        {"skillId": js, "level": 5, "years": 9}]);
+    let user = post(&app, USERS, json!({"name": "Sam", "skills": skills})).await;
+    let uri = format!("{USERS}/{}/skills", user.json()["userId"].as_str().unwrap());
+    let list = get(app, &uri).await.json().to_string();
+    for name in ["JavaScript", "Node.js", "Express.js"] {
+        assert_eq!(
+            list.matches(&format!("\"name\":\"{name}\",")).count(),
+            1,
+            "{name}"
+        );
+    }
+}
+
+#[tokio::test]
 async fn invalid_drafts_name_every_field() {
     let store = Store::seeded();
     let app = memory_app(&store);

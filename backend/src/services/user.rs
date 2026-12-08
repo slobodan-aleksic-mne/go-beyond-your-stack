@@ -7,6 +7,7 @@ use crate::domain::graph::SkillGraph;
 use crate::domain::onboarding_check::{Draft, check_draft};
 use crate::domain::stack_catalog::StackCatalog;
 use crate::domain::user::{self, HOME_STACK_MAX};
+use crate::domain::user_skill::with_parents;
 use crate::domain::{FieldErrors, SessionToken, User, UserId, UserSettings};
 use crate::ports::{JobTitleRepository, SkillRepository, UserRepository, UserSkillRepository};
 use crate::services::{LearnedService, ProjectSkillService, ServiceError, ServiceResult};
@@ -51,7 +52,7 @@ impl UserService {
         }
     }
 
-    /// Saves the onboarding draft: the profile, its skills and, when one is picked, its first
+    /// Saves the onboarding draft: the profile, its skills with the parents they build on and, when one is picked, its first
     /// goal, under the wizard's own rules (`check_draft`). 404 for a skill the graph lacks, 422
     /// for invalid fields (the 404 is checked first). The home stack is stored as its chain's
     /// label. The browser holding `token` is signed in as the new user.
@@ -69,15 +70,16 @@ impl UserService {
             home_stack: checked.chain,
         };
         let settings = UserSettings::default();
+        let skills = with_parents(&graph, &draft.skills);
         let start = match checked.goal {
             Some(goal) => {
-                let have = draft.skills.iter().map(|s| s.skill_id).collect();
+                let have = skills.iter().map(|s| s.skill_id).collect();
                 Some((self.projects.start(goal, &have, settings.ai_assistance)).await?)
             }
             None => None,
         };
         self.users
-            .create(&user, &settings, &draft.skills, start.as_ref(), token)
+            .create(&user, &settings, &skills, start.as_ref(), token)
             .await?;
         self.get(user.id).await
     }
