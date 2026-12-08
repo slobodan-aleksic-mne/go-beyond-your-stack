@@ -6,7 +6,7 @@ For the challenge page in the Proxify Hackathons app, before **Wed 9 Dec, 09:00 
 |---|---|
 | Repository | https://github.com/slobodan-aleksic-mne/go-beyond-your-stack |
 | Stack | Rust (Axum, sqlx, PostgreSQL), with a display-only React client |
-| Demo video | https://github.com/slobodan-aleksic-mne/go-beyond-your-stack/blob/main/docs/Go-Beyond-Your-Stack-Demo.mp4 |
+| Demo video | https://slobodan-aleksic-mne.github.io/go-beyond-your-stack/demo.html |
 | Decision log | `.worklog/README.md` |
 | Agent files | `AGENTS.md`, the `CLAUDE.md` files, `.claude/`, `.githooks/`, `.mcp.json`; session logs in `agent-logs/` |
 
