@@ -4,26 +4,38 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#16162a">
     <meta name="description" content="Demo video of Go Beyond Your Stack: learning paths for developers who move to a new stack.">
+    <meta property="og:title" content="Go Beyond Your Stack: demo video">
+    <meta property="og:description" content="Learning paths for developers who move to a new stack. Built in Rust.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://slobodan-aleksic-mne.github.io/go-beyond-your-stack/demo-poster.jpg">
     <title>Demo video · Go Beyond Your Stack</title>
-    <link rel="icon" href="data:,">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2316162a'/%3E%3Cg transform='translate(6 6)'%3E%3Crect x='3' y='16' width='12' height='4.5' rx='1.6' fill='%23fff'/%3E%3Crect x='3' y='10' width='12' height='4.5' rx='1.6' fill='%23fff' opacity='.6'/%3E%3Crect x='9' y='3.5' width='12' height='4.5' rx='1.6' fill='%238b5cf6'/%3E%3C/g%3E%3C/svg%3E">
     <style>
+      /* The app's own colours (frontend/src/index.css). The stage is dark in both themes. */
       :root {
-        --brand: #5b2be0;
+        --ink: #16162a;
+        --block: #26263f;
+        --block-hover: #32324f;
+        --on-ink: #f4f4f5;
+        --on-ink-muted: #b4b3c7;
+        --violet: #6d3cf3;
+        --violet-light: #c4b5fd;
         --background: #f4f4f7;
         --foreground: #16162a;
         --muted: #5c5c70;
-        --card: #ffffff;
-        --border: #e8e6ef;
+        --border: #d9d6e4;
+        --link: #5b2be0;
+        --step: 1rem;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --brand: #c4b5fd;
           --background: #0b0a12;
           --foreground: #f4f4f5;
           --muted: #a9a8b8;
-          --card: #13121c;
           --border: #2a2838;
+          --link: #c4b5fd;
         }
       }
       * { box-sizing: border-box; }
@@ -31,91 +43,234 @@
         margin: 0;
         background: var(--background);
         color: var(--foreground);
-        font: 1rem/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font: 1rem/1.6 "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       }
-      .page {
-        max-width: 66rem;
+      .wrap {
+        max-width: 84rem;
         margin: 0 auto;
-        padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 4rem;
+        padding-inline: clamp(1rem, 4vw, 3rem);
       }
-      a { color: var(--brand); text-underline-offset: 0.2em; }
-      a:hover { text-decoration-thickness: 2px; }
       a:focus-visible, video:focus-visible {
-        outline: 3px solid var(--brand);
+        outline: 3px solid var(--violet-light);
         outline-offset: 3px;
         border-radius: 8px;
       }
-      .back { display: inline-block; padding: 0.5rem 0; font-weight: 500; }
+
+      /* Stage: logo, promise, video and chapters */
+      .stage {
+        padding-bottom: clamp(2.5rem, 5vw, 4rem);
+        background: var(--ink);
+        color: var(--on-ink);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block: 1.25rem;
+      }
+      .brand { display: flex; align-items: center; gap: 0.75rem; }
+      .brand svg { width: 2.75rem; height: 2.75rem; flex: none; }
+      .wordmark { font-weight: 600; line-height: 1; text-transform: uppercase; }
+      .wordmark span { display: block; font-size: 1.0625rem; letter-spacing: 0.08em; }
+      .wordmark span + span {
+        margin-top: 0.2rem;
+        color: var(--violet-light);
+        font-size: 0.8125rem;
+        letter-spacing: 0.1em;
+      }
+      .code {
+        flex: none;
+        padding: 0.5rem 1rem;
+        border: 1px solid #55546f;
+        border-radius: 8px;
+        color: var(--on-ink);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .code:hover { border-color: var(--on-ink); }
       h1 {
-        margin: 1.5rem 0 0.5rem;
-        font-size: clamp(1.75rem, 5vw, 2.5rem);
-        line-height: 1.15;
+        margin: clamp(1.5rem, 4vw, 3rem) 0 0.75rem;
+        font-size: clamp(2rem, 4.6vw, 3.5rem);
+        font-weight: 600;
+        line-height: 1.08;
         letter-spacing: -0.02em;
         text-wrap: balance;
       }
-      .intro { max-width: 42rem; margin: 0 0 1.75rem; color: var(--muted); }
+      .intro {
+        max-width: 41rem;
+        margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+        color: var(--on-ink-muted);
+        font-size: 1.0625rem;
+        text-wrap: pretty;
+      }
+      .player { display: grid; gap: 1.25rem; }
       video {
         display: block;
         width: 100%;
         height: auto;
         aspect-ratio: 16 / 9;
-        border-radius: 14px;
+        border-radius: 12px;
         background: #0b0a12;
       }
-      .fallback { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.9375rem; }
-      .documents { margin-top: 3rem; }
-      h2 { margin: 0 0 0.75rem; font-size: 1.125rem; }
-      ul {
+      .fallback { margin: 0.75rem 0 0; color: var(--on-ink-muted); font-size: 0.9375rem; }
+      .fallback a { color: var(--violet-light); text-underline-offset: 0.2em; }
+
+      /* Chapters: the logo's stack. The one that plays steps out of it. */
+      .chapters {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-        gap: 1rem;
+        gap: 0.375rem;
+        margin: 0;
+        padding: 0 var(--step) 0 0;
+        list-style: none;
+      }
+      .chapters a {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+        height: 100%;
+        min-height: 2.75rem;
+        padding: 0.375rem 1rem;
+        border-radius: 8px;
+        background: var(--block);
+        color: var(--on-ink);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        line-height: 1.3;
+        text-decoration: none;
+      }
+      .chapters a:hover { background: var(--block-hover); }
+      .chapters time {
+        min-width: 2.25rem;
+        color: var(--on-ink-muted);
+        font-variant-numeric: tabular-nums;
+        font-weight: 400;
+      }
+      .chapters a[aria-current] { background: var(--violet); transform: translateX(var(--step)); }
+      .chapters a[aria-current] time { color: #fff; }
+      @media (prefers-reduced-motion: no-preference) {
+        .chapters a { transition: transform 0.25s ease-out, background-color 0.2s; }
+      }
+      @media (min-width: 64rem) {
+        .player { grid-template-columns: minmax(0, 1fr) 17.5rem; }
+        .chapters { grid-auto-rows: 1fr; }
+        .fallback { grid-column: 1; margin: 0; }
+      }
+
+      /* Documents */
+      .documents { padding-block: clamp(2.5rem, 5vw, 4rem); }
+      h2 { margin: 0 0 1.25rem; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; }
+      .links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: 1.5rem 2.5rem;
         margin: 0;
         padding: 0;
         list-style: none;
       }
-      li {
-        padding: 1rem 1.25rem;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        background: var(--card);
+      .links li { padding-top: 1rem; border-top: 1px solid var(--border); }
+      .links a {
+        color: var(--link);
+        font-weight: 600;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.25em;
       }
-      li a { font-weight: 600; }
-      li p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+      .links a:hover { text-decoration-thickness: 2px; }
+      .documents a:focus-visible { outline-color: var(--link); }
+      .links p { margin: 0.375rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+      footer { padding-bottom: 2.5rem; color: var(--muted); font-size: 0.875rem; }
+      footer p { margin: 0; }
     </style>
   </head>
   <body>
-    <div class="page">
-      <header>
-        <a class="back" href="https://github.com/slobodan-aleksic-mne/go-beyond-your-stack"><span aria-hidden="true">← </span>Back to repository</a>
-        <h1>Go Beyond Your Stack: demo video</h1>
-        <p class="intro">
-          Learning paths for developers who move to a new stack. See how the app finds your missing
-          skills, puts them in order, tracks your progress, and keeps working when the AI is off.
-          2:45, with captions in the picture.
-        </p>
+    <div class="stage">
+      <header class="wrap bar">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#f4f4f5"/>
+            <g transform="translate(6 6)">
+              <rect x="3" y="16" width="12" height="4.5" rx="1.6" fill="#16162a"/>
+              <rect x="3" y="10" width="12" height="4.5" rx="1.6" fill="#16162a" opacity=".6"/>
+              <rect x="9" y="3.5" width="12" height="4.5" rx="1.6" fill="#6d3cf3"/>
+            </g>
+          </svg>
+          <div class="wordmark"><span>Go beyond</span> <span>your stack</span></div>
+        </div>
+        <a class="code" href="https://github.com/slobodan-aleksic-mne/go-beyond-your-stack">View the code</a>
       </header>
-      <main>
-        <video controls playsinline preload="metadata" width="1920" height="1080" aria-label="Go Beyond Your Stack demo video">
-          <source src="./Go-Beyond-Your-Stack-Demo.mp4" type="video/mp4">
-          Your browser cannot play this video. Use the link below to open the file.
-        </video>
-        <p class="fallback">
-          Video not playing? <a href="./Go-Beyond-Your-Stack-Demo.mp4">Open the MP4 file</a> (19 MB).
+      <main class="wrap">
+        <h1>Keep what you know. Learn what is new.</h1>
+        <p class="intro">
+          Go Beyond Your Stack builds learning paths for developers who move to a new stack. This
+          demo runs 2:45 and has captions. Pick a chapter to jump to it.
         </p>
-        <section class="documents" aria-labelledby="documents">
-          <h2 id="documents">Project documents</h2>
-          <ul>
-            <li>
-              <a href="./Go-Beyond-Your-Stack-Business-and-Technical-Case.pdf" target="_blank" rel="noopener noreferrer">Business and technical case</a>
-              <p>Scope, data model, API and AI design. PDF, opens in a new tab.</p>
-            </li>
-            <li>
-              <a href="./Go-Beyond-Your-Stack-Design-Review-v3.pdf" target="_blank" rel="noopener noreferrer">Design review</a>
-              <p>Every screen and its states. PDF, opens in a new tab.</p>
-            </li>
-          </ul>
-        </section>
+        <div class="player">
+          <video id="demo" controls playsinline preload="metadata" width="1920" height="1080" poster="./demo-poster.jpg" aria-label="Go Beyond Your Stack demo video">
+            <source src="./Go-Beyond-Your-Stack-Demo.mp4" type="video/mp4">
+            Your browser cannot play this video. Use the link below to open the file.
+          </video>
+          <ol class="chapters" aria-label="Chapters">
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=0" data-start="0"><time>0:00</time> Introduction</a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=11.5" data-start="11.5"><time>0:11</time> Skill profile</a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=25.75" data-start="25.75"><time>0:25</time> Gap analysis</a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=60" data-start="60"><time>1:00</time> Learning path</a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=68.25" data-start="68.25"><time>1:08</time> AI transfer coach</a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=79.5" data-start="79.5"><time>1:19</time> Progress check</a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=97.25" data-start="97.25"><time>1:37</time> When the AI is off</a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=110.25" data-start="110.25"><time>1:50</time> A project as the goal</a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=144" data-start="144"><time>2:24</time> Extensions</a></li>
+          </ol>
+          <p class="fallback">
+            Video not playing? <a href="./Go-Beyond-Your-Stack-Demo.mp4">Open the MP4 file</a> (19 MB).
+          </p>
+        </div>
       </main>
     </div>
+    <section class="wrap documents" aria-labelledby="documents">
+      <h2 id="documents">Read more about the project</h2>
+      <ul class="links">
+        <li>
+          <a href="./Go-Beyond-Your-Stack-Business-and-Technical-Case.pdf" target="_blank" rel="noopener noreferrer">Business and technical case</a>
+          <p>Scope, data model, API and AI design. PDF, opens in a new tab.</p>
+        </li>
+        <li>
+          <a href="./Go-Beyond-Your-Stack-Design-Review-v3.pdf" target="_blank" rel="noopener noreferrer">Design review</a>
+          <p>Every screen and its states. PDF, opens in a new tab.</p>
+        </li>
+        <li>
+          <a href="https://github.com/slobodan-aleksic-mne/go-beyond-your-stack/blob/main/.worklog/README.md">Decision log</a>
+          <p>The main decisions and why they were made, on GitHub.</p>
+        </li>
+      </ul>
+    </section>
+    <footer class="wrap">
+      <p>Built in Rust for the Proxify hackathon challenge “Go beyond your stack”.</p>
+    </footer>
+    <script>
+      // Without JavaScript a chapter link opens the video file at its time.
+      const video = document.getElementById("demo");
+      const chapters = [...document.querySelectorAll(".chapters a")];
+      const mark = () => {
+        const current = chapters.findLast((c) => video.currentTime >= Number(c.dataset.start)) ?? chapters[0];
+        for (const c of chapters) {
+          if (c === current) c.setAttribute("aria-current", "true");
+          else c.removeAttribute("aria-current");
+        }
+      };
+      for (const c of chapters) {
+        c.addEventListener("click", (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+          event.preventDefault();
+          // A hair past the start, so rounding never lands in the chapter before.
+          video.currentTime = Number(c.dataset.start) + 0.05;
+          video.play().catch(() => {});
+          video.scrollIntoView({ block: "nearest" });
+        });
+      }
+      video.addEventListener("timeupdate", mark);
+      video.addEventListener("seeking", mark);
+      mark();
+    </script>
   </body>
 </html>
