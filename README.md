@@ -39,7 +39,7 @@ model never scores a quiz, never writes a link and never runs code.
 
 Onboarding wizard, skill tree with carry-over, AI lesson and level quiz, XP / head start / badges, code
 comparison in transfer notes, curated resources, dark mode and mobile layout. Design and technical
-references: `docs/`.
+references: `docs/`; the demo step by step: [`docs/DEMO.md`](docs/DEMO.md).
 
 ## Run it locally
 
