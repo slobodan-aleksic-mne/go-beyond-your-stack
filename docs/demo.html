@@ -9,10 +9,24 @@
     <meta property="og:title" content="Go Beyond Your Stack: demo video">
     <meta property="og:description" content="Learning paths for developers who move to a new stack. Built in Rust.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://slobodan-aleksic-mne.github.io/go-beyond-your-stack/demo-poster.jpg">
+    <meta property="og:image" content="https://slobodan-aleksic-mne.github.io/go-beyond-your-stack/demo-assets/poster.jpg">
     <title>Demo video · Go Beyond Your Stack</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2316162a'/%3E%3Cg transform='translate(6 6)'%3E%3Crect x='3' y='16' width='12' height='4.5' rx='1.6' fill='%23fff'/%3E%3Crect x='3' y='10' width='12' height='4.5' rx='1.6' fill='%23fff' opacity='.6'/%3E%3Crect x='9' y='3.5' width='12' height='4.5' rx='1.6' fill='%238b5cf6'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="preload" href="./demo-assets/inter-600.woff2" as="font" type="font/woff2" crossorigin>
     <style>
+      @font-face {
+        font-family: "Inter";
+        font-weight: 400;
+        font-display: swap;
+        src: url("./demo-assets/inter-400.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Inter";
+        font-weight: 600;
+        font-display: swap;
+        src: url("./demo-assets/inter-600.woff2") format("woff2");
+      }
+
       /* The app's own colours (frontend/src/index.css). The stage is dark in both themes. */
       :root {
         --ink: #16162a;
@@ -22,19 +36,24 @@
         --on-ink-muted: #b4b3c7;
         --violet: #6d3cf3;
         --violet-light: #c4b5fd;
-        --background: #f4f4f7;
+        --background: #ffffff;
+        --raised: #f4f4f7;
+        --layer: #16162a;
         --foreground: #16162a;
         --muted: #5c5c70;
         --border: #d9d6e4;
         --link: #5b2be0;
         --step: 1rem;
+        --space: clamp(3.5rem, 8vw, 7rem);
       }
       @media (prefers-color-scheme: dark) {
         :root {
           --background: #0b0a12;
+          --raised: #16151f;
+        --layer: #2e2d47;
           --foreground: #f4f4f5;
           --muted: #a9a8b8;
-          --border: #2a2838;
+          --border: #2f2d40;
           --link: #c4b5fd;
         }
       }
@@ -50,18 +69,26 @@
         margin: 0 auto;
         padding-inline: clamp(1rem, 4vw, 3rem);
       }
-      a:focus-visible, video:focus-visible {
-        outline: 3px solid var(--violet-light);
+      a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+      a:hover { text-decoration-thickness: 2px; }
+      :is(a, button, video, input):focus-visible {
+        outline: 3px solid var(--link);
         outline-offset: 3px;
         border-radius: 8px;
       }
+      .stage :is(a, button, video):focus-visible { outline-color: var(--violet-light); }
+      h2 {
+        margin: 0 0 1rem;
+        font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      .text { max-width: 34rem; margin: 0; color: var(--muted); font-size: 1.0625rem; text-wrap: pretty; }
 
       /* Stage: logo, promise, video and chapters */
-      .stage {
-        padding-bottom: clamp(2.5rem, 5vw, 4rem);
-        background: var(--ink);
-        color: var(--on-ink);
-      }
+      .stage { padding-bottom: clamp(2rem, 4vw, 3.5rem); background: var(--ink); color: var(--on-ink); }
       .bar {
         display: flex;
         align-items: center;
@@ -82,30 +109,32 @@
       .code {
         flex: none;
         padding: 0.5rem 1rem;
-        border: 1px solid #55546f;
+        border: 1px solid #6b6a86;
         border-radius: 8px;
         color: var(--on-ink);
         font-size: 0.9375rem;
-        font-weight: 500;
+        font-weight: 600;
         text-decoration: none;
       }
       .code:hover { border-color: var(--on-ink); }
+      .opening {
+        display: grid;
+        gap: 1.25rem 3rem;
+        padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(1.75rem, 3vw, 2.75rem);
+      }
+      /* The second line steps out, like the top block of the logo. */
       h1 {
-        margin: clamp(1.5rem, 4vw, 3rem) 0 0.75rem;
-        font-size: clamp(2rem, 4.6vw, 3.5rem);
+        margin: 0;
+        font-size: clamp(2.125rem, 6.4vw, 5.25rem);
         font-weight: 600;
-        line-height: 1.08;
-        letter-spacing: -0.02em;
-        text-wrap: balance;
+        line-height: 1.04;
+        letter-spacing: -0.04em;
       }
-      .intro {
-        max-width: 41rem;
-        margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
-        color: var(--on-ink-muted);
-        font-size: 1.0625rem;
-        text-wrap: pretty;
-      }
+      h1 span { display: block; }
+      h1 span + span { margin-left: 0.9em; }
+      .opening p { max-width: 24rem; margin: 0; color: var(--on-ink-muted); font-size: 1.0625rem; text-wrap: pretty; }
       .player { display: grid; gap: 1.25rem; }
+      .screen { position: relative; min-width: 0; }
       video {
         display: block;
         width: 100%;
@@ -114,73 +143,192 @@
         border-radius: 12px;
         background: #0b0a12;
       }
+      .play {
+        position: absolute;
+        bottom: clamp(0.75rem, 2.5vw, 2rem);
+        left: clamp(0.75rem, 2.5vw, 2rem);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.875rem 1.5rem 0.875rem 1.25rem;
+        border: 0;
+        border-radius: 10px;
+        background: var(--violet);
+        color: #fff;
+        font: inherit;
+        font-size: 1.0625rem;
+        font-weight: 600;
+        line-height: 1.3;
+        box-shadow: 0 10px 30px rgb(40 20 110 / 0.4);
+        cursor: pointer;
+      }
+      .play:hover { background: #5b2be0; }
+      .play[hidden] { display: none; }
+      .play svg { width: 1.125rem; height: 1.125rem; }
       .fallback { margin: 0.75rem 0 0; color: var(--on-ink-muted); font-size: 0.9375rem; }
-      .fallback a { color: var(--violet-light); text-underline-offset: 0.2em; }
+      .fallback a { color: var(--violet-light); }
 
-      /* Chapters: the logo's stack. The one that plays steps out of it. */
+      /* Chapters: the logo's stack. The one that plays steps out of it and says what to look for. */
       .chapters {
-        display: grid;
+        display: flex;
+        flex-direction: column;
         gap: 0.375rem;
         margin: 0;
         padding: 0 var(--step) 0 0;
         list-style: none;
       }
+      .chapters li { flex: 1 1 auto; display: grid; }
       .chapters a {
-        display: flex;
-        align-items: center;
-        gap: 0.875rem;
-        height: 100%;
+        display: grid;
+        grid-template-columns: 2.25rem 1fr;
+        align-content: center;
+        column-gap: 0.875rem;
         min-height: 2.75rem;
         padding: 0.375rem 1rem;
         border-radius: 8px;
         background: var(--block);
         color: var(--on-ink);
         font-size: 0.9375rem;
-        font-weight: 500;
-        line-height: 1.3;
+        font-weight: 600;
+        line-height: 1.35;
         text-decoration: none;
       }
       .chapters a:hover { background: var(--block-hover); }
-      .chapters time {
-        min-width: 2.25rem;
-        color: var(--on-ink-muted);
-        font-variant-numeric: tabular-nums;
-        font-weight: 400;
+      .chapters time { color: var(--on-ink-muted); font-variant-numeric: tabular-nums; font-weight: 400; }
+      .chapters .note { display: none; grid-column: 2; margin-top: 0.25rem; font-size: 0.875rem; font-weight: 400; }
+      .chapters a[aria-current] {
+        padding-block: 0.75rem;
+        background: var(--violet);
+        transform: translateX(var(--step));
       }
-      .chapters a[aria-current] { background: var(--violet); transform: translateX(var(--step)); }
       .chapters a[aria-current] time { color: #fff; }
-      @media (prefers-reduced-motion: no-preference) {
-        .chapters a { transition: transform 0.25s ease-out, background-color 0.2s; }
+      .chapters a[aria-current] .note { display: block; }
+
+      /* The app's AI switch, on the same step */
+      .ai { display: grid; gap: 2rem clamp(2rem, 5vw, 5rem); padding-block: var(--space); align-items: center; }
+      .switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.875rem;
+        margin-top: 1.75rem;
+        font-weight: 600;
+        cursor: pointer;
       }
-      @media (min-width: 64rem) {
-        .player { grid-template-columns: minmax(0, 1fr) 17.5rem; }
-        .chapters { grid-auto-rows: 1fr; }
-        .fallback { grid-column: 1; margin: 0; }
+      .switch input {
+        appearance: none;
+        position: relative;
+        width: 3.5rem;
+        height: 2rem;
+        margin: 0;
+        border-radius: 1rem;
+        background: #77758c;
+        cursor: pointer;
       }
+      .switch input::before {
+        content: "";
+        position: absolute;
+        inset: 0.25rem auto 0.25rem 0.25rem;
+        width: 1.5rem;
+        border-radius: 50%;
+        background: #fff;
+      }
+      .switch input:checked { background: var(--violet); }
+      .switch input:checked::before { transform: translateX(1.5rem); }
+      .switch input:focus-visible { border-radius: 1rem; }
+      .shots { display: grid; margin: 0; min-width: 0; }
+      .shots img {
+        grid-area: 1 / 1;
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 14px 14px 0 0;
+        -webkit-mask-image: linear-gradient(#000 82%, transparent);
+        mask-image: linear-gradient(#000 82%, transparent);
+      }
+      .ai:has(input:checked) .off, .ai:not(:has(input:checked)) .on { visibility: hidden; opacity: 0; }
+
+      /* How it is built: the layers as a stack */
+      .built { background: var(--raised); }
+      .built .wrap { display: grid; gap: 2.5rem clamp(2rem, 5vw, 5rem); padding-block: var(--space); align-items: center; }
+      .layers { display: grid; gap: 0.5rem; margin: 0; padding: 0 clamp(1rem, 4vw, 3rem) 0 0; list-style: none; }
+      .layers li {
+        display: grid;
+        gap: 0 1.25rem;
+        padding: 1rem 1.25rem;
+        border-radius: 10px;
+        background: var(--layer);
+        color: var(--on-ink);
+      }
+      .layers strong { font-size: 1.125rem; font-weight: 600; }
+      .layers span { color: var(--on-ink-muted); font-size: 0.9375rem; }
+      .layers .core { background: var(--violet); transform: translateX(clamp(1rem, 4vw, 3rem)); }
+      .layers .core span { color: #fff; }
+      .facts { margin: 1.5rem 0 0; padding: 0; list-style: none; }
+      .facts li { padding-block: 0.75rem; border-top: 1px solid var(--border); }
+      h3 { margin: 1.75rem 0 0.5rem; font-size: 1.0625rem; font-weight: 600; }
+      pre {
+        margin: 0;
+        padding: 1rem 1.25rem;
+        overflow-x: auto;
+        border-radius: 10px;
+        background: var(--layer);
+        color: var(--on-ink);
+        font: 0.9375rem/1.7 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+      .run { margin: 0.625rem 0 0; color: var(--muted); font-size: 0.9375rem; }
 
       /* Documents */
-      .documents { padding-block: clamp(2.5rem, 5vw, 4rem); }
-      h2 { margin: 0 0 1.25rem; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; }
+      .documents { padding-block: var(--space) clamp(2.5rem, 5vw, 4rem); }
       .links {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
         gap: 1.5rem 2.5rem;
-        margin: 0;
+        margin: 1.75rem 0 0;
         padding: 0;
         list-style: none;
       }
       .links li { padding-top: 1rem; border-top: 1px solid var(--border); }
-      .links a {
-        color: var(--link);
-        font-weight: 600;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 0.25em;
-      }
-      .links a:hover { text-decoration-thickness: 2px; }
-      .documents a:focus-visible { outline-color: var(--link); }
+      .links a { font-size: 1.0625rem; font-weight: 600; }
       .links p { margin: 0.375rem 0 0; color: var(--muted); font-size: 0.9375rem; }
       footer { padding-bottom: 2.5rem; color: var(--muted); font-size: 0.875rem; }
       footer p { margin: 0; }
+
+      /* Phones: the left half of the screenshots, large enough to read. */
+      @media (max-width: 40rem) {
+        .shots img { aspect-ratio: 1; object-fit: cover; object-position: left; }
+      }
+      @media (max-width: 23rem) {
+        h1 { font-size: 1.75rem; }
+        .bar { gap: 0.5rem; }
+        .brand svg { width: 2.25rem; height: 2.25rem; }
+        .wordmark { white-space: nowrap; }
+        .wordmark span { font-size: 0.875rem; }
+        .wordmark span + span { font-size: 0.6875rem; }
+        .code { padding-inline: 0.625rem; font-size: 0.8125rem; }
+      }
+      @media (min-width: 44rem) {
+        .layers li { grid-template-columns: 6rem 1fr; align-items: baseline; }
+      }
+      @media (min-width: 64rem) {
+        .opening { grid-template-columns: 1fr auto; align-items: end; }
+        h1 { font-size: clamp(3.25rem, 5.2vw, 5.25rem); }
+        .opening p { padding-bottom: 0.5rem; }
+        .ai { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+        .built .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+        .layers { order: -1; }
+      }
+      /* Side by side only where the video is as tall as the chapters. */
+      @media (min-width: 80rem) {
+        .player { grid-template-columns: minmax(0, 1fr) 19rem; }
+        .fallback { grid-column: 1; margin: 0; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        h1 span + span { animation: step-out 0.7s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+        .chapters a { transition: transform 0.25s ease-out, background-color 0.2s; }
+        .switch input, .switch input::before { transition: transform 0.2s, background-color 0.2s; }
+        .shots img { transition: opacity 0.25s, visibility 0.25s; }
+      }
+      @keyframes step-out { from { transform: translateX(-0.9em); } }
     </style>
   </head>
   <body>
@@ -200,35 +348,80 @@
         <a class="code" href="https://github.com/slobodan-aleksic-mne/go-beyond-your-stack">View the code</a>
       </header>
       <main class="wrap">
-        <h1>Keep what you know. Learn what is new.</h1>
-        <p class="intro">
-          Go Beyond Your Stack builds learning paths for developers who move to a new stack. This
-          demo runs 2:45 and has captions. Pick a chapter to jump to it.
-        </p>
+        <div class="opening">
+          <h1><span>Keep what you know.</span> <span>Learn what is new.</span></h1>
+          <p>
+            Go Beyond Your Stack builds learning paths for developers who move to a new stack,
+            starting from the skills they already have.
+          </p>
+        </div>
         <div class="player">
-          <video id="demo" controls playsinline preload="metadata" width="1920" height="1080" poster="./demo-poster.jpg" aria-label="Go Beyond Your Stack demo video">
-            <source src="./Go-Beyond-Your-Stack-Demo.mp4" type="video/mp4">
-            Your browser cannot play this video. Use the link below to open the file.
-          </video>
+          <div class="screen">
+            <video id="demo" controls playsinline preload="metadata" width="1920" height="1080" poster="./demo-assets/poster.jpg" aria-label="Go Beyond Your Stack demo video, 2 minutes 45 seconds, with captions">
+              <source src="./Go-Beyond-Your-Stack-Demo.mp4" type="video/mp4">
+              Your browser cannot play this video. Use the link below to open the file.
+            </video>
+            <button class="play" type="button" hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.7v12.6a.8.8 0 0 0 1.2.7l10.3-6.3a.8.8 0 0 0 0-1.4L4.2 1A.8.8 0 0 0 3 1.7z" fill="currentColor"/></svg>
+              Play the demo (2:45)
+            </button>
+          </div>
           <ol class="chapters" aria-label="Chapters">
-            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=0" data-start="0"><time>0:00</time> Introduction</a></li>
-            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=11.5" data-start="11.5"><time>0:11</time> Skill profile</a></li>
-            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=25.75" data-start="25.75"><time>0:25</time> Gap analysis</a></li>
-            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=60" data-start="60"><time>1:00</time> Learning path</a></li>
-            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=68.25" data-start="68.25"><time>1:08</time> AI transfer coach</a></li>
-            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=79.5" data-start="79.5"><time>1:19</time> Progress check</a></li>
-            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=97.25" data-start="97.25"><time>1:37</time> When the AI is off</a></li>
-            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=110.25" data-start="110.25"><time>1:50</time> A project as the goal</a></li>
-            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=144" data-start="144"><time>2:24</time> Extensions</a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=0" data-start="0"><time>0:00</time> <span>Introduction</span> <span class="note">Set up a profile in a few steps.</span></a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=11.5" data-start="11.5"><time>0:11</time> <span>Skill profile</span> <span class="note">Skills, levels, years, jobs and one goal.</span></a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=25.75" data-start="25.75"><time>0:25</time> <span>Gap analysis</span> <span class="note">What is missing, as a list and a tree. Every change is previewed.</span></a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=60" data-start="60"><time>1:00</time> <span>Learning path</span> <span class="note">Each step in order, with the reason it is there.</span></a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=68.25" data-start="68.25"><time>1:08</time> <span>AI transfer coach</span> <span class="note">Ecto explained through the Django code Ana knows.</span></a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=79.5" data-start="79.5"><time>1:19</time> <span>Progress check</span> <span class="note">A quiz written by the AI and scored in Rust.</span></a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=97.25" data-start="97.25"><time>1:37</time> <span>When the AI is off</span> <span class="note">Labelled templates step in. Nothing stops.</span></a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=110.25" data-start="110.25"><time>1:50</time> <span>A project as the goal</span> <span class="note">The AI suggests a stack and extra skills. Ana decides.</span></a></li>
+            <li><a href="./Go-Beyond-Your-Stack-Demo.mp4#t=144" data-start="144"><time>2:24</time> <span>Extensions</span> <span class="note">Missed study days, badges, dark mode.</span></a></li>
           </ol>
           <p class="fallback">
-            Video not playing? <a href="./Go-Beyond-Your-Stack-Demo.mp4">Open the MP4 file</a> (19 MB).
+            The video has captions. Not playing? <a href="./Go-Beyond-Your-Stack-Demo.mp4">Open the MP4 file</a> (19 MB).
           </p>
         </div>
       </main>
     </div>
+    <section class="wrap ai" aria-labelledby="ai">
+      <div>
+        <h2 id="ai">Switch the AI off. The app keeps working.</h2>
+        <p class="text">
+          With the AI on, each step is explained through code you already know. When it is slow, down
+          or switched off, a clearly labelled template takes its place, and you can still finish the
+          step.
+        </p>
+        <label class="switch"><input type="checkbox" role="switch" checked> AI assistance</label>
+      </div>
+      <div class="shots">
+        <img class="on" src="./demo-assets/ai-on.jpg" width="1104" height="552" alt="The Phoenix routing step with the AI on: a note marked “Generated by AI” explains it through a Django view.">
+        <img class="off" src="./demo-assets/ai-off.jpg" width="1104" height="552" alt="The same step with the AI off: a notice says so, and a shorter note is marked “Template”.">
+      </div>
+    </section>
+    <section class="built" aria-labelledby="built">
+      <div class="wrap">
+        <div>
+          <h2 id="built">One Rust service, in clear layers</h2>
+          <ul class="facts">
+            <li>A test fails if a layer uses one it must not.</li>
+            <li>SQL is checked against the PostgreSQL schema when the code compiles.</li>
+            <li>More than 600 tests, with every line of the backend covered.</li>
+          </ul>
+          <h3>Run it yourself with Docker</h3>
+          <pre tabindex="0"><code>cp .env.example .env
+docker compose up --build</code></pre>
+          <p class="run">Run this in the repository, then open localhost:8080. It needs no AI key.</p>
+        </div>
+        <ul class="layers" aria-label="The layers of the service, from the outside in">
+          <li><strong>API</strong> <span>Axum routes and the JSON that React displays</span></li>
+          <li><strong>Services</strong> <span>Build a path, plan again, ask the AI</span></li>
+          <li><strong>Views</strong> <span>The texts and layout of each screen</span></li>
+          <li class="core"><strong>Domain</strong> <span>The rules, free of web and database code</span></li>
+        </ul>
+      </div>
+    </section>
     <section class="wrap documents" aria-labelledby="documents">
-      <h2 id="documents">Read more about the project</h2>
+      <h2 id="documents">Read more</h2>
       <ul class="links">
         <li>
           <a href="./Go-Beyond-Your-Stack-Business-and-Technical-Case.pdf" target="_blank" rel="noopener noreferrer">Business and technical case</a>
@@ -250,6 +443,7 @@
     <script>
       // Without JavaScript a chapter link opens the video file at its time.
       const video = document.getElementById("demo");
+      const play = document.querySelector(".play");
       const chapters = [...document.querySelectorAll(".chapters a")];
       const mark = () => {
         const current = chapters.findLast((c) => video.currentTime >= Number(c.dataset.start)) ?? chapters[0];
@@ -268,6 +462,20 @@
           video.scrollIntoView({ block: "nearest" });
         });
       }
+      // The big button replaces the browser's controls until the video starts.
+      video.controls = false;
+      play.hidden = false;
+      const started = () => {
+        video.controls = true;
+        play.hidden = true;
+      };
+      play.addEventListener("click", () => {
+        started();
+        video.play().catch(() => {});
+        video.focus({ preventScroll: true });
+      });
+      video.addEventListener("play", started, { once: true });
+      video.addEventListener("seeking", started, { once: true });
       video.addEventListener("timeupdate", mark);
       video.addEventListener("seeking", mark);
       mark();
