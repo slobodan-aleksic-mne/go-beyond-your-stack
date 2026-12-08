@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Demo video of Go Beyond Your Stack: learning paths for developers who move to a new stack.">
+    <title>Demo video · Go Beyond Your Stack</title>
+    <link rel="icon" href="data:,">
+    <style>
+      :root {
+        --brand: #5b2be0;
+        --background: #f4f4f7;
+        --foreground: #16162a;
+        --muted: #5c5c70;
+        --card: #ffffff;
+        --border: #e8e6ef;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --brand: #c4b5fd;
+          --background: #0b0a12;
+          --foreground: #f4f4f5;
+          --muted: #a9a8b8;
+          --card: #13121c;
+          --border: #2a2838;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--foreground);
+        font: 1rem/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      .page {
+        max-width: 66rem;
+        margin: 0 auto;
+        padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 4rem;
+      }
+      a { color: var(--brand); text-underline-offset: 0.2em; }
+      a:hover { text-decoration-thickness: 2px; }
+      a:focus-visible, video:focus-visible {
+        outline: 3px solid var(--brand);
+        outline-offset: 3px;
+        border-radius: 8px;
+      }
+      .back { display: inline-block; padding: 0.5rem 0; font-weight: 500; }
+      h1 {
+        margin: 1.5rem 0 0.5rem;
+        font-size: clamp(1.75rem, 5vw, 2.5rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+      .intro { max-width: 42rem; margin: 0 0 1.75rem; color: var(--muted); }
+      video {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        border-radius: 14px;
+        background: #0b0a12;
+      }
+      .fallback { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+      .documents { margin-top: 3rem; }
+      h2 { margin: 0 0 0.75rem; font-size: 1.125rem; }
+      ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      li {
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--card);
+      }
+      li a { font-weight: 600; }
+      li p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <a class="back" href="https://github.com/slobodan-aleksic-mne/go-beyond-your-stack"><span aria-hidden="true">← </span>Back to repository</a>
+        <h1>Go Beyond Your Stack: demo video</h1>
+        <p class="intro">
+          Learning paths for developers who move to a new stack. See how the app finds your missing
+          skills, puts them in order, tracks your progress, and keeps working when the AI is off.
+          2:45, with captions in the picture.
+        </p>
+      </header>
+      <main>
+        <video controls playsinline preload="metadata" width="1920" height="1080" aria-label="Go Beyond Your Stack demo video">
+          <source src="./Go-Beyond-Your-Stack-Demo.mp4" type="video/mp4">
+          Your browser cannot play this video. Use the link below to open the file.
+        </video>
+        <p class="fallback">
+          Video not playing? <a href="./Go-Beyond-Your-Stack-Demo.mp4">Open the MP4 file</a> (19 MB).
+        </p>
+        <section class="documents" aria-labelledby="documents">
+          <h2 id="documents">Project documents</h2>
+          <ul>
+            <li>
+              <a href="./Go-Beyond-Your-Stack-Business-and-Technical-Case.pdf" target="_blank" rel="noopener noreferrer">Business and technical case</a>
+              <p>Scope, data model, API and AI design. PDF, opens in a new tab.</p>
+            </li>
+            <li>
+              <a href="./Go-Beyond-Your-Stack-Design-Review-v3.pdf" target="_blank" rel="noopener noreferrer">Design review</a>
+              <p>Every screen and its states. PDF, opens in a new tab.</p>
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
