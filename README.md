@@ -6,7 +6,7 @@ the goal changes. An LLM acts as a **transfer coach**, explaining each new skill
 developer already knows, and the app keeps working when the LLM fails.
 
 **Stack:** Rust (Axum, sqlx, PostgreSQL), React client (Vite, TypeScript, TanStack Query).
-**Demo video:** <!-- link -->
+**Demo video:** [2:45, with captions](docs/Go-Beyond-Your-Stack-Demo.mp4)
 
 ## The five capabilities
 

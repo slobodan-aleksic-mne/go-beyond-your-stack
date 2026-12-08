@@ -1,6 +1,9 @@
 # Demo script
 
-The video is at most 3 minutes, screen recording only. Every step below was tried on the finished app.
+The finished video is [`Go-Beyond-Your-Stack-Demo.mp4`](Go-Beyond-Your-Stack-Demo.mp4) (2:45): a screen
+recording of the running app with the real AI, with captions and a computer voice. Waiting times are cut, and
+the first steps of the short Go goal were finished off camera. The steps below repeat the demo by hand, or
+record it again: at most 3 minutes, screen recording only.
 
 ## Before recording
 
