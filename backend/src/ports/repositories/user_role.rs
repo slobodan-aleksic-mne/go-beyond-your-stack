@@ -4,7 +4,7 @@
 use async_trait::async_trait;
 
 use crate::domain::{SkillMerge, UserId, UserProject, UserRole, UserRoleId, UserSkillInput};
-use crate::ports::RepoError;
+use crate::ports::{RepoError, Save};
 
 /// Reads and writes roles.
 #[async_trait]
@@ -21,7 +21,7 @@ pub trait UserRoleRepository: Send + Sync + std::fmt::Debug {
         role: &UserRole,
         projects: &[UserProject],
         profile: &[UserSkillInput],
-        is_new: bool,
+        save: Save,
     ) -> Result<SkillMerge, RepoError>;
 
     /// Removes the role; its projects stay as side projects. A missing role is fine.

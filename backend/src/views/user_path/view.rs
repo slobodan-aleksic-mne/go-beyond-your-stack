@@ -124,14 +124,14 @@ pub fn path_tiers(states: &[StepState]) -> Vec<PathTier> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::domain::stack_plan::Trail;
     use crate::domain::stack_plan::states::states_of;
     use crate::domain::stack_plan::steps::tests::sample;
 
     #[test]
     fn each_status_has_its_line() {
-        let steps = sample();
         let lines = |done, started| -> Vec<String> {
-            let states = states_of(&steps, done, started);
+            let states = states_of(&Trail::new(sample(), done), started);
             states.iter().map(|x| path_step(x).status_line).collect()
         };
         let open = lines(0, false);
@@ -150,7 +150,7 @@ mod tests {
 
     #[test]
     fn tiers_group_the_steps() {
-        let states = states_of(&sample(), 1, false);
+        let states = states_of(&Trail::new(sample(), 1), false);
         let tiers = path_tiers(&states);
         let ids: Vec<&str> = tiers.iter().map(|t| t.id.as_str()).collect();
         assert_eq!(ids.first(), Some(&"tier1"));

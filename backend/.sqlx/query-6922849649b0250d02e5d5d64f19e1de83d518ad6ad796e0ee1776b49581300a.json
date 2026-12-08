@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO users (id, name, home_stack, ai_assistance, study_hours, study_days)\n         VALUES ($1, $2, $3, $4, $5::int / 60.0, $6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Bool",
+        "Int4",
+        "Int2Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6922849649b0250d02e5d5d64f19e1de83d518ad6ad796e0ee1776b49581300a"
+}

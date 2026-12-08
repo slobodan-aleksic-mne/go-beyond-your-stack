@@ -7,7 +7,7 @@ use crate::domain::stack_plan::StackPlan;
 use crate::domain::stack_plan::states::{StepState, StepStatus};
 use crate::domain::user_gap_item::{Origins, missing};
 use crate::domain::user_path::weeks_text;
-use crate::domain::{SkillId, StackDistance};
+use crate::domain::{SkillId, StackDistance, StudyTime};
 use crate::views::skill_tree::SkillTree;
 
 /// What the view is built from.
@@ -21,8 +21,8 @@ pub struct GapFacts<'a> {
     pub built: bool,
     /// The latest version.
     pub version: u32,
-    /// Study hours a week.
-    pub per_week: f32,
+    /// Study time a week.
+    pub per_week: StudyTime,
     /// The quest title.
     pub title: &'a str,
     /// The role or project the goal is.
@@ -83,7 +83,7 @@ pub fn gap_view(
         }
     };
     let about = |h: u32| {
-        let text = weeks_text(h, per_week);
+        let text = weeks_text(StudyTime::from_hours(h), per_week);
         format!("A{}", &text[1..])
     };
     let note = if facts.homes.is_empty() {

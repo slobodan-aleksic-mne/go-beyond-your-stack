@@ -5,6 +5,7 @@ use std::sync::Arc;
 
 use crate::domain::UserId;
 use crate::domain::stack_plan::edits::GapEdit;
+use crate::domain::user_gap_item::GapMove;
 use crate::domain::user_path::{first_version, next_version};
 use crate::domain::{UserPath, UserPathId};
 use crate::services::journey::{Journey, Journeys};
@@ -42,10 +43,13 @@ impl UserPathService {
         &self,
         journey: &Journey,
         edits: &[GapEdit],
-        add: bool,
+        change: GapMove,
         name: &str,
     ) -> ServiceResult<String> {
-        let verb = if add { "added to" } else { "removed from" };
+        let verb = match change {
+            GapMove::Add => "added to",
+            GapMove::Remove => "removed from",
+        };
         let (user, goal) = (journey.user.id, journey.goal.id);
         if !journey.is_built() {
             self.journeys
@@ -54,16 +58,10 @@ impl UserPathService {
                 .await?;
             return Ok(format!("{name} {verb} your gap"));
         }
-        let mut next = journey.edits.clone();
-        for e in edits {
-            next.apply(e);
-        }
-        let after = journey.steps_with(&next);
         let path = next_version(
-            &journey.steps,
-            &after,
-            journey.done,
-            add,
+            journey.trail.all(),
+            &journey.trail_after(edits),
+            change,
             name,
             journey.per_week,
         );
@@ -85,10 +83,10 @@ impl UserPathService {
         if journey.is_built() {
             return Err(ServiceError::Conflict("Your path is already built.".into()));
         }
-        if journey.done == journey.steps.len() {
+        if journey.trail.is_complete() {
             return Err(ServiceError::Conflict(NOTHING_LEFT.into()));
         }
-        let path = first_version(&journey.steps);
+        let path = first_version(journey.trail.all());
         self.journeys
             .paths
             .create(user, journey.goal.id, &path)

@@ -26,6 +26,7 @@ src/
     graph paging validation words (whole-word matching) stack_tier demo (Ana, the one demo source), span (role and
     project years), experience (skill links, profile merge), skill_use (derived skill years),
     schedule (the study plan's finish date and missed days), learned (what the paths taught)
+    study_time (`StudyTime`, whole minutes), percent (the one way to round a share)
     graph/           check.rs (GraphError, cycles) combine.rs (skills + kinds → Graph) kinds.rs
     stack_plan/      plan types (seed/stack_plans.json), language-only plans, graph-built
                      plans, role skills (role.rs), head start (fit.rs), order reasons (why.rs)
@@ -201,6 +202,10 @@ Other ports: `LlmClient`, `Clock`. Fallbacks are domain functions over the seed'
 - Port traits used as `Arc<dyn …>` need `#[async_trait]` and `Send + Sync + Debug` bounds.
 - Services are structs with `new(…)` taking their ports; methods take `&self`.
 - Prefer owned data and `Clone` in the domain over lifetime gymnastics.
+- A path's steps are a `Trail` (`domain/stack_plan/trail.rs`): use `finished()`, `ahead()` and
+  `current()`; never pass a step list with a `done` count or cut it by hand.
+- Study time is `StudyTime`, never a float; only DTOs turn it into hours (`f64`).
+- A choice a caller makes is an enum (`Save::New`, `GapMove::Add`, `PlanStart::Today`), not a `bool`.
 - One shared `reqwest::Client`; timeouts with `tokio::time::timeout` inside `llm/`.
 - `tracing` with structured fields; never log secrets or full prompts.
 - Every public domain function has unit tests, including edge cases (cycles, empty gap,

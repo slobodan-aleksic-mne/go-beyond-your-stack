@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "SELECT ai_assistance, study_hours, study_days FROM users WHERE id = $1",
+  "query": "SELECT ai_assistance, (study_hours * 60)::int AS \"study_minutes!\", study_days\n             FROM users WHERE id = $1",
   "describe": {
     "columns": [
       {
@@ -16,14 +16,9 @@
       },
       {
         "ordinal": 1,
-        "name": "study_hours",
-        "type_info": "Float4",
-        "origin": {
-          "Table": {
-            "table": "users",
-            "name": "study_hours"
-          }
-        }
+        "name": "study_minutes!",
+        "type_info": "Int4",
+        "origin": "Expression"
       },
       {
         "ordinal": 2,
@@ -44,9 +39,9 @@
     },
     "nullable": [
       false,
-      false,
+      null,
       false
     ]
   },
-  "hash": "817d11f5e7a8fb7f6c0a3aeeeb8462d107e990e6b4f23d1ff7159b4203ffaf58"
+  "hash": "5fe400f4ad1b700be0250dad71c0c9a7000dc7a506ddf9933f0c11d8e78316b2"
 }

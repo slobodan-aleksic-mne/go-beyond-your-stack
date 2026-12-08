@@ -3,6 +3,7 @@
 use super::{GapAdd, UserGapItemService, refused};
 use crate::domain::project_skill::ReviewStatus;
 use crate::domain::stack_plan::edits::GapEdit;
+use crate::domain::user_gap_item::GapMove;
 use crate::domain::validation::FieldErrors;
 use crate::domain::{SkillId, UserId};
 use crate::services::ServiceResult;
@@ -38,7 +39,10 @@ impl UserGapItemService {
         let edits = [GapEdit::Review(skill, to)];
         if item.status == ReviewStatus::Approved {
             let name = state.remove(skill).map_err(refused)?;
-            let saved = self.paths.replan(&journey, &edits, false, &name).await?;
+            let saved = self
+                .paths
+                .replan(&journey, &edits, GapMove::Remove, &name)
+                .await?;
             let parents = journey.graph.ancestors(skill);
             let stay: Vec<&str> = (journey.edits.added.iter())
                 .filter(|a| parents.contains(&a.skill_id))

@@ -6,6 +6,7 @@ use crate::domain::experience::profile_rows;
 use crate::domain::user_project::check_project;
 use crate::domain::user_role::{ROLE_PROJECTS_MAX, check_role, job_title_of};
 use crate::domain::{FieldErrors, SkillLink, UserId, UserProject, UserRole, UserRoleId};
+use crate::ports::Save;
 use crate::services::ServiceResult;
 use crate::services::experience::{LinkInput, check_names, levels, resolve};
 use crate::services::user_project::UserProjectInput;
@@ -21,7 +22,7 @@ impl UserRoleService {
     ) -> ServiceResult<(UserRoleId, String)> {
         self.learned.user(user).await?;
         let id = UserRoleId::new();
-        Ok((id, self.save(user, id, input, true).await?))
+        Ok((id, self.save(user, id, input, Save::New).await?))
     }
 
     /// Rewrites a role: its fields, links and projects (a sent id of one of its own projects
@@ -34,7 +35,7 @@ impl UserRoleService {
         input: UserRoleInput,
     ) -> ServiceResult<String> {
         self.learned.user(user).await?;
-        self.save(user, role, input, false).await
+        self.save(user, role, input, Save::Existing).await
     }
 
     /// Checks, resolves and stores the role.
@@ -43,7 +44,7 @@ impl UserRoleService {
         user: UserId,
         id: UserRoleId,
         input: UserRoleInput,
-        is_new: bool,
+        save: Save,
     ) -> ServiceResult<String> {
         let this_year = self.clock.this_year();
         let titles = self.job_titles.list().await?;
@@ -102,11 +103,11 @@ impl UserRoleService {
             items.push((links.as_slice(), project.span.years(this_year)));
         }
         let rows = profile_rows(&items);
-        let merged = self
-            .roles
-            .save(user, &role, &projects, &rows, is_new)
-            .await?;
-        let verb = if is_new { "added" } else { "saved" };
+        let merged = self.roles.save(user, &role, &projects, &rows, save).await?;
+        let verb = match save {
+            Save::New => "added",
+            Save::Existing => "saved",
+        };
         Ok(merged.message(&role.title, verb))
     }
 }

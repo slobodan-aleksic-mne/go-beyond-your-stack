@@ -13,7 +13,7 @@ use super::{begin_write, span, year_column};
 use crate::domain::{
     SkillId, SkillMerge, UserId, UserProject, UserProjectId, UserRole, UserRoleId, UserSkillInput,
 };
-use crate::ports::{RepoError, UserRoleRepository};
+use crate::ports::{RepoError, Save, UserRoleRepository};
 
 /// Roles in Postgres.
 #[derive(Debug, Clone)]
@@ -69,7 +69,7 @@ impl UserRoleRepository for PgUserRoleRepository {
         role: &UserRole,
         projects: &[UserProject],
         profile: &[UserSkillInput],
-        is_new: bool,
+        save: Save,
     ) -> Result<SkillMerge, RepoError> {
         let mut tx = begin_write(&self.pool, user).await?;
         let saved = sqlx::query!(
@@ -84,7 +84,7 @@ impl UserRoleRepository for PgUserRoleRepository {
             &role.company,
             year_column(role.span.start),
             role.span.end.map(year_column),
-            is_new
+            save == Save::New
         )
         .execute(&mut *tx)
         .await?;
@@ -126,7 +126,7 @@ impl UserRoleRepository for PgUserRoleRepository {
             if !own.contains(&project.id.0) {
                 project.id = UserProjectId::new();
             }
-            upsert(&mut tx, user, &project, true).await?;
+            upsert(&mut tx, user, &project, Save::New).await?;
         }
         let merged = merge(&mut tx, user, profile).await?;
         tx.commit().await?;

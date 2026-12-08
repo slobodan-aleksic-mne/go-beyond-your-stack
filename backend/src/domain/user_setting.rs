@@ -3,10 +3,18 @@
 
 use std::str::FromStr;
 
+use crate::domain::StudyTime;
 use crate::domain::validation::FieldErrors;
 
 /// The hours a day the plan offers.
-pub const HOUR_CHOICES: [f32; 6] = [0.5, 1.0, 1.5, 2.0, 3.0, 4.0];
+pub const HOUR_CHOICES: [StudyTime; 6] = [
+    StudyTime::HALF_HOUR,
+    StudyTime::from_hours(1),
+    StudyTime::from_minutes(90),
+    StudyTime::from_hours(2),
+    StudyTime::from_hours(3),
+    StudyTime::from_hours(4),
+];
 /// Weekdays as numbers (0 = Sunday), Monday first as the day chips show them.
 pub const WEEK_ORDER: [u8; 7] = [1, 2, 3, 4, 5, 6, 0];
 /// Short weekday names by number (0 = Sunday).
@@ -53,12 +61,12 @@ pub enum SettingValue {
 }
 
 /// All of a user's settings.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct UserSettings {
     /// The AI assistance switch.
     pub ai_assistance: bool,
     /// Hours a day.
-    pub study_hours: f32,
+    pub study_hours: StudyTime,
     /// Study days, sorted (0 = Sunday).
     pub study_days: Vec<u8>,
 }
@@ -68,13 +76,19 @@ impl Default for UserSettings {
     fn default() -> Self {
         Self {
             ai_assistance: true,
-            study_hours: 1.5,
+            study_hours: StudyTime::from_minutes(90),
             study_days: vec![1, 2, 3, 4, 5],
         }
     }
 }
 
 impl UserSettings {
+    /// The plan's study time a week.
+    #[must_use]
+    pub fn per_week(&self) -> StudyTime {
+        self.study_days.iter().map(|_| self.study_hours).sum()
+    }
+
     /// Sets one setting; a value of the wrong type or out of range is a field error on `value`.
     #[allow(
         clippy::float_cmp,
@@ -121,12 +135,6 @@ fn study_days(days: &[f64]) -> Option<Vec<u8>> {
     (!sorted.is_empty()).then_some(sorted)
 }
 
-/// "1.5 h".
-#[must_use]
-pub fn hours_label(hours: f32) -> String {
-    format!("{hours} h")
-}
-
 /// "Mon" for 1; numbers outside 0–6 read as "".
 #[must_use]
 pub fn day_label(day: u8) -> &'static str {
@@ -170,7 +178,8 @@ mod tests {
         let off = applied(SettingId::AiAssistance, SettingValue::Flag(false)).unwrap();
         assert!(!off.ai_assistance);
         let hours = applied(SettingId::StudyHours, SettingValue::Number(4.0)).unwrap();
-        assert!((hours.study_hours - 4.0).abs() < f32::EPSILON);
+        assert_eq!(hours.study_hours, StudyTime::from_hours(4));
+        assert_eq!(hours.per_week(), StudyTime::from_hours(20));
         let days = SettingValue::List(vec![6.0, 0.0, 3.0]);
         assert_eq!(
             applied(SettingId::StudyDays, days).unwrap().study_days,
@@ -230,8 +239,6 @@ mod tests {
 
     #[test]
     fn labels_read_as_the_chips_show_them() {
-        assert_eq!(hours_label(1.5), "1.5 h");
-        assert_eq!(hours_label(2.0), "2 h");
         assert_eq!(day_label(0), "Sun");
         assert_eq!(day_label(1), "Mon");
         assert_eq!(day_label(7), "");

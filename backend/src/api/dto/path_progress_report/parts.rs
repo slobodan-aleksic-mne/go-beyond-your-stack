@@ -5,7 +5,8 @@ use serde::Serialize;
 use ts_rs::TS;
 use uuid::Uuid;
 
-use crate::views::path_progress_report::{self as report, percent};
+use crate::domain::percent;
+use crate::views::path_progress_report as report;
 
 /// The exercise to finish before "Mark as done" unlocks.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
@@ -113,7 +114,7 @@ pub struct ProgressStats {
     /// Every step.
     pub steps_total: u32,
     /// Finished in percent.
-    pub steps_percent: u32,
+    pub steps_percent: u8,
     /// "12 of 46 h".
     pub hours_text: String,
     /// XP earned.
@@ -121,18 +122,17 @@ pub struct ProgressStats {
     /// XP of every step.
     pub xp_total: u32,
     /// Earned in percent.
-    pub xp_percent: u32,
+    pub xp_percent: u8,
 }
 
 impl From<report::Stats> for ProgressStats {
     fn from(s: report::Stats) -> Self {
-        let (done, total) = (s.steps_done as u64, s.steps_total as u64);
         Self {
-            steps_done: u32::try_from(done).unwrap_or(u32::MAX),
-            steps_total: u32::try_from(total).unwrap_or(u32::MAX),
-            steps_percent: percent(done, total),
+            steps_done: u32::try_from(s.steps_done).unwrap_or(u32::MAX),
+            steps_total: u32::try_from(s.steps_total).unwrap_or(u32::MAX),
+            steps_percent: percent(s.steps_done, s.steps_total),
             hours_text: s.hours_text,
-            xp_percent: percent(s.xp_earned.into(), s.xp_total.into()),
+            xp_percent: percent(s.xp_earned, s.xp_total),
             xp_earned: s.xp_earned,
             xp_total: s.xp_total,
         }

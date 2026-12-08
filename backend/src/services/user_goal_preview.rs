@@ -21,8 +21,7 @@ pub struct UserGoalPreviewService {
 fn side(journey: &Journey) -> PreviewSide<'_> {
     PreviewSide {
         title: &journey.goal.goal.title,
-        steps: &journey.steps,
-        done: journey.done,
+        trail: &journey.trail,
         version: journey.version(),
     }
 }

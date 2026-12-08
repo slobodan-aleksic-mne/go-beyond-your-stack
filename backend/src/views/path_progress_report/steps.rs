@@ -7,8 +7,8 @@ use crate::domain::stack_plan::states::{StepState, StepStatus};
 
 /// The current step; `None` once every step is done.
 #[must_use]
-pub fn next_step(plan: &StackPlan, states: &[StepState], done: usize) -> Option<NextStep> {
-    let x = states.get(done)?;
+pub fn next_step(plan: &StackPlan, states: &[StepState]) -> Option<NextStep> {
+    let x = states.iter().find(|x| x.status != StepStatus::Done)?;
     let step = &x.step;
     let needs: Vec<&str> = (step.needs.iter())
         .filter_map(|n| states.iter().find(|y| &y.step.id == n))
@@ -57,8 +57,9 @@ pub fn next_step(plan: &StackPlan, states: &[StepState], done: usize) -> Option<
 
 /// The four steps after the current one.
 #[must_use]
-pub fn after_steps(states: &[StepState], done: usize) -> Vec<AfterStep> {
-    (states.iter().skip(done + 1).take(4))
+pub fn after_steps(states: &[StepState]) -> Vec<AfterStep> {
+    (states.iter().filter(|x| x.status == StepStatus::Locked))
+        .take(4)
         .map(|x| {
             let lock = x.lock_note.clone().unwrap_or_default();
             AfterStep {
@@ -77,6 +78,7 @@ pub fn after_steps(states: &[StepState], done: usize) -> Vec<AfterStep> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::domain::stack_plan::Trail;
     use crate::domain::stack_plan::states::states_of;
     use crate::domain::stack_plan::steps::steps_of;
     use crate::domain::stack_plan::tests::{plan, skill};
@@ -95,26 +97,26 @@ mod tests {
     #[test]
     fn the_next_step_says_why_it_comes_now_with_its_exercise() {
         let p = sample();
-        let steps = steps_of(&p);
-        let first = next_step(&p, &states_of(&steps, 0, false), 0).unwrap();
+        let at = |done, started| states_of(&Trail::new(steps_of(&p), done), started);
+        let first = next_step(&p, &at(0, false)).unwrap();
         assert_eq!(first.meta, "Tier 1 · Foundations · 8 h · +80 XP · Lv 0 → 3");
         assert_eq!((first.pill.as_str(), first.why.as_str()), ("Ready now", ""));
         assert_eq!(first.items.len(), 3);
-        let b = next_step(&p, &states_of(&steps, 1, true), 1).unwrap();
+        let b = next_step(&p, &at(1, true)).unwrap();
         assert!(b.meta.starts_with("Tier 2 · Core"));
         assert_eq!(b.pill, "In progress");
         assert_eq!(b.why, "Its prerequisites (a) are done. ");
-        let cap = next_step(&p, &states_of(&steps, 3, false), 3).unwrap();
+        let cap = next_step(&p, &at(3, false)).unwrap();
         assert_eq!(cap.meta, "Capstone · build it end to end");
         assert_eq!(cap.why, "Its prerequisites (b, c) are done. Together");
         assert_eq!((cap.prompt.as_str(), cap.items.len()), ("Ship it", 1));
-        assert_eq!(next_step(&p, &states_of(&steps, 5, false), 5), None);
+        assert_eq!(next_step(&p, &at(5, false)), None);
     }
 
     #[test]
     fn the_four_steps_after_now_say_what_unlocks_them() {
-        let steps = steps_of(&sample());
-        let after = after_steps(&states_of(&steps, 0, false), 0);
+        let at = |done| states_of(&Trail::new(steps_of(&sample()), done), false);
+        let after = after_steps(&at(0));
         let notes: Vec<&str> = after.iter().map(|a| a.note.as_str()).collect();
         assert_eq!(
             notes,
@@ -125,6 +127,6 @@ mod tests {
                 "Waiting · step 5 · 8 h",
             ]
         );
-        assert_eq!(after_steps(&states_of(&steps, 5, false), 5), []);
+        assert_eq!(after_steps(&at(5)), []);
     }
 }

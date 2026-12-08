@@ -2,9 +2,9 @@
 //! skill on both paths (the same stack for another goal) is named once or not at all.
 
 use super::{PreviewSide, shorts};
+use crate::domain::StudyTime;
 use crate::domain::stack_plan::steps::Step;
-use crate::domain::user_path::hours_of;
-use crate::domain::user_path::weeks_text;
+use crate::domain::user_path::{hours_of, weeks_text};
 use crate::views::user_gap_preview::PathChange;
 
 /// The short names of `steps` that are not among `others`.
@@ -21,14 +21,16 @@ fn only(steps: &[Step], others: &[Step]) -> Vec<String> {
 pub fn switch_change(
     current: Option<PreviewSide<'_>>,
     target: PreviewSide<'_>,
-    per_week: f32,
+    per_week: StudyTime,
 ) -> PathChange {
     let built = current.filter(|c| c.version > 0);
-    let ahead = target.steps.get(target.done..).unwrap_or_default();
+    let ahead = target.trail.ahead();
     let hours = hours_of(ahead);
-    let (was_done, was_ahead) = built.map_or((&[][..], &[][..]), |c| c.steps.split_at(c.done));
+    let (was_done, was_ahead) = built.map_or((&[][..], &[][..]), |c| {
+        (c.trail.finished(), c.trail.ahead())
+    });
     let mut kept = shorts(was_done);
-    kept.extend(only(&target.steps[..target.done], was_done));
+    kept.extend(only(target.trail.finished(), was_done));
     let steps = ahead.len();
     PathChange {
         title: "Approve the new goal?".into(),
@@ -56,7 +58,7 @@ pub fn switch_change(
         ahead: format!(
             "{steps} {} · {hours} h, {}",
             if steps == 1 { "step" } else { "steps" },
-            weeks_text(hours, per_week)
+            weeks_text(StudyTime::from_hours(hours), per_week)
         ),
     }
 }

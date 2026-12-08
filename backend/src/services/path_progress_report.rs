@@ -101,37 +101,36 @@ impl PathProgressReportService {
         schedule: ScheduleStatus,
         offer: QuizOffer,
     ) -> ProgressReport {
-        let (plan, done) = (&journey.plan, journey.done);
+        let (plan, trail) = (&journey.plan, &journey.trail);
         let rows = journey.states();
-        let last_level = (done.checked_sub(1))
-            .and_then(|i| journey.steps.get(i))
+        let last_level = (trail.finished().last())
             .and_then(|s| levels.get(&s.skill_id))
             .copied();
-        let badges = badges(plan, &journey.steps, done);
+        let badges = badges(plan, trail);
         let new_badge = badges.iter().find(|b| b.is_new).map(|b| b.title.as_str());
-        let stats = stats_of(&journey.steps, done);
+        let stats = stats_of(trail);
         let today = self.clock.today();
         let diffs = version_diffs(
             &journey.versions,
             today,
             (plan.head_start, journey.per_week),
         );
-        let next = next_step(plan, &rows, done);
+        let next = next_step(plan, &rows);
         let latest = journey.versions.last();
         let last_change = (latest.zip(diffs.last()))
             .and_then(|(v, d)| path_change(v, d, next.as_ref().map(|n| n.name.clone()), &stats));
         let unseen = latest.is_some_and(|v| !v.is_change_seen);
         ProgressReport {
-            done_banner: done_banner(&rows, done, last_level, new_badge),
+            done_banner: done_banner(&rows, last_level, new_badge),
             home_stack_offer: journey.home_stack_offer(&self.journeys.catalog),
             can_change_goal: next.is_some(),
             path_changed: last_change.clone().filter(|_| unseen),
             last_change,
-            after: after_steps(&rows, done),
+            after: after_steps(&rows),
             version: journey.version(),
             diffs,
-            level_changes: level_changes(&rows, done, levels),
-            level_check: level_check(&rows, done, last_level, offer),
+            level_changes: level_changes(&rows, levels),
+            level_check: level_check(&rows, last_level, offer),
             badges,
             stats,
             next,

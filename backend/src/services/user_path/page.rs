@@ -2,9 +2,9 @@
 //! version.
 
 use crate::domain::stack_catalog::StackCatalog;
-use crate::domain::stack_plan::states::StepStatus;
-use crate::domain::user_path::weeks_text;
-use crate::domain::{SkillId, UserPath};
+use crate::domain::stack_plan::steps::Step;
+use crate::domain::user_path::{hours_of, weeks_text};
+use crate::domain::{SkillId, StudyTime, UserPath};
 use crate::services::journey::Journey;
 use crate::services::user_gap_item::gap_of;
 use crate::views::user_path::timeline::{TimelineItem, timeline};
@@ -12,7 +12,7 @@ use crate::views::user_path::view::{PathTier, path_tiers};
 use crate::views::user_path::week::{WeekPlan, week_plan};
 
 /// The numbers at the top of Path.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PathSummary {
     /// Finished steps.
     pub done: usize,
@@ -26,12 +26,12 @@ pub struct PathSummary {
     pub hours_left: u32,
     /// "about 3 weeks".
     pub weeks_left: String,
-    /// Hours a week.
-    pub per_week: f32,
+    /// Study time a week.
+    pub per_week: StudyTime,
 }
 
 /// A path as Path shows it.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PathPage {
     /// The latest version.
     pub version: UserPath,
@@ -63,16 +63,9 @@ pub fn page_of(
 ) -> PathPage {
     let states = journey.states();
     let gap = gap_of(journey, catalog);
-    let finished: Vec<_> = states
-        .iter()
-        .filter(|s| s.status == StepStatus::Done)
-        .collect();
-    let total_hours: u32 = states.iter().map(|s| u32::from(s.step.hours)).sum();
-    let hours_left = total_hours
-        - finished
-            .iter()
-            .map(|s| u32::from(s.step.hours))
-            .sum::<u32>();
+    let trail = &journey.trail;
+    let hours_left = hours_of(trail.ahead());
+    let xp = |steps: &[Step]| steps.iter().map(Step::xp).sum();
     let change_note = (version.number > 1 && !version.is_change_seen).then(|| {
         format!(
             "Your path changed just now: version {} → {}.",
@@ -85,25 +78,20 @@ pub fn page_of(
         ai_notes,
         change_note,
         summary: PathSummary {
-            done: journey.done,
-            total: states.len(),
-            xp_earned: finished.iter().map(|s| s.step.xp()).sum(),
-            xp_total: states.iter().map(|s| s.step.xp()).sum(),
+            done: trail.done(),
+            total: trail.all().len(),
+            xp_earned: xp(trail.finished()),
+            xp_total: xp(trail.all()),
             hours_left,
             weeks_left: if hours_left > 0 {
-                weeks_text(hours_left, journey.per_week)
+                weeks_text(StudyTime::from_hours(hours_left), journey.per_week)
             } else {
                 "the capstone is left".to_owned()
             },
             per_week: journey.per_week,
         },
-        continue_step: states
-            .get(journey.done)
-            .map(|s| (s.step.skill_id, format!("Continue: {}", s.step.short))),
-        week_plan: week_plan(
-            states.get(journey.done..).unwrap_or_default(),
-            journey.per_week,
-        ),
+        continue_step: (trail.current()).map(|s| (s.skill_id, format!("Continue: {}", s.short))),
+        week_plan: week_plan(&states, journey.per_week),
         tiers: path_tiers(&states),
         timeline: timeline(&journey.plan, &states, &gap.tree),
         version,

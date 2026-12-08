@@ -27,7 +27,7 @@ pub struct Week {
     /// "This week".
     pub label: String,
     /// Hours planned.
-    pub hours: f32,
+    pub hours: f64,
     /// What is done in it.
     pub items: Vec<WeekItem>,
 }
@@ -38,7 +38,7 @@ pub struct Week {
 #[ts(export)]
 pub struct WeekPlan {
     /// Hours a week.
-    pub hours_per_week: f32,
+    pub hours_per_week: f64,
     /// The weeks.
     pub weeks: Vec<Week>,
     /// "Then: 30 h more · about 5 weeks".
@@ -48,13 +48,13 @@ pub struct WeekPlan {
 impl From<path::WeekPlan> for WeekPlan {
     fn from(p: path::WeekPlan) -> Self {
         Self {
-            hours_per_week: p.per_week,
+            hours_per_week: p.per_week.into(),
             weeks: p
                 .weeks
                 .into_iter()
                 .map(|(label, hours, items)| Week {
                     label,
-                    hours,
+                    hours: hours.into(),
                     items: items
                         .into_iter()
                         .map(|i| WeekItem {

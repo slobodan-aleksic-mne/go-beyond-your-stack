@@ -76,10 +76,10 @@ pub fn missing(states: &[StepState], origins: &Origins<'_>) -> Vec<MissingSkill>
 mod tests {
     use super::*;
     use crate::domain::project_skill::ReviewStatus;
-    use crate::domain::stack_plan::PlanSkill;
     use crate::domain::stack_plan::states::states_of;
     use crate::domain::stack_plan::steps::steps_of;
     use crate::domain::stack_plan::tests::{plan, skill};
+    use crate::domain::stack_plan::{PlanSkill, Trail};
     use crate::domain::stack_suggestion::SuggestionSource;
 
     #[test]
@@ -112,7 +112,7 @@ mod tests {
             reached: &HashMap::from([(id(5), 3), (id(1), 2)]),
             suggestions: &suggestions,
         };
-        let states = states_of(&steps_of(&plan), 1, false);
+        let states = states_of(&Trail::new(steps_of(&plan), 1), false);
         let list = missing(&states, &origins);
         let shown: Vec<_> = (list.iter())
             .map(|m| (m.name.as_str(), m.origin.as_str()))

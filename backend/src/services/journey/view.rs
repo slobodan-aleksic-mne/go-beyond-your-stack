@@ -4,16 +4,16 @@
 use crate::domain::graph::SkillGraph;
 use crate::domain::project_skill::ProjectSkill;
 use crate::domain::stack_catalog::{StackCatalog, goal_label};
-use crate::domain::stack_plan::StackPlan;
+use crate::domain::stack_plan::{StackPlan, Trail};
 use crate::domain::user_gap_item::GapState;
 use crate::views::user_goal::HomeStackOffer;
 use std::collections::HashMap;
 
-use crate::domain::stack_plan::edits::{GapEdits, edited};
+use crate::domain::stack_plan::edits::{GapEdit, GapEdits, edited};
 use crate::domain::stack_plan::fit::Have;
 use crate::domain::stack_plan::states::{StepState, states_of};
-use crate::domain::stack_plan::steps::{Step, steps_of};
-use crate::domain::{SkillId, StackDistance, User, UserGoal, UserPath, UserSkill};
+use crate::domain::stack_plan::steps::steps_of;
+use crate::domain::{SkillId, StackDistance, StudyTime, User, UserGoal, UserPath, UserSkill};
 
 /// One goal as the user sees it now.
 #[derive(Debug, Clone)]
@@ -30,10 +30,8 @@ pub struct Journey {
     pub reached: HashMap<SkillId, u8>,
     /// The plan with the gap's edits, fitted to what the user knows.
     pub plan: StackPlan,
-    /// The path steps of `plan`.
-    pub steps: Vec<Step>,
-    /// How many leading steps are done.
-    pub done: usize,
+    /// The path steps of `plan`, the finished ones first.
+    pub trail: Trail,
     /// The current step has exercise items ticked.
     pub started: bool,
     /// The path versions, oldest first (none before the path is built).
@@ -48,8 +46,8 @@ pub struct Journey {
     pub profile: Vec<UserSkill>,
     /// The user's AI assistance switch.
     pub ai: bool,
-    /// Study hours a week.
-    pub per_week: f32,
+    /// Study time a week.
+    pub per_week: StudyTime,
     /// Every stored skill.
     pub graph: SkillGraph,
 }
@@ -65,8 +63,7 @@ impl Journey {
     #[must_use]
     pub fn gap_state(&self) -> GapState<'_> {
         GapState {
-            steps: &self.steps,
-            done: self.done,
+            trail: &self.trail,
             built: self.is_built(),
             have: &self.have,
             version: self.version(),
@@ -79,24 +76,29 @@ impl Journey {
         self.versions.last().map_or(0, |v| v.number)
     }
 
-    /// The steps the plan would have with `edits` instead of the stored ones.
+    /// The steps the plan would have after `changes` to the gap; finished ones stay finished.
     #[must_use]
-    pub fn steps_with(&self, edits: &GapEdits) -> Vec<Step> {
+    pub fn trail_after(&self, changes: &[GapEdit]) -> Trail {
+        let mut edits = self.edits.clone();
+        for change in changes {
+            edits.apply(change);
+        }
         let tier = self.tier.map(StackDistance::as_str);
-        steps_of(&edited(&self.base, &self.have, edits, &self.graph, tier))
+        let plan = edited(&self.base, &self.have, &edits, &self.graph, tier);
+        Trail::new(steps_of(&plan), self.trail.done())
     }
 
     /// The steps' states as the gap and path show them. Steps finished on another goal's path
     /// are done here too, also before this path is built.
     #[must_use]
     pub fn states(&self) -> Vec<StepState> {
-        states_of(&self.steps, self.done, self.started && self.is_built())
+        states_of(&self.trail, self.started && self.is_built())
     }
 
     /// Every step is done.
     #[must_use]
     pub fn is_finished(&self) -> bool {
-        self.is_built() && self.done >= self.steps.len()
+        self.is_built() && self.trail.is_complete()
     }
 
     /// The finished goal's stack as a home stack, for a profile without one.

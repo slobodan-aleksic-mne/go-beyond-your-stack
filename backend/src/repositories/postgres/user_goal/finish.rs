@@ -4,7 +4,7 @@
 use sqlx::PgPool;
 
 use crate::domain::{UserGoalId, UserId, UserProject};
-use crate::ports::RepoError;
+use crate::ports::{RepoError, Save};
 use crate::repositories::postgres::begin_write;
 use crate::repositories::postgres::user_project::upsert;
 
@@ -26,7 +26,7 @@ pub(super) async fn finish(
     .execute(&mut *tx)
     .await?;
     if let Some(project) = project.filter(|_| finished.rows_affected() == 1) {
-        upsert(&mut tx, user, project, true).await?;
+        upsert(&mut tx, user, project, Save::New).await?;
     }
     Ok(tx.commit().await?)
 }

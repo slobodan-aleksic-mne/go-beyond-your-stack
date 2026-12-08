@@ -2,8 +2,8 @@
 //! that carry over from the home stack, the plan's badge for its one new idea, and the boss
 //! badge for the capstone. A badge the path cannot give is left out.
 
-use crate::domain::stack_plan::StackPlan;
 use crate::domain::stack_plan::steps::Step;
+use crate::domain::stack_plan::{StackPlan, Trail};
 
 /// One badge.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -22,74 +22,59 @@ pub struct Badge {
     pub is_new: bool,
 }
 
-/// A badge rule: how much it needs, and how much the first `n` steps give.
-struct Rule<'a> {
-    id: String,
-    title: String,
-    description: String,
+/// The badge `(id, title, description)` earned once `count` of the finished steps reaches `need`.
+fn badge(
+    (id, title, description): (&str, &str, &str),
+    trail: &Trail,
     need: usize,
-    got: Box<dyn Fn(usize) -> usize + 'a>,
+    count: impl Fn(&[Step]) -> usize,
+) -> Badge {
+    let got = count(trail.finished()).min(need);
+    // Before the last finished step.
+    let before = trail.finished().split_last();
+    let had = before.is_some_and(|(_, steps)| count(steps) >= need);
+    Badge {
+        id: id.to_owned(),
+        title: title.to_owned(),
+        description: description.to_owned(),
+        progress: format!("{got}/{need}"),
+        earned: got >= need,
+        is_new: got >= need && !had,
+    }
 }
 
-/// The badges of `plan` with its `steps`, after `done` steps.
+/// The badges of `plan` after the finished steps of its `trail`.
 #[must_use]
-pub fn badges(plan: &StackPlan, steps: &[Step], done: usize) -> Vec<Badge> {
-    let bridged = |n: usize| {
-        (steps.iter().take(n))
+pub fn badges(plan: &StackPlan, trail: &Trail) -> Vec<Badge> {
+    let mut badges = Vec::new();
+    let bridged = |steps: &[Step]| {
+        (steps.iter())
             .filter(|s| s.skill.as_ref().is_some_and(|k| k.carry.is_some()))
             .count()
     };
-    let carries = bridged(steps.len()).min(3);
-    let new_id = (plan.skills.iter())
-        .find(|s| s.new_concept.is_some())
-        .map(|s| s.id.clone());
-    let mut rules: Vec<Rule<'_>> = Vec::new();
+    let carries = bridged(trail.all()).min(3);
     if carries > 0 {
         let skills = if carries == 1 {
             "skill that carries"
         } else {
             "skills that carry"
         };
-        rules.push(Rule {
-            id: "bridge".into(),
-            title: "Bridge builder".into(),
-            description: format!("Finish {carries} {skills} over from your stack"),
-            need: carries,
-            got: Box::new(move |n| bridged(n).min(carries)),
-        });
+        let how = format!("Finish {carries} {skills} over from your stack");
+        let text = ("bridge", "Bridge builder", how.as_str());
+        badges.push(badge(text, trail, carries, bridged));
     }
-    if let Some(id) = new_id {
+    if let Some(new) = plan.skills.iter().find(|s| s.new_concept.is_some()) {
         let b = &plan.badge_new;
-        rules.push(Rule {
-            id: b.id.clone(),
-            title: b.title.clone(),
-            description: b.description.clone(),
-            need: 1,
-            got: Box::new(move |n| usize::from(steps.iter().take(n).any(|s| s.id == id))),
-        });
+        let text = (b.id.as_str(), b.title.as_str(), b.description.as_str());
+        let learned = |steps: &[Step]| usize::from(steps.iter().any(|s| s.id == new.id));
+        badges.push(badge(text, trail, 1, learned));
     }
-    rules.push(Rule {
-        id: "boss".into(),
-        // Named after its capstone, so two finished paths' boss badges tell apart.
-        title: format!("Boss: {}", plan.capstone.name),
-        description: "Ship the capstone".into(),
-        need: 1,
-        got: Box::new(move |n| usize::from(n >= steps.len())),
-    });
-    (rules.into_iter())
-        .map(|r| {
-            let earned = (r.got)(done) >= r.need;
-            let before = done > 0 && (r.got)(done - 1) >= r.need;
-            Badge {
-                progress: format!("{}/{}", (r.got)(done), r.need),
-                id: r.id,
-                title: r.title,
-                description: r.description,
-                earned,
-                is_new: earned && !before,
-            }
-        })
-        .collect()
+    // Named after its capstone, so two finished paths' boss badges tell apart.
+    let boss = format!("Boss: {}", plan.capstone.name);
+    let text = ("boss", boss.as_str(), "Ship the capstone");
+    let shipped = |steps: &[Step]| usize::from(steps.len() == trail.all().len());
+    badges.push(badge(text, trail, 1, shipped));
+    badges
 }
 
 #[cfg(test)]
@@ -127,7 +112,7 @@ mod tests {
     fn badges_follow_the_steps_done() {
         let p = sample();
         let steps = steps_of(&p);
-        let at = |done| badges(&p, &steps, done);
+        let at = |done| badges(&p, &Trail::new(steps.clone(), done));
         let ids: Vec<String> = at(0).into_iter().map(|b| b.id).collect();
         assert_eq!(ids, ["bridge", "new", "boss"]);
         assert_eq!(
@@ -149,16 +134,14 @@ mod tests {
     #[test]
     fn badges_a_path_cannot_give_are_left_out() {
         let mut p = plan(vec![skill("a", &[])]);
-        let steps = steps_of(&p);
-        assert_eq!(badges(&p, &steps, 0).len(), 1);
+        assert_eq!(badges(&p, &Trail::new(steps_of(&p), 0)).len(), 1);
         p.skills[0].carry = Some(Carry {
             from: "X".into(),
             to: "Y".into(),
             text: String::new(),
         });
-        let steps = steps_of(&p);
         assert_eq!(
-            badges(&p, &steps, 0)[0].description,
+            badges(&p, &Trail::new(steps_of(&p), 0))[0].description,
             "Finish 1 skill that carries over from your stack"
         );
     }

@@ -100,8 +100,7 @@ impl UserGoalService {
         let facts = CardFacts {
             goal: &journey.goal.goal,
             plan: &journey.plan,
-            steps: &journey.steps,
-            done: journey.done,
+            trail: &journey.trail,
             version: journey.version(),
             per_week: journey.per_week,
             distance: self.journeys.distance(&journey),

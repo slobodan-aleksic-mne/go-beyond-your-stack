@@ -6,7 +6,7 @@ use std::sync::Arc;
 
 use crate::domain::skill_checklist_item::{CompletionError, checklist, items_of, may_complete};
 use crate::domain::skill_completion::finished_project;
-use crate::domain::stack_plan::steps::done_count;
+use crate::domain::stack_plan::Trail;
 use crate::domain::validation::FieldErrors;
 use crate::domain::{SkillId, UserId};
 use crate::ports::Clock;
@@ -31,39 +31,37 @@ impl SkillCompletionService {
     /// are left. Sending it again for a finished step changes nothing.
     pub async fn create(&self, user: UserId, skill: SkillId) -> ServiceResult<()> {
         let journey = self.journeys.open(user).await?;
-        if journey.steps[..journey.done]
-            .iter()
-            .any(|s| s.skill_id == skill)
-        {
+        let trail = &journey.trail;
+        if trail.finished().iter().any(|s| s.skill_id == skill) {
             return Ok(());
         }
-        let current = journey.steps.get(journey.done);
+        let current = trail.current();
         let completions = &self.journeys.completions;
         let ticked = match current.filter(|s| s.skill_id == skill) {
             Some(_) => completions.ticked(user, skill).await?,
             None => Vec::new(),
         };
         let count = current.map_or(0, |s| items_of(&journey.plan, s).len());
-        may_complete(current, skill, &checklist(count, &ticked)).map_err(|e| match e {
-            CompletionError::NotCurrent => ServiceError::Conflict(e.to_string()),
-            CompletionError::Unfinished => {
-                let mut errors = FieldErrors::default();
-                errors.add("skillId", e.to_string());
-                ServiceError::Invalid(errors)
-            }
-        })?;
-        let step = &journey.steps[journey.done];
+        let step =
+            may_complete(current, skill, &checklist(count, &ticked)).map_err(|e| match e {
+                CompletionError::NotCurrent => ServiceError::Conflict(e.to_string()),
+                CompletionError::Unfinished => {
+                    let mut errors = FieldErrors::default();
+                    errors.add("skillId", e.to_string());
+                    ServiceError::Invalid(errors)
+                }
+            })?;
         completions
             .complete(user, skill, step.target.max(1))
             .await?;
         // A later step may be done already, on another goal's path.
         let mut reached = journey.reached.clone();
         reached.insert(skill, step.target.max(1));
-        if done_count(&journey.steps, &reached) < journey.steps.len() {
+        if !Trail::reached(trail.all().to_vec(), &reached).is_complete() {
             return Ok(());
         }
         let year = self.clock.this_year();
-        let project = finished_project(&journey.goal.goal, &journey.steps, year);
+        let project = finished_project(&journey.goal.goal, trail.all(), year);
         let goals = &self.journeys.goals;
         goals
             .finish(user, journey.goal.id, project.as_ref())

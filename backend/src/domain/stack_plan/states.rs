@@ -2,6 +2,7 @@
 //! rest locked with what unlocks them.
 
 use super::steps::Step;
+use super::trail::Trail;
 
 /// Where a step is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -35,9 +36,17 @@ impl StepState {
     }
 }
 
-/// Done before `done`, the current one at `done`, the rest locked with what unlocks them.
+/// The step finished last; `None` before the first.
 #[must_use]
-pub fn states_of(steps: &[Step], done: usize, started: bool) -> Vec<StepState> {
+pub fn last_done(states: &[StepState]) -> Option<&StepState> {
+    states.iter().rfind(|s| s.status == StepStatus::Done)
+}
+
+/// The finished steps done, the current one up next (in progress when `started`), the rest
+/// locked with what unlocks them.
+#[must_use]
+pub fn states_of(trail: &Trail, started: bool) -> Vec<StepState> {
+    let (steps, done) = (trail.all(), trail.done());
     steps
         .iter()
         .enumerate()
@@ -80,8 +89,8 @@ mod tests {
 
     #[test]
     fn states_say_what_unlocks_a_locked_step() {
-        let steps = sample();
-        let states = states_of(&steps, 1, false);
+        let trail = Trail::new(sample(), 1);
+        let states = states_of(&trail, false);
         let kinds: Vec<_> = states.iter().map(|s| s.status).collect();
         assert_eq!(
             kinds,
@@ -103,6 +112,6 @@ mod tests {
             Some("Waiting · step 5"),
             "no open need: only its turn"
         );
-        assert_eq!(states_of(&steps, 1, true)[1].status, StepStatus::InProgress);
+        assert_eq!(states_of(&trail, true)[1].status, StepStatus::InProgress);
     }
 }

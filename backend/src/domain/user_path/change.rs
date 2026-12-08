@@ -2,7 +2,10 @@
 //! meant for the user at that moment (finished steps kept, hours, what comes next).
 
 use super::{NewPath, PathChangeKind, PathDiff, PathStepRow};
+use crate::domain::StudyTime;
+use crate::domain::stack_plan::Trail;
 use crate::domain::stack_plan::steps::Step;
+use crate::domain::user_gap_item::GapMove;
 
 /// Study hours of `steps`.
 #[must_use]
@@ -52,51 +55,44 @@ pub fn signed_hours(hours: i32) -> String {
     format!("{sign}{} h", hours.unsigned_abs())
 }
 
-/// "about 3 weeks" for `hours` at `per_week` hours a week (at least one week).
+/// "about 3 weeks" for `time` at `per_week` a week (at least one week).
 #[must_use]
-pub fn weeks_text(hours: u32, per_week: f32) -> String {
-    #[allow(
-        clippy::cast_possible_truncation,
-        clippy::cast_sign_loss,
-        clippy::cast_precision_loss
-    )]
-    let weeks = ((hours as f32 / per_week.max(0.5)).ceil() as u32).max(1);
+pub fn weeks_text(time: StudyTime, per_week: StudyTime) -> String {
+    let weeks = time.weeks(per_week).max(1);
     let noun = if weeks == 1 { "week" } else { "weeks" };
     format!("about {weeks} {noun}")
 }
 
 /// The version an add or remove of `names` saves: `before` and `after` are the steps around
-/// it, `done` the finished steps (they stay first).
+/// it; the finished ones stay first.
 #[must_use]
 pub fn next_version(
     before: &[Step],
-    after: &[Step],
-    done: usize,
-    add: bool,
+    after: &Trail,
+    change: GapMove,
     names: &str,
-    per_week: f32,
+    per_week: StudyTime,
 ) -> NewPath {
-    let hours = i64::from(hours_of(after)) - i64::from(hours_of(before));
+    let hours = i64::from(hours_of(after.all())) - i64::from(hours_of(before));
     let hours = i32::try_from(hours).unwrap_or(0);
-    let left = hours_of(after.get(done..).unwrap_or_default());
-    let kept: Vec<String> = after.iter().take(done).map(|s| s.short.clone()).collect();
+    let left = hours_of(after.ahead());
+    let kept: Vec<String> = (after.finished().iter()).map(|s| s.short.clone()).collect();
     let first = match kept.len() {
         0 => "Nothing finished yet, so nothing is lost".to_owned(),
         1 => "Your 1 finished step stays done".to_owned(),
         n => format!("Your {n} finished steps stay done"),
     };
-    let next = after.get(done).map_or_else(
+    let next = after.current().map_or_else(
         || "Every step is done".to_owned(),
         |s| format!("Next step: {}", s.name),
     );
     NewPath {
         reason: "you changed your gap".into(),
-        steps: rows(after),
+        steps: rows(after.all()),
         diff: PathDiff {
-            change: if add {
-                PathChangeKind::Add
-            } else {
-                PathChangeKind::Remove
+            change: match change {
+                GapMove::Add => PathChangeKind::Add,
+                GapMove::Remove => PathChangeKind::Remove,
             },
             names: names.to_owned(),
             hours,
@@ -106,7 +102,7 @@ pub fn next_version(
                 format!(
                     "{} · {left} h left, {}",
                     signed_hours(hours),
-                    weeks_text(left, per_week)
+                    weeks_text(StudyTime::from_hours(left), per_week)
                 ),
                 next,
                 "Your skill levels change only when you set them".into(),
@@ -138,8 +134,10 @@ mod tests {
     #[test]
     fn a_new_version_says_what_stays_done_and_what_comes_next() {
         let steps = sample();
+        let week = StudyTime::from_hours(10);
         let lines = |done| {
-            next_version(&steps, &steps[1..], done, false, "a", 10.0)
+            let after = Trail::new(steps[1..].to_vec(), done);
+            next_version(&steps, &after, GapMove::Remove, "a", week)
                 .diff
                 .lines
         };
@@ -148,10 +146,22 @@ mod tests {
         assert_eq!(lines(2)[0], "Your 2 finished steps stay done");
         assert_eq!(lines(2)[2], "Next step: Build it");
         assert_eq!(lines(4)[2], "Every step is done");
-        let add = next_version(&steps[1..], &steps, 0, true, "a", 10.0);
+        let add = next_version(
+            &steps[1..],
+            &Trail::new(steps.clone(), 0),
+            GapMove::Add,
+            "a",
+            week,
+        );
         assert_eq!(add.diff.change, PathChangeKind::Add);
         assert!(add.diff.hours > 0);
-        let removed = next_version(&steps, &steps[1..], 0, false, "a", 10.0);
+        let removed = next_version(
+            &steps,
+            &Trail::new(steps[1..].to_vec(), 0),
+            GapMove::Remove,
+            "a",
+            week,
+        );
         assert_eq!(removed.diff.change, PathChangeKind::Remove);
         assert!(removed.diff.lines[1].starts_with('−'));
     }

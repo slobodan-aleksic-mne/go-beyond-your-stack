@@ -104,7 +104,7 @@ impl SkillQuizService {
     /// The step, ready to ask about; 404 unless `skill` is a skill step of the path.
     async fn step(&self, user: UserId, skill: SkillId) -> ServiceResult<StepAsk> {
         let journey = self.journeys.open(user).await?;
-        let step = (journey.steps.iter())
+        let step = (journey.trail.all().iter())
             .find(|s| s.skill_id == skill && s.skill.is_some())
             .ok_or(ServiceError::NotFound("quiz"))?;
         Ok(StepAsk::of(&journey, step, &self.journeys.catalog))

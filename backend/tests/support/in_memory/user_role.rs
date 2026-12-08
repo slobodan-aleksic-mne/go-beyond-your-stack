@@ -4,7 +4,7 @@ use async_trait::async_trait;
 use backend::domain::{
     SkillMerge, UserId, UserProject, UserProjectId, UserRole, UserRoleId, UserSkillInput,
 };
-use backend::ports::{RepoError, UserRoleRepository};
+use backend::ports::{RepoError, Save, UserRoleRepository};
 
 use super::Store;
 use super::user_project::upsert;
@@ -27,7 +27,7 @@ impl UserRoleRepository for InMemoryUserRoleRepository {
         role: &UserRole,
         projects: &[UserProject],
         profile: &[UserSkillInput],
-        is_new: bool,
+        save: Save,
     ) -> Result<SkillMerge, RepoError> {
         let mut tables = self.0.lock();
         tables.user(user)?;
@@ -37,7 +37,7 @@ impl UserRoleRepository for InMemoryUserRoleRepository {
             .find(|(u, r)| *u == user && r.id == role.id);
         match row {
             Some((_, stored)) => *stored = role.clone(),
-            None if is_new => tables.roles.push((user, role.clone())),
+            None if save == Save::New => tables.roles.push((user, role.clone())),
             None => return Err(RepoError::NotFound("role")),
         }
         let own: Vec<_> = projects
@@ -58,7 +58,7 @@ impl UserRoleRepository for InMemoryUserRoleRepository {
             if !own.contains(&project.id) {
                 project.id = UserProjectId::new();
             }
-            upsert(&mut tables, user, &project, true);
+            upsert(&mut tables, user, &project, Save::New);
         }
         Ok(tables.merge(user, profile))
     }

@@ -58,7 +58,7 @@ impl UserGapItemService {
         };
         let state = journey.gap_state();
         let mut have = journey.have.clone();
-        have.extend(journey.steps.iter().map(|s| s.skill_id));
+        have.extend(journey.trail.all().iter().map(|s| s.skill_id));
         let mut edits = Vec::new();
         for id in graph
             .parents_to_learn(skill, &have, &journey.have)

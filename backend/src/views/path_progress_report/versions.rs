@@ -3,6 +3,7 @@
 
 use chrono::NaiveDate;
 
+use crate::domain::StudyTime;
 use crate::domain::user_path::{PathChangeKind, UserPath, signed_hours};
 
 /// One row of a diff: "add", "remove" or "done".
@@ -44,12 +45,12 @@ fn when(version: &UserPath, today: NaiveDate, latest: bool) -> String {
     }
 }
 
-/// The diff of `v`; `head_start` is the plan's, `per_week` the plan's hours a week.
+/// The diff of `v`; `head_start` is the plan's, `per_week` the plan's study time a week.
 fn diff_of(
     v: &UserPath,
     today: NaiveDate,
     latest: bool,
-    (head_start, per_week): (u8, f32),
+    (head_start, per_week): (u8, StudyTime),
 ) -> VersionDiff {
     let d = &v.diff;
     let at = when(v, today, latest);
@@ -68,7 +69,7 @@ fn diff_of(
             meta: format!("{at} · built from your gap"),
             lines: vec![
                 format!(
-                    "{steps} steps from the skill graph · {} h at {per_week} h a week",
+                    "{steps} steps from the skill graph · {} h at {per_week} a week",
                     d.hours
                 ),
                 head,
@@ -118,7 +119,11 @@ fn diff_of(
 
 /// Every version, oldest first.
 #[must_use]
-pub fn version_diffs(versions: &[UserPath], today: NaiveDate, plan: (u8, f32)) -> Vec<VersionDiff> {
+pub fn version_diffs(
+    versions: &[UserPath],
+    today: NaiveDate,
+    plan: (u8, StudyTime),
+) -> Vec<VersionDiff> {
     let last = versions.len().saturating_sub(1);
     (versions.iter().enumerate())
         .map(|(i, v)| diff_of(v, today, i == last, plan))
@@ -162,7 +167,11 @@ pub(crate) mod tests {
     #[test]
     fn version_one_says_what_the_path_was_built_from() {
         let v1 = version(1, PathChangeKind::First, "a, b", 6);
-        let d = &version_diffs(std::slice::from_ref(&v1), today(), (40, 7.5))[0];
+        let d = &version_diffs(
+            std::slice::from_ref(&v1),
+            today(),
+            (40, StudyTime::from_minutes(450)),
+        )[0];
         assert_eq!((d.id.as_str(), d.tab.as_str()), ("v0-v1", "v1"));
         assert_eq!(d.meta, "6 Dec · built from your gap");
         assert_eq!(
@@ -170,7 +179,7 @@ pub(crate) mod tests {
             "2 steps from the skill graph · 8 h at 7.5 h a week"
         );
         assert!(d.lines[1].starts_with("A 40% head start"));
-        let none = &version_diffs(&[v1], today(), (0, 7.5))[0];
+        let none = &version_diffs(&[v1], today(), (0, StudyTime::from_minutes(450)))[0];
         assert!(none.lines[1].starts_with("No head start"));
     }
 
@@ -181,7 +190,7 @@ pub(crate) mod tests {
             version(2, PathChangeKind::Add, "x", 7),
             version(3, PathChangeKind::Remove, "y", 7),
         ];
-        let diffs = version_diffs(&all, today(), (0, 7.5));
+        let diffs = version_diffs(&all, today(), (0, StudyTime::from_minutes(450)));
         assert_eq!(diffs[0].meta, "today · built from your gap");
         assert_eq!(diffs[1].meta, "today · you added x on the gap page");
         assert_eq!(
@@ -193,6 +202,11 @@ pub(crate) mod tests {
         assert_eq!(diffs[2].lines, ["A line"]);
         let mut bare = all[2].clone();
         bare.diff.kept.clear();
-        assert_eq!(version_diffs(&[bare], today(), (0, 7.5))[0].rows.len(), 1);
+        assert_eq!(
+            version_diffs(&[bare], today(), (0, StudyTime::from_minutes(450)))[0]
+                .rows
+                .len(),
+            1
+        );
     }
 }

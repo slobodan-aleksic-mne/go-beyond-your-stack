@@ -2,6 +2,7 @@
 //! what the last finished step did, the level check, the version history and the stats.
 
 use crate::domain::SkillId;
+use crate::domain::stack_plan::Trail;
 use crate::domain::stack_plan::steps::Step;
 
 pub mod change;
@@ -61,12 +62,12 @@ pub struct Stats {
     pub xp_total: u32,
 }
 
-/// The numbers after `done` of `steps`.
+/// The numbers of `trail`.
 #[must_use]
-pub fn stats_of(steps: &[Step], done: usize) -> Stats {
+pub fn stats_of(trail: &Trail) -> Stats {
     let hours = |s: &[Step]| s.iter().map(|x| u32::from(x.hours)).sum::<u32>();
     let xp = |s: &[Step]| s.iter().map(Step::xp).sum::<u32>();
-    let finished = &steps[..done.min(steps.len())];
+    let (finished, steps) = (trail.finished(), trail.all());
     Stats {
         steps_done: finished.len(),
         steps_total: steps.len(),
@@ -76,12 +77,6 @@ pub fn stats_of(steps: &[Step], done: usize) -> Stats {
     }
 }
 
-/// `part` of `whole` in percent, rounded.
-#[must_use]
-pub fn percent(part: u64, whole: u64) -> u32 {
-    u32::try_from((part * 100 + whole / 2).checked_div(whole).unwrap_or(0)).unwrap_or(100)
-}
-
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
@@ -89,16 +84,9 @@ pub(crate) mod tests {
 
     #[test]
     fn stats_count_the_finished_steps_and_their_xp() {
-        let steps = sample();
-        let s = stats_of(&steps, 2);
+        let s = stats_of(&Trail::new(sample(), 2));
         assert_eq!((s.steps_done, s.steps_total), (2, 5));
         assert_eq!(s.hours_text, "16 of 32 h");
         assert_eq!((s.xp_earned, s.xp_total), (160, 320));
-        assert_eq!(stats_of(&steps, 99).steps_done, 5, "never past the end");
-    }
-
-    #[test]
-    fn percent_rounds_and_survives_an_empty_whole() {
-        assert_eq!((percent(1, 3), percent(2, 3), percent(0, 0)), (33, 67, 0));
     }
 }

@@ -81,15 +81,16 @@ impl DemoJourney {
         let added = added.ok_or(ServiceError::NotFound("demo skill"))?.skill_id;
         self.gap.delete(ANA, added, None).await?;
         self.paths.create(ANA).await?;
-        let steps = self.journeys.open(ANA).await?.steps;
+        let trail = self.journeys.open(ANA).await?.trail;
         let done = &self.journeys.completions;
-        for (step, level) in steps.iter().zip(ANA_DONE) {
+        for (step, level) in trail.all().iter().zip(ANA_DONE) {
             self.tick(step.skill_id, 3).await?;
             self.completions.create(ANA, step.skill_id).await?;
             done.set_level(ANA, step.skill_id, level).await?;
         }
-        self.tick(steps[ANA_DONE.len()].skill_id, ANA_TICKED)
-            .await?;
+        let next = trail.all().get(ANA_DONE.len());
+        let next = next.ok_or(ServiceError::NotFound("demo step"))?;
+        self.tick(next.skill_id, ANA_TICKED).await?;
         self.gap.create(ANA, &GapAdd::Skill(added), None).await?;
         for version in self.paths.list(ANA).await? {
             self.paths.see(ANA, version.id).await?;

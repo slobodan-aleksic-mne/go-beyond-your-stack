@@ -7,21 +7,10 @@ use std::collections::HashSet;
 use super::owned::{with_known, without_owned};
 use super::why::order_why;
 use super::{PlanSkill, StackPlan};
-use crate::domain::SkillId;
+use crate::domain::{SkillId, percent};
 
 /// The skills the user has, by id.
 pub type Have = HashSet<SkillId>;
-
-/// Percent of `part` in `whole`, rounded, at most 100.
-pub(crate) fn percent(part: f64, whole: f64) -> u8 {
-    if whole <= 0.0 {
-        return 0;
-    }
-    // A share of hours or steps: 0–100.
-    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
-    let share = (part * 100.0 / whole).round().min(100.0) as u8;
-    share
-}
 
 /// `skill` with nothing carried over.
 fn without_carry(skill: &PlanSkill, all: &[PlanSkill]) -> PlanSkill {
@@ -52,11 +41,7 @@ pub fn for_user(plan: &StackPlan, have: &Have) -> StackPlan {
         })
         .collect();
     let kept = skills.iter().filter(|s| s.carry.is_some()).count();
-    #[allow(clippy::cast_precision_loss)]
-    let head_start = percent(
-        f64::from(plan.head_start) * kept as f64,
-        100.0 * carries as f64,
-    );
+    let head_start = percent(usize::from(plan.head_start) * kept, 100 * carries);
     StackPlan {
         head_start,
         skills,

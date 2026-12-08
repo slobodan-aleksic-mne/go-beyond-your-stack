@@ -18,7 +18,10 @@ pub mod owned;
 pub mod role;
 pub mod states;
 pub mod steps;
+pub mod trail;
 pub mod why;
+
+pub use trail::Trail;
 
 pub use content::{
     Capstone, Carry, CodePair, CodeSample, Exercise, KnownSkill, PlanBadge, PlanExtra, Resource,

@@ -1,11 +1,8 @@
 //! A plan as path steps: the skills in order, the capstone after every Tier 2 skill, and skills
 //! added after the path was finished after it.
 
-use std::collections::HashMap;
-use std::hash::BuildHasher;
-
 use super::{PlanSkill, StackPlan};
-use crate::domain::SkillId;
+use crate::domain::{SkillId, StudyTime};
 
 /// XP per study hour.
 pub const XP_PER_HOUR: u32 = 10;
@@ -34,6 +31,12 @@ pub struct Step {
 }
 
 impl Step {
+    /// Its study time.
+    #[must_use]
+    pub fn time(&self) -> StudyTime {
+        StudyTime::from_hours(u32::from(self.hours))
+    }
+
     /// XP the step gives.
     #[must_use]
     pub fn xp(&self) -> u32 {
@@ -81,15 +84,6 @@ pub fn steps_of(plan: &StackPlan) -> Vec<Step> {
         .collect()
 }
 
-/// How many steps are done: the leading steps whose skill reached the step's target.
-#[must_use]
-pub fn done_count<S: BuildHasher>(steps: &[Step], reached: &HashMap<SkillId, u8, S>) -> usize {
-    steps
-        .iter()
-        .take_while(|s| reached.get(&s.skill_id).is_some_and(|l| *l >= s.target))
-        .count()
-}
-
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
@@ -117,21 +111,5 @@ pub(crate) mod tests {
             (3, 0, true)
         );
         assert_eq!(steps[0].xp(), 80);
-    }
-
-    #[test]
-    fn steps_are_done_while_the_level_reached_meets_their_target() {
-        let steps = sample();
-        let reached = HashMap::from([
-            (steps[0].skill_id, 3),
-            (steps[1].skill_id, 2),
-            (steps[2].skill_id, 5),
-        ]);
-        assert_eq!(
-            done_count(&steps, &reached),
-            1,
-            "b is below its target, so c waits"
-        );
-        assert_eq!(done_count(&steps, &HashMap::new()), 0);
     }
 }

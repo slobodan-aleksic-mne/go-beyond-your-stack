@@ -2,6 +2,7 @@
 //! grows when a skill is learned for a role or project, and a skill is in the gap once.
 
 use crate::domain::SkillId;
+use crate::domain::stack_plan::Trail;
 use crate::domain::stack_plan::fit::Have;
 use crate::domain::stack_plan::steps::Step;
 
@@ -35,9 +36,7 @@ pub enum GapEditError {
 #[derive(Debug, Clone, Copy)]
 pub struct GapState<'a> {
     /// The steps, capstone included.
-    pub steps: &'a [Step],
-    /// Leading steps done.
-    pub done: usize,
+    pub trail: &'a Trail,
     /// The path is built.
     pub built: bool,
     /// What the user knows (profile and other finished paths).
@@ -58,25 +57,22 @@ impl GapState<'_> {
     /// Every step is done.
     #[must_use]
     pub fn is_complete(&self) -> bool {
-        self.built && self.done >= self.steps.len()
+        self.built && self.trail.is_complete()
     }
 
     /// The name of the step `skill` removes; refused for a finished step, the last skill or a
     /// complete path.
     pub fn remove(&self, skill: SkillId) -> Result<String, GapEditError> {
-        let at = self
-            .steps
-            .iter()
-            .position(|s| s.skill_id == skill && s.skill.is_some())
-            .ok_or(GapEditError::NotInGap)?;
-        let step = &self.steps[at];
+        let is_it = |s: &&Step| s.skill_id == skill && s.skill.is_some();
+        let steps = self.trail.all();
+        let step = (steps.iter().find(is_it)).ok_or(GapEditError::NotInGap)?;
         if self.is_complete() {
             return Err(GapEditError::Complete);
         }
-        if self.built && at < self.done {
+        if self.built && self.trail.finished().iter().any(|s| is_it(&s)) {
             return Err(GapEditError::Finished(step.short.clone()));
         }
-        if self.steps.iter().filter(|s| s.skill.is_some()).count() <= 1 {
+        if steps.iter().filter(|s| s.skill.is_some()).count() <= 1 {
             return Err(GapEditError::LastSkill);
         }
         Ok(step.name.clone())
@@ -85,7 +81,7 @@ impl GapState<'_> {
     /// Whether adding `skill` (named `name`) goes after the capstone; refused when it is a step
     /// already, or on a complete path unless it is learned for a role or project (`extend`).
     pub fn add(&self, skill: SkillId, name: &str, extend: bool) -> Result<bool, GapEditError> {
-        if self.steps.iter().any(|s| s.skill_id == skill) {
+        if self.trail.all().iter().any(|s| s.skill_id == skill) {
             return Err(GapEditError::AlreadyIn(name.to_owned()));
         }
         if self.have.contains(&skill) {
