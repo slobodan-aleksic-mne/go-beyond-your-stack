@@ -8,10 +8,9 @@ RUN npm ci
 COPY frontend/ ./
 RUN npm run build
 
-# 2. Backend (uses committed .sqlx/ data, so no database is needed at build time)
+# 2. Backend (no query! macros, so no database is needed at build time)
 FROM rust:1-bookworm AS api
 WORKDIR /app
-ENV SQLX_OFFLINE=true
 COPY backend/ ./
 RUN cargo build --release --locked
 

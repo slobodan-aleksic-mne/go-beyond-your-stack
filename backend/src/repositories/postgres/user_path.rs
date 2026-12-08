@@ -30,8 +30,6 @@ impl PgUserPathRepository {
     }
 }
 
-/// Saves `path` as the goal's next version inside `tx`, which holds the user's lock; a
-/// version other than `expected` saved meanwhile is a conflict.
 /// The goal's latest version number; a conflict unless it is `expected`.
 pub(super) async fn check_version(
     tx: &mut Transaction<'static, Postgres>,
