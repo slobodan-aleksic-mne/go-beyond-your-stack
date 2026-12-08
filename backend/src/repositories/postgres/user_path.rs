@@ -51,16 +51,17 @@ pub(super) async fn check_version(
 /// A `user_paths` row.
 type PathRow = (Uuid, Uuid, i32, Json<PathDiff>, bool, DateTime<Utc>);
 
-/// A row as a version.
-fn version((id, goal, number, Json(diff), is_change_seen, created_at): PathRow) -> UserPath {
-    UserPath {
+/// A row as a version; a negative number is corrupt data.
+fn version(row: PathRow) -> Result<UserPath, RepoError> {
+    let (id, goal, number, Json(diff), is_change_seen, created_at) = row;
+    Ok(UserPath {
         id: UserPathId(id),
         goal: UserGoalId(goal),
-        number: u32::try_from(number).unwrap_or(0),
+        number: u32::try_from(number).map_err(|e| RepoError::Corrupt(e.to_string()))?,
         diff,
         is_change_seen,
         created_at,
-    }
+    })
 }
 
 #[async_trait]
@@ -73,7 +74,7 @@ impl UserPathRepository for PgUserPathRepository {
         .bind(goal.0)
         .fetch_all(&self.pool)
         .await?;
-        Ok(rows.into_iter().map(version).collect())
+        rows.into_iter().map(version).collect()
     }
 
     async fn steps(&self, path: UserPathId) -> Result<Vec<SkillId>, RepoError> {
@@ -95,8 +96,9 @@ impl UserPathRepository for PgUserPathRepository {
         .bind(id.0)
         .fetch_one(&mut *tx)
         .await?;
+        let saved = version(row)?;
         tx.commit().await?;
-        Ok(version(row))
+        Ok(saved)
     }
 
     async fn see(&self, user: UserId, path: UserPathId) -> Result<(), RepoError> {
@@ -118,6 +120,16 @@ impl UserPathRepository for PgUserPathRepository {
 mod tests {
     use super::*;
     use crate::repositories::postgres::testing::{journey, path};
+
+    #[test]
+    fn a_negative_version_number_is_corrupt_data() {
+        let row = |number| {
+            let diff = Json(path(SkillId(Uuid::nil())).diff);
+            (Uuid::nil(), Uuid::nil(), number, diff, false, Utc::now())
+        };
+        assert_eq!(version(row(2)).unwrap().number, 2);
+        assert!(matches!(version(row(-1)), Err(RepoError::Corrupt(_))));
+    }
 
     #[sqlx::test]
     async fn the_first_version_is_saved_once_and_its_change_can_be_seen(pool: PgPool) {
