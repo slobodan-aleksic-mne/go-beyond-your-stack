@@ -83,15 +83,16 @@ mod tests {
     use crate::domain::stack_plan::steps::steps_of;
     use crate::domain::stack_plan::tests::{plan, skill};
 
-    /// a (tier 1) → b → c, the capstone, then a step after it.
+    /// a (tier 1) → b → c, d (needs nothing), then the capstone.
     fn sample() -> StackPlan {
         let mut a = skill("a", &[]);
         a.tier = 1;
-        let late = crate::domain::stack_plan::PlanSkill {
-            after_capstone: true,
-            ..skill("late", &[])
-        };
-        plan(vec![a, skill("b", &["a"]), late, skill("c", &["b"])])
+        plan(vec![
+            a,
+            skill("b", &["a"]),
+            skill("c", &["b"]),
+            skill("d", &[]),
+        ])
     }
 
     #[test]
@@ -106,9 +107,9 @@ mod tests {
         assert!(b.meta.starts_with("Tier 2 · Core"));
         assert_eq!(b.pill, "In progress");
         assert_eq!(b.why, "Its prerequisites (a) are done. ");
-        let cap = next_step(&p, &at(3, false)).unwrap();
+        let cap = next_step(&p, &at(4, false)).unwrap();
         assert_eq!(cap.meta, "Capstone · build it end to end");
-        assert_eq!(cap.why, "Its prerequisites (b, c) are done. Together");
+        assert_eq!(cap.why, "Its prerequisites (b, c, d) are done. Together");
         assert_eq!((cap.prompt.as_str(), cap.items.len()), ("Ship it", 1));
         assert_eq!(next_step(&p, &at(5, false)), None);
     }
@@ -123,8 +124,8 @@ mod tests {
             [
                 "Unlocks after a · 8 h",
                 "Unlocks after b · 8 h",
+                "Waiting · step 4 · 8 h",
                 "Capstone · unlocks after all tier 2 steps",
-                "Waiting · step 5 · 8 h",
             ]
         );
         assert_eq!(after_steps(&at(5)), []);

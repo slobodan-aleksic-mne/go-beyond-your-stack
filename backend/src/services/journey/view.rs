@@ -3,6 +3,7 @@
 
 use crate::domain::graph::SkillGraph;
 use crate::domain::project_skill::ProjectSkill;
+use crate::domain::skill_completion::{GoalFinish, finished_project};
 use crate::domain::stack_catalog::{StackCatalog, goal_label};
 use crate::domain::stack_plan::{StackPlan, Trail};
 use crate::domain::user_gap_item::GapState;
@@ -87,6 +88,15 @@ impl Journey {
         let tier = self.tier.map(StackDistance::as_str);
         let plan = edited(&self.base, &self.have, &edits, &self.graph, tier);
         Trail::reached(steps_of(&plan), &self.reached)
+    }
+
+    /// The goal's end in `year`, when every step of `after` is done.
+    #[must_use]
+    pub fn finish(&self, after: &Trail, year: u16) -> Option<GoalFinish> {
+        after.is_complete().then(|| GoalFinish {
+            goal: self.goal.id,
+            project: finished_project(&self.goal.goal, after.all(), year),
+        })
     }
 
     /// The steps' states as the gap and path show them. Steps finished on another goal's path

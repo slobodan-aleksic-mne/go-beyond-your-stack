@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "SELECT g.skill_id, s.name, g.status, g.after_capstone, g.user_custom_skill_draft_id,\n                 CASE WHEN g.source IN ('ai', 'fallback') THEN g.reason END AS suggested_for\n             FROM user_gap_items g JOIN skills s ON s.id = g.skill_id\n             WHERE g.user_goal_id = $1 AND g.status IN ('removed', 'approved')\n             ORDER BY g.created_at, g.id",
+  "query": "SELECT g.skill_id, s.name, g.status, g.user_custom_skill_draft_id,\n                 CASE WHEN g.source IN ('ai', 'fallback') THEN g.reason END AS suggested_for\n             FROM user_gap_items g JOIN skills s ON s.id = g.skill_id\n             WHERE g.user_goal_id = $1 AND g.status IN ('removed', 'approved')\n             ORDER BY g.created_at, g.id",
   "describe": {
     "columns": [
       {
@@ -38,17 +38,6 @@
       },
       {
         "ordinal": 3,
-        "name": "after_capstone",
-        "type_info": "Bool",
-        "origin": {
-          "Table": {
-            "table": "user_gap_items",
-            "name": "after_capstone"
-          }
-        }
-      },
-      {
-        "ordinal": 4,
         "name": "user_custom_skill_draft_id",
         "type_info": "Uuid",
         "origin": {
@@ -59,7 +48,7 @@
         }
       },
       {
-        "ordinal": 5,
+        "ordinal": 4,
         "name": "suggested_for",
         "type_info": "Text",
         "origin": "Expression"
@@ -74,10 +63,9 @@
       false,
       false,
       false,
-      false,
       true,
       null
     ]
   },
-  "hash": "c7132430f1b1e29964d68b7072e06cf4e5371409915288c8c12043367d11106d"
+  "hash": "879ea1b84a1e0d0067a3c516bbf5ef8f817d49041415d63cbd641a382e3e9196"
 }

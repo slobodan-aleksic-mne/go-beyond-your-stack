@@ -93,7 +93,7 @@ mod tests {
         let at = |done| states_of(&Trail::new(sample(), done), false);
         assert_eq!(level_check(&at(0), None, QuizOffer::Ai), None);
         assert_eq!(
-            level_check(&at(4), None, QuizOffer::Ai),
+            level_check(&at(5), None, QuizOffer::Ai),
             None,
             "the capstone has no level"
         );

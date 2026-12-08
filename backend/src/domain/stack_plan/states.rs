@@ -105,12 +105,12 @@ mod tests {
         assert_eq!(states[2].lock_note.as_deref(), Some("Unlocks after b"));
         assert_eq!(
             states[3].lock_note.as_deref(),
-            Some("Unlocks after all Tier 2 steps")
+            Some("Waiting · step 4"),
+            "no open need: only its turn"
         );
         assert_eq!(
             states[4].lock_note.as_deref(),
-            Some("Waiting · step 5"),
-            "no open need: only its turn"
+            Some("Unlocks after all Tier 2 steps")
         );
         assert_eq!(states_of(&trail, true)[1].status, StepStatus::InProgress);
     }

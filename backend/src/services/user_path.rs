@@ -4,7 +4,6 @@
 use std::sync::Arc;
 
 use crate::domain::UserId;
-use crate::domain::skill_completion::{GoalFinish, finished_project};
 use crate::domain::stack_plan::edits::GapEdit;
 use crate::domain::user_gap_item::GapMove;
 use crate::domain::user_path::{first_version, next_version};
@@ -64,9 +63,7 @@ impl UserPathService {
         }
         let after = journey.trail_after(edits);
         let mut path = next_version(journey.trail.all(), &after, change, name, journey.per_week);
-        path.finish = after.is_complete().then(|| GoalFinish {
-            project: finished_project(&journey.goal.goal, after.all(), self.clock.this_year()),
-        });
+        path.finish = journey.finish(&after, self.clock.this_year());
         let version = journey.version();
         self.journeys
             .gap_items

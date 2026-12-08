@@ -47,7 +47,6 @@ fn placed(plan: &StackPlan, graph: &SkillGraph, skill: SkillId, name: &str) -> P
     let added = AddedSkill {
         skill_id: skill,
         name: name.to_owned(),
-        after_capstone: false,
         reason: None,
         custom: None,
     };

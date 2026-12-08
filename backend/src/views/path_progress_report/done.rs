@@ -109,16 +109,15 @@ mod tests {
         let set = done_banner(&at(1), Some(4), Some("New")).unwrap();
         assert!(set.text.starts_with("Level set to 4."));
         assert_eq!(set.badge.as_deref(), Some("Badge earned: New"));
-        let cap = done_banner(&at(4), None, None).unwrap();
-        assert_eq!(cap.title, "Build it is done");
         let last = done_banner(&at(5), None, None).unwrap();
+        assert_eq!(last.title, "Build it is done");
         assert!(last.text.ends_with("your path is complete."));
     }
 
     #[test]
     fn level_changes_are_the_levels_set_for_finished_skills() {
-        let s = at(4);
-        let levels: HashMap<SkillId, u8> = [(s[0].step.skill_id, 4), (s[3].step.skill_id, 5)]
+        let s = at(5);
+        let levels: HashMap<SkillId, u8> = [(s[0].step.skill_id, 4), (s[4].step.skill_id, 5)]
             .into_iter()
             .collect();
         let changes = level_changes(&s, &levels);

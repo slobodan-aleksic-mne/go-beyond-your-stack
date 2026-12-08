@@ -110,7 +110,7 @@ mod tests {
 
     #[test]
     fn only_the_capstone_left_has_no_week_plan() {
-        let states = states_of(&Trail::new(sample()[..4].to_vec(), 3), false);
+        let states = states_of(&Trail::new(sample(), 4), false);
         assert_eq!(week_plan(&states, StudyTime::from_hours(10)), None);
     }
 }

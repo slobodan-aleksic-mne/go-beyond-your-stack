@@ -126,9 +126,9 @@ mod tests {
         let steps = sample();
         let first = first_version(&steps);
         assert_eq!(first.diff.change, PathChangeKind::First);
-        assert_eq!(first.diff.names, "a, b, c, the capstone, late");
+        assert_eq!(first.diff.names, "a, b, c, d, the capstone");
         assert_eq!(first.diff.hours, i32::try_from(hours_of(&steps)).unwrap());
-        assert_eq!(first.steps[3].why, "Brings every step together.");
+        assert_eq!(first.steps[4].why, "Brings every step together.");
         assert_eq!(
             (signed_hours(6), signed_hours(-4)),
             ("+6 h".into(), "−4 h".into())
@@ -148,7 +148,7 @@ mod tests {
         assert_eq!(lines(0)[0], "Nothing finished yet, so nothing is lost");
         assert_eq!(lines(1)[0], "Your 1 finished step stays done");
         assert_eq!(lines(2)[0], "Your 2 finished steps stay done");
-        assert_eq!(lines(2)[2], "Next step: Build it");
+        assert_eq!(lines(3)[2], "Next step: Build it");
         assert!(lines(2)[1].contains(" h left, about "));
         assert!(lines(4)[1].ends_with(" · nothing left to learn"));
         assert_eq!(lines(4)[2], "Every step is done");

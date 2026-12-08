@@ -141,11 +141,11 @@ mod tests {
             open[0]
         );
         assert!(open[1].starts_with("Locked · 8 h"));
-        assert_eq!(open[3], "Locked");
+        assert_eq!(open[4], "Locked");
         assert!(lines(0, true)[0].starts_with("In progress"));
         let all = lines(5, false);
         assert!(all[0].starts_with("Done · 8 h · 80 XP"));
-        assert_eq!(all[3], "Done");
+        assert_eq!(all[4], "Done");
     }
 
     #[test]

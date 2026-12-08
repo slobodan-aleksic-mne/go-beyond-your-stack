@@ -99,9 +99,6 @@ pub struct PlanSkill {
     /// Added by the user on the gap page.
     #[serde(skip)]
     pub added: bool,
-    /// Added after the path was finished: its step follows the capstone.
-    #[serde(skip)]
-    pub after_capstone: bool,
 }
 
 /// A hand-written plan, as `seed/stack_plans.json` holds it.

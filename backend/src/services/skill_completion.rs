@@ -1,11 +1,10 @@
 //! `SkillCompletionService`: marking the current step done (route 58). It changes progress,
-//! never the level. The last step finishes the goal; a role or project goal then joins the
-//! profile's projects.
+//! never the level. The last step finishes the goal in the same save; a role or project goal
+//! then joins the profile's projects.
 
 use std::sync::Arc;
 
 use crate::domain::skill_checklist_item::{CompletionError, checklist, items_of, may_complete};
-use crate::domain::skill_completion::finished_project;
 use crate::domain::stack_plan::Trail;
 use crate::domain::validation::FieldErrors;
 use crate::domain::{SkillId, UserId};
@@ -51,20 +50,14 @@ impl SkillCompletionService {
                     ServiceError::Invalid(errors)
                 }
             })?;
-        completions
-            .complete(user, skill, step.target.max(1))
-            .await?;
+        let level = step.target.max(1);
         // A later step may be done already, on another goal's path.
         let mut reached = journey.reached.clone();
-        reached.insert(skill, step.target.max(1));
-        if !Trail::reached(trail.all().to_vec(), &reached).is_complete() {
-            return Ok(());
-        }
-        let year = self.clock.this_year();
-        let project = finished_project(&journey.goal.goal, trail.all(), year);
-        let goals = &self.journeys.goals;
-        goals
-            .finish(user, journey.goal.id, project.as_ref())
+        reached.insert(skill, level);
+        let after = Trail::reached(trail.all().to_vec(), &reached);
+        let finish = journey.finish(&after, self.clock.this_year());
+        completions
+            .complete(user, skill, level, finish.as_ref())
             .await?;
         Ok(())
     }

@@ -14,9 +14,9 @@ mod insert;
 
 use crate::domain::project_skill::GoalStart;
 use crate::domain::user_goal::UnknownGoalKind;
-use crate::domain::{GoalKind, NewGoal, UserGoal, UserGoalId, UserId, UserProject};
+use crate::domain::{GoalKind, NewGoal, UserGoal, UserGoalId, UserId};
 use crate::ports::{RepoError, UserGoalRepository};
-pub(super) use finish::finish_in;
+pub(super) use finish::finish;
 pub(super) use guard::own_goal;
 pub(super) use insert::insert_goal;
 use insert::insert_suggestions;
@@ -136,20 +136,14 @@ impl UserGoalRepository for PgUserGoalRepository {
         tx.commit().await?;
         goal(row)
     }
-
-    async fn finish(
-        &self,
-        user: UserId,
-        goal: UserGoalId,
-        project: Option<&UserProject>,
-    ) -> Result<(), RepoError> {
-        finish::finish(&self.pool, user, goal, project).await
-    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::domain::skill_completion::GoalFinish;
+    use crate::ports::SkillCompletionRepository;
+    use crate::repositories::postgres::PgSkillCompletionRepository;
     use crate::repositories::postgres::testing::{journey, stack_goal};
 
     #[test]
@@ -160,11 +154,14 @@ mod tests {
 
     #[sqlx::test]
     async fn a_finished_goal_stays_finished_and_a_new_choice_is_a_new_goal(pool: PgPool) {
-        let (user, goal, _) = journey(&pool).await;
+        let (user, goal, skill) = journey(&pool).await;
+        let steps = PgSkillCompletionRepository::new(pool.clone());
         let repo = PgUserGoalRepository::new(pool);
-        repo.finish(user, goal, None).await.unwrap();
+        let project = None;
+        let end = GoalFinish { goal, project };
+        steps.complete(user, skill, 3, Some(&end)).await.unwrap();
         let finished = repo.list(user).await.unwrap()[0].finished_at;
-        repo.finish(user, goal, None).await.unwrap();
+        steps.complete(user, skill, 3, Some(&end)).await.unwrap();
         assert_eq!(repo.list(user).await.unwrap()[0].finished_at, finished);
         assert!(finished.is_some());
         let again = repo.choose(user, &stack_goal("elixir")).await.unwrap();

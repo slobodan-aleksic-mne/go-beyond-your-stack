@@ -66,7 +66,7 @@ pub async fn skill_id(pool: &PgPool, name: &str) -> String {
 pub async fn finish_step(pool: &PgPool, url: &str, skill: &str) {
     let user = UserId(url.rsplit('/').next().unwrap().parse().unwrap());
     PgSkillCompletionRepository::new(pool.clone())
-        .complete(user, SkillId(skill.parse().unwrap()), 5)
+        .complete(user, SkillId(skill.parse().unwrap()), 5, None)
         .await
         .unwrap();
 }

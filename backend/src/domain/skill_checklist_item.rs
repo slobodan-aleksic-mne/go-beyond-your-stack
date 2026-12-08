@@ -105,7 +105,7 @@ mod tests {
     fn the_capstone_takes_the_plan_items() {
         let p = plan(Vec::new());
         let steps = sample();
-        assert_eq!(items_of(&p, &steps[3]), ["It runs"]);
+        assert_eq!(items_of(&p, &steps[4]), ["It runs"]);
         assert_eq!(
             items_of(&p, &steps[0]),
             steps[0].skill.as_ref().unwrap().exercise.items

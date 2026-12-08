@@ -79,7 +79,6 @@ impl UserGapItemService {
             edits.push(GapEdit::Add(Box::new(AddedSkill {
                 skill_id: id,
                 name: label,
-                after_capstone: false,
                 reason: (journey.suggestions.iter())
                     .find(|s| s.skill_id == id)
                     .map(|s| s.reason.clone()),

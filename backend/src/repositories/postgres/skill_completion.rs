@@ -7,7 +7,9 @@ use chrono::NaiveDate;
 use sqlx::PgPool;
 use uuid::Uuid;
 
+use super::user_goal::finish;
 use super::{begin_write, small};
+use crate::domain::skill_completion::GoalFinish;
 use crate::domain::{SkillId, UserId};
 use crate::ports::{RepoError, SkillCompletionRepository};
 
@@ -72,7 +74,13 @@ impl SkillCompletionRepository for PgSkillCompletionRepository {
         Ok(())
     }
 
-    async fn complete(&self, user: UserId, skill: SkillId, level: u8) -> Result<(), RepoError> {
+    async fn complete(
+        &self,
+        user: UserId,
+        skill: SkillId,
+        level: u8,
+        end: Option<&GoalFinish>,
+    ) -> Result<(), RepoError> {
         let mut tx = begin_write(&self.pool, user).await?;
         sqlx::query!(
             "INSERT INTO skill_completions (user_id, skill_id, level_reached, done_at)
@@ -86,6 +94,9 @@ impl SkillCompletionRepository for PgSkillCompletionRepository {
         )
         .execute(&mut *tx)
         .await?;
+        if let Some(end) = end {
+            finish(&mut tx, user, end).await?;
+        }
         tx.commit().await?;
         Ok(())
     }
@@ -149,14 +160,17 @@ impl SkillCompletionRepository for PgSkillCompletionRepository {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::domain::{Span, UserProject, UserProjectId};
+    use crate::ports::UserGoalRepository;
+    use crate::repositories::postgres::PgUserGoalRepository;
     use crate::repositories::postgres::testing::journey;
 
     #[sqlx::test]
     async fn levels_only_rise_and_items_tick_and_untick(pool: PgPool) {
         let (user, _, skill) = journey(&pool).await;
         let repo = PgSkillCompletionRepository::new(pool);
-        repo.complete(user, skill, 4).await.unwrap();
-        repo.complete(user, skill, 2).await.unwrap();
+        repo.complete(user, skill, 4, None).await.unwrap();
+        repo.complete(user, skill, 2, None).await.unwrap();
         assert_eq!(repo.reached(user).await.unwrap()[&skill], 4);
         for item in [2, 0, 2] {
             repo.tick(user, skill, item, true).await.unwrap();
@@ -168,5 +182,35 @@ mod tests {
             small(-1).map_err(|e| matches!(e, RepoError::Corrupt(_))),
             Err(true)
         );
+    }
+
+    #[sqlx::test]
+    async fn the_last_step_and_the_goals_end_are_saved_together_or_not_at_all(pool: PgPool) {
+        let (user, goal, skill) = journey(&pool).await;
+        let repo = PgSkillCompletionRepository::new(pool.clone());
+        let goals = PgUserGoalRepository::new(pool);
+        let end = |skills| GoalFinish {
+            goal,
+            project: Some(UserProject {
+                id: UserProjectId::new(),
+                role: None,
+                name: "Chat app".into(),
+                summary: String::new(),
+                span: Span {
+                    start: 2026,
+                    end: Some(2026),
+                },
+                skills,
+            }),
+        };
+        let broken = end(vec![SkillId(Uuid::nil())]);
+        let failed = repo.complete(user, skill, 3, Some(&broken)).await;
+        assert!(failed.is_err(), "the project links an unknown skill");
+        assert!(repo.reached(user).await.unwrap().is_empty(), "rolled back");
+        assert_eq!(goals.list(user).await.unwrap()[0].finished_at, None);
+        let good = end(vec![skill]);
+        repo.complete(user, skill, 3, Some(&good)).await.unwrap();
+        assert_eq!(repo.reached(user).await.unwrap()[&skill], 3);
+        assert!(goals.list(user).await.unwrap()[0].finished_at.is_some());
     }
 }
