@@ -11,6 +11,7 @@ the last day, while the submission was being prepared.
 | `subagent-01-*`, `subagent-18-*` | `ui-reviewer`: the app reviewed in a real browser, early and at the end |
 | `subagent-02-*` to `subagent-17-*` | `reviewer`: code reviews, most of them before a commit |
 | `subagent-19-*` | `reviewer`: the guard of the user routes |
+| `subagent-20-*` | `reviewer`: the last Rust refactor |
 
 **What to look at first:** `session-01-2026-12-07.md` from 11:05 UTC, where the API and naming rules were
 agreed step by step before any backend code, and the `reviewer` logs next to the commits that followed.
