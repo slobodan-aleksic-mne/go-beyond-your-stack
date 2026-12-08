@@ -75,11 +75,11 @@ impl UserGapItemService {
                 edits.push(GapEdit::Restore(id));
                 continue;
             }
-            let after_capstone = state.add(id, &label, false).map_err(refused)?;
+            state.add(id, &label).map_err(refused)?;
             edits.push(GapEdit::Add(Box::new(AddedSkill {
                 skill_id: id,
                 name: label,
-                after_capstone,
+                after_capstone: false,
                 reason: (journey.suggestions.iter())
                     .find(|s| s.skill_id == id)
                     .map(|s| s.reason.clone()),

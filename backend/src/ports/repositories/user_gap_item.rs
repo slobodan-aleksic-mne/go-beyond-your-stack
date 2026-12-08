@@ -16,8 +16,8 @@ pub trait UserGapItemRepository: Send + Sync + std::fmt::Debug {
     /// The skills suggested for the goal's project, with their review, in the order suggested.
     async fn suggestions(&self, goal: UserGoalId) -> Result<Vec<ProjectSkill>, RepoError>;
 
-    /// Saves `edits` in order, and with a built path the next version (`path`), in one
-    /// transaction. A conflict when the goal's latest version is not `expected` (0 before the
+    /// Saves `edits` in order, and with a built path the next version (`path`) and the
+    /// goal's end when that version finishes it, in one transaction. A conflict when the goal's latest version is not `expected` (0 before the
     /// path is built) or the goal is no longer active; `NotFound` for another user's goal.
     async fn save(
         &self,

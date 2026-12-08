@@ -45,6 +45,7 @@ pub fn first_version(steps: &[Step]) -> NewPath {
             lines: Vec::new(),
             place: "on the gap page".into(),
         },
+        finish: None,
     }
 }
 
@@ -82,6 +83,12 @@ pub fn next_version(
         1 => "Your 1 finished step stays done".to_owned(),
         n => format!("Your {n} finished steps stay done"),
     };
+    let time = if after.is_complete() {
+        "nothing left to learn".to_owned()
+    } else {
+        let weeks = weeks_text(StudyTime::from_hours(left), per_week);
+        format!("{left} h left, {weeks}")
+    };
     let next = after.current().map_or_else(
         || "Every step is done".to_owned(),
         |s| format!("Next step: {}", s.name),
@@ -99,16 +106,13 @@ pub fn next_version(
             kept,
             lines: vec![
                 first,
-                format!(
-                    "{} · {left} h left, {}",
-                    signed_hours(hours),
-                    weeks_text(StudyTime::from_hours(left), per_week)
-                ),
+                format!("{} · {time}", signed_hours(hours)),
                 next,
                 "Your skill levels change only when you set them".into(),
             ],
             place: "on the gap page".into(),
         },
+        finish: None,
     }
 }
 
@@ -145,6 +149,8 @@ mod tests {
         assert_eq!(lines(1)[0], "Your 1 finished step stays done");
         assert_eq!(lines(2)[0], "Your 2 finished steps stay done");
         assert_eq!(lines(2)[2], "Next step: Build it");
+        assert!(lines(2)[1].contains(" h left, about "));
+        assert!(lines(4)[1].ends_with(" · nothing left to learn"));
         assert_eq!(lines(4)[2], "Every step is done");
         let add = next_version(
             &steps[1..],

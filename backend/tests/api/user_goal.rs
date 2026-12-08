@@ -177,6 +177,7 @@ async fn a_finished_goal_says_where_it_was_saved_and_offers_the_home_stack(pool:
         reason: "first".into(),
         steps: Vec::new(),
         diff,
+        finish: None,
     };
     let saved = PgUserPathRepository::new(pool.clone())
         .create(user_id, goal_id, &path)

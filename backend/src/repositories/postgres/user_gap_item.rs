@@ -9,7 +9,7 @@ mod suggestion;
 
 use super::begin_write;
 use super::user_custom_skill_draft::{by_ids, insert};
-use super::user_goal::own_goal;
+use super::user_goal::{finish_in, own_goal};
 use super::user_path::{check_version, insert_version};
 use crate::domain::project_skill::ProjectSkill;
 use crate::domain::stack_plan::edits::{AddedSkill, GapEdit, GapEdits};
@@ -137,6 +137,9 @@ impl UserGapItemRepository for PgUserGapItemRepository {
         }
         if let Some(path) = path {
             insert_version(&mut tx, user, goal, path, expected).await?;
+            if let Some(finish) = &path.finish {
+                finish_in(&mut tx, user, goal, finish.project.as_ref()).await?;
+            }
         }
         tx.commit().await?;
         Ok(())

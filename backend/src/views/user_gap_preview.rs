@@ -56,9 +56,7 @@ pub fn path_change(
             }
         ),
         version: format!("v{version} → v{}", version + 1),
-        kept: (before.finished().iter())
-            .map(|s| s.short.clone())
-            .collect(),
+        kept: (after.finished().iter()).map(|s| s.short.clone()).collect(),
         added: (after.all().iter())
             .filter(|s| !had.contains(s.id.as_str()))
             .map(|s| s.short.clone())
@@ -69,10 +67,11 @@ pub fn path_change(
             .collect(),
         hours_delta: (hours != 0).then(|| signed_hours(i32::try_from(hours).unwrap_or(0))),
         next: rest.first().map(|s| s.name.clone()),
-        ahead: format!(
-            "{} {steps} left · {left_hours} h, {}",
-            rest.len(),
-            weeks_text(StudyTime::from_hours(left_hours), per_week)
-        ),
+        ahead: if after.is_complete() {
+            "This finishes your goal".to_owned()
+        } else {
+            let weeks = weeks_text(StudyTime::from_hours(left_hours), per_week);
+            format!("{} {steps} left · {left_hours} h, {weeks}", rest.len())
+        },
     }
 }

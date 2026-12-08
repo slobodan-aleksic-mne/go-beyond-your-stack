@@ -16,6 +16,7 @@ use crate::domain::project_skill::GoalStart;
 use crate::domain::user_goal::UnknownGoalKind;
 use crate::domain::{GoalKind, NewGoal, UserGoal, UserGoalId, UserId, UserProject};
 use crate::ports::{RepoError, UserGoalRepository};
+pub(super) use finish::finish_in;
 pub(super) use guard::own_goal;
 pub(super) use insert::insert_goal;
 use insert::insert_suggestions;

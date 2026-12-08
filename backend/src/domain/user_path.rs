@@ -5,6 +5,7 @@
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 
+use crate::domain::skill_completion::GoalFinish;
 use crate::domain::{SkillId, UserGoalId, UserPathId};
 
 pub mod change;
@@ -64,6 +65,8 @@ pub struct NewPath {
     pub steps: Vec<PathStepRow>,
     /// What it meant.
     pub diff: PathDiff,
+    /// Set when it leaves nothing to learn: saving it finishes the goal.
+    pub finish: Option<GoalFinish>,
 }
 
 /// A stored version.

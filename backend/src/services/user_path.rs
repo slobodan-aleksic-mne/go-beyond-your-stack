@@ -4,10 +4,12 @@
 use std::sync::Arc;
 
 use crate::domain::UserId;
+use crate::domain::skill_completion::{GoalFinish, finished_project};
 use crate::domain::stack_plan::edits::GapEdit;
 use crate::domain::user_gap_item::GapMove;
 use crate::domain::user_path::{first_version, next_version};
 use crate::domain::{UserPath, UserPathId};
+use crate::ports::Clock;
 use crate::services::journey::{Journey, Journeys};
 use crate::services::{ServiceError, ServiceResult};
 
@@ -23,22 +25,24 @@ const NOTHING_LEFT: &str =
 #[derive(Debug)]
 pub struct UserPathService {
     journeys: Arc<Journeys>,
+    clock: Arc<dyn Clock>,
     is_ai_configured: bool,
 }
 
 impl UserPathService {
-    /// A service over the journeys; `is_ai_configured` is false when no provider can answer.
+    /// A service over the journeys and the clock; `is_ai_configured` is false when no provider can answer.
     #[must_use]
-    pub fn new(journeys: Arc<Journeys>, is_ai_configured: bool) -> Self {
+    pub fn new(journeys: Arc<Journeys>, clock: Arc<dyn Clock>, is_ai_configured: bool) -> Self {
         Self {
             journeys,
+            clock,
             is_ai_configured,
         }
     }
 
     /// Saves `edits` to the journey's gap; on a built path also the next version, checked
     /// against the version the journey was read at (409 when another was saved meanwhile).
-    /// Returns the confirmation.
+    /// An edit that leaves only finished steps finishes the goal with it. Returns the confirmation.
     pub async fn replan(
         &self,
         journey: &Journey,
@@ -58,13 +62,11 @@ impl UserPathService {
                 .await?;
             return Ok(format!("{name} {verb} your gap"));
         }
-        let path = next_version(
-            journey.trail.all(),
-            &journey.trail_after(edits),
-            change,
-            name,
-            journey.per_week,
-        );
+        let after = journey.trail_after(edits);
+        let mut path = next_version(journey.trail.all(), &after, change, name, journey.per_week);
+        path.finish = after.is_complete().then(|| GoalFinish {
+            project: finished_project(&journey.goal.goal, after.all(), self.clock.this_year()),
+        });
         let version = journey.version();
         self.journeys
             .gap_items

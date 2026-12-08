@@ -1,5 +1,5 @@
-//! What a gap edit may do: finished work stays, the gap keeps one skill, a finished path only
-//! grows when a skill is learned for a role or project, and a skill is in the gap once.
+//! What a gap edit may do: finished work stays, the gap keeps one skill, a finished path no
+//! longer changes, and a skill is in the gap once.
 
 use crate::domain::SkillId;
 use crate::domain::stack_plan::Trail;
@@ -78,19 +78,18 @@ impl GapState<'_> {
         Ok(step.name.clone())
     }
 
-    /// Whether adding `skill` (named `name`) goes after the capstone; refused when it is a step
-    /// already, or on a complete path unless it is learned for a role or project (`extend`).
-    pub fn add(&self, skill: SkillId, name: &str, extend: bool) -> Result<bool, GapEditError> {
+    /// Whether `skill` (named `name`) may join; refused when it is a step already, when the user
+    /// knows it, or on a complete path.
+    pub fn add(&self, skill: SkillId, name: &str) -> Result<(), GapEditError> {
         if self.trail.all().iter().any(|s| s.skill_id == skill) {
             return Err(GapEditError::AlreadyIn(name.to_owned()));
         }
         if self.have.contains(&skill) {
             return Err(GapEditError::AlreadyKnown(name.to_owned()));
         }
-        let complete = self.is_complete();
-        if complete && !extend {
+        if self.is_complete() {
             return Err(GapEditError::Complete);
         }
-        Ok(complete)
+        Ok(())
     }
 }

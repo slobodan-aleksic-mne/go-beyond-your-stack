@@ -311,6 +311,7 @@ pub(crate) mod testing {
             reason: "you changed your gap".into(),
             steps: vec![step],
             diff,
+            finish: None,
         }
     }
 }

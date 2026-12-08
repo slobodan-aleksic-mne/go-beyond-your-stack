@@ -6,6 +6,13 @@ use crate::domain::stack_plan::steps::Step;
 use crate::domain::validation::NAME_MAX;
 use crate::domain::{GoalKind, NewGoal, Span, UserProject, UserProjectId};
 
+/// A goal whose last open step is done.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GoalFinish {
+    /// What it adds to the profile's projects; `None` for a stack goal.
+    pub project: Option<UserProject>,
+}
+
 /// The project a finished role or project goal becomes; `None` for a stack goal.
 #[must_use]
 pub fn finished_project(goal: &NewGoal, steps: &[Step], year: u16) -> Option<UserProject> {

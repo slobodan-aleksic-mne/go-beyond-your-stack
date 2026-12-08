@@ -76,7 +76,8 @@ impl Journey {
         self.versions.last().map_or(0, |v| v.number)
     }
 
-    /// The steps the plan would have after `changes` to the gap; finished ones stay finished.
+    /// The steps the plan would have after `changes` to the gap. Finished ones stay finished, and
+    /// a step done on another goal's path counts once nothing open is left before it.
     #[must_use]
     pub fn trail_after(&self, changes: &[GapEdit]) -> Trail {
         let mut edits = self.edits.clone();
@@ -85,7 +86,7 @@ impl Journey {
         }
         let tier = self.tier.map(StackDistance::as_str);
         let plan = edited(&self.base, &self.have, &edits, &self.graph, tier);
-        Trail::new(steps_of(&plan), self.trail.done())
+        Trail::reached(steps_of(&plan), &self.reached)
     }
 
     /// The steps' states as the gap and path show them. Steps finished on another goal's path

@@ -4,8 +4,8 @@ use crate::domain::stack_plan::Trail;
 use crate::domain::stack_plan::steps::Step;
 use crate::domain::{SkillId, StudyTime};
 
-/// The study plan's hours: `(left, done_since)`. `ticked` is how many of how
-/// many exercise items of the current step are done; `finished_since` the skills finished since the plan started.
+/// The study plan's hours: `(left, done_since)`. `ticked` of `items` exercise items of the
+/// current step are done; `finished_since` are the skills finished since the plan started.
 #[must_use]
 pub fn plan_hours(
     trail: &Trail,
