@@ -30,7 +30,10 @@ def rules(root, ids):
     """(pattern, replacement) pairs, the most specific first."""
     home, user = str(Path.home()), Path.home().name
     path = r"[^\s\"'`<>|)\\,;:]*"
+    cut = "|".join(re.escape(user[:n]) for n in range(len(user) - 1, 1, -1))
     names = [n for n in re.split(r"\s+", git("user.name")) if len(n) > 2]
+    # Short forms too, from five letters on.
+    names = [n[:i] for n in names for i in range(len(n), min(len(n), 5) - 1, -1)]
     found = [
         (re.escape(root), "<repo>"),
         (rf"(/private)?/tmp/claude-{path}", "<temp>"),
@@ -43,6 +46,8 @@ def rules(root, ids):
         (r"(?i)(bearer\s+)[a-z0-9._-]{20,}", r"\1<redacted-key>"),
         *((re.escape(i), "<id>") for i in sorted(ids)),
         (rf"(?i){re.escape(user)}", "<user>"),
+        # An output cut in the middle of a path leaves only the start of the user name.
+        (rf"(?<=[/-]Users[/-])(?:{cut})(?![a-z])", "<user>"),
         *((rf"(?i)(?<![a-z]){re.escape(n)}(?![a-z])", "<name>") for n in names),
     ]
     return [(re.compile(p), r) for p, r in found]
