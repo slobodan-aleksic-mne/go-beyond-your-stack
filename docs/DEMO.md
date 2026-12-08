@@ -26,7 +26,7 @@ The video is at most 3 minutes, screen recording only. Every step below was trie
 | 2:00–2:20 | AI off | Switch the AI off in the header chip | The note is now a labelled template, the quiz becomes a level picker, everything still works | 5 |
 | 2:20–2:38 | Change goal | AI on. **Change goal** → Project: "A chat app for our support team with file uploads" → **Suggest a stack** → Elixir / Phoenix → **Review the impact** → **Approve and switch goal**. On Gap, approve a suggested skill | A project gets its own skills, each with a reason; the user decides | 1, 2, 5 |
 | 2:38–2:50 | Finished goal | The last step of a short goal (below) | A finished goal joins the profile, and the next one can start | 4 |
-| 2:50–3:00 | Extras | Dark mode, badges, a narrow window | One Rust crate, clean layers, tested | – |
+| 2:50–3:00 | Extras | The bell with a missed day (below), dark mode, badges, a narrow window | One Rust crate, clean layers, tested | – |
 
 ### The 409 conflict
 
@@ -48,6 +48,17 @@ Record this as its own clip:
 3. Recorded: finish "Build a Go CLI". The page says "Go is complete"; Gap, Path and Progress leave the
    navigation; **Choose your next goal** starts the next one.
 4. Profile → Experience → **Stacks learned** shows Go with its finish time.
+
+### The bell: a missed study day
+
+Record this as its own clip, about 5 seconds. If time is short, drop it first.
+
+1. Open the demo with **Skip to demo profile**.
+2. Run `scripts/demo-missed-day.sh`, then reload the page.
+3. Open the bell: "You missed 1 study day", with the new finish date. **Recalculate** starts the plan
+   again from today, and the notice goes away.
+
+To say: the app works this out itself, without the AI. (From Friday to Sunday it says more than one day.)
 
 ### When the AI does not answer (not in the video)
 

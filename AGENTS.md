@@ -343,7 +343,8 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   the plan started × hours a day, minus the hours done since (finished steps plus the current
   step's ticked exercise share). A whole missed day shows in the header bell with the new finish
   date; "Recalculate" (`POST …/schedule-restarts`) starts the plan again from today. A new
-  path version or goal starts it again too. To show it, set `users.plan_started_on` back two study days.
+  path version or goal starts it again too. To show it on
+  Ana, run `scripts/demo-missed-day.sh`.
 - **Resources** are curated links in the seed (`stack_plans.json`, `role_skills.json`): video, docs or
   guide. Never embed players; the LLM never picks or writes a link.
 
