@@ -50,6 +50,9 @@ cp .env.example .env          # LLM_PROVIDER=fake works with no key
 docker compose up --build     # http://localhost:8080
 ```
 
+Without a key, the AI features show built-in sample answers. Add a key to see the real lessons and
+quizzes, or watch them in the demo video.
+
 To use a real model, set in `.env` (any OpenAI-compatible API, including a local Ollama):
 
 ```
