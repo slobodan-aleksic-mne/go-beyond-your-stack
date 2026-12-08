@@ -2,6 +2,8 @@
 //! profiles or as Ana (the demo), sign out and keep the profile.
 
 mod guard;
+mod ownership;
+mod shared;
 
 use axum::http::StatusCode;
 use serde_json::{Value, json};

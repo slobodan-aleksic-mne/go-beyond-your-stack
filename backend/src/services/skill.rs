@@ -29,7 +29,7 @@ impl SkillService {
         exclude: HashSet<SkillId>,
         offer_custom: bool,
     ) -> ServiceResult<Page<SkillOption>> {
-        let graph = SkillGraph::new(self.skills.graph().await?);
+        let graph = SkillGraph::new(self.skills.graph(None).await?);
         let scope = SearchScope {
             have: exclude.clone(),
             exclude,

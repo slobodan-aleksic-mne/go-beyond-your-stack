@@ -43,6 +43,8 @@ pub struct Tables {
     pub sessions: Vec<(SessionToken, UserId, bool)>,
     /// The graph from `seed/` (combined as the seeder does), then custom skills.
     pub skills: Vec<GraphNode>,
+    /// Who created each custom skill.
+    pub creators: Vec<(SkillId, UserId)>,
     /// `seed/job_titles.json`.
     pub job_titles: Vec<String>,
     /// Roles by user, oldest first.

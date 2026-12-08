@@ -45,7 +45,7 @@ impl UserSkillService {
         if !held.contains(&skill) {
             return Err(ServiceError::NotFound("skill"));
         }
-        let graph = SkillGraph::new(self.skills.graph().await?);
+        let graph = SkillGraph::new(self.skills.graph(Some(user)).await?);
         let mut gone = graph.descendants_in(skill, &held);
         gone.push(skill);
         self.user_skills.remove(user, &gone).await?;

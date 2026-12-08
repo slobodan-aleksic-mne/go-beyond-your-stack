@@ -63,7 +63,7 @@ impl OnboardingCheckService {
             return Err(errors.into());
         };
         let roles = self.titles.list().await?;
-        let graph = SkillGraph::new(self.skills.graph().await?);
+        let graph = SkillGraph::new(self.skills.graph(None).await?);
         let mut checked = check_draft(&self.catalog, &roles, &graph, &draft);
         let held: HashSet<SkillId> = draft.skills.iter().map(|s| s.skill_id).collect();
         let quick_add = quick_adds(&graph, checked.chain.as_deref().unwrap_or_default(), &held);

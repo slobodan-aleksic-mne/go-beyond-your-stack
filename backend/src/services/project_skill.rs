@@ -49,7 +49,7 @@ impl ProjectSkillService {
                 suggestions: Some(Vec::new()),
             });
         };
-        let graph = SkillGraph::new(self.skills.graph().await?);
+        let graph = SkillGraph::new(self.skills.graph(None).await?);
         let open = candidates(&graph, plan, have);
         let proposed = if ai {
             let stack = goal_label(&self.catalog.plans, &goal.stack);

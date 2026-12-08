@@ -69,7 +69,7 @@ impl UserSkillOptionService {
             .into_iter()
             .map(|skill| skill.skill_id)
             .collect();
-        let graph = SkillGraph::new(self.skills.graph().await?);
+        let graph = SkillGraph::new(self.skills.graph(Some(user)).await?);
         let scope = SearchScope {
             taken: held.iter().map(|&id| (id, HELD.to_owned())).collect(),
             have: held,

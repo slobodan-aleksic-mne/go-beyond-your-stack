@@ -92,7 +92,7 @@ impl UserSkillService {
         errors.years("years", input.years);
         check_inputs(&input.parents, &mut errors);
         errors.finish()?;
-        let mut graph = SkillGraph::new(self.skills.graph().await?);
+        let mut graph = SkillGraph::new(self.skills.graph(Some(user)).await?);
         let skill = match input.skill {
             NewSkill::Known(id) if graph.get(id).is_some() => id,
             NewSkill::Known(_) => return Err(ServiceError::NotFound("skill")),
@@ -101,7 +101,7 @@ impl UserSkillService {
                     node.id
                 } else {
                     let id = self.skills.find_or_create_custom(name.trim(), user).await?;
-                    graph = SkillGraph::new(self.skills.graph().await?);
+                    graph = SkillGraph::new(self.skills.graph(Some(user)).await?);
                     id
                 }
             }

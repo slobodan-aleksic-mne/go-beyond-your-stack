@@ -84,7 +84,7 @@ impl UserRoleService {
         let projects = self.projects.list(user).await?;
         let profile = self.user_skills.list(user).await?;
         let learned = self.learned.finished(user).await?;
-        let graph = SkillGraph::new(self.skills.graph().await?);
+        let graph = SkillGraph::new(self.skills.graph(Some(user)).await?);
         roles.sort_by_key(|r| Reverse((r.span.end.unwrap_or(u16::MAX), r.span.start)));
         let view = |project: &UserProject| Linked {
             skills: linked(&graph, &project.skills, &profile, &learned),

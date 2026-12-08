@@ -56,7 +56,7 @@ impl UserService {
     /// for invalid fields (the 404 is checked first). The home stack is stored as its chain's
     /// label. The browser holding `token` is signed in as the new user.
     pub async fn create(&self, draft: Draft, token: &SessionToken) -> ServiceResult<UserProfile> {
-        let graph = SkillGraph::new(self.skills.graph().await?);
+        let graph = SkillGraph::new(self.skills.graph(None).await?);
         if draft.skills.iter().any(|s| graph.get(s.skill_id).is_none()) {
             return Err(ServiceError::NotFound("skill"));
         }

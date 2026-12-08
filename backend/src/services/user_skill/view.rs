@@ -62,7 +62,7 @@ impl UserSkillService {
     ) -> ServiceResult<UserSkillView> {
         let profile = self.users.get(user).await?;
         let skills = self.user_skills.list(user).await?;
-        let graph = SkillGraph::new(self.skills.graph().await?);
+        let graph = SkillGraph::new(self.skills.graph(Some(user)).await?);
         let (roles, projects) = (
             self.roles.list(user).await?,
             self.projects.list(user).await?,

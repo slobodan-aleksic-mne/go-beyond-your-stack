@@ -9,10 +9,11 @@ use crate::ports::RepoError;
 /// Reads skills and stores custom ones.
 #[async_trait]
 pub trait SkillRepository: Send + Sync + std::fmt::Debug {
-    /// Every stored skill, graph and custom.
-    async fn graph(&self) -> Result<Vec<GraphNode>, RepoError>;
+    /// The skill graph, with the custom skills `viewer` created (`None`: no custom ones). Nobody
+    /// sees another user's.
+    async fn graph(&self, viewer: Option<UserId>) -> Result<Vec<GraphNode>, RepoError>;
 
-    /// The skill named `name` (ignoring case), created as a custom skill by `user` when no
-    /// skill has that name: never a duplicate.
+    /// The shared skill or `user`'s own custom one named `name` (ignoring case), created as
+    /// theirs when there is none: never a duplicate.
     async fn find_or_create_custom(&self, name: &str, user: UserId) -> Result<SkillId, RepoError>;
 }

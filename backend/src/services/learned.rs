@@ -72,7 +72,7 @@ impl LearnedService {
         let levels = self.journeys.completions.levels(id).await?;
         let profile = self.journeys.user_skills.list(id).await?;
         let have: Have = profile.iter().map(|s| s.skill_id).collect();
-        let graph = SkillGraph::new(self.journeys.skills.graph().await?);
+        let graph = SkillGraph::new(self.journeys.skills.graph(Some(id)).await?);
         let mut learned = Learned::default();
         // Oldest first, so a skill keeps the place it was first learned at.
         for goal in goals.iter().rev() {

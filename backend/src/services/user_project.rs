@@ -81,7 +81,7 @@ impl UserProjectService {
             self.user_skills.list(user).await?,
         );
         let learned = self.learned.finished(user).await?;
-        let graph = SkillGraph::new(self.skills.graph().await?);
+        let graph = SkillGraph::new(self.skills.graph(Some(user)).await?);
         let role_of = |project: &UserProject| roles.iter().find(|r| Some(r.id) == project.role);
         Ok(self
             .projects
@@ -101,7 +101,7 @@ impl UserProjectService {
     /// The stacks the user finished, newest first, with the skills each path taught.
     pub async fn stacks(&self, user: UserId) -> ServiceResult<Vec<Linked<LearnedStack>>> {
         let taught = self.learned.finished(user).await?;
-        let graph = SkillGraph::new(self.skills.graph().await?);
+        let graph = SkillGraph::new(self.skills.graph(Some(user)).await?);
         let view = |stack: LearnedStack| {
             let ids: Vec<SkillId> = stack.skills.iter().map(|s| s.skill_id).collect();
             Linked {

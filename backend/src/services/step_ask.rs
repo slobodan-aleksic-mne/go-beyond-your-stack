@@ -1,6 +1,7 @@
 //! What an AI prompt says about a step, and the cache key its answer is kept under. Answers
 //! are shared by everyone with the same home chain, so a prompt names only that chain:
-//! nothing one user typed reaches another user's cached text.
+//! nothing one user typed reaches another user's cached text. The reason a step is on the path
+//! stays out too: for a project it is written from the user's own description.
 
 use crate::domain::SkillId;
 use crate::domain::stack_catalog::StackCatalog;
@@ -24,8 +25,6 @@ pub struct StepAsk {
     pub home: Option<String>,
     /// The home chain, root first.
     pub chain: Vec<String>,
-    /// Why the step is on the path.
-    pub why: String,
     /// Its exercise.
     pub exercise: String,
 }
@@ -38,12 +37,9 @@ impl StepAsk {
         let chain = (home_stack.and_then(|h| catalog.home_chain(h)))
             .map(|c| c.names.clone())
             .unwrap_or_default();
-        let (why, exercise) = match &step.skill {
-            Some(s) => (s.why.clone(), s.exercise.prompt.clone()),
-            None => (
-                journey.plan.capstone.why.clone(),
-                journey.plan.capstone.exercise.clone(),
-            ),
+        let exercise = match &step.skill {
+            Some(s) => s.exercise.prompt.clone(),
+            None => journey.plan.capstone.exercise.clone(),
         };
         let skill = step.skill_id;
         Self {
@@ -57,7 +53,6 @@ impl StepAsk {
             goal: journey.plan.target.clone(),
             home: chain.first().cloned(),
             chain,
-            why,
             exercise,
         }
     }
@@ -71,7 +66,6 @@ impl StepAsk {
             goal: &self.goal,
             home: self.home.as_deref(),
             known: self.chain.iter().map(String::as_str).collect(),
-            why: &self.why,
             exercise: &self.exercise,
         }
     }

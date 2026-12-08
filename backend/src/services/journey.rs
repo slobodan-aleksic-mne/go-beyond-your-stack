@@ -73,7 +73,7 @@ impl Journeys {
     ) -> ServiceResult<Journey> {
         let profile = self.user_skills.list(user.id).await?;
         let reached = self.completions.reached(user.id).await?;
-        let graph = SkillGraph::new(self.skills.graph().await?);
+        let graph = SkillGraph::new(self.skills.graph(Some(user.id)).await?);
         let mut have: Have = profile.iter().map(|s| s.skill_id).collect();
         // Never learn twice: the skills of another finished goal, the ones added to its gap too.
         for other in goals

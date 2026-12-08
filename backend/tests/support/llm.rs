@@ -1,16 +1,16 @@
-//! Models for tests: one that answers with a fixed reply and counts its calls.
+//! Models for tests: one that answers with a fixed reply and keeps what it was asked.
 
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::Mutex;
 
 use async_trait::async_trait;
 use backend::ports::{LlmClient, LlmError, LlmRequest};
 use serde_json::Value;
 
-/// Answers every call with `reply` and counts the calls.
+/// Answers every call with `reply` and keeps the requests.
 #[derive(Debug)]
 pub struct Scripted {
     reply: Result<Value, LlmError>,
-    calls: AtomicUsize,
+    asked: Mutex<Vec<LlmRequest>>,
 }
 
 impl Scripted {
@@ -18,20 +18,25 @@ impl Scripted {
     pub fn new(reply: Result<Value, LlmError>) -> Self {
         Self {
             reply,
-            calls: AtomicUsize::new(0),
+            asked: Mutex::default(),
         }
     }
 
     /// How often it was asked.
     pub fn calls(&self) -> usize {
-        self.calls.load(Ordering::SeqCst)
+        self.asked.lock().unwrap().len()
+    }
+
+    /// The requests so far, oldest first.
+    pub fn asked(&self) -> Vec<LlmRequest> {
+        self.asked.lock().unwrap().clone()
     }
 }
 
 #[async_trait]
 impl LlmClient for Scripted {
-    async fn complete(&self, _request: &LlmRequest) -> Result<Value, LlmError> {
-        self.calls.fetch_add(1, Ordering::SeqCst);
+    async fn complete(&self, request: &LlmRequest) -> Result<Value, LlmError> {
+        self.asked.lock().unwrap().push(request.clone());
         self.reply.clone()
     }
 }

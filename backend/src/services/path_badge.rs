@@ -47,7 +47,7 @@ impl PathBadgeService {
         let reached = self.journeys.completions.reached(user).await?;
         let profile = self.journeys.user_skills.list(user).await?;
         let have: Have = profile.iter().map(|s| s.skill_id).collect();
-        let graph = SkillGraph::new(self.journeys.skills.graph().await?);
+        let graph = SkillGraph::new(self.journeys.skills.graph(Some(user)).await?);
         let taught = self.learned.taught(&goal, latest, &graph, &have, &reached);
         let (_, path) = taught.await?;
         let items = badges(&path.plan, &path.steps, path.done);

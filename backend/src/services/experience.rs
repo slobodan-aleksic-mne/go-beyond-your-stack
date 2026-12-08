@@ -50,7 +50,7 @@ pub async fn resolve(
     user: UserId,
     lists: &[&[LinkInput]],
 ) -> ServiceResult<(SkillGraph, Vec<Vec<SkillLink>>)> {
-    let mut graph = SkillGraph::new(skills.graph().await?);
+    let mut graph = SkillGraph::new(skills.graph(Some(user)).await?);
     let all = || lists.iter().flat_map(|list| list.iter());
     // Every id is checked before a custom skill is written, so a refused request leaves none.
     if all().any(|link| matches!(link.skill, NewSkill::Known(id) if graph.get(id).is_none())) {
@@ -66,7 +66,7 @@ pub async fn resolve(
         }
     }
     if created {
-        graph = SkillGraph::new(skills.graph().await?);
+        graph = SkillGraph::new(skills.graph(Some(user)).await?);
     }
     let mut stored = Vec::with_capacity(lists.len());
     for list in lists {
