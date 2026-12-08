@@ -116,32 +116,32 @@ impl IntoResponse for ApiError {
                 ServiceError::Conflict(reason) => {
                     (StatusCode::CONFLICT, ErrorCode::Conflict, reason, None)
                 }
-                ServiceError::AiUnavailable(reason) => (
-                    StatusCode::SERVICE_UNAVAILABLE,
-                    ErrorCode::AiUnavailable,
-                    reason,
-                    None,
-                ),
-                ServiceError::Internal(source) => {
-                    tracing::error!(error = %source, "request failed");
+                ServiceError::SignedOut => {
+                    let message = "Sign in first.".to_owned();
                     (
-                        StatusCode::INTERNAL_SERVER_ERROR,
-                        ErrorCode::Internal,
-                        INTERNAL.to_owned(),
+                        StatusCode::UNAUTHORIZED,
+                        ErrorCode::SignedOut,
+                        message,
                         None,
                     )
                 }
+                ServiceError::AiUnavailable(reason) => {
+                    let status = StatusCode::SERVICE_UNAVAILABLE;
+                    (status, ErrorCode::AiUnavailable, reason, None)
+                }
+                ServiceError::Internal(source) => {
+                    tracing::error!(error = %source, "request failed");
+                    let status = StatusCode::INTERNAL_SERVER_ERROR;
+                    (status, ErrorCode::Internal, INTERNAL.to_owned(), None)
+                }
             },
         };
-        (
-            status,
-            Json(ErrorBody {
-                error,
-                code,
-                fields,
-            }),
-        )
-            .into_response()
+        let body = ErrorBody {
+            error,
+            code,
+            fields,
+        };
+        (status, Json(body)).into_response()
     }
 }
 

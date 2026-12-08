@@ -7,7 +7,7 @@ use crate::domain::graph::SkillGraph;
 use crate::domain::onboarding_check::{Draft, check_draft};
 use crate::domain::stack_catalog::StackCatalog;
 use crate::domain::user::{self, HOME_STACK_MAX};
-use crate::domain::{FieldErrors, User, UserId, UserSettings};
+use crate::domain::{FieldErrors, SessionToken, User, UserId, UserSettings};
 use crate::ports::{JobTitleRepository, SkillRepository, UserRepository, UserSkillRepository};
 use crate::services::{LearnedService, ProjectSkillService, ServiceError, ServiceResult};
 
@@ -54,8 +54,8 @@ impl UserService {
     /// Saves the onboarding draft: the profile, its skills and, when one is picked, its first
     /// goal, under the wizard's own rules (`check_draft`). 404 for a skill the graph lacks, 422
     /// for invalid fields (the 404 is checked first). The home stack is stored as its chain's
-    /// label.
-    pub async fn create(&self, draft: Draft) -> ServiceResult<UserProfile> {
+    /// label. The browser holding `token` is signed in as the new user.
+    pub async fn create(&self, draft: Draft, token: &SessionToken) -> ServiceResult<UserProfile> {
         let graph = SkillGraph::new(self.skills.graph().await?);
         if draft.skills.iter().any(|s| graph.get(s.skill_id).is_none()) {
             return Err(ServiceError::NotFound("skill"));
@@ -77,7 +77,7 @@ impl UserService {
             None => None,
         };
         self.users
-            .create(&user, &settings, &draft.skills, start.as_ref())
+            .create(&user, &settings, &draft.skills, start.as_ref(), token)
             .await?;
         self.get(user.id).await
     }
@@ -123,11 +123,6 @@ impl UserService {
             errors.add("homeStack", "Pick your home stack from the list.");
         }
         chain
-    }
-
-    /// Every saved profile, oldest first (to sign back in as one).
-    pub async fn list(&self) -> ServiceResult<Vec<User>> {
-        Ok(self.users.list().await?)
     }
 
     /// Resets the demo profile to the demo data.

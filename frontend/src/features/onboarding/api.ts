@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRef } from "react";
 
 import { API, command, query, request, send } from "@/api/client";
 import { keys } from "@/api/keys";
@@ -17,7 +16,7 @@ import type {
 const checkDraft = (draft: OnboardingDraft) =>
   request<OnboardingCheck>(`${API}/onboarding-checks`, send("POST", draft));
 
-/** GET /api/v1/sessions/current: who is signed in (none until auth: the one session is "current"). */
+/** GET /api/v1/sessions/current: who this browser is signed in as (the cookie says which browser it is). */
 const fetchSession = () => request<SessionView>(`${API}/sessions/current`);
 
 /** The signed-in user, or null on a first visit (read from the current session). */
@@ -25,6 +24,8 @@ export const useMe = () =>
   useQuery({
     queryKey: keys.session,
     queryFn: fetchSession,
+    // Another tab may have switched the profile: the cookie is shared.
+    refetchOnWindowFocus: true,
     select: (s): CurrentUser | null => s.user,
   });
 
@@ -69,21 +70,12 @@ export const searchSkills = (q: string, exclude: string[]) =>
     `${API}/skills${query({ q, exclude: exclude.join(",") || undefined, custom: "false" })}`,
   ).then((p) => p.items);
 
-/** POST /api/v1/users (user, skills and goal in one transaction), then POST /api/v1/sessions as
+/** POST /api/v1/users: user, skills and goal in one transaction, and this browser is signed in as
  * them. Every cached query is stale after. */
-export function useCreateUser() {
-  const client = useQueryClient();
-  // Kept when only the sign-in failed, so trying again does not create the profile twice.
-  const created = useRef<string | null>(null);
-  return useMutation({
-    mutationFn: async (draft: OnboardingDraft) => {
-      created.current ??= (await request<CurrentUser>(`${API}/users`, send("POST", draft))).userId;
-      const userId = created.current;
-      return request<SessionView>(`${API}/sessions`, send("POST", { userId }));
-    },
-    onSuccess: () => client.resetQueries(),
-  });
-}
+export const useCreateUser = () =>
+  useSessionWrite((draft: OnboardingDraft) =>
+    request<CurrentUser>(`${API}/users`, send("POST", draft)),
+  );
 
 /** GET /api/v1/sessions/current: whether someone is signed in, and who can sign back in. */
 export const useSession = () => useQuery({ queryKey: keys.session, queryFn: fetchSession });
@@ -94,7 +86,7 @@ function useSessionWrite<T = void>(fn: (input: T) => Promise<unknown>) {
   return useMutation({ mutationFn: fn, onSuccess: () => client.resetQueries() });
 }
 
-/** POST /api/v1/sessions { userId }: back in as one of the saved profiles. */
+/** POST /api/v1/sessions { userId }: back in as one of this browser's profiles. */
 export const useSignIn = () =>
   useSessionWrite((body: { userId: string }) => request(`${API}/sessions`, send("POST", body)));
 /** POST /api/v1/sessions { demo: true }: "Skip to demo profile" signs in as Ana. */

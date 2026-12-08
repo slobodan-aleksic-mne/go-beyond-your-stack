@@ -91,6 +91,8 @@ api (Axum handlers, DTOs)  →  services (use cases)  →  domain (pure rules)
 - One Rust crate, hexagonal through modules. `tests/architecture.rs` fails the build if a layer
   imports something it must not.
 - All business logic is in Rust; the React app only displays what the API returns.
+- Knowing a user's id opens nothing: one guard (`api/extract/user_param.rs`) checks the browser's
+  secret cookie on every user route.
 - Every LLM call goes through `ResilientLlm` (timeout, retry, validation) and has a labelled,
   deterministic fallback.
 
@@ -105,7 +107,8 @@ Built with Claude Code. Agent configuration is in the repo: `AGENTS.md`, `CLAUDE
 
 ## Known limitations
 
-- No authentication: demo users without passwords (a deliberate scope cut; the API is user-scoped).
+- No accounts or passwords: a profile belongs to the browser that created it (a secret cookie), so
+  clearing the cookies loses it. The demo user is shared: opening the demo starts it over and signs other browsers out of it.
 - English only.
 - Stack plans, code comparisons and quiz fallbacks cover the stacks in the seed data; other graph
   chains get a plan generated from the skill graph.

@@ -1,19 +1,23 @@
-//! Sessions (`sessions`). No accounts yet: the newest open session is the current one.
+//! Sessions (`sessions`): which browser is signed in as whom. A browser is its secret key;
+//! adapters store only the key's hash.
 
 use async_trait::async_trait;
 
-use crate::domain::UserId;
+use crate::domain::{SessionToken, User, UserId};
 use crate::ports::RepoError;
 
 /// Opens and ends sessions.
 #[async_trait]
 pub trait SessionRepository: Send + Sync + std::fmt::Debug {
-    /// Opens a session for `user`, which becomes the current one.
-    async fn create(&self, user: UserId) -> Result<(), RepoError>;
+    /// Signs the browser in as `user`; its open session ends.
+    async fn open(&self, token: &SessionToken, user: UserId) -> Result<(), RepoError>;
 
-    /// The user of the current session; `None` when no session is open.
-    async fn current(&self) -> Result<Option<UserId>, RepoError>;
+    /// Who the browser is signed in as; `None` for an unknown key or after signing out.
+    async fn current(&self, token: &SessionToken) -> Result<Option<UserId>, RepoError>;
 
-    /// Ends every open session (signing out twice is fine).
-    async fn end_all(&self) -> Result<(), RepoError>;
+    /// Every profile the browser has signed in as, oldest first; empty for an unknown key.
+    async fn profiles(&self, token: &SessionToken) -> Result<Vec<User>, RepoError>;
+
+    /// Signs the browser out (twice is fine); its profiles stay its own.
+    async fn close(&self, token: &SessionToken) -> Result<(), RepoError>;
 }

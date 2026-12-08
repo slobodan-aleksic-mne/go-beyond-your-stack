@@ -71,7 +71,6 @@ export function ChangeGoalDialog({ userId, initialType, onClose }: ChangeGoalDia
             stacks={options.data.stacks}
             projectExamples={options.data.projectExamples}
             homeStack={options.data.homeStack}
-            userId={userId}
             onType={setType}
             onChange={setChoice}
           />

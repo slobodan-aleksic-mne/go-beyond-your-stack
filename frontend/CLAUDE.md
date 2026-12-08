@@ -25,7 +25,7 @@ src/
   features/
     onboarding/         api.ts, components/ (Wizard, StepName, StepHomeStack,
                         StepSkills, StepGoal, FirstVisitCard with "Sign in as …",
-                        SignOutButton in the header; no accounts, sign-out keeps the profile)
+                        SignOutButton in the header; no passwords: a profile belongs to its browser, sign-out keeps it)
     profile/            api.ts, components/ (ProfileHeader, GoalCard)
     skills/             api.ts, components/ (SkillsPanel, SkillRow, LevelSteps,
                         NewSkillForm: years and level before a skill is added)

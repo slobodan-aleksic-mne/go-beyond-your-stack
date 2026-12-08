@@ -11,8 +11,4 @@ description: string,
 /**
  * The home stack the distances are measured from; none or empty: no distances.
  */
-homeStack?: string, 
-/**
- * The user asking, once they exist: their AI assistance switch is honoured.
- */
-userId?: string, };
+homeStack?: string, };

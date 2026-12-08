@@ -16,8 +16,8 @@ use std::sync::{Arc, Mutex, MutexGuard};
 
 use backend::domain::graph::GraphNode;
 use backend::domain::{
-    SkillId, SkillMerge, User, UserId, UserProject, UserRole, UserSettings, UserSkill,
-    UserSkillInput,
+    SessionToken, SkillId, SkillMerge, User, UserId, UserProject, UserRole, UserSettings,
+    UserSkill, UserSkillInput,
 };
 use backend::ports::RepoError;
 
@@ -39,8 +39,8 @@ pub struct Tables {
     pub users: Vec<(User, UserSettings)>,
     /// Profile skills by user.
     pub user_skills: Vec<(UserId, UserSkill)>,
-    /// Sessions: the user and whether the session is open, oldest first.
-    pub sessions: Vec<(UserId, bool)>,
+    /// Sessions: the browser's key, the user and whether it is open, oldest first.
+    pub sessions: Vec<(SessionToken, UserId, bool)>,
     /// The graph from `seed/` (combined as the seeder does), then custom skills.
     pub skills: Vec<GraphNode>,
     /// `seed/job_titles.json`.

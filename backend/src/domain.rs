@@ -11,6 +11,7 @@ pub mod path_badge;
 pub mod path_progress_report;
 pub mod project_skill;
 pub mod schedule;
+pub mod session;
 pub mod skill;
 pub mod skill_checklist_item;
 pub mod skill_completion;
@@ -44,6 +45,7 @@ pub use ids::{
     UserRoleId,
 };
 pub use paging::{Page, PageRequest};
+pub use session::SessionToken;
 pub use skill::{RelationKind, SkillKind, SkillSource};
 pub use span::Span;
 pub use stack_tier::StackDistance;

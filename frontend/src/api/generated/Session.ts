@@ -15,6 +15,6 @@ signedIn: boolean,
  */
 user: User | null, 
 /**
- * Every saved profile.
+ * The profiles this browser can sign in as.
  */
 profiles: Array<SessionProfile>, };

@@ -90,6 +90,9 @@ pub enum ServiceError {
     /// 409: a concurrent change, or a rule a state forbids (removing a finished skill).
     #[error("{0}")]
     Conflict(String),
+    /// 401: this browser is not signed in.
+    #[error("Sign in first.")]
+    SignedOut,
     /// 503: an AI-only action while AI assistance is off or failing.
     #[error("{0}")]
     AiUnavailable(String),

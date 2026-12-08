@@ -1,4 +1,4 @@
-//! DTOs for `/api/v1/sessions` (routes 16–18). No accounts: the one session is `current`.
+//! DTOs for `/api/v1/sessions` (routes 16–18). A browser's own session is `current`.
 
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -17,7 +17,7 @@ pub struct Session {
     pub signed_in: bool,
     /// The signed-in user; `null` on a first visit or after signing out.
     pub user: Option<User>,
-    /// Every saved profile.
+    /// The profiles this browser can sign in as.
     pub profiles: Vec<SessionProfile>,
 }
 
@@ -34,7 +34,7 @@ pub struct SessionProfile {
     pub home_stack: String,
 }
 
-/// Sign in as a saved profile (`{ userId }`) or as the demo user (`{ demo: true }`).
+/// Sign in as one of this browser's profiles (`{ userId }`) or as the demo user (`{ demo: true }`).
 #[derive(Debug, Clone, Copy, Deserialize, TS)]
 #[serde(untagged)]
 #[ts(export)]

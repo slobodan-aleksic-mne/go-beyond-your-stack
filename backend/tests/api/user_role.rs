@@ -134,6 +134,7 @@ async fn invalid_roles_name_each_field() {
 async fn unknown_users_skills_and_roles_are_404() {
     let store = Store::seeded();
     let app = memory_app(&store);
+    new_user(&app, "Mia").await;
     let nobody = format!("/api/v1/users/{}", Uuid::now_v7());
     assert_eq!(
         get(app.clone(), &format!("{nobody}/roles")).await.status,

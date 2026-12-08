@@ -6,7 +6,7 @@ use serde_json::{Value, json};
 use sqlx::PgPool;
 use uuid::Uuid;
 
-use crate::support::ana::ana_draft;
+use crate::support::ana::{ana_draft, new_user};
 use crate::support::in_memory::Store;
 use crate::support::{get, memory_app, patch, pg_app, post};
 
@@ -84,6 +84,7 @@ async fn an_unknown_skill_is_a_404_and_saves_nothing() {
 #[tokio::test]
 async fn unknown_or_malformed_users_are_404_and_400() {
     let app = memory_app(&Store::seeded());
+    new_user(&app, "Mia").await;
     let unknown = format!("{USERS}/{}", Uuid::now_v7());
     assert_eq!(
         get(app.clone(), &unknown).await.status,
@@ -93,10 +94,9 @@ async fn unknown_or_malformed_users_are_404_and_400() {
     assert_eq!(rename.status, StatusCode::NOT_FOUND);
     let malformed = get(app.clone(), "/api/v1/users/nope").await;
     assert_eq!(malformed.status, StatusCode::BAD_REQUEST);
-    assert_eq!(
-        patch(&app, &unknown, json!({})).await.status,
-        StatusCode::BAD_REQUEST
-    );
+    let own = new_user(&app, "Bo").await;
+    let empty = patch(&app, &own, json!({})).await;
+    assert_eq!(empty.status, StatusCode::BAD_REQUEST);
 }
 
 #[tokio::test]

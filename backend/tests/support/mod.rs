@@ -2,6 +2,7 @@
 //! calls to the app without a network.
 
 pub mod ana;
+pub mod browser;
 pub mod http;
 pub mod in_memory;
 pub mod llm;
@@ -31,6 +32,7 @@ use backend::repositories::postgres::{
 use backend::state::{AppState, Repositories};
 use backend::{app, config::Config};
 
+use browser::in_browsers;
 use in_memory::{
     InMemoryJobTitleRepository, InMemorySessionRepository, InMemorySkillCompletionRepository,
     InMemorySkillRepository, InMemoryUserGoalRepository, InMemoryUserProjectRepository,
@@ -126,10 +128,10 @@ pub fn fake_llm() -> Arc<dyn LlmClient> {
 
 /// The whole app as Docker serves it, on a fresh in-memory store, from the given variables.
 pub fn test_app(vars: &[(&str, &str)]) -> Router {
-    app(test_state(vars, &Store::seeded()), &static_dir(), None)
+    in_browsers(app(test_state(vars, &Store::seeded()), &static_dir(), None))
 }
 
 /// The whole app on in-memory repositories over `store`.
 pub fn memory_app(store: &Store) -> Router {
-    app(test_state(&[], store), &static_dir(), None)
+    in_browsers(app(test_state(&[], store), &static_dir(), None))
 }

@@ -6,6 +6,6 @@ export type SessionView = {
   signedIn: boolean;
   /** The signed-in user; null on a first visit or after signing out. */
   user: CurrentUser | null;
-  /** Every saved profile (no accounts): sign back in as any of them. */
+  /** This browser's profiles: sign back in as any of them. */
   profiles: { userId: string; name: string; homeStack: string }[];
 };

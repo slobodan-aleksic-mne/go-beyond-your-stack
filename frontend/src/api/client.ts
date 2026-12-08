@@ -3,7 +3,7 @@ export class ApiError extends Error {
   readonly status: number;
   /** 422 only: one message per invalid field, shown next to it. */
   readonly fields: Partial<Record<string, string>>;
-  /** A stable value: not_found, invalid, conflict, ai_unavailable, bad_request, internal. */
+  /** A stable value: signed_out, not_found, invalid, conflict, ai_unavailable, bad_request, internal. */
   readonly code: string;
 
   constructor(

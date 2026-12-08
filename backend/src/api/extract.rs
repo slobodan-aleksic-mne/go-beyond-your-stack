@@ -6,11 +6,15 @@ use axum::{
     http::{StatusCode, request::Parts},
     response::{IntoResponse, Response},
 };
-use serde::{Deserialize, Serialize, de::DeserializeOwned};
-use uuid::Uuid;
+use serde::{Serialize, de::DeserializeOwned};
 
-use crate::domain::UserId;
 use crate::error::ApiError;
+
+mod browser;
+mod user_param;
+
+pub use browser::{Browser, WithCookie};
+pub use user_param::UserParam;
 
 /// A JSON body in, or a JSON body out.
 #[derive(Debug, Clone, Copy, Default)]
@@ -79,27 +83,6 @@ impl<T: DeserializeOwned + Send, S: Send + Sync> FromRequestParts<S> for Path<T>
     }
 }
 
-/// The `{user_id}` of every `/v1/users/{user_id}/…` route: the one place that says whose data
-/// a request touches (replaced by `AuthUser` if auth is added). Other ids in the same path are
-/// ignored here; the handler reads them with `Path`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct UserParam(pub UserId);
-
-/// The one path parameter `UserParam` reads.
-#[derive(Deserialize)]
-struct UserIdSegment {
-    user_id: Uuid,
-}
-
-impl<S: Send + Sync> FromRequestParts<S> for UserParam {
-    type Rejection = ApiError;
-
-    async fn from_request_parts(parts: &mut Parts, state: &S) -> Result<Self, ApiError> {
-        let Path(UserIdSegment { user_id }) = Path::from_request_parts(parts, state).await?;
-        Ok(Self(UserId(user_id)))
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use axum::{
@@ -108,6 +91,9 @@ mod tests {
         routing::{get, post},
     };
     use serde_json::{Value, json};
+
+    use serde::Deserialize;
+    use uuid::Uuid;
 
     use super::*;
     use crate::api::testing::{call, request};
@@ -129,12 +115,8 @@ mod tests {
                 get(|Query(q): Query<PageQuery>| async move { Json(json!({"q": q.q})) }),
             )
             .route(
-                "/users/{user_id}/skills/{skill_id}",
-                get(
-                    |UserParam(user): UserParam, Path((_, skill)): Path<(Uuid, Uuid)>| async move {
-                        Json(json!({"user": user.0, "skill": skill}))
-                    },
-                ),
+                "/skills/{skill_id}",
+                get(|Path(skill): Path<Uuid>| async move { Json(json!({"skill": skill})) }),
             );
         harden(routes, None)
     }
@@ -156,13 +138,9 @@ mod tests {
         );
         let reply = call(router(), request("GET", "/page?q=dja", None)).await;
         assert_eq!(reply.body, json!({"q": "dja"}));
-        let (user, skill) = (Uuid::now_v7(), Uuid::now_v7());
-        let reply = call(
-            router(),
-            request("GET", &format!("/users/{user}/skills/{skill}"), None),
-        )
-        .await;
-        assert_eq!(reply.body, json!({"user": user, "skill": skill}));
+        let skill = Uuid::now_v7();
+        let reply = call(router(), request("GET", &format!("/skills/{skill}"), None)).await;
+        assert_eq!(reply.body, json!({"skill": skill}));
     }
 
     #[tokio::test]
@@ -202,17 +180,10 @@ mod tests {
             (reply.status, code(&reply.body)),
             (StatusCode::BAD_REQUEST, "bad_request")
         );
-        let skill = Uuid::now_v7();
-        let reply = call(
-            router(),
-            request("GET", &format!("/users/ana/skills/{skill}"), None),
-        )
-        .await;
+        let reply = call(router(), request("GET", "/skills/2", None)).await;
         assert_eq!(
             (reply.status, code(&reply.body)),
             (StatusCode::BAD_REQUEST, "bad_request")
         );
-        let reply = call(router(), request("GET", "/users/1/skills/2", None)).await;
-        assert_eq!(reply.status, StatusCode::BAD_REQUEST);
     }
 }

@@ -27,6 +27,8 @@ pub struct ErrorBody {
 pub enum ErrorCode {
     /// Malformed JSON, query or path (400).
     BadRequest,
+    /// This browser is not signed in (401).
+    SignedOut,
     /// Unknown or foreign id, or an unknown API path (404).
     NotFound,
     /// The path exists, but not for this method (405).

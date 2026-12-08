@@ -42,5 +42,5 @@ shows counts.
 
 ## Known limits
 
-No accounts or passwords; English only; suggestions come from the 100 skills of the challenge's graph.
+No accounts or passwords (a profile belongs to its browser); English only; suggestions come from the 100 skills of the challenge's graph.
 The rest is in the README.

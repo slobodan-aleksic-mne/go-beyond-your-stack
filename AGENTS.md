@@ -55,7 +55,7 @@ functionality.** Feature-complete before feature-polished. Priority order:
 5. Demo recording and submission.
 
 Production quality means clean layers, typed errors, transactions, tests, `tracing` logs, typed
-config, no secrets. It does **not** mean authentication, rate limiting, metrics platforms, caching
+config, no secrets. It does **not** mean accounts and passwords, rate limiting, metrics platforms, caching
 layers, CI/CD, deployment or a multi-crate workspace. Do not add those.
 
 ## Stack
@@ -371,11 +371,22 @@ tests/architecture.rs fails the build if a layer imports what it must not.
 
 ## Security
 
-No authentication (one demo user, a deliberate scope cut), but everything else is built safely:
+No accounts or passwords (a deliberate scope cut). A profile belongs to its browser (D23), and
+everything else is built safely:
+
+- **Who may do what:** a browser holds a random key in an `HttpOnly`, `SameSite=Strict` cookie; the
+  database stores only its hash (`sessions`). Every `/users/{user_id}/…` handler takes `UserParam`,
+  which lets the request pass only when the browser is signed in as that user: 401 when signed out,
+  404 for anyone else's id. Never read a user's id any other way (not from a body or query). A
+  browser sees and signs in to its own profiles only; the demo user is shared and reset on sign-in.
+- **Every other id belongs to someone:** a query by role, project, goal, path, gap item or draft id
+  also filters by the user, or the id was just read from the user's own rows. Custom skills are private: read the graph with
+  `SkillRepository::graph(Some(user))`; `None` only where no user exists. AI text cached per
+  skill is shared, so its prompt never holds anything a user typed or text written from it.
 
 - **Input:** validate every request DTO in the service before use: lengths (names ≤ 80 chars,
   descriptions ≤ 2 000), ranges (level 1–5, years 0–60), known enums. Reject with 422, never panic.
-- **SQL:** only bound parameters (`.bind(…)` / `query!` arguments). Never build SQL with `format!`
+- **SQL:** only bound parameters (`.bind(…)`). Never build SQL with `format!`
   or string concatenation.
 - **HTTP hardening** (one `harden()` function in `api/`): request body limit 64 KB, request timeout
   30 s, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`,

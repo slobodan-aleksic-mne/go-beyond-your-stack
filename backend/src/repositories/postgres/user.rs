@@ -8,9 +8,10 @@ use super::{begin_timed, begin_write};
 
 mod demo;
 
+use super::session::open_in;
 use super::user_goal::insert_goal;
 use crate::domain::project_skill::GoalStart;
-use crate::domain::{User, UserId, UserSettings, UserSkillInput};
+use crate::domain::{SessionToken, User, UserId, UserSettings, UserSkillInput};
 use crate::ports::{RepoError, UserRepository};
 
 /// Users in Postgres.
@@ -28,10 +29,10 @@ impl PgUserRepository {
 }
 
 /// A `users` row as read.
-type UserRow = (Uuid, String, Option<String>);
+pub(super) type UserRow = (Uuid, String, Option<String>);
 
 /// The domain user of a row.
-fn user((id, name, home_stack): UserRow) -> User {
+pub(super) fn user((id, name, home_stack): UserRow) -> User {
     User {
         id: UserId(id),
         name,
@@ -69,6 +70,7 @@ impl UserRepository for PgUserRepository {
         settings: &UserSettings,
         skills: &[UserSkillInput],
         start: Option<&GoalStart>,
+        token: &SessionToken,
     ) -> Result<(), RepoError> {
         let mut tx = begin_timed(&self.pool).await?;
         insert(&mut tx, user, settings).await?;
@@ -91,6 +93,7 @@ impl UserRepository for PgUserRepository {
         if let Some(start) = start {
             insert_goal(&mut tx, user.id, start).await?;
         }
+        open_in(&mut tx, token, user.id).await?;
         Ok(tx.commit().await?)
     }
 
@@ -101,14 +104,6 @@ impl UserRepository for PgUserRepository {
                 .fetch_optional(&self.pool)
                 .await?;
         row.map(user).ok_or(RepoError::NotFound("user"))
-    }
-
-    async fn list(&self) -> Result<Vec<User>, RepoError> {
-        let rows: Vec<UserRow> =
-            sqlx::query_as("SELECT id, name, home_stack FROM users ORDER BY created_at, id")
-                .fetch_all(&self.pool)
-                .await?;
-        Ok(rows.into_iter().map(user).collect())
     }
 
     async fn update(&self, user: &User) -> Result<(), RepoError> {

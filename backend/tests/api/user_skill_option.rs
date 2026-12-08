@@ -46,12 +46,12 @@ async fn held_skills_are_listed_last_and_parents_held_are_not_brought() {
 async fn unknown_users_and_purposes_are_refused() {
     let store = Store::seeded();
     let app = memory_app(&store);
+    let user = post(&app, "/api/v1/users", ana_draft(&store)).await.json()["userId"].clone();
     let unknown = format!("/api/v1/users/{}/skill-options?q=go", Uuid::now_v7());
     assert_eq!(
         get(app.clone(), &unknown).await.status,
         StatusCode::NOT_FOUND
     );
-    let user = post(&app, "/api/v1/users", ana_draft(&store)).await.json()["userId"].clone();
     let uri = format!(
         "/api/v1/users/{}/skill-options?q=go&for=role",
         user.as_str().unwrap()

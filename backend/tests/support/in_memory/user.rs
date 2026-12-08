@@ -3,10 +3,11 @@
 use async_trait::async_trait;
 use backend::domain::demo::{ANA, ANA_HOME_STACK, ANA_NAME, ANA_SKILLS};
 use backend::domain::project_skill::GoalStart;
-use backend::domain::{User, UserId, UserSettings, UserSkill, UserSkillInput};
+use backend::domain::{SessionToken, User, UserId, UserSettings, UserSkill, UserSkillInput};
 use backend::ports::{RepoError, UserRepository};
 
 use super::Store;
+use super::session::open_in;
 
 /// Users in memory.
 #[derive(Debug, Clone)]
@@ -20,6 +21,7 @@ impl UserRepository for InMemoryUserRepository {
         settings: &UserSettings,
         skills: &[UserSkillInput],
         start: Option<&GoalStart>,
+        token: &SessionToken,
     ) -> Result<(), RepoError> {
         assert!(
             start.is_none(),
@@ -36,6 +38,7 @@ impl UserRepository for InMemoryUserRepository {
             tables.user_skills.push((user.id, skill));
         }
         tables.users.push((user.clone(), settings.clone()));
+        open_in(&mut tables, token, user.id);
         Ok(())
     }
 
@@ -44,10 +47,6 @@ impl UserRepository for InMemoryUserRepository {
         let row = tables.users.iter().find(|(user, _)| user.id == id);
         row.map(|(user, _)| user.clone())
             .ok_or(RepoError::NotFound("user"))
-    }
-
-    async fn list(&self) -> Result<Vec<User>, RepoError> {
-        Ok(self.0.lock().users.iter().map(|(u, _)| u.clone()).collect())
     }
 
     async fn update(&self, user: &User) -> Result<(), RepoError> {
@@ -62,7 +61,7 @@ impl UserRepository for InMemoryUserRepository {
         let mut tables = self.0.lock();
         tables.users.retain(|(user, _)| user.id != ANA);
         tables.user_skills.retain(|(user, _)| *user != ANA);
-        tables.sessions.retain(|(user, _)| *user != ANA);
+        tables.sessions.retain(|(_, user, _)| *user != ANA);
         let ana = User {
             id: ANA,
             name: ANA_NAME.into(),

@@ -12,19 +12,17 @@ import { cn } from "@/lib/utils";
 type Props = {
   description: string;
   homeStack: string;
-  /** The signed-in user; none in the onboarding wizard. */
-  userId?: string;
   value: string | undefined;
   onChange: (stackId: string) => void;
 };
 
 /** "Build it with": the AI suggests stacks for the project (top pick selected); any other stack
  * can be picked instead. The project's extra skills are suggested on Gap. */
-export function ProjectStackPicker({ description, homeStack, userId, value, onChange }: Props) {
+export function ProjectStackPicker({ description, homeStack, value, onChange }: Props) {
   const suggest = useStackSuggestions();
   const run = () =>
     suggest.mutate(
-      { description, homeStack, userId },
+      { description, homeStack },
       {
         onSuccess: (d) => {
           const best = d.stacks.find((s) => s.best);

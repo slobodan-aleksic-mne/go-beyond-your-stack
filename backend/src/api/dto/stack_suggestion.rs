@@ -3,11 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
-use uuid::Uuid;
 
 use crate::api::dto::user_goal::Distance;
 use crate::domain::stack_suggestion as domain;
-use crate::domain::{FieldErrors, UserId};
 
 /// `POST /api/v1/stack-suggestions`.
 #[derive(Debug, Clone, Deserialize, TS)]
@@ -20,24 +18,6 @@ pub struct StackSuggestionCreate {
     #[serde(default)]
     #[ts(optional)]
     pub home_stack: Option<String>,
-    /// The user asking, once they exist: their AI assistance switch is honoured.
-    #[serde(default)]
-    #[ts(optional)]
-    pub user_id: Option<String>,
-}
-
-impl StackSuggestionCreate {
-    /// The user asking; 422 on "userId" for an id that is no UUID.
-    pub fn user(&self) -> Result<Option<UserId>, FieldErrors> {
-        let Some(id) = self.user_id.as_deref().filter(|id| !id.is_empty()) else {
-            return Ok(None);
-        };
-        id.parse::<Uuid>().map(|id| Some(UserId(id))).map_err(|_| {
-            let mut errors = FieldErrors::default();
-            errors.add("userId", "Not a valid user id.");
-            errors
-        })
-    }
 }
 
 /// Who picked the stacks.

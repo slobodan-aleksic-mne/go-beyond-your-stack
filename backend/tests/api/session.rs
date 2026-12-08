@@ -1,5 +1,7 @@
-//! Routes 16–18, `/api/v1/sessions`: no accounts, so the one session is `current`; sign in as a
-//! saved profile or as Ana (the demo), sign out and keep the profile.
+//! Routes 16–18, `/api/v1/sessions`: a browser's own session is `current`; sign in as one of its
+//! profiles or as Ana (the demo), sign out and keep the profile.
+
+mod guard;
 
 use axum::http::StatusCode;
 use serde_json::{Value, json};
@@ -18,6 +20,8 @@ async fn a_first_visit_has_no_one_signed_in() {
     assert_eq!(session.status, StatusCode::OK);
     let expected = json!({"signedIn": false, "user": null, "profiles": []});
     assert_eq!(session.json(), expected);
+    let out = delete(&memory_app(&Store::seeded()), CURRENT).await;
+    assert_eq!(out.status, StatusCode::NO_CONTENT, "nothing to end");
 }
 
 #[sqlx::test(migrations = false)]

@@ -3,7 +3,7 @@
 use axum::{
     Router,
     body::Body,
-    http::{HeaderMap, Request, StatusCode},
+    http::{HeaderMap, Request, StatusCode, request::Builder},
 };
 use http_body_util::BodyExt;
 use tower::ServiceExt;
@@ -58,7 +58,23 @@ pub async fn send(
     uri: impl Into<String>,
     json: Option<serde_json::Value>,
 ) -> Reply {
-    let builder = Request::builder().method(method).uri(uri.into());
+    call(app, Request::builder().method(method).uri(uri.into()), json).await
+}
+
+/// `method uri` from the browser that holds `cookie`, with an optional JSON body.
+pub async fn send_as(
+    app: &Router,
+    cookie: &str,
+    method: &str,
+    uri: &str,
+    json: Option<serde_json::Value>,
+) -> Reply {
+    let builder = Request::builder().method(method).uri(uri);
+    call(app.clone(), builder.header("cookie", cookie), json).await
+}
+
+/// Sends the request `builder` describes, with an optional JSON body.
+async fn call(app: Router, builder: Builder, json: Option<serde_json::Value>) -> Reply {
     let request = match json {
         Some(json) => builder
             .header("content-type", "application/json")

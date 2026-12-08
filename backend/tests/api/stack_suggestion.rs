@@ -10,6 +10,7 @@ use backend::services::StackSuggestionService;
 use serde_json::{Value, json};
 
 use crate::support::ana::new_user;
+use crate::support::browser::in_browsers;
 use crate::support::in_memory::{InMemoryUserSettingRepository, Store};
 use crate::support::llm::Scripted;
 use crate::support::{catalog, memory_app, patch, post, static_dir, test_state};
@@ -25,7 +26,7 @@ pub(crate) fn app_answering(reply: Result<Value, LlmError>) -> Router {
     let llm = Arc::new(Scripted::new(reply));
     let settings = state_settings(&store);
     state.stack_suggestion = Arc::new(StackSuggestionService::new(catalog(), llm, settings));
-    backend::app(state, &static_dir(), None)
+    in_browsers(backend::app(state, &static_dir(), None))
 }
 
 /// The in-memory settings over `store`.
@@ -129,11 +130,10 @@ async fn bad_input_is_422() {
 }
 
 #[tokio::test]
-async fn an_existing_users_ai_switch_is_honoured() {
+async fn the_signed_in_users_ai_switch_is_honoured() {
     let app = memory_app(&Store::seeded());
     let user = new_user(&app, "Mia").await;
-    let id = user.rsplit('/').next().unwrap();
-    let body = json!({"description": "A Phoenix app", "userId": id});
+    let body = json!({"description": "A Phoenix app"});
     assert_eq!(suggest(&app, body.clone()).await["source"], "ai");
     let off = json!({"value": false});
     patch(&app, format!("{user}/settings/ai-assistance"), off).await;
@@ -142,8 +142,4 @@ async fn an_existing_users_ai_switch_is_honoured() {
         (&s["source"], &s["stacks"][0]["stackId"]),
         (&json!("fallback"), &json!("elixir"))
     );
-    let bad = post(&app, URL, json!({"description": "x", "userId": "nope"})).await;
-    assert_eq!(bad.json()["fields"]["userId"], "Not a valid user id.");
-    let gone = json!({"description": "x", "userId": uuid::Uuid::now_v7(), "homeStack": ""});
-    assert_eq!(post(&app, URL, gone).await.status, StatusCode::NOT_FOUND);
 }

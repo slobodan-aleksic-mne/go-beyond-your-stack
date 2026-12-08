@@ -8,6 +8,7 @@ use backend::ports::LlmClient;
 use backend::state::{AppState, Repositories};
 use sqlx::PgPool;
 
+use super::browser::in_browsers;
 use super::{FixedClock, catalog, config, fake_llm, static_dir};
 
 /// A pool that never connects: the in-memory app has no store for the journey tables, whose
@@ -45,9 +46,9 @@ pub fn app_on(repositories: Repositories) -> Router {
 
 /// The whole app on `repositories`, configured from `vars`.
 pub fn app_with(repositories: Repositories, vars: &[(&str, &str)]) -> Router {
-    app(
+    in_browsers(app(
         AppState::with(&config(vars), repositories),
         &static_dir(),
         None,
-    )
+    ))
 }

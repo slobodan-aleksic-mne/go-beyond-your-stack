@@ -15,10 +15,15 @@ pub mod telemetry;
 
 use std::{future::Future, path::Path, sync::Arc};
 
-use axum::{Router, http::HeaderValue, routing::any};
+use axum::{
+    Router,
+    http::{HeaderValue, header},
+    routing::any,
+};
 use sqlx::PgPool;
 use tower_http::{
     services::{ServeDir, ServeFile},
+    set_header::SetResponseHeaderLayer,
     trace::TraceLayer,
 };
 
@@ -38,6 +43,12 @@ pub enum StartError {
     Io(#[from] std::io::Error),
 }
 
+/// API answers depend on who is signed in, so nothing between here and the browser keeps them.
+fn private() -> SetResponseHeaderLayer<HeaderValue> {
+    let value = HeaderValue::from_static("no-store");
+    SetResponseHeaderLayer::overriding(header::CACHE_CONTROL, value)
+}
+
 /// The whole app: the API under `/api`, the built React client for every other path (unknown
 /// paths get `index.html`, so client-side routes load), all of it hardened.
 pub fn app(state: AppState, static_dir: &Path, cors_origin: Option<HeaderValue>) -> Router {
@@ -45,7 +56,7 @@ pub fn app(state: AppState, static_dir: &Path, cors_origin: Option<HeaderValue>)
     let spa = ServeDir::new(static_dir).fallback(ServeFile::new(static_dir.join("index.html")));
     let not_found = || async { ApiError::route_not_found() };
     let router = Router::new()
-        .nest("/api", api::routes::router())
+        .nest("/api", api::routes::router().layer(private()))
         // `nest` does not match the bare prefix with a trailing slash; it is still an API path.
         .route("/api/", any(not_found))
         .fallback_service(spa)

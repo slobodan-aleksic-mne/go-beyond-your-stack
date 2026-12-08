@@ -25,7 +25,7 @@ Request and response types for every route in `ROUTES.md`. Change a DTO here fir
   updated collection when the delete changes other items (a skill removes its children, a gap item
   changes the tree).
 - **Errors:** every 4xx and 5xx is `ErrorBody { error, code, fields? }` (`api/dto/error.rs`, filled by `src/error.rs`):
-  `error` the message (generic for 5xx), `code` a stable value (`not_found`, `invalid`,
+  `error` the message (generic for 5xx), `code` a stable value (`signed_out`, `not_found`, `invalid`,
   `conflict`, `ai_unavailable`, `internal`), `fields` one message per invalid field (422 only).
   `client.ts` already reads `error` and `fields`.
 
@@ -37,6 +37,7 @@ Request and response types for every route in `ROUTES.md`. Change a DTO here fir
 | `201 Created` | a POST that stores a new resource (`users`, `sessions`, `skills`, `roles`, `projects`, `goals`, `gap-items`, `paths`, `explanations`, `quiz-attempts`, `completions`, `schedule-restarts`), with a `Location` header when the resource has its own URL |
 | `204 No Content` | a DELETE when nothing else changes (roles, projects, sessions) |
 | `400 Bad Request` | malformed JSON or query (Axum's rejection, mapped to `ErrorBody`, `code: "bad_request"`) |
+| `401 Unauthorized` | a user route without an open session in this browser (`code: "signed_out"`) |
 | `404 Not Found` | an unknown or foreign id (another user's entity is 404, never 403) |
 | `405 Method Not Allowed` | a known path with the wrong method (`code: "method_not_allowed"`) |
 | `408 Request Timeout` | a request over 30 s (`code: "timeout"`); see below |
@@ -67,7 +68,7 @@ name in PascalCase (`user_goal.rs` → `UserGoal`, `UserGoalList`, `UserGoalCrea
 | `goal_stack.rs` | 5 | `GoalStackQuery` | `GoalStackPage` | `OptionPage<StackOption>` |
 | `goal_role.rs` | 6 | – (`PageQuery`) | `GoalRolePage` | `OptionPage<SelectOption>` |
 | `job_title.rs` | 7 | – (`PageQuery`) | `JobTitlePage` | `OptionPage<SelectOption>` |
-| `stack_suggestion.rs` | 8 | `StackSuggestionCreate` (optional `userId`: their AI switch is honoured) | `StackSuggestions` | `StackSuggestions` |
+| `stack_suggestion.rs` | 8 | `StackSuggestionCreate` (the signed-in user's AI switch is honoured) | `StackSuggestions` | `StackSuggestions` |
 | `onboarding_option.rs` | 9 | – | `OnboardingOptionList` | `OnboardingOptions` |
 | `onboarding_check.rs` | 10 | `OnboardingCheckCreate` | `OnboardingCheck` | `OnboardingDraft`, `OnboardingCheck` |
 | `user.rs` | 13 | `UserCreate` | `User` | `OnboardingDraft`, `CurrentUser` |

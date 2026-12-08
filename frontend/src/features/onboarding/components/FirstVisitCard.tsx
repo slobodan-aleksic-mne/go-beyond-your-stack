@@ -16,7 +16,8 @@ export function FirstVisitCard() {
       <section className="mx-auto max-w-md space-y-3 rounded-xl border bg-card p-6">
         <h1 className="text-lg font-semibold">Welcome back</h1>
         <p className="text-sm text-muted-foreground">
-          Every profile set up here is saved. Sign in as one, or start a new setup next to them.
+          Every profile set up in this browser is saved. Sign in as one, or start a new setup next
+          to them.
         </p>
         <ul className="space-y-2">
           {profiles.map((p) => (

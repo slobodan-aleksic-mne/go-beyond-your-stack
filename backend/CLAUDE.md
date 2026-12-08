@@ -21,7 +21,7 @@ src/
     entity types, <parent>_<entity> like every layer: ids skill user user_skill user_role
     user_project user_goal user_gap_item user_path skill_completion skill_checklist_item
     skill_content skill_explanation skill_quiz user_custom_skill_draft onboarding_check
-    stack_suggestion; project_skill (a project's suggestions: no route, stored as gap items);
+    stack_suggestion session (the browser's key); project_skill (a project's suggestions: no route, stored as gap items);
     cross-entity rules keep rule names:
     graph paging validation words (whole-word matching) stack_tier demo (Ana, the one demo source), span (role and
     project years), experience (skill links, profile merge), skill_use (derived skill years),
@@ -54,7 +54,8 @@ src/
   api/
     hardening.rs     harden(): body limit, timeout, panic → 500, JSON errors, headers, dev CORS
     testing.rs       #[cfg(test)] call()/request() helpers for router tests
-    extract.rs       UserParam (later AuthUser): the one guard for /v1/users/{user_id}/…
+    extract.rs       Json, Query, Path, Created
+    extract/         user_param.rs (the guard of /v1/users/{user_id}/…), browser.rs (the cookie)
     paging.rs        PageQuery + Page<T>
     routes.rs        merges the resource routers; Axum 0.8 {param} syntax
     dto/error.rs     ErrorBody, ErrorCode (filled by src/error.rs)
@@ -70,7 +71,8 @@ tests/
   api/<file>.rs      one per route file, same 32 names (user_goal.rs …); in-memory tests and
                      #[sqlx::test] tests against Postgres side by side
   support/mod.rs     test_state(), memory_app(), pg_app() (the only mod.rs)
-  support/http.rs    get, post, patch, delete through the router without a network
+  support/http.rs    get, post, patch, delete through the router without a network; send_as
+  support/browser.rs test browsers: each user's requests carry their own cookie
   support/ana.rs     Ana's fixtures (the demo data, one source)
   support/in_memory.rs          Store: the tables every in-memory repository shares
   support/in_memory/<name>.rs   InMemory<Name>Repository, one per repository

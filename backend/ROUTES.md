@@ -8,7 +8,7 @@ parent being the nearest id in the path, the user included (backend/CLAUDE.md "N
 layers").
 
 `/api` is mounted once; the version is written in every route's own path. `{user_id}` routes take
-the `UserParam` extractor (later `AuthUser`). Paged lists take `q`, `cursor`, `limit` (1–50) and
+the `UserParam` extractor, their guard (401 signed out, 404 for another user's id). Paged lists take `q`, `cursor`, `limit` (1–50) and
 return `{ items, nextCursor, total }`.
 
 Numbers 11, 12 and 35 (CV import) were cut (D22); the others keep theirs: 56 routes.
@@ -73,9 +73,10 @@ Numbers 11, 12 and 35 (CV import) were cut (D22); the others keep theirs: 56 rou
 | 59 | POST | `/api/v1/users/{user_id}/schedule-restarts` | user_schedule_restart | `create_user_schedule_restart` |
 
 Notes the frontend already follows:
-- **Sessions (16–18):** until auth is decided the one session's id is `current`
+- **Sessions (16–18):** a browser's own session is `current`; its cookie says which browser it is
   (`GET`/`DELETE /api/v1/sessions/current`); `POST /api/v1/sessions` takes `{ userId }` or
-  `{ demo: true }` ("Skip to demo profile" signs in as the seeded demo user).
+  `{ demo: true }` ("Skip to demo profile" signs in as the seeded demo user). `{ userId }` works only
+  for a profile of this browser. `POST /users` signs the browser in as the new user.
 - **Skill search (2)** also takes `exclude=<id,id>` (skills the caller already picked) and
   `custom=false` (the wizard: no "add as custom").
 - **Skill options (25)** take `for`: none for Profile (skills the user lacks), `gap` for "Add skill"
