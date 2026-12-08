@@ -110,9 +110,13 @@ Six files in `backend/` show how the service works, from the rules to the failur
 | [`tests/llm_fallback.rs`](backend/tests/llm_fallback.rs) | Every AI feature with a provider that always fails |
 
 The whole API is one table in [`src/api/routes.rs`](backend/src/api/routes.rs) and
-[`routes/user.rs`](backend/src/api/routes/user.rs). There are many files because each entity (a skill, a goal, a path) has its own small file in each
-layer. The same name leads you through the layers: `user_path` is in `domain/`, `services/`,
-`repositories/postgres/` and `api/`.
+[`routes/user.rs`](backend/src/api/routes/user.rs).
+
+There are many files on purpose: each entity (a skill, a goal, a path) has its own file in each layer
+it needs, kept to about 150 lines plus tests. The same name leads you through the layers: `user_path`
+is in `domain/`, `services/`, `repositories/postgres/` and `api/`. Screen texts (`views/`) and the
+API's JSON (`api/dto/`) are separate too. That costs some mapping code, but changing how a screen is
+built cannot change the API by accident.
 
 SQL is checked when the project compiles (`sqlx::query!`), against the schema saved in
 `backend/.sqlx/`, so a build needs no database. The tests run it against a real Postgres.
