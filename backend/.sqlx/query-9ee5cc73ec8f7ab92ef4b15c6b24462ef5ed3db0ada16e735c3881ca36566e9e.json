@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO skill_quizzes (id, skill_id, target_level, home_key, questions)\n             VALUES ($1, $2, $3, $4, $5)\n             ON CONFLICT (skill_id, target_level, home_key) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int2",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9ee5cc73ec8f7ab92ef4b15c6b24462ef5ed3db0ada16e735c3881ca36566e9e"
+}

@@ -3,7 +3,7 @@
 The REST contract the Rust API serves and the frontend calls. Rules: AGENTS.md ("REST paths follow
 one pattern") and backend/CLAUDE.md ("Naming across layers"). Change a route here first, then in Rust, the
 frontend `api.ts` and the tests. "File" names the file in every layer
-(`api/routes/`, `api/handlers/`, `api/dto/`, `services/`, `tests/api/`): `<parent>_<entity>`, the
+(`api/handlers/`, `api/dto/`, `services/`, `tests/api/`): `<parent>_<entity>`, the
 parent being the nearest id in the path, the user included (backend/CLAUDE.md "Naming across
 layers").
 

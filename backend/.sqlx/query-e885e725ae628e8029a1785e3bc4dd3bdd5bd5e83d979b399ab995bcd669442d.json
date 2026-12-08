@@ -1,0 +1,33 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM user_goals WHERE user_id = $1 AND finished_at IS NULL AND kind = $2\n               AND title = $3 AND stack_id = $4 AND role_title IS NOT DISTINCT FROM $5\n               AND description IS NOT DISTINCT FROM $6\n             ORDER BY created_at DESC LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "user_goals",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "e885e725ae628e8029a1785e3bc4dd3bdd5bd5e83d979b399ab995bcd669442d"
+}

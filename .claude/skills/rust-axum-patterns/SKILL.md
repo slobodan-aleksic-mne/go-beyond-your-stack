@@ -26,7 +26,8 @@ in `AGENTS.md` and `backend/CLAUDE.md`; if something here seems to disagree with
 | Errors to HTTP | `src/services.rs` → `src/error.rs` → `src/api/dto/error.rs` |
 | Extractors whose rejections are JSON errors | `src/api/extract.rs` |
 | Paged lists | `src/api/paging.rs` |
-| Route, handler, DTO | `user_gap_item.rs` in `src/api/routes/`, `handlers/`, `dto/` |
+| Every route | `src/api/routes.rs`, `src/api/routes/user.rs` |
+| Handler, DTO | `user_gap_item.rs` in `src/api/handlers/`, `dto/` |
 | Body limit, timeout, headers, dev CORS | `src/api/hardening.rs` (`harden()`) |
 | Composition root | `src/state.rs`, `src/state/build.rs`, `src/state/with.rs` |
 | Start and graceful shutdown | `src/main.rs`, `src/lib.rs` |

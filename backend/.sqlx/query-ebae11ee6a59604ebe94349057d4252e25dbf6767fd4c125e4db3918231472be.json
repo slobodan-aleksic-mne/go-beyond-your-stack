@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO skill_checklist_items (user_id, skill_id, item) VALUES ($1, $2, $3)\n                 ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int2"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ebae11ee6a59604ebe94349057d4252e25dbf6767fd4c125e4db3918231472be"
+}

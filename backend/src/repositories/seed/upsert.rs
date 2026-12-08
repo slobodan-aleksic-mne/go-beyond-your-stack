@@ -76,7 +76,7 @@ async fn skills(tx: &mut Tx, graph: &graph::Graph) -> Result<(), RepoError> {
     let graph_ids: Vec<i32> = skills.iter().map(|s| s.graph_id).collect();
     let parent_graph_ids: Vec<Option<i32>> = skills.iter().map(|s| s.parent_graph_id).collect();
     let parents: Vec<Option<Uuid>> = skills.iter().map(|s| s.parent_id.map(|p| p.0)).collect();
-    sqlx::query(
+    sqlx::query!(
         "INSERT INTO skills (id, name, kind, source, graph_id, parent_graph_id)
          SELECT id, name, kind, 'graph', graph_id, parent_graph_id
          FROM UNNEST($1::uuid[], $2::text[], $3::text[], $4::int[], $5::int[])
@@ -84,21 +84,21 @@ async fn skills(tx: &mut Tx, graph: &graph::Graph) -> Result<(), RepoError> {
          ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, kind = EXCLUDED.kind,
              graph_id = EXCLUDED.graph_id, parent_graph_id = EXCLUDED.parent_graph_id
          WHERE skills.source = 'graph'",
+        &ids,
+        &names as &[&str],
+        &kinds as &[&str],
+        &graph_ids,
+        &parent_graph_ids as &[Option<i32>]
     )
-    .bind(&ids)
-    .bind(&names)
-    .bind(&kinds)
-    .bind(&graph_ids)
-    .bind(&parent_graph_ids)
     .execute(&mut **tx)
     .await?;
-    sqlx::query(
+    sqlx::query!(
         "UPDATE skills SET parent_id = p.parent_id
          FROM UNNEST($1::uuid[], $2::uuid[]) AS p(id, parent_id)
          WHERE skills.id = p.id AND skills.source = 'graph'",
+        &ids,
+        &parents as &[Option<Uuid>]
     )
-    .bind(&ids)
-    .bind(&parents)
     .execute(&mut **tx)
     .await?;
     Ok(())
@@ -110,26 +110,26 @@ async fn relations(tx: &mut Tx, graph: &graph::Graph) -> Result<(), RepoError> {
     let from: Vec<Uuid> = graph.relations.iter().map(|r| r.from.0).collect();
     let to: Vec<Uuid> = graph.relations.iter().map(|r| r.to.0).collect();
     let kinds: Vec<&str> = graph.relations.iter().map(|r| r.kind.as_str()).collect();
-    sqlx::query(
+    sqlx::query!(
         "DELETE FROM skill_relations r
          USING skills a, skills b
          WHERE a.id = r.from_skill_id AND b.id = r.to_skill_id
            AND a.source = 'graph' AND b.source = 'graph'
            AND (r.from_skill_id, r.to_skill_id) NOT IN
                (SELECT * FROM UNNEST($1::uuid[], $2::uuid[]))",
+        &from,
+        &to
     )
-    .bind(&from)
-    .bind(&to)
     .execute(&mut **tx)
     .await?;
-    sqlx::query(
+    sqlx::query!(
         "INSERT INTO skill_relations (from_skill_id, to_skill_id, kind)
          SELECT * FROM UNNEST($1::uuid[], $2::uuid[], $3::text[])
          ON CONFLICT (from_skill_id, to_skill_id) DO UPDATE SET kind = EXCLUDED.kind",
+        &from,
+        &to,
+        &kinds as &[&str]
     )
-    .bind(&from)
-    .bind(&to)
-    .bind(&kinds)
     .execute(&mut **tx)
     .await?;
     Ok(())

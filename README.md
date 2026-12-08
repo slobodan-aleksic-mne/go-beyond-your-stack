@@ -109,12 +109,13 @@ Six files in `backend/` show how the service works, from the rules to the failur
 | [`src/services/skill_content.rs`](backend/src/services/skill_content.rs) | An AI feature from start to end: ask, check, cache, or show the labelled template |
 | [`tests/llm_fallback.rs`](backend/tests/llm_fallback.rs) | Every AI feature with a provider that always fails |
 
-There are many files because each entity (a skill, a goal, a path) has its own small file in each
+The whole API is one table in [`src/api/routes.rs`](backend/src/api/routes.rs) and
+[`routes/user.rs`](backend/src/api/routes/user.rs). There are many files because each entity (a skill, a goal, a path) has its own small file in each
 layer. The same name leads you through the layers: `user_path` is in `domain/`, `services/`,
 `repositories/postgres/` and `api/`.
 
-SQL is written as plain `sqlx::query` calls with bound parameters instead of the `query!` macros, so
-the project builds without a database. The database code is tested against a real Postgres.
+SQL is checked when the project compiles (`sqlx::query!`), against the schema saved in
+`backend/.sqlx/`, so a build needs no database. The tests run it against a real Postgres.
 
 Details and reasoning: [`.worklog/README.md`](.worklog/README.md) (decision log) and
 [`AGENTS.md`](AGENTS.md) (rules the coding agent follows).

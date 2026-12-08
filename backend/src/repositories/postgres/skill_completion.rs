@@ -7,7 +7,7 @@ use chrono::NaiveDate;
 use sqlx::PgPool;
 use uuid::Uuid;
 
-use super::begin_write;
+use super::{begin_write, small};
 use crate::domain::{SkillId, UserId};
 use crate::ports::{RepoError, SkillCompletionRepository};
 
@@ -25,47 +25,42 @@ impl PgSkillCompletionRepository {
     }
 }
 
-/// A stored level or item as a small number; anything else is corrupt data.
-fn small(value: i16) -> Result<u8, RepoError> {
-    u8::try_from(value).map_err(|e| RepoError::Corrupt(e.to_string()))
-}
-
 #[async_trait]
 impl SkillCompletionRepository for PgSkillCompletionRepository {
     async fn reached(&self, user: UserId) -> Result<HashMap<SkillId, u8>, RepoError> {
-        let rows: Vec<(Uuid, i16)> = sqlx::query_as(
+        let rows = sqlx::query!(
             "SELECT skill_id, level_reached FROM skill_completions WHERE user_id = $1",
+            user.0
         )
-        .bind(user.0)
         .fetch_all(&self.pool)
         .await?;
         rows.into_iter()
-            .map(|(skill, level)| Ok((SkillId(skill), small(level)?)))
+            .map(|row| Ok((SkillId(row.skill_id), small(row.level_reached)?)))
             .collect()
     }
 
     async fn levels(&self, user: UserId) -> Result<HashMap<SkillId, u8>, RepoError> {
-        let rows: Vec<(Uuid, i16)> = sqlx::query_as(
-            "SELECT skill_id, level_set FROM skill_completions
-             WHERE user_id = $1 AND level_set IS NOT NULL",
+        let rows = sqlx::query!(
+            r#"SELECT skill_id, level_set AS "level_set!" FROM skill_completions
+               WHERE user_id = $1 AND level_set IS NOT NULL"#,
+            user.0
         )
-        .bind(user.0)
         .fetch_all(&self.pool)
         .await?;
         rows.into_iter()
-            .map(|(skill, level)| Ok((SkillId(skill), small(level)?)))
+            .map(|row| Ok((SkillId(row.skill_id), small(row.level_set)?)))
             .collect()
     }
 
     async fn set_level(&self, user: UserId, skill: SkillId, level: u8) -> Result<(), RepoError> {
         let mut tx = begin_write(&self.pool, user).await?;
-        let updated = sqlx::query(
+        let updated = sqlx::query!(
             "UPDATE skill_completions SET level_set = $3
              WHERE user_id = $1 AND skill_id = $2 AND done_at IS NOT NULL",
+            user.0,
+            skill.0,
+            i16::from(level)
         )
-        .bind(user.0)
-        .bind(skill.0)
-        .bind(i16::from(level))
         .execute(&mut *tx)
         .await?
         .rows_affected();
@@ -79,16 +74,16 @@ impl SkillCompletionRepository for PgSkillCompletionRepository {
 
     async fn complete(&self, user: UserId, skill: SkillId, level: u8) -> Result<(), RepoError> {
         let mut tx = begin_write(&self.pool, user).await?;
-        sqlx::query(
+        sqlx::query!(
             "INSERT INTO skill_completions (user_id, skill_id, level_reached, done_at)
              VALUES ($1, $2, $3, now())
              ON CONFLICT (user_id, skill_id) DO UPDATE
              SET level_reached = GREATEST(skill_completions.level_reached, EXCLUDED.level_reached),
                  done_at = COALESCE(skill_completions.done_at, EXCLUDED.done_at)",
+            user.0,
+            skill.0,
+            i16::from(level)
         )
-        .bind(user.0)
-        .bind(skill.0)
-        .bind(i16::from(level))
         .execute(&mut *tx)
         .await?;
         tx.commit().await?;
@@ -96,22 +91,24 @@ impl SkillCompletionRepository for PgSkillCompletionRepository {
     }
 
     async fn done_since(&self, user: UserId, since: NaiveDate) -> Result<Vec<SkillId>, RepoError> {
-        let rows: Vec<Uuid> = sqlx::query_scalar(
-            "SELECT skill_id FROM skill_completions WHERE user_id = $1 AND (done_at AT TIME ZONE 'UTC')::date >= $2",
+        let rows: Vec<Uuid> = sqlx::query_scalar!(
+            "SELECT skill_id FROM skill_completions
+             WHERE user_id = $1 AND (done_at AT TIME ZONE 'UTC')::date >= $2",
+            user.0,
+            since
         )
-        .bind(user.0)
-        .bind(since)
         .fetch_all(&self.pool)
         .await?;
         Ok(rows.into_iter().map(SkillId).collect())
     }
 
     async fn ticked(&self, user: UserId, skill: SkillId) -> Result<Vec<u8>, RepoError> {
-        let rows: Vec<i16> = sqlx::query_scalar(
-            "SELECT item FROM skill_checklist_items WHERE user_id = $1 AND skill_id = $2 ORDER BY item",
+        let rows: Vec<i16> = sqlx::query_scalar!(
+            "SELECT item FROM skill_checklist_items
+             WHERE user_id = $1 AND skill_id = $2 ORDER BY item",
+            user.0,
+            skill.0
         )
-        .bind(user.0)
-        .bind(skill.0)
         .fetch_all(&self.pool)
         .await?;
         rows.into_iter().map(small).collect()
@@ -124,19 +121,26 @@ impl SkillCompletionRepository for PgSkillCompletionRepository {
         item: u8,
         done: bool,
     ) -> Result<(), RepoError> {
-        let query = if done {
-            "INSERT INTO skill_checklist_items (user_id, skill_id, item) VALUES ($1, $2, $3)
-             ON CONFLICT DO NOTHING"
-        } else {
-            "DELETE FROM skill_checklist_items WHERE user_id = $1 AND skill_id = $2 AND item = $3"
-        };
         let mut tx = begin_write(&self.pool, user).await?;
-        sqlx::query(query)
-            .bind(user.0)
-            .bind(skill.0)
-            .bind(i16::from(item))
-            .execute(&mut *tx)
-            .await?;
+        let item = i16::from(item);
+        let query = if done {
+            sqlx::query!(
+                "INSERT INTO skill_checklist_items (user_id, skill_id, item) VALUES ($1, $2, $3)
+                 ON CONFLICT DO NOTHING",
+                user.0,
+                skill.0,
+                item
+            )
+        } else {
+            sqlx::query!(
+                "DELETE FROM skill_checklist_items
+                 WHERE user_id = $1 AND skill_id = $2 AND item = $3",
+                user.0,
+                skill.0,
+                item
+            )
+        };
+        query.execute(&mut *tx).await?;
         tx.commit().await?;
         Ok(())
     }

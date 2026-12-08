@@ -15,17 +15,17 @@ pub(in crate::repositories::postgres) async fn insert_goal(
     start: &GoalStart,
 ) -> Result<(), RepoError> {
     let (id, goal) = (UserGoalId::new(), &start.goal);
-    sqlx::query(
+    sqlx::query!(
         "INSERT INTO user_goals (id, user_id, kind, title, stack_id, role_title, description)
          VALUES ($1, $2, $3, $4, $5, $6, $7)",
+        id.0,
+        user.0,
+        goal.kind.as_str(),
+        &goal.title,
+        &goal.stack,
+        goal.role.as_deref(),
+        goal.description.as_deref()
     )
-    .bind(id.0)
-    .bind(user.0)
-    .bind(goal.kind.as_str())
-    .bind(&goal.title)
-    .bind(&goal.stack)
-    .bind(&goal.role)
-    .bind(&goal.description)
     .execute(&mut *tx)
     .await?;
     let suggestions = start.suggestions.as_deref().unwrap_or_default();
@@ -39,17 +39,17 @@ pub(super) async fn insert_suggestions(
     suggestions: &[ProjectSkill],
 ) -> Result<(), RepoError> {
     for s in suggestions {
-        sqlx::query(
+        sqlx::query!(
             "INSERT INTO user_gap_items (id, user_goal_id, skill_id, target_level, status, source,
                  reason)
              VALUES ($1, $2, $3, 3, $4, $5, $6)",
+            Uuid::now_v7(),
+            goal.0,
+            s.skill_id.0,
+            s.status.as_str(),
+            s.source.as_str(),
+            &s.reason
         )
-        .bind(Uuid::now_v7())
-        .bind(goal.0)
-        .bind(s.skill_id.0)
-        .bind(s.status.as_str())
-        .bind(s.source.as_str())
-        .bind(&s.reason)
         .execute(&mut *tx)
         .await?;
     }

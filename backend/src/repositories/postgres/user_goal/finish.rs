@@ -17,12 +17,12 @@ pub(super) async fn finish(
     project: Option<&UserProject>,
 ) -> Result<(), RepoError> {
     let mut tx = begin_write(pool, user).await?;
-    let finished = sqlx::query(
+    let finished = sqlx::query!(
         "UPDATE user_goals SET finished_at = now()
          WHERE id = $1 AND user_id = $2 AND finished_at IS NULL",
+        goal.0,
+        user.0
     )
-    .bind(goal.0)
-    .bind(user.0)
     .execute(&mut *tx)
     .await?;
     if let Some(project) = project.filter(|_| finished.rows_affected() == 1) {

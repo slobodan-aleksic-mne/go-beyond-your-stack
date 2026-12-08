@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO user_path_steps (user_path_id, position, skill_id, target_level, tier, hours, why)\n         SELECT $1, position::smallint, skill, target, tier, hours::numeric, why\n         FROM UNNEST($2::uuid[], $3::smallint[], $4::smallint[], $5::float8[], $6::text[])\n              WITH ORDINALITY AS s(skill, target, tier, hours, why, position)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray",
+        "Int2Array",
+        "Int2Array",
+        "Float8Array",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a9ae6ff69a8ba8fd67cd864ec9fb804d4f20a452ae2034fa66e87ae965e3f593"
+}

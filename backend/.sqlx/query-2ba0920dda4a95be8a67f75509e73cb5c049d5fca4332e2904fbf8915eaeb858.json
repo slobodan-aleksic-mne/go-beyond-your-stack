@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET ai_assistance = $2, study_hours = $3, study_days = $4,\n                 plan_started_on = CASE WHEN $5 THEN (now() AT TIME ZONE 'UTC')::date ELSE plan_started_on END\n             WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Bool",
+        "Float4",
+        "Int2Array",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2ba0920dda4a95be8a67f75509e73cb5c049d5fca4332e2904fbf8915eaeb858"
+}

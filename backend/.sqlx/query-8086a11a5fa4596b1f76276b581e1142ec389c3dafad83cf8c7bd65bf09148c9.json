@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT skill_id FROM user_path_steps WHERE user_path_id = $1 ORDER BY position",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "skill_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "user_path_steps",
+            "name": "skill_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "8086a11a5fa4596b1f76276b581e1142ec389c3dafad83cf8c7bd65bf09148c9"
+}

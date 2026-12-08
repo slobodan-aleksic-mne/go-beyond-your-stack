@@ -88,13 +88,13 @@ go-beyond-your-stack/
 │   │   │                                   CLAUDE.md "Naming across layers"), + prompts.rs
 │   │   ├── repositories.rs  repositories/  postgres/ (one per stored entity) + seed.rs
 │   │   ├── llm.rs           llm/           resilient json openai fake failing
-│   │   └── api.rs           api/           routes.rs routes/ handlers/ dto/ (32 files each), extract
+│   │   └── api.rs           api/           routes.rs (one table) handlers/ dto/ (32 files each), extract
 │   │                                       paging hardening
 │   └── tests/
 │       ├── architecture.rs  layer rules as a test
 │       ├── domain_rules.rs  cross-entity business scenarios
 │       ├── llm_fallback.rs  every AI spot with the failing client
-│       ├── api.rs  api/     one API test binary, one file per route file (user_goal.rs …)
+│       ├── api.rs  api/     one API test binary, one file per handler file (user_goal.rs …)
 │       └── support/         mod.rs (test app), ana.rs, in_memory/ (InMemory<Name>Repository)
 └── frontend/
     ├── CLAUDE.md  package.json  tsconfig.json  vite.config.ts
@@ -483,6 +483,7 @@ cd backend && cargo run                         # API on :8080 (reads .env from 
 cd backend && cargo test                        # all tests; also regenerates ts-rs types
 cd backend && cargo test --test architecture    # layer rules only (no database needed)
 cd backend && cargo clippy --all-targets -- -D warnings
+scripts/sqlx-prepare.sh                         # after changing a query or a migration; commit .sqlx/
 cd backend && cargo llvm-cov --all-targets --fail-under-lines 100 --fail-under-functions 100
                                                 # coverage; needs `docker compose up -d db`; with
                                                 # Homebrew Rust set LLVM_COV and LLVM_PROFDATA to

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE sessions SET ended_at = now()\n         WHERE token_hash = sha256(convert_to($1, 'UTF8')) AND ended_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a26eb9f96374d48efac8b6666e25500b2d99cfa0f304f548953edadf58ab7b90"
+}

@@ -23,20 +23,20 @@ pub(super) async fn catalog_skills(tx: &mut Tx, catalog: &StackCatalog) -> Resul
         })
         .collect();
     let parents: Vec<Option<Uuid>> = nodes.iter().map(|n| n.parent.map(|p| p.0)).collect();
-    sqlx::query(
+    sqlx::query!(
         "INSERT INTO skills (id, name, kind, source, category, parent_id)
          SELECT * FROM UNNEST($1::uuid[], $2::text[], $3::text[], $4::text[], $5::text[],
                               $6::uuid[])
          ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, kind = EXCLUDED.kind,
              category = EXCLUDED.category, parent_id = EXCLUDED.parent_id
          WHERE skills.source IN ('stack', 'plan')",
+        &ids,
+        &names as &[&str],
+        &kinds as &[&str],
+        &sources as &[&str],
+        &categories as &[Option<&str>],
+        &parents as &[Option<Uuid>]
     )
-    .bind(&ids)
-    .bind(&names)
-    .bind(&kinds)
-    .bind(&sources)
-    .bind(&categories)
-    .bind(&parents)
     .execute(&mut **tx)
     .await?;
     let kind_of = |id| catalog.nodes.iter().find(|n| n.id == id).map(|n| n.kind);
@@ -47,14 +47,14 @@ pub(super) async fn catalog_skills(tx: &mut Tx, catalog: &StackCatalog) -> Resul
             Some((parent.0, n.id.0, kind_of(parent)?.link_to_child().as_str()))
         })
         .collect();
-    sqlx::query(
+    sqlx::query!(
         "INSERT INTO skill_relations (from_skill_id, to_skill_id, kind)
          SELECT * FROM UNNEST($1::uuid[], $2::uuid[], $3::text[])
          ON CONFLICT (from_skill_id, to_skill_id) DO UPDATE SET kind = EXCLUDED.kind",
+        &links.iter().map(|l| l.0).collect::<Vec<_>>(),
+        &links.iter().map(|l| l.1).collect::<Vec<_>>(),
+        &links.iter().map(|l| l.2).collect::<Vec<_>>() as &[&str]
     )
-    .bind(links.iter().map(|l| l.0).collect::<Vec<_>>())
-    .bind(links.iter().map(|l| l.1).collect::<Vec<_>>())
-    .bind(links.iter().map(|l| l.2).collect::<Vec<_>>())
     .execute(&mut **tx)
     .await?;
     Ok(())
@@ -68,15 +68,15 @@ pub(super) async fn stacks(
 ) -> Result<(), RepoError> {
     let names: Vec<&str> = catalog.rows.iter().map(|row| row.name.as_str()).collect();
     let skills: Vec<Uuid> = catalog.rows.iter().map(|row| row.language.0).collect();
-    sqlx::query(
+    sqlx::query!(
         "INSERT INTO stack_tiers (stack, language_skill_id, position)
          SELECT stack, skill, position::smallint
          FROM UNNEST($1::text[], $2::uuid[]) WITH ORDINALITY AS t(stack, skill, position)
          ON CONFLICT (stack) DO UPDATE SET language_skill_id = EXCLUDED.language_skill_id,
              position = EXCLUDED.position",
+        &names as &[&str],
+        &skills
     )
-    .bind(&names)
-    .bind(&skills)
     .execute(&mut **tx)
     .await?;
     let from: Vec<&str> = files.distances.iter().map(|d| d.from.as_str()).collect();
@@ -86,14 +86,14 @@ pub(super) async fn stacks(
         .iter()
         .map(|d| d.distance.as_str())
         .collect();
-    sqlx::query(
+    sqlx::query!(
         "INSERT INTO stack_distances (from_stack, to_language, distance)
          SELECT * FROM UNNEST($1::text[], $2::text[], $3::text[])
          ON CONFLICT (from_stack, to_language) DO UPDATE SET distance = EXCLUDED.distance",
+        &from as &[&str],
+        &to as &[&str],
+        &distance as &[&str]
     )
-    .bind(&from)
-    .bind(&to)
-    .bind(&distance)
     .execute(&mut **tx)
     .await?;
     Ok(())
@@ -101,12 +101,12 @@ pub(super) async fn stacks(
 
 /// The job titles in file order.
 pub(super) async fn job_titles(tx: &mut Tx, titles: &[String]) -> Result<(), RepoError> {
-    sqlx::query(
+    sqlx::query!(
         "INSERT INTO job_titles (title, position)
          SELECT title, position::smallint FROM UNNEST($1::text[]) WITH ORDINALITY AS j(title, position)
          ON CONFLICT (title) DO UPDATE SET position = EXCLUDED.position",
+        titles
     )
-    .bind(titles)
     .execute(&mut **tx)
     .await?;
     Ok(())

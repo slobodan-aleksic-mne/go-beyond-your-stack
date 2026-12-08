@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO user_gap_items (id, user_goal_id, skill_id, target_level, status, source,\n                 reason)\n             VALUES ($1, $2, $3, 3, $4, $5, $6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7e8a9091b4c2443cba26fea06e6f2ae8b821a2147521a4c48e26ed0f0b3be052"
+}

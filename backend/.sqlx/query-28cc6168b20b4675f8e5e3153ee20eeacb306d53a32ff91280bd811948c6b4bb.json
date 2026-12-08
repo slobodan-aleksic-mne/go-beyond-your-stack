@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, title, company, start_year, end_year FROM user_roles\n             WHERE user_id = $1 ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "user_roles",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "title",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "user_roles",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "company",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "user_roles",
+            "name": "company"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "start_year",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "user_roles",
+            "name": "start_year"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "end_year",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "user_roles",
+            "name": "end_year"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "28cc6168b20b4675f8e5e3153ee20eeacb306d53a32ff91280bd811948c6b4bb"
+}

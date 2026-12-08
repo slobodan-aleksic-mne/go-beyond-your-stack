@@ -23,19 +23,24 @@ impl PgSkillQuizRepository {
     }
 }
 
+/// A `skill_quizzes` row.
+struct QuizRow {
+    id: Uuid,
+    skill_id: Uuid,
+    questions: serde_json::Value,
+}
+
 /// A stored row; questions of another shape are corrupt data.
-fn stored(
-    (id, skill, Json(questions)): (Uuid, Uuid, Json<serde_json::Value>),
-) -> Result<StoredQuiz, RepoError> {
+fn stored(row: QuizRow) -> Result<StoredQuiz, RepoError> {
     let quiz: AiQuiz =
-        serde_json::from_value(questions).map_err(|e| RepoError::Corrupt(e.to_string()))?;
+        serde_json::from_value(row.questions).map_err(|e| RepoError::Corrupt(e.to_string()))?;
     // Checked again, so a hand-edited row can never reach the scoring.
     let quiz = quiz
         .checked()
         .ok_or(RepoError::Corrupt("quiz breaks the rules".into()))?;
     Ok(StoredQuiz {
-        id: SkillQuizId(id),
-        skill: SkillId(skill),
+        id: SkillQuizId(row.id),
+        skill: SkillId(row.skill_id),
         quiz,
     })
 }
@@ -43,37 +48,41 @@ fn stored(
 #[async_trait]
 impl SkillQuizRepository for PgSkillQuizRepository {
     async fn get(&self, key: &ContentKey) -> Result<Option<StoredQuiz>, RepoError> {
-        let row = sqlx::query_as(
+        let row = sqlx::query_as!(
+            QuizRow,
             "SELECT id, skill_id, questions FROM skill_quizzes
              WHERE skill_id = $1 AND target_level = $2 AND home_key = $3",
+            key.skill.0,
+            i16::from(key.target),
+            &key.home
         )
-        .bind(key.skill.0)
-        .bind(i16::from(key.target))
-        .bind(&key.home)
         .fetch_optional(&self.pool)
         .await?;
         row.map(stored).transpose()
     }
 
     async fn by_id(&self, id: SkillQuizId) -> Result<Option<StoredQuiz>, RepoError> {
-        let row = sqlx::query_as("SELECT id, skill_id, questions FROM skill_quizzes WHERE id = $1")
-            .bind(id.0)
-            .fetch_optional(&self.pool)
-            .await?;
+        let row = sqlx::query_as!(
+            QuizRow,
+            "SELECT id, skill_id, questions FROM skill_quizzes WHERE id = $1",
+            id.0
+        )
+        .fetch_optional(&self.pool)
+        .await?;
         row.map(stored).transpose()
     }
 
     async fn put(&self, key: &ContentKey, quiz: &AiQuiz) -> Result<StoredQuiz, RepoError> {
-        sqlx::query(
+        sqlx::query!(
             "INSERT INTO skill_quizzes (id, skill_id, target_level, home_key, questions)
              VALUES ($1, $2, $3, $4, $5)
              ON CONFLICT (skill_id, target_level, home_key) DO NOTHING",
+            SkillQuizId::new().0,
+            key.skill.0,
+            i16::from(key.target),
+            &key.home,
+            Json(quiz) as _
         )
-        .bind(SkillQuizId::new().0)
-        .bind(key.skill.0)
-        .bind(i16::from(key.target))
-        .bind(&key.home)
-        .bind(Json(quiz))
         .execute(&self.pool)
         .await?;
         self.get(key).await?.ok_or(RepoError::NotFound("quiz"))

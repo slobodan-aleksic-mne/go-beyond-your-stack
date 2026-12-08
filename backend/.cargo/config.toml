@@ -7,3 +7,7 @@ TS_RS_EXPORT_DIR = { value = "../frontend/src/api/generated", relative = true }
 # value as .env.example; not a secret. A DATABASE_URL already in the environment wins.
 # `#[sqlx::test]` creates a fresh database per test from it.
 DATABASE_URL = "postgres://app:app@localhost:5432/app"
+
+# `query!` checks SQL against the saved schema in .sqlx/, so a build needs no database. After
+# changing a query or a migration, refresh it (backend/CLAUDE.md, "Checked SQL").
+SQLX_OFFLINE = "true"

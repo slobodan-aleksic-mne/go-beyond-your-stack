@@ -35,17 +35,17 @@ impl PgUserGoalRepository {
 }
 
 /// A `user_goals` row.
-type GoalRow = (
-    Uuid,
-    Uuid,
-    String,
-    String,
-    Option<String>,
-    Option<String>,
-    Option<String>,
-    bool,
-    Option<DateTime<Utc>>,
-);
+struct GoalRow {
+    id: Uuid,
+    user_id: Uuid,
+    kind: String,
+    title: String,
+    stack_id: Option<String>,
+    role_title: Option<String>,
+    description: Option<String>,
+    active: bool,
+    finished_at: Option<DateTime<Utc>>,
+}
 
 /// A stored kind; an unknown one is corrupt data.
 fn kind_of(text: &str) -> Result<GoalKind, RepoError> {
@@ -55,30 +55,30 @@ fn kind_of(text: &str) -> Result<GoalKind, RepoError> {
 
 /// A row as a goal; an unknown kind is corrupt data.
 fn goal(row: GoalRow) -> Result<UserGoal, RepoError> {
-    let (id, user, kind, title, stack, role, description, is_active, finished_at) = row;
     Ok(UserGoal {
-        id: UserGoalId(id),
-        user: UserId(user),
+        id: UserGoalId(row.id),
+        user: UserId(row.user_id),
         goal: NewGoal {
-            kind: kind_of(&kind)?,
-            title,
-            stack: stack.unwrap_or_default(),
-            role,
-            description,
+            kind: kind_of(&row.kind)?,
+            title: row.title,
+            stack: row.stack_id.unwrap_or_default(),
+            role: row.role_title,
+            description: row.description,
         },
-        is_active,
-        finished_at,
+        is_active: row.active,
+        finished_at: row.finished_at,
     })
 }
 
 #[async_trait]
 impl UserGoalRepository for PgUserGoalRepository {
     async fn list(&self, user: UserId) -> Result<Vec<UserGoal>, RepoError> {
-        let rows: Vec<GoalRow> = sqlx::query_as(
+        let rows = sqlx::query_as!(
+            GoalRow,
             "SELECT id, user_id, kind, title, stack_id, role_title, description, active, finished_at
              FROM user_goals WHERE user_id = $1 ORDER BY active DESC, created_at DESC, id DESC",
+            user.0
         )
-        .bind(user.0)
         .fetch_all(&self.pool)
         .await?;
         rows.into_iter().map(goal).collect()
@@ -87,40 +87,43 @@ impl UserGoalRepository for PgUserGoalRepository {
     async fn choose(&self, user: UserId, start: &GoalStart) -> Result<UserGoal, RepoError> {
         let new = &start.goal;
         let mut tx = begin_write(&self.pool, user).await?;
-        sqlx::query("UPDATE user_goals SET active = false WHERE user_id = $1 AND active")
-            .bind(user.0)
-            .execute(&mut *tx)
-            .await?;
+        sqlx::query!(
+            "UPDATE user_goals SET active = false WHERE user_id = $1 AND active",
+            user.0
+        )
+        .execute(&mut *tx)
+        .await?;
         // An unfinished goal the same as the new one comes back with its path.
-        let same: Option<Uuid> = sqlx::query_scalar(
+        let same: Option<Uuid> = sqlx::query_scalar!(
             "SELECT id FROM user_goals WHERE user_id = $1 AND finished_at IS NULL AND kind = $2
                AND title = $3 AND stack_id = $4 AND role_title IS NOT DISTINCT FROM $5
                AND description IS NOT DISTINCT FROM $6
              ORDER BY created_at DESC LIMIT 1",
+            user.0,
+            new.kind.as_str(),
+            &new.title,
+            &new.stack,
+            new.role.as_deref(),
+            new.description.as_deref()
         )
-        .bind(user.0)
-        .bind(new.kind.as_str())
-        .bind(&new.title)
-        .bind(&new.stack)
-        .bind(&new.role)
-        .bind(&new.description)
         .fetch_optional(&mut *tx)
         .await?;
         let id = same.unwrap_or_else(|| UserGoalId::new().0);
-        let row: GoalRow = sqlx::query_as(
+        let row = sqlx::query_as!(
+            GoalRow,
             "INSERT INTO user_goals (id, user_id, kind, title, stack_id, role_title, description)
              VALUES ($1, $2, $3, $4, $5, $6, $7)
              ON CONFLICT (id) DO UPDATE SET active = true
              RETURNING id, user_id, kind, title, stack_id, role_title, description, active,
                  finished_at",
+            id,
+            user.0,
+            new.kind.as_str(),
+            &new.title,
+            &new.stack,
+            new.role.as_deref(),
+            new.description.as_deref()
         )
-        .bind(id)
-        .bind(user.0)
-        .bind(new.kind.as_str())
-        .bind(&new.title)
-        .bind(&new.stack)
-        .bind(&new.role)
-        .bind(&new.description)
         .fetch_one(&mut *tx)
         .await?;
         if same.is_none() {

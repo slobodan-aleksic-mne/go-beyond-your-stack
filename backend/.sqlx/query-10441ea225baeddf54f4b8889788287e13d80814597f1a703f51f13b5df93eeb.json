@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO user_paths (id, user_id, user_goal_id, number, reason, order_source, diff)\n         VALUES ($1, $2, $3, $4, $5, 'graph', $6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int4",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "10441ea225baeddf54f4b8889788287e13d80814597f1a703f51f13b5df93eeb"
+}

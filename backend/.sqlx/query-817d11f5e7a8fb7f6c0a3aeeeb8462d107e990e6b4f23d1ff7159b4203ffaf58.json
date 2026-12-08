@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT ai_assistance, study_hours, study_days FROM users WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "ai_assistance",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "ai_assistance"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "study_hours",
+        "type_info": "Float4",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "study_hours"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "study_days",
+        "type_info": "Int2Array",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "study_days"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "817d11f5e7a8fb7f6c0a3aeeeb8462d107e990e6b4f23d1ff7159b4203ffaf58"
+}

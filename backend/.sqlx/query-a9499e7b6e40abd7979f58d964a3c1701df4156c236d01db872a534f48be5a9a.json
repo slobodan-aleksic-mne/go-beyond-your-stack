@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO skill_contents (skill_id, target_level, home_key, source, content)\n             VALUES ($1, $2, $3, 'ai', $4)\n             ON CONFLICT (skill_id, target_level, home_key) DO UPDATE SET content = EXCLUDED.content",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int2",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a9499e7b6e40abd7979f58d964a3c1701df4156c236d01db872a534f48be5a9a"
+}

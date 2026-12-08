@@ -36,11 +36,12 @@ pub(super) async fn check_version(
     goal: UserGoalId,
     expected: u32,
 ) -> Result<i32, RepoError> {
-    let latest: Option<i32> =
-        sqlx::query_scalar("SELECT max(number) FROM user_paths WHERE user_goal_id = $1")
-            .bind(goal.0)
-            .fetch_one(&mut **tx)
-            .await?;
+    let latest: Option<i32> = sqlx::query_scalar!(
+        "SELECT max(number) FROM user_paths WHERE user_goal_id = $1",
+        goal.0
+    )
+    .fetch_one(&mut **tx)
+    .await?;
     let latest = latest.unwrap_or(0);
     if i64::from(latest) != i64::from(expected) {
         return Err(RepoError::Conflict("Your path changed meanwhile.".into()));
@@ -49,29 +50,36 @@ pub(super) async fn check_version(
 }
 
 /// A `user_paths` row.
-type PathRow = (Uuid, Uuid, i32, Json<PathDiff>, bool, DateTime<Utc>);
+struct PathRow {
+    id: Uuid,
+    user_goal_id: Uuid,
+    number: i32,
+    diff: Json<PathDiff>,
+    is_change_seen: bool,
+    created_at: DateTime<Utc>,
+}
 
 /// A row as a version; a negative number is corrupt data.
 fn version(row: PathRow) -> Result<UserPath, RepoError> {
-    let (id, goal, number, Json(diff), is_change_seen, created_at) = row;
     Ok(UserPath {
-        id: UserPathId(id),
-        goal: UserGoalId(goal),
-        number: u32::try_from(number).map_err(|e| RepoError::Corrupt(e.to_string()))?,
-        diff,
-        is_change_seen,
-        created_at,
+        id: UserPathId(row.id),
+        goal: UserGoalId(row.user_goal_id),
+        number: u32::try_from(row.number).map_err(|e| RepoError::Corrupt(e.to_string()))?,
+        diff: row.diff.0,
+        is_change_seen: row.is_change_seen,
+        created_at: row.created_at,
     })
 }
 
 #[async_trait]
 impl UserPathRepository for PgUserPathRepository {
     async fn list(&self, goal: UserGoalId) -> Result<Vec<UserPath>, RepoError> {
-        let rows: Vec<PathRow> = sqlx::query_as(
-            "SELECT id, user_goal_id, number, diff, is_change_seen, created_at FROM user_paths
-             WHERE user_goal_id = $1 ORDER BY number",
+        let rows = sqlx::query_as!(
+            PathRow,
+            r#"SELECT id, user_goal_id, number, diff AS "diff: Json<PathDiff>", is_change_seen, created_at
+               FROM user_paths WHERE user_goal_id = $1 ORDER BY number"#,
+            goal.0
         )
-        .bind(goal.0)
         .fetch_all(&self.pool)
         .await?;
         rows.into_iter().map(version).collect()
@@ -90,10 +98,12 @@ impl UserPathRepository for PgUserPathRepository {
         let mut tx = begin_write(&self.pool, user).await?;
         own_goal(&mut tx, user, goal).await?;
         let id = insert_version(&mut tx, user, goal, path, 0).await?;
-        let row: PathRow = sqlx::query_as(
-            "SELECT id, user_goal_id, number, diff, is_change_seen, created_at FROM user_paths WHERE id = $1",
+        let row = sqlx::query_as!(
+            PathRow,
+            r#"SELECT id, user_goal_id, number, diff AS "diff: Json<PathDiff>", is_change_seen, created_at
+               FROM user_paths WHERE id = $1"#,
+            id.0
         )
-        .bind(id.0)
         .fetch_one(&mut *tx)
         .await?;
         let saved = version(row)?;
@@ -102,11 +112,11 @@ impl UserPathRepository for PgUserPathRepository {
     }
 
     async fn see(&self, user: UserId, path: UserPathId) -> Result<(), RepoError> {
-        let found = sqlx::query(
+        let found = sqlx::query!(
             "UPDATE user_paths SET is_change_seen = true WHERE id = $1 AND user_id = $2",
+            path.0,
+            user.0
         )
-        .bind(path.0)
-        .bind(user.0)
         .execute(&self.pool)
         .await?;
         if found.rows_affected() == 0 {
@@ -123,9 +133,13 @@ mod tests {
 
     #[test]
     fn a_negative_version_number_is_corrupt_data() {
-        let row = |number| {
-            let diff = Json(path(SkillId(Uuid::nil())).diff);
-            (Uuid::nil(), Uuid::nil(), number, diff, false, Utc::now())
+        let row = |number| PathRow {
+            id: Uuid::nil(),
+            user_goal_id: Uuid::nil(),
+            number,
+            diff: Json(path(SkillId(Uuid::nil())).diff),
+            is_change_seen: false,
+            created_at: Utc::now(),
         };
         assert_eq!(version(row(2)).unwrap().number, 2);
         assert!(matches!(version(row(-1)), Err(RepoError::Corrupt(_))));

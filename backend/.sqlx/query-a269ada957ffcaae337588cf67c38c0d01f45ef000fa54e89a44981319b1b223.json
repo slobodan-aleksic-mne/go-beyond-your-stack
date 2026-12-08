@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO user_custom_skill_drafts (id, user_id, name, source, description,\n             prerequisite_ids, prerequisite_names, prerequisite_reasons, hours, transfer_note,\n             checklist)\n         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)\n         ON CONFLICT (id) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "UuidArray",
+        "TextArray",
+        "TextArray",
+        "Int2",
+        "Text",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a269ada957ffcaae337588cf67c38c0d01f45ef000fa54e89a44981319b1b223"
+}

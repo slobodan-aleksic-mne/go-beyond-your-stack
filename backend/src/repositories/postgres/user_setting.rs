@@ -25,25 +25,26 @@ impl PgUserSettingRepository {
 #[async_trait]
 impl UserSettingRepository for PgUserSettingRepository {
     async fn get(&self, user: UserId) -> Result<UserSettings, RepoError> {
-        let row: Option<(bool, f32, Vec<i16>)> = sqlx::query_as(
+        let row = sqlx::query!(
             "SELECT ai_assistance, study_hours, study_days FROM users WHERE id = $1",
+            user.0
         )
-        .bind(user.0)
         .fetch_optional(&self.pool)
-        .await?;
-        let (ai_assistance, study_hours, days) = row.ok_or(RepoError::NotFound("user"))?;
-        let study_days = days.into_iter().map(small).collect::<Result<_, _>>()?;
+        .await?
+        .ok_or(RepoError::NotFound("user"))?;
+        let study_days = (row.study_days.into_iter())
+            .map(small)
+            .collect::<Result<_, _>>()?;
         Ok(UserSettings {
-            ai_assistance,
-            study_hours,
+            ai_assistance: row.ai_assistance,
+            study_hours: row.study_hours,
             study_days,
         })
     }
 
     async fn plan_start(&self, user: UserId) -> Result<NaiveDate, RepoError> {
         let day: Option<NaiveDate> =
-            sqlx::query_scalar("SELECT plan_started_on FROM users WHERE id = $1")
-                .bind(user.0)
+            sqlx::query_scalar!("SELECT plan_started_on FROM users WHERE id = $1", user.0)
                 .fetch_optional(&self.pool)
                 .await?;
         day.ok_or(RepoError::NotFound("user"))
@@ -51,10 +52,10 @@ impl UserSettingRepository for PgUserSettingRepository {
 
     async fn restart_plan(&self, user: UserId) -> Result<(), RepoError> {
         let mut tx = begin_write(&self.pool, user).await?;
-        sqlx::query(
+        sqlx::query!(
             "UPDATE users SET plan_started_on = (now() AT TIME ZONE 'UTC')::date WHERE id = $1",
+            user.0
         )
-        .bind(user.0)
         .execute(&mut *tx)
         .await?;
         tx.commit().await?;
@@ -69,16 +70,16 @@ impl UserSettingRepository for PgUserSettingRepository {
     ) -> Result<(), RepoError> {
         let mut tx = begin_write(&self.pool, user).await?;
         let days: Vec<i16> = settings.study_days.iter().map(|&d| i16::from(d)).collect();
-        sqlx::query(
+        sqlx::query!(
             "UPDATE users SET ai_assistance = $2, study_hours = $3, study_days = $4,
                  plan_started_on = CASE WHEN $5 THEN (now() AT TIME ZONE 'UTC')::date ELSE plan_started_on END
              WHERE id = $1",
+            user.0,
+            settings.ai_assistance,
+            settings.study_hours,
+            &days,
+            restart_plan
         )
-        .bind(user.0)
-        .bind(settings.ai_assistance)
-        .bind(settings.study_hours)
-        .bind(&days)
-        .bind(restart_plan)
         .execute(&mut *tx)
         .await?;
         Ok(tx.commit().await?)

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE user_skills SET level = $3, years = COALESCE($4, years)\n             WHERE user_id = $1 AND skill_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int2",
+        "Int2"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ad76ab91a589c7b44ade1bc7fc37aad352d17cad600e9790eac45ee59ac0bb49"
+}
