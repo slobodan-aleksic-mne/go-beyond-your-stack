@@ -52,7 +52,7 @@ src/
                         pick → review the dry run → approve; used by Profile and Progress), LevelPicker, EmptyState, GoalPicker,
                         SearchSelect)
   hooks/                shared non-data hooks (usePageUser, useListKeys)
-  lib/                  utils.ts (cn) and format.ts — display formatting only
+  lib/                  utils.ts (cn), format.ts (display formatting only), scroll.ts (honours reduced motion)
 ```
 
 Rules:

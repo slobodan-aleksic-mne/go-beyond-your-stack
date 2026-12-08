@@ -6,6 +6,7 @@ import { ErrorState } from "@/components/ErrorState";
 import { LoadingState } from "@/components/LoadingState";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/api/client";
+import { scrollToId } from "@/lib/scroll";
 
 import { usePath } from "../api";
 import { PathChangeNote } from "./PathChangeNote";
@@ -44,9 +45,7 @@ export function LearningPath({ userId, focusStep, studyPlan }: LearningPathProps
   const open = openId === undefined ? (data.continueStep?.skillId ?? null) : openId;
   const jump = (skillId: string) => {
     setOpenId(skillId);
-    requestAnimationFrame(() =>
-      document.getElementById(`step-${skillId}`)?.scrollIntoView({ behavior: "smooth" }),
-    );
+    requestAnimationFrame(() => scrollToId(`step-${skillId}`));
   };
   return (
     <div className="space-y-5">

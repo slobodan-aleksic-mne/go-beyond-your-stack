@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { ErrorState } from "@/components/ErrorState";
 import { LoadingState } from "@/components/LoadingState";
+import { scrollToId } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
 import type { Setting } from "@/types";
 
@@ -27,8 +28,7 @@ export function StudyPlanCard({ userId }: { userId: string }) {
   const [expanded, setExpanded] = useState(true);
   // "Raise my hours" in the bell links here: scroll once the card has loaded.
   useEffect(() => {
-    if (hash === "#study-plan" && q.data)
-      document.getElementById("study-plan")?.scrollIntoView({ behavior: "smooth" });
+    if (hash === "#study-plan" && q.data) scrollToId("study-plan");
   }, [hash, q.data]);
   if (q.isPending) return <LoadingState label="Loading your study plan" />;
   if (q.error) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
