@@ -10,8 +10,8 @@ The video is at most 3 minutes, screen recording only. Every step below was trie
 3. The header chip must say **AI online**. If it says "AI off", open it and switch the AI on.
 4. Warm up the AI: on Progress, wait for the lesson and open **Common mistakes**. Both are then saved
    and appear at once. A new AI answer takes about 3–7 seconds; cut the wait.
-5. Sign out, so the app opens on the wizard. **Skip to demo profile** resets Ana every time, so any
-   part can be recorded again.
+5. Sign out, then open http://localhost:8080 again: it opens on the wizard. **Skip to demo profile**
+   resets Ana every time, so any part can be recorded again.
 
 ## The video
 
