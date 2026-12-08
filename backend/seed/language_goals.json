@@ -17,7 +17,7 @@
       "capstone": {
         "id": "node-lang-capstone",
         "name": "Build a TypeScript CLI",
-        "why": "Put it together: a typed command-line tool with tests, like a Python script you would write.",
+        "why": "Put it together: a typed command-line tool with tests.",
         "exercise": "Ship a CLI that reads a CSV of orders and prints totals per customer.",
         "items": [
           "npx orders report orders.csv prints totals",

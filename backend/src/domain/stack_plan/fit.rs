@@ -24,6 +24,15 @@ fn without_carry(skill: &PlanSkill, all: &[PlanSkill]) -> PlanSkill {
     }
 }
 
+/// `skill` with its neutral note and no code from a home skill.
+fn neutral(skill: &PlanSkill) -> PlanSkill {
+    PlanSkill {
+        code: None,
+        transfer: skill.template.clone(),
+        ..skill.clone()
+    }
+}
+
 /// Carry-over only from home skills the user has; the head start keeps the share kept.
 #[must_use]
 pub fn for_user(plan: &StackPlan, have: &Have) -> StackPlan {
@@ -32,11 +41,7 @@ pub fn for_user(plan: &StackPlan, have: &Have) -> StackPlan {
         .skills
         .iter()
         .map(|s| match s.home_id {
-            Some(home) if !have.contains(&home) => PlanSkill {
-                code: None,
-                transfer: s.template.clone(),
-                ..without_carry(s, &plan.skills)
-            },
+            Some(home) if !have.contains(&home) => neutral(&without_carry(s, &plan.skills)),
             _ => s.clone(),
         })
         .collect();
@@ -49,8 +54,9 @@ pub fn for_user(plan: &StackPlan, have: &Have) -> StackPlan {
     }
 }
 
-/// A carry-over with no home skill behind it ("pip → go mod") needs some home skill held;
-/// with nothing left to carry over there is no head start.
+/// A step with no home skill of its own still speaks the plan's home stack ("pip → go mod", a
+/// Celery example): it needs some home skill held, else it keeps only the neutral note. With
+/// nothing left to carry over there is no head start.
 #[must_use]
 pub fn with_profile(plan: &StackPlan, have: &Have) -> StackPlan {
     let homes: HashSet<SkillId> = plan.skills.iter().filter_map(|s| s.home_id).collect();
@@ -60,8 +66,9 @@ pub fn with_profile(plan: &StackPlan, have: &Have) -> StackPlan {
         .iter()
         .map(|s| match s.home_id {
             Some(home) if have.contains(&home) => s.clone(),
-            None if any_held || s.carry.is_none() => s.clone(),
-            _ => without_carry(s, &plan.skills),
+            None if any_held => s.clone(),
+            None if s.carry.is_none() => neutral(s),
+            _ => neutral(&without_carry(s, &plan.skills)),
         })
         .collect();
     let head_start = if skills.iter().any(|s| s.carry.is_some()) {
@@ -94,8 +101,8 @@ pub fn head_start(plan: &StackPlan, have: &Have) -> u8 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::domain::stack_plan::Carry;
     use crate::domain::stack_plan::tests::{plan, skill};
+    use crate::domain::stack_plan::{Carry, CodePair, CodeSample};
 
     /// A home skill id.
     fn home(name: &str) -> SkillId {
@@ -152,5 +159,27 @@ mod tests {
         let held = with_profile(&base, &Have::from([home("Django")]));
         assert!(held.skills.iter().all(|s| s.carry.is_some()));
         assert_eq!(held.head_start, 40);
+    }
+
+    #[test]
+    fn notes_about_the_home_stack_need_some_of_it_held() {
+        let sample = |label: &str| CodeSample {
+            label: label.into(),
+            code: String::new(),
+        };
+        let otp = PlanSkill {
+            transfer: "Like a Celery worker".into(),
+            template: "A process".into(),
+            code: Some(CodePair {
+                from: sample("Celery"),
+                to: sample("GenServer"),
+            }),
+            ..skill("otp", &[])
+        };
+        let base = plan(vec![carried("orm", Some("Django")), otp.clone()]);
+        let java = &with_profile(&base, &Have::new()).skills[1];
+        assert_eq!((java.transfer.as_str(), &java.code), ("A process", &None));
+        let django = with_profile(&base, &Have::from([home("Django")]));
+        assert_eq!(django.skills[1], otp);
     }
 }

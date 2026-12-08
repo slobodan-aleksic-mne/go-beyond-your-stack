@@ -76,7 +76,7 @@
       "capstone": {
         "id": "node-capstone",
         "name": "Build the Express API",
-        "why": "Put it together: a typed Express API on PostgreSQL with tests, like the Django API you know.",
+        "why": "Put it together: a typed Express API on PostgreSQL with tests.",
         "exercise": "Ship a small orders API: list, create and fetch by id, backed by Prisma.",
         "items": [
           "GET /orders and POST /orders work end to end",
@@ -123,11 +123,11 @@
             }
           },
           "exercise": {
-            "prompt": "Port a small Python module with type hints to TypeScript and make tsc pass with strict mode.",
+            "prompt": "Port a small module you know to TypeScript and make tsc pass with strict mode.",
             "items": [
               "tsc --strict reports no errors",
               "Every function has typed inputs and output",
-              "One interface replaces a Python dataclass"
+              "One interface describes its data"
             ]
           },
           "resources": [
@@ -138,7 +138,7 @@
             },
             {
               "kind": "guide",
-              "title": "TypeScript for the Python developer",
+              "title": "TypeScript for the New Programmer",
               "url": "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html"
             }
           ],
@@ -438,7 +438,7 @@
       "capstone": {
         "id": "php-capstone",
         "name": "Build the Laravel API",
-        "why": "Put it together: a Laravel API with Eloquent and tests, like your Django API.",
+        "why": "Put it together: a Laravel API with Eloquent and tests.",
         "exercise": "Ship an orders API with resource routes, validation and Eloquent.",
         "items": [
           "Resource routes for orders work",
@@ -485,7 +485,7 @@
             }
           },
           "exercise": {
-            "prompt": "Port a small Python class with type hints to PHP 8.",
+            "prompt": "Port a small class you know to PHP 8 with typed properties.",
             "items": [
               "php -l reports no errors",
               "Every method has typed parameters",
@@ -762,7 +762,7 @@
       "capstone": {
         "id": "ginapi",
         "name": "Build the Gin API",
-        "why": "Put it together: a Gin API on PostgreSQL with tests, like your Django API.",
+        "why": "Put it together: a Gin API on PostgreSQL with tests.",
         "exercise": "Ship an orders API with Gin handlers, GORM and table tests.",
         "items": [
           "GET and POST /orders work end to end",
@@ -809,11 +809,11 @@
             }
           },
           "exercise": {
-            "prompt": "Port a small Python module to Go and handle every error.",
+            "prompt": "Port a small module you know to Go and handle every error.",
             "items": [
               "go vet reports nothing",
               "Every error is checked or returned",
-              "One struct replaces a Python class"
+              "One struct replaces a class or object"
             ]
           },
           "resources": [
@@ -1051,7 +1051,7 @@
       "capstone": {
         "id": "kotlin-capstone",
         "name": "Build the Ktor API",
-        "why": "Put it together: a Ktor API with Exposed and tests, like your Django API.",
+        "why": "Put it together: a Ktor API with Exposed and tests.",
         "exercise": "Ship an orders API with Ktor routes, Exposed and testApplication.",
         "items": [
           "GET and POST /orders work end to end",
@@ -1098,11 +1098,11 @@
             }
           },
           "exercise": {
-            "prompt": "Port a small Python module with dataclasses to Kotlin.",
+            "prompt": "Port a small module you know to Kotlin with data classes.",
             "items": [
               "The project compiles with no warnings",
               "Nullable values are explicit",
-              "One data class replaces a dataclass"
+              "One data class holds its data"
             ]
           },
           "resources": [
@@ -1331,7 +1331,7 @@
       "capstone": {
         "id": "java-capstone",
         "name": "Build the Spring Boot API",
-        "why": "Put it together: a Spring Boot API with JPA and tests, like your Django API.",
+        "why": "Put it together: a Spring Boot API with JPA and tests.",
         "exercise": "Ship an orders API with controllers, JPA repositories and MockMvc tests.",
         "items": [
           "GET and POST /orders work end to end",
@@ -1378,10 +1378,10 @@
             }
           },
           "exercise": {
-            "prompt": "Port a small Python module to Java 21 with records.",
+            "prompt": "Port a small module you know to Java 21 with records.",
             "items": [
               "mvn compile succeeds",
-              "One record replaces a dataclass",
+              "One record holds its data",
               "No raw types are used"
             ]
           },
@@ -1641,7 +1641,7 @@
       "capstone": {
         "id": "csharp-capstone",
         "name": "Build the ASP.NET Core API",
-        "why": "Put it together: a minimal API with EF Core and tests, like your Django API.",
+        "why": "Put it together: a minimal API with EF Core and tests.",
         "exercise": "Ship an orders API with minimal APIs, EF Core and xUnit.",
         "items": [
           "GET and POST /orders work end to end",
@@ -1688,11 +1688,11 @@
             }
           },
           "exercise": {
-            "prompt": "Port a small Python module to C# with records.",
+            "prompt": "Port a small module you know to C# with records.",
             "items": [
               "dotnet build has no warnings",
               "Nullable reference types are on",
-              "One record replaces a dataclass"
+              "One record holds its data"
             ]
           },
           "resources": [
@@ -2007,7 +2007,7 @@
             }
           },
           "exercise": {
-            "prompt": "Port a small Python module to Rust with Result-based errors.",
+            "prompt": "Port a small module you know to Rust with Result-based errors.",
             "items": [
               "cargo clippy reports nothing",
               "No unwrap() outside tests",
@@ -2317,7 +2317,7 @@
             }
           },
           "exercise": {
-            "prompt": "Port three small Python functions to Clojure and run them in the REPL.",
+            "prompt": "Port three small functions you know to Clojure and run them in the REPL.",
             "items": [
               "All three run in the REPL",
               "No mutable state is used",
@@ -2390,7 +2390,7 @@
           "template": "Clojure collections are persistent and immutable; atoms hold changing state.",
           "code": null,
           "exercise": {
-            "prompt": "Rewrite a stateful Python class as pure functions plus one atom.",
+            "prompt": "Rewrite a stateful class as pure functions plus one atom.",
             "items": [
               "Only the atom changes",
               "Every function returns new data",
@@ -2637,11 +2637,11 @@
             }
           },
           "exercise": {
-            "prompt": "Rewrite a small Python helper module in Elixir using pattern matching instead of if/else.",
+            "prompt": "Rewrite a small helper module you know in Elixir using pattern matching instead of if/else.",
             "items": [
               "The module compiles with mix compile",
               "Every function head uses pattern matching",
-              "iex shows the same results as the Python version"
+              "iex shows the same results as the original"
             ]
           },
           "resources": [
@@ -2742,7 +2742,7 @@
           "newConcept": null,
           "why": "Needed for the Phoenix API. You already know half of it from the Django ORM.",
           "transfer": "Think of an Ecto schema as a Django model without the behaviour: data lives in the schema, rules live in changesets, and queries are plain data you compose before running them.",
-          "template": "Ecto plays the role of the Django ORM: schemas describe tables, changesets validate input, and queries are built with Ecto.Query and run through Repo.",
+          "template": "Ecto is Elixir's database library: schemas describe tables, changesets validate input, and queries are built with Ecto.Query and run through Repo.",
           "code": {
             "from": {
               "label": "Django ORM",
@@ -2754,7 +2754,7 @@
             }
           },
           "exercise": {
-            "prompt": "Port your Django Post model to Ecto and query the 10 newest published posts.",
+            "prompt": "Port a Post model to Ecto and query the 10 newest published posts.",
             "items": [
               "Schema and migration run without errors",
               "A changeset rejects an empty title",
@@ -3023,7 +3023,7 @@
           ],
           "home": null,
           "carry": null,
-          "newConcept": "Processes and supervisors have no Django equivalent; this is the one truly new idea.",
+          "newConcept": "New for you: processes that hold state, and supervisors that restart them.",
           "why": "Processes and supervisors are what make Phoenix fast and resilient; this is the one truly new idea.",
           "transfer": "There is no Django equivalent. The closest idea is a Celery worker that keeps state in memory and is restarted by a supervisor when it crashes.",
           "template": "A GenServer is a process that holds state and handles messages; a supervisor restarts it when it fails.",
