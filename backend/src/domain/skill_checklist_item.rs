@@ -48,15 +48,14 @@ pub fn checklist(count: usize, ticked: &[u8]) -> Checklist {
     }
 }
 
-/// Whether `skill` may be marked done: it is the current step (`current`) and its checklist is
-/// complete.
-pub fn may_complete(
-    current: Option<&Step>,
+/// The step to mark done for `skill`: the `current` one, once its checklist is complete.
+pub fn may_complete<'a>(
+    current: Option<&'a Step>,
     skill: crate::domain::SkillId,
     list: &Checklist,
-) -> Result<(), CompletionError> {
+) -> Result<&'a Step, CompletionError> {
     match current {
-        Some(step) if step.skill_id == skill && list.can_mark_done => Ok(()),
+        Some(step) if step.skill_id == skill && list.can_mark_done => Ok(step),
         Some(step) if step.skill_id == skill => Err(CompletionError::Unfinished),
         _ => Err(CompletionError::NotCurrent),
     }
@@ -86,7 +85,7 @@ mod tests {
         let open = checklist(1, &[]);
         assert_eq!(
             may_complete(Some(&steps[0]), steps[0].skill_id, &full),
-            Ok(())
+            Ok(&steps[0])
         );
         assert_eq!(
             may_complete(Some(&steps[0]), steps[0].skill_id, &open),
@@ -106,7 +105,7 @@ mod tests {
     fn the_capstone_takes_the_plan_items() {
         let p = plan(Vec::new());
         let steps = sample();
-        assert_eq!(items_of(&p, &steps[3]), ["It runs"]);
+        assert_eq!(items_of(&p, &steps[4]), ["It runs"]);
         assert_eq!(
             items_of(&p, &steps[0]),
             steps[0].skill.as_ref().unwrap().exercise.items

@@ -5,6 +5,7 @@ use std::collections::HashMap;
 
 use async_trait::async_trait;
 
+use crate::domain::skill_completion::GoalFinish;
 use crate::domain::{SkillId, UserId};
 use crate::ports::RepoError;
 
@@ -21,8 +22,15 @@ pub trait SkillCompletionRepository: Send + Sync + std::fmt::Debug {
     /// skill is done.
     async fn set_level(&self, user: UserId, skill: SkillId, level: u8) -> Result<(), RepoError>;
 
-    /// Records the step done at `level` (only ever raised); idempotent.
-    async fn complete(&self, user: UserId, skill: SkillId, level: u8) -> Result<(), RepoError>;
+    /// Records the step done at `level` (only ever raised) and, for the last one, the goal's
+    /// end, in one transaction; idempotent.
+    async fn complete(
+        &self,
+        user: UserId,
+        skill: SkillId,
+        level: u8,
+        finish: Option<&GoalFinish>,
+    ) -> Result<(), RepoError>;
 
     /// The skills finished on or after `since`.
     async fn done_since(

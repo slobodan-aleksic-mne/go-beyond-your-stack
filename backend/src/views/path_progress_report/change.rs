@@ -45,6 +45,7 @@ pub fn path_change(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::domain::StudyTime;
     use crate::views::path_progress_report::version_diffs;
     use crate::views::path_progress_report::versions::tests::version;
 
@@ -60,7 +61,11 @@ mod tests {
 
     fn change(v: &UserPath, done: usize) -> Option<PathChange> {
         let today = chrono::NaiveDate::from_ymd_opt(2026, 12, 7).unwrap();
-        let diff = &version_diffs(std::slice::from_ref(v), today, (0, 7.5))[0];
+        let diff = &version_diffs(
+            std::slice::from_ref(v),
+            today,
+            (0, StudyTime::from_minutes(450)),
+        )[0];
         path_change(v, diff, Some("b".into()), &stats(done))
     }
 

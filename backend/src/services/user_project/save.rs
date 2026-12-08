@@ -7,6 +7,7 @@ use crate::domain::experience::profile_rows;
 use crate::domain::user_project::check_project;
 use crate::domain::user_role::ROLE_PROJECTS_MAX;
 use crate::domain::{FieldErrors, UserId, UserProject, UserProjectId};
+use crate::ports::Save;
 use crate::services::ServiceResult;
 use crate::services::experience::{check_names, levels, resolve};
 
@@ -21,7 +22,7 @@ impl UserProjectService {
     ) -> ServiceResult<(UserProjectId, String)> {
         self.learned.user(user).await?;
         let id = UserProjectId::new();
-        Ok((id, self.save(user, id, input, true).await?))
+        Ok((id, self.save(user, id, input, Save::New).await?))
     }
 
     /// Rewrites a project: fields, role and links. 404 for an unknown user, project (checked
@@ -33,7 +34,7 @@ impl UserProjectService {
         input: UserProjectInput,
     ) -> ServiceResult<String> {
         self.learned.user(user).await?;
-        self.save(user, id, input, false).await
+        self.save(user, id, input, Save::Existing).await
     }
 
     /// Checks, resolves and stores the project.
@@ -42,7 +43,7 @@ impl UserProjectService {
         user: UserId,
         id: UserProjectId,
         input: UserProjectInput,
-        is_new: bool,
+        save: Save,
     ) -> ServiceResult<String> {
         let this_year = self.clock.this_year();
         let projects = self.projects.list(user).await?;
@@ -84,8 +85,11 @@ impl UserProjectService {
             skills: links[0].iter().map(|l| l.skill_id).collect(),
         };
         let rows = profile_rows(&[(&links[0], input.span.years(this_year))]);
-        let merged = self.projects.save(user, &project, &rows, is_new).await?;
-        let verb = if is_new { "added" } else { "saved" };
+        let merged = self.projects.save(user, &project, &rows, save).await?;
+        let verb = match save {
+            Save::New => "added",
+            Save::Existing => "saved",
+        };
         Ok(merged.message(&project.name, verb))
     }
 }

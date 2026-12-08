@@ -1,11 +1,8 @@
-//! A plan as path steps: the skills in order, the capstone after every Tier 2 skill, and skills
-//! added after the path was finished after it.
-
-use std::collections::HashMap;
-use std::hash::BuildHasher;
+//! A plan as path steps: the skills in order, then the capstone, which
+//! needs every Tier 2 skill.
 
 use super::{PlanSkill, StackPlan};
-use crate::domain::SkillId;
+use crate::domain::{SkillId, StudyTime};
 
 /// XP per study hour.
 pub const XP_PER_HOUR: u32 = 10;
@@ -34,6 +31,12 @@ pub struct Step {
 }
 
 impl Step {
+    /// Its study time.
+    #[must_use]
+    pub fn time(&self) -> StudyTime {
+        StudyTime::from_hours(u32::from(self.hours))
+    }
+
     /// XP the step gives.
     #[must_use]
     pub fn xp(&self) -> u32 {
@@ -55,10 +58,7 @@ pub fn steps_of(plan: &StackPlan) -> Vec<Step> {
         needs: s.needs.clone(),
         skill: Some(s.clone()),
     };
-    let core = plan
-        .skills
-        .iter()
-        .filter(|s| s.tier == 2 && !s.after_capstone);
+    let core = plan.skills.iter().filter(|s| s.tier == 2);
     let c = &plan.capstone;
     let capstone = Step {
         id: c.id.clone(),
@@ -71,23 +71,7 @@ pub fn steps_of(plan: &StackPlan) -> Vec<Step> {
         needs: core.map(|s| s.id.clone()).collect(),
         skill: None,
     };
-    let (late, early): (Vec<&PlanSkill>, Vec<&PlanSkill>) =
-        plan.skills.iter().partition(|s| s.after_capstone);
-    early
-        .into_iter()
-        .map(of)
-        .chain([capstone])
-        .chain(late.into_iter().map(of))
-        .collect()
-}
-
-/// How many steps are done: the leading steps whose skill reached the step's target.
-#[must_use]
-pub fn done_count<S: BuildHasher>(steps: &[Step], reached: &HashMap<SkillId, u8, S>) -> usize {
-    steps
-        .iter()
-        .take_while(|s| reached.get(&s.skill_id).is_some_and(|l| *l >= s.target))
-        .count()
+    plan.skills.iter().map(of).chain([capstone]).collect()
 }
 
 #[cfg(test)]
@@ -95,43 +79,24 @@ pub(crate) mod tests {
     use super::*;
     use crate::domain::stack_plan::tests::{plan, skill};
 
-    /// a (tier 1) → b → c (tier 2), then capstone, then late (after the capstone).
+    /// a (tier 1) → b → c (tier 2), d (tier 2, needs nothing), then the capstone.
     pub(crate) fn sample() -> Vec<Step> {
         let mut a = skill("a", &[]);
         a.tier = 1;
-        let late = PlanSkill {
-            after_capstone: true,
-            ..skill("late", &[])
-        };
-        steps_of(&plan(vec![a, skill("b", &["a"]), late, skill("c", &["b"])]))
+        let (b, c) = (skill("b", &["a"]), skill("c", &["b"]));
+        steps_of(&plan(vec![a, b, c, skill("d", &[])]))
     }
 
     #[test]
-    fn the_capstone_needs_every_tier_2_step_and_late_skills_follow_it() {
+    fn the_capstone_comes_last_and_needs_every_tier_2_step() {
         let steps = sample();
         let ids: Vec<_> = steps.iter().map(|s| s.id.as_str()).collect();
-        assert_eq!(ids, ["a", "b", "c", "capstone", "late"]);
-        assert_eq!(steps[3].needs, ["b", "c"]);
+        assert_eq!(ids, ["a", "b", "c", "d", "capstone"]);
+        assert_eq!(steps[4].needs, ["b", "c", "d"]);
         assert_eq!(
-            (steps[3].tier, steps[3].hours, steps[3].skill.is_none()),
+            (steps[4].tier, steps[4].hours, steps[4].skill.is_none()),
             (3, 0, true)
         );
         assert_eq!(steps[0].xp(), 80);
-    }
-
-    #[test]
-    fn steps_are_done_while_the_level_reached_meets_their_target() {
-        let steps = sample();
-        let reached = HashMap::from([
-            (steps[0].skill_id, 3),
-            (steps[1].skill_id, 2),
-            (steps[2].skill_id, 5),
-        ]);
-        assert_eq!(
-            done_count(&steps, &reached),
-            1,
-            "b is below its target, so c waits"
-        );
-        assert_eq!(done_count(&steps, &HashMap::new()), 0);
     }
 }

@@ -3,9 +3,10 @@
 
 use std::collections::HashSet;
 
-use crate::domain::stack_plan::steps::Step;
-use crate::domain::user_path::weeks_text;
-use crate::domain::user_path::{hours_of, signed_hours};
+use crate::domain::StudyTime;
+use crate::domain::stack_plan::Trail;
+use crate::domain::user_gap_item::GapMove;
+use crate::domain::user_path::{hours_of, signed_hours, weeks_text};
 
 /// The change, as the approval dialog shows it.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -30,46 +31,47 @@ pub struct PathChange {
     pub ahead: String,
 }
 
-/// The change from `before` to `after` at version `version` with `done` steps finished.
+/// The change from `before` to `after` at version `version`.
 #[must_use]
 pub fn path_change(
-    before: &[Step],
-    after: &[Step],
-    done: usize,
+    before: &Trail,
+    after: &Trail,
     version: u32,
-    (add, name): (bool, &str),
-    per_week: f32,
+    (change, name): (GapMove, &str),
+    per_week: StudyTime,
 ) -> PathChange {
-    let had: HashSet<&str> = before.iter().map(|s| s.id.as_str()).collect();
-    let has: HashSet<&str> = after.iter().map(|s| s.id.as_str()).collect();
-    let hours = i64::from(hours_of(after)) - i64::from(hours_of(before));
-    let rest = after.get(done..).unwrap_or_default();
+    let had: HashSet<&str> = before.all().iter().map(|s| s.id.as_str()).collect();
+    let has: HashSet<&str> = after.all().iter().map(|s| s.id.as_str()).collect();
+    let hours = i64::from(hours_of(after.all())) - i64::from(hours_of(before.all()));
+    let rest = after.ahead();
     let left_hours = hours_of(rest);
     let steps = if rest.len() == 1 { "step" } else { "steps" };
     PathChange {
         title: format!("Approve path version {}?", version + 1),
         reason: format!(
             "You {} {name} on the gap page; nothing changes until you approve.",
-            if add { "add" } else { "remove" }
+            match change {
+                GapMove::Add => "add",
+                GapMove::Remove => "remove",
+            }
         ),
         version: format!("v{version} → v{}", version + 1),
-        kept: before.iter().take(done).map(|s| s.short.clone()).collect(),
-        added: after
-            .iter()
+        kept: (after.finished().iter()).map(|s| s.short.clone()).collect(),
+        added: (after.all().iter())
             .filter(|s| !had.contains(s.id.as_str()))
             .map(|s| s.short.clone())
             .collect(),
-        removed: before
-            .iter()
+        removed: (before.all().iter())
             .filter(|s| !has.contains(s.id.as_str()))
             .map(|s| s.short.clone())
             .collect(),
         hours_delta: (hours != 0).then(|| signed_hours(i32::try_from(hours).unwrap_or(0))),
         next: rest.first().map(|s| s.name.clone()),
-        ahead: format!(
-            "{} {steps} left · {left_hours} h, {}",
-            rest.len(),
-            weeks_text(left_hours, per_week)
-        ),
+        ahead: if after.is_complete() {
+            "This finishes your goal".to_owned()
+        } else {
+            let weeks = weeks_text(StudyTime::from_hours(left_hours), per_week);
+            format!("{} {steps} left · {left_hours} h, {weeks}", rest.len())
+        },
     }
 }

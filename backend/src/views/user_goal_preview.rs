@@ -1,6 +1,8 @@
 //! The dry run of a goal switch: what the next path keeps, adds and puts aside. Nothing is
 //! deleted: the current path is saved and comes back on a switch back.
 
+use crate::domain::StudyTime;
+use crate::domain::stack_plan::Trail;
 use crate::domain::stack_plan::steps::Step;
 use crate::views::user_gap_preview::PathChange;
 
@@ -27,9 +29,7 @@ pub struct PreviewSide<'a> {
     /// "Elixir / Phoenix".
     pub title: &'a str,
     /// Its steps, capstone included.
-    pub steps: &'a [Step],
-    /// Leading steps done.
-    pub done: usize,
+    pub trail: &'a Trail,
     /// Its latest version; 0 before it is built.
     pub version: u32,
 }
@@ -58,7 +58,7 @@ pub fn goal_preview(
     is_current: bool,
     current: Option<PreviewSide<'_>>,
     target: PreviewSide<'_>,
-    per_week: f32,
+    per_week: StudyTime,
 ) -> GoalPreview {
     let built = current.filter(|c| c.version > 0);
     if is_current {
@@ -76,7 +76,7 @@ pub fn goal_preview(
     let mut rows = Vec::new();
     let version_text = if target.version > 0 {
         rows.extend(
-            shorts(&target.steps[..target.done])
+            shorts(target.trail.finished())
                 .into_iter()
                 .map(|s| (RowKind::Kept, format!("{s} stays done"))),
         );
@@ -95,7 +95,9 @@ pub fn goal_preview(
         ));
         "starts your first path".to_owned()
     } else {
-        let skills = target.steps.iter().filter(|s| s.skill.is_some()).count();
+        let skills = (target.trail.all().iter())
+            .filter(|s| s.skill.is_some())
+            .count();
         rows.push((
             RowKind::Add,
             format!(
@@ -106,7 +108,7 @@ pub fn goal_preview(
         "starts a new path".to_owned()
     };
     if let Some(c) = built {
-        let open = c.steps.len().saturating_sub(c.done);
+        let open = c.trail.ahead().len();
         rows.push((
             RowKind::Remove,
             format!("{open} open steps of {} are put aside", c.title),
@@ -130,35 +132,34 @@ mod tests {
     use super::*;
     use crate::domain::stack_plan::steps::tests::sample;
 
+    /// The side "A" at version 1.
+    fn side(trail: &Trail) -> PreviewSide<'_> {
+        PreviewSide {
+            title: "A",
+            trail,
+            version: 1,
+        }
+    }
+
     #[test]
     fn one_step_left_is_one_step() {
-        let steps = sample();
-        let target = PreviewSide {
-            title: "B",
-            steps: &steps[4..],
-            done: 0,
-            version: 0,
-        };
-        let p = goal_preview(false, None, target, 10.0);
+        let trail = Trail::new(sample(), 4);
+        let p = goal_preview(false, None, side(&trail), StudyTime::from_hours(10));
         assert!(p.change.unwrap().ahead.starts_with("1 step ·"));
     }
 
     #[test]
     fn a_skill_on_both_paths_is_not_named_twice() {
-        let steps = sample();
-        let side = |steps, done| PreviewSide {
-            title: "A",
-            steps,
-            done,
-            version: 1,
-        };
-        let same = goal_preview(false, Some(side(&steps, 2)), side(&steps, 2), 10.0);
+        let (steps, week) = (sample(), StudyTime::from_hours(10));
+        let (last, rest) = steps.split_last().unwrap();
+        let path = Trail::new(steps.clone(), 2);
+        let same = goal_preview(false, Some(side(&path)), side(&path), week);
         let change = same.change.unwrap();
         assert_eq!(change.kept, shorts(&steps[..2]));
         assert_eq!((change.added.len(), change.removed.len()), (0, 0));
         // The target lacks the last step: only that one is put aside.
-        let shorter = &steps[..steps.len() - 1];
-        let change = goal_preview(false, Some(side(&steps, 2)), side(shorter, 2), 10.0).change;
-        assert_eq!(change.unwrap().removed, shorts(&steps[steps.len() - 1..]));
+        let shorter = Trail::new(rest.to_vec(), 2);
+        let change = goal_preview(false, Some(side(&path)), side(&shorter), week).change;
+        assert_eq!(change.unwrap().removed, [last.short.as_str()]);
     }
 }

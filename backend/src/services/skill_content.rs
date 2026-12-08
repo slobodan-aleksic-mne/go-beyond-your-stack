@@ -42,12 +42,12 @@ impl SkillContentService {
     /// The notes of `skill`'s step on the current goal's path; 404 when it is no step of it.
     pub async fn list(&self, user: UserId, skill: SkillId) -> ServiceResult<StepContent> {
         let journey = self.journeys.open(user).await?;
-        let step = (journey.steps.iter())
+        let step = (journey.trail.all().iter())
             .find(|s| s.skill_id == skill)
             .ok_or(ServiceError::NotFound("skill"))?;
         let settings = self.journeys.settings.get(user).await?;
         // What the user knows: the profile, other finished goals and this path's finished steps.
-        let finished = journey.steps[..journey.done].iter().map(|s| s.skill_id);
+        let finished = journey.trail.finished().iter().map(|s| s.skill_id);
         let known: BTreeSet<String> = (journey.have.iter().copied().chain(finished))
             .filter_map(|id| journey.graph.get(id))
             .map(|n| n.name.clone())

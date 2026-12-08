@@ -11,7 +11,7 @@ use super::{begin_write, span, year_column};
 use crate::domain::{
     SkillId, SkillMerge, UserId, UserProject, UserProjectId, UserRoleId, UserSkillInput,
 };
-use crate::ports::{RepoError, UserProjectRepository};
+use crate::ports::{RepoError, Save, UserProjectRepository};
 
 /// Projects in Postgres.
 #[derive(Debug, Clone)]
@@ -27,13 +27,13 @@ impl PgUserProjectRepository {
     }
 }
 
-/// Writes the project and sets its links to exactly its skills: a new one when `create`, else
+/// Writes the project and sets its links to exactly its skills: a new one, or
 /// only over the user's own stored row. `false` when nothing was written (no such project).
 pub(super) async fn upsert(
     tx: &mut Transaction<'static, Postgres>,
     user: UserId,
     project: &UserProject,
-    create: bool,
+    save: Save,
 ) -> Result<bool, RepoError> {
     let saved = sqlx::query!(
         "INSERT INTO user_projects (id, user_id, user_role_id, name, summary, start_year, end_year)
@@ -50,7 +50,7 @@ pub(super) async fn upsert(
         &project.summary,
         year_column(project.span.start),
         project.span.end.map(year_column),
-        create
+        save == Save::New
     )
     .execute(&mut **tx)
     .await?;
@@ -117,10 +117,10 @@ impl UserProjectRepository for PgUserProjectRepository {
         user: UserId,
         project: &UserProject,
         profile: &[UserSkillInput],
-        is_new: bool,
+        save: Save,
     ) -> Result<SkillMerge, RepoError> {
         let mut tx = begin_write(&self.pool, user).await?;
-        if !upsert(&mut tx, user, project, is_new).await? {
+        if !upsert(&mut tx, user, project, save).await? {
             return Err(RepoError::NotFound("project"));
         }
         let merged = merge(&mut tx, user, profile).await?;

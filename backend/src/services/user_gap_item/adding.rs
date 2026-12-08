@@ -58,7 +58,7 @@ impl UserGapItemService {
         };
         let state = journey.gap_state();
         let mut have = journey.have.clone();
-        have.extend(journey.steps.iter().map(|s| s.skill_id));
+        have.extend(journey.trail.all().iter().map(|s| s.skill_id));
         let mut edits = Vec::new();
         for id in graph
             .parents_to_learn(skill, &have, &journey.have)
@@ -75,11 +75,10 @@ impl UserGapItemService {
                 edits.push(GapEdit::Restore(id));
                 continue;
             }
-            let after_capstone = state.add(id, &label, false).map_err(refused)?;
+            state.add(id, &label).map_err(refused)?;
             edits.push(GapEdit::Add(Box::new(AddedSkill {
                 skill_id: id,
                 name: label,
-                after_capstone,
                 reason: (journey.suggestions.iter())
                     .find(|s| s.skill_id == id)
                     .map(|s| s.reason.clone()),

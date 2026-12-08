@@ -32,8 +32,17 @@ pub use user_goal::UserGoalRepository;
 pub use user_path::UserPathRepository;
 pub use user_project::UserProjectRepository;
 pub use user_role::UserRoleRepository;
-pub use user_setting::UserSettingRepository;
+pub use user_setting::{PlanStart, UserSettingRepository};
 pub use user_skill::UserSkillRepository;
+
+/// Whether a save adds a row or rewrites a stored one.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Save {
+    /// The row is new.
+    New,
+    /// The row must exist already (`NotFound` otherwise).
+    Existing,
+}
 
 /// What a repository can report. Adapters map their driver errors into it; services map it on.
 #[derive(Debug, thiserror::Error)]

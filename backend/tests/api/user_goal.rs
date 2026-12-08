@@ -3,16 +3,14 @@
 
 use axum::Router;
 use axum::http::StatusCode;
+use backend::domain::skill_completion::GoalFinish;
 use backend::domain::stack_plan::edits::{AddedSkill, GapEdit};
 use backend::domain::stack_plan::steps::{XP_PER_HOUR, steps_of};
 use backend::domain::user_path::{NewPath, PathChangeKind, PathDiff};
 use backend::domain::{UserGoalId, UserId};
-use backend::ports::{
-    SkillCompletionRepository, UserGapItemRepository, UserGoalRepository, UserPathRepository,
-};
+use backend::ports::{SkillCompletionRepository, UserGapItemRepository, UserPathRepository};
 use backend::repositories::postgres::{
-    PgSkillCompletionRepository, PgUserGapItemRepository, PgUserGoalRepository,
-    PgUserPathRepository,
+    PgSkillCompletionRepository, PgUserGapItemRepository, PgUserPathRepository,
 };
 use serde_json::{Value, json};
 use sqlx::PgPool;
@@ -161,7 +159,7 @@ async fn a_finished_goal_says_where_it_was_saved_and_offers_the_home_stack(pool:
     let steps = steps_of(plan);
     for step in &steps {
         completions
-            .complete(user_id, step.skill_id, 5)
+            .complete(user_id, step.skill_id, 5, None)
             .await
             .unwrap();
     }
@@ -177,6 +175,7 @@ async fn a_finished_goal_says_where_it_was_saved_and_offers_the_home_stack(pool:
         reason: "first".into(),
         steps: Vec::new(),
         diff,
+        finish: None,
     };
     let saved = PgUserPathRepository::new(pool.clone())
         .create(user_id, goal_id, &path)
@@ -254,7 +253,7 @@ async fn the_next_goal_after_a_finished_one_loads(pool: PgPool) {
     let completions = PgSkillCompletionRepository::new(pool.clone());
     for step in steps_of(&catalog().plans["rust-lang"]) {
         completions
-            .complete(user_id, step.skill_id, 5)
+            .complete(user_id, step.skill_id, 5, None)
             .await
             .unwrap();
     }
@@ -262,15 +261,17 @@ async fn the_next_goal_after_a_finished_one_loads(pool: PgPool) {
     let added = [GapEdit::Add(Box::new(AddedSkill {
         skill_id: git,
         name: "Git".into(),
-        after_capstone: false,
         reason: None,
         custom: None,
     }))];
     let gap = PgUserGapItemRepository::new(pool.clone());
     gap.save(user_id, goal_id, &added, None, 0).await.unwrap();
-    completions.complete(user_id, git, 3).await.unwrap();
-    PgUserGoalRepository::new(pool.clone())
-        .finish(user_id, goal_id, None)
+    let end = GoalFinish {
+        goal: goal_id,
+        project: None,
+    };
+    completions
+        .complete(user_id, git, 3, Some(&end))
         .await
         .unwrap();
     let (status, next) = choose(&app, &user, json!({"type": "stack", "stackId": "rust"})).await;

@@ -3,7 +3,7 @@
 
 use crate::domain::SkillId;
 use crate::domain::skill_quiz;
-use crate::domain::stack_plan::states::StepState;
+use crate::domain::stack_plan::states::{StepState, last_done};
 
 /// The level dialog after a skill step is done.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -56,16 +56,15 @@ pub enum QuizOffer {
     Unavailable,
 }
 
-/// The level check for the skill step before `done`; `None` after the capstone. The AI quiz
+/// The level check for the skill step just done; `None` after the capstone. The AI quiz
 /// is offered when `offer` allows it; otherwise the user picks the level, told why.
 #[must_use]
 pub fn level_check(
     states: &[StepState],
-    done: usize,
     level: Option<u8>,
     offer: QuizOffer,
 ) -> Option<LevelCheck> {
-    let last = &states.get(done.checked_sub(1)?)?.step;
+    let last = &last_done(states)?.step;
     let s = last.skill.as_ref()?;
     Some(LevelCheck {
         skill_id: last.skill_id,
@@ -85,28 +84,29 @@ pub fn level_check(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::domain::stack_plan::Trail;
     use crate::domain::stack_plan::states::states_of;
     use crate::domain::stack_plan::steps::tests::sample;
 
     #[test]
     fn only_a_skill_step_asks_for_the_level() {
-        let s = states_of(&sample(), 0, false);
-        assert_eq!(level_check(&s, 0, None, QuizOffer::Ai), None);
+        let at = |done| states_of(&Trail::new(sample(), done), false);
+        assert_eq!(level_check(&at(0), None, QuizOffer::Ai), None);
         assert_eq!(
-            level_check(&s, 4, None, QuizOffer::Ai),
+            level_check(&at(5), None, QuizOffer::Ai),
             None,
             "the capstone has no level"
         );
-        let off = level_check(&s, 1, None, QuizOffer::SwitchedOff).unwrap();
+        let off = level_check(&at(1), None, QuizOffer::SwitchedOff).unwrap();
         assert_eq!((off.quiz, off.quiz_text.as_str()), (false, skill_quiz::OFF));
-        let check = level_check(&s, 1, Some(2), QuizOffer::Unavailable).unwrap();
+        let check = level_check(&at(1), Some(2), QuizOffer::Unavailable).unwrap();
         assert_eq!((check.current, check.target, check.quiz), (2, 3, false));
         assert_eq!(check.quiz_text, skill_quiz::UNAVAILABLE);
         assert_eq!(check.note(), "Was 2 · step target 3");
         let options = check.options();
         assert_eq!(options[1], (2, "Keep level 2".into()));
         assert_eq!(options[2], (3, "Set a to level 3".into()));
-        let on = level_check(&s, 1, None, QuizOffer::Ai).unwrap();
+        let on = level_check(&at(1), None, QuizOffer::Ai).unwrap();
         assert_eq!(
             (on.current, on.quiz, on.quiz_text.as_str()),
             (0, true, skill_quiz::OFFER)

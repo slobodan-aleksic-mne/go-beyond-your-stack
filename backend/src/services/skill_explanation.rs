@@ -51,7 +51,7 @@ impl SkillExplanationService {
             return Err(errors.into());
         };
         let journey = self.journeys.open(user).await?;
-        let step = (journey.steps.iter())
+        let step = (journey.trail.all().iter())
             .find(|s| s.skill_id == skill)
             .ok_or(ServiceError::NotFound("skill"))?;
         let ask = StepAsk::of(&journey, step, &self.journeys.catalog);

@@ -5,9 +5,10 @@ use std::sync::Arc;
 
 use crate::domain::graph::SkillGraph;
 use crate::domain::stack_catalog::StackCatalog;
+use crate::domain::stack_plan::Trail;
 use crate::domain::stack_plan::edits::edited;
 use crate::domain::stack_plan::fit::Have;
-use crate::domain::stack_plan::steps::{done_count, steps_of};
+use crate::domain::stack_plan::steps::steps_of;
 use crate::domain::{StackDistance, User, UserGoal, UserId};
 use crate::ports::{
     SkillCompletionRepository, SkillRepository, UserCustomSkillDraftRepository,
@@ -99,15 +100,12 @@ impl Journeys {
             &graph,
             tier.map(StackDistance::as_str),
         );
-        let steps = steps_of(&plan);
-        let done = done_count(&steps, &reached);
-        let started = match steps.get(done) {
+        let trail = Trail::reached(steps_of(&plan), &reached);
+        let started = match trail.current() {
             Some(step) => !(self.completions.ticked(user.id, step.skill_id).await?).is_empty(),
             None => false,
         };
         let settings = self.settings.get(user.id).await?;
-        #[allow(clippy::cast_precision_loss)]
-        let per_week = settings.study_hours * settings.study_days.len() as f32;
         Ok(Journey {
             versions: self.paths.list(goal.id).await?,
             suggestions: self.gap_items.suggestions(goal.id).await?,
@@ -117,14 +115,13 @@ impl Journeys {
             user,
             goal,
             plan,
-            steps,
-            done,
+            trail,
             started,
             edits,
             have,
             profile,
             ai: settings.ai_assistance,
-            per_week,
+            per_week: settings.per_week(),
             graph,
         })
     }

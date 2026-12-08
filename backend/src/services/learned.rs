@@ -96,7 +96,7 @@ impl LearnedService {
                 let set = levels.get(&id).copied();
                 set.unwrap_or_else(|| carried.map_or(0, |s| s.base))
             };
-            let skills: Vec<UserSkill> = (path.steps[..path.done].iter())
+            let skills: Vec<UserSkill> = (path.trail.finished().iter())
                 .filter(|step| step.skill.is_some())
                 .map(|step| UserSkill {
                     skill_id: step.skill_id,
@@ -108,7 +108,7 @@ impl LearnedService {
             for skill in skills.iter().filter(|s| s.level > 0) {
                 learned.add(skill.clone());
             }
-            let all = badges(&path.plan, &path.steps, path.done);
+            let all = badges(&path.plan, &path.trail);
             let (earned, open): (Vec<_>, Vec<_>) = all.into_iter().partition(|b| b.earned);
             if goal.is_open() {
                 learned.to_earn = open.len();

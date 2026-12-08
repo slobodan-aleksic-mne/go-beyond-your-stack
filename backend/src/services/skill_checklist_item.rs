@@ -17,7 +17,7 @@ pub struct SkillChecklistItemService {
 
 /// The step of the open path that teaches `skill`; 404 when none does.
 pub fn step_of(journey: &Journey, skill: SkillId) -> ServiceResult<&Step> {
-    (journey.steps.iter())
+    (journey.trail.all().iter())
         .find(|s| s.skill_id == skill)
         .ok_or(ServiceError::NotFound("step"))
 }

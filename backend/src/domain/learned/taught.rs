@@ -9,17 +9,15 @@ use crate::domain::graph::SkillGraph;
 use crate::domain::stack_plan::fit::{Have, for_user, with_profile};
 use crate::domain::stack_plan::graph_step::step;
 use crate::domain::stack_plan::steps::{Step, steps_of};
-use crate::domain::stack_plan::{PlanSkill, StackPlan};
+use crate::domain::stack_plan::{PlanSkill, StackPlan, Trail};
 
-/// A saved path: its plan, its steps with the finished ones first, and how many those are.
+/// A saved path: its plan and its steps with the finished ones first.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Taught {
     /// The goal's plan with exactly the saved steps; carry-over only from skills in `have`.
     pub plan: StackPlan,
     /// The steps, finished ones first.
-    pub steps: Vec<Step>,
-    /// How many steps are finished.
-    pub done: usize,
+    pub trail: Trail,
 }
 
 /// What the path saved as `saved` (its steps' skills, in order) on `base` taught a user with
@@ -57,7 +55,8 @@ pub fn taught(
     let (mut steps, open): (Vec<Step>, Vec<Step>) = steps_of(&plan).into_iter().partition(is_done);
     let done = steps.len();
     steps.extend(open);
-    Taught { plan, steps, done }
+    let trail = Trail::new(steps, done);
+    Taught { plan, trail }
 }
 
 #[cfg(test)]
@@ -77,13 +76,17 @@ mod tests {
         let reached = HashMap::from([(of(1), 3), (id("Git"), 3), (of(0), 2)]);
         let have = Have::from([of(1)]);
         let path = taught(&base, &saved, &g, &have, &reached);
-        let names: Vec<&str> = path.steps.iter().map(|s| s.name.as_str()).collect();
-        assert_eq!((path.done, &names[..3]), (2, &["b", "Git", "a"][..]));
-        assert_eq!(path.steps.len(), 4, "the capstone too");
+        let names: Vec<&str> = path.trail.all().iter().map(|s| s.name.as_str()).collect();
+        assert_eq!(
+            (path.trail.done(), &names[..3]),
+            (2, &["b", "Git", "a"][..])
+        );
+        assert_eq!(path.trail.all().len(), 4, "the capstone too");
         let built = StackPlan {
             from_graph: true,
             ..base.clone()
         };
-        assert_eq!(taught(&built, &saved, &g, &have, &reached).done, 2);
+        let same = taught(&built, &saved, &g, &have, &reached);
+        assert_eq!(same.trail.done(), 2);
     }
 }

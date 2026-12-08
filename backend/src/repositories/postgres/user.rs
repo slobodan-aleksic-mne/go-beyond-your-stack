@@ -10,6 +10,7 @@ mod demo;
 
 use super::session::open_in;
 use super::user_goal::insert_goal;
+use super::user_setting::minutes_column;
 use crate::domain::project_skill::GoalStart;
 use crate::domain::{SessionToken, User, UserId, UserSettings, UserSkillInput};
 use crate::ports::{RepoError, UserRepository};
@@ -54,12 +55,12 @@ async fn insert(
     let days: Vec<i16> = settings.study_days.iter().map(|&d| i16::from(d)).collect();
     sqlx::query!(
         "INSERT INTO users (id, name, home_stack, ai_assistance, study_hours, study_days)
-         VALUES ($1, $2, $3, $4, $5, $6)",
+         VALUES ($1, $2, $3, $4, $5::int / 60.0, $6)",
         user.id.0,
         &user.name,
         user.home_stack.as_deref(),
         settings.ai_assistance,
-        settings.study_hours,
+        minutes_column(settings.study_hours),
         &days
     )
     .execute(tx)

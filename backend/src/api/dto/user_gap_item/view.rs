@@ -4,6 +4,7 @@ use super::{
     EmptyGap, GapAddable, GapCard, GapGroup, GapMissing, GapOrder, GapQuest, GapStart, StackGap,
     UserGapItemList,
 };
+use crate::domain::percent;
 use crate::views::user_gap_item::{self as gap, tier_label};
 
 impl From<Option<gap::GapView>> for UserGapItemList {
@@ -17,9 +18,6 @@ impl From<Option<gap::GapView>> for UserGapItemList {
             });
         };
         let q = v.quest;
-        let percent = (q.xp_earned * 100 + q.xp_total / 2)
-            .checked_div(q.xp_total)
-            .unwrap_or(0);
         Self::Stack(Box::new(StackGap {
             editable: v.editable,
             quest: GapQuest {
@@ -30,7 +28,7 @@ impl From<Option<gap::GapView>> for UserGapItemList {
                 hours: q.hours,
                 xp_total: q.xp_total,
                 xp_earned: q.xp_earned,
-                xp_percent: u8::try_from(percent).unwrap_or(100),
+                xp_percent: percent(q.xp_earned, q.xp_total),
                 head_start: q.head_start,
                 estimate: q.estimate,
             },

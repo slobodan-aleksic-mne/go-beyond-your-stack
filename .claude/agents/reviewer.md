@@ -26,6 +26,7 @@ You only read and report; you never edit files.
 - Business rules in handlers, repositories or `views/` instead of `domain/`; screen texts in
   `domain/` instead of `views/`.
 - Domain types deriving sqlx or ts-rs traits (bind `id.0`, DTOs use plain `Uuid`).
+- Steps cut by hand instead of `Trail`; study hours as floats instead of `StudyTime`.
 - Strings where an enum or newtype belongs; needless `clone()` in hot paths; needless lifetimes.
 - A multi-step write outside one repository method with a transaction.
 - An LLM client not wrapped in `ResilientLlm`, an AI result without business validation, or a missing

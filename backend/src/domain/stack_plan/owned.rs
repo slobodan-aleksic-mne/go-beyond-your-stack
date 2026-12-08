@@ -3,20 +3,21 @@
 
 use std::collections::HashSet;
 
-use super::fit::{Have, percent};
+use super::fit::Have;
 use super::{KnownSkill, PlanSkill, StackPlan};
+use crate::domain::percent;
 
 /// Skills the user has leave the plan; the head start is the share of hours they cover.
 #[must_use]
 pub fn without_owned(plan: &StackPlan, have: &Have) -> StackPlan {
-    let hours = |s: &&PlanSkill| f64::from(s.hours);
-    let total: f64 = plan.skills.iter().map(|s| hours(&s)).sum();
+    let hours = |s: &&PlanSkill| u32::from(s.hours);
+    let total: u32 = plan.skills.iter().map(|s| hours(&s)).sum();
     let owned: Vec<&PlanSkill> = plan
         .skills
         .iter()
         .filter(|s| have.contains(&s.skill_id))
         .collect();
-    let held: f64 = owned.iter().map(hours).sum();
+    let held: u32 = owned.iter().map(hours).sum();
     let gone: HashSet<&str> = owned.iter().map(|s| s.id.as_str()).collect();
     let skills = plan
         .skills
@@ -112,6 +113,5 @@ mod tests {
             ..base.clone()
         };
         assert_eq!(head_start(&graph, &have), 50);
-        assert_eq!(percent(3.0, 2.0), 100);
     }
 }

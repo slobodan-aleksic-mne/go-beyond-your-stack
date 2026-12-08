@@ -2,10 +2,11 @@
 //! carries over; and, once the last step is done, where the finished goal was saved.
 
 use super::carry::{CarryOver, carry_over};
-use super::facts::{CardFacts, percent};
+use super::facts::CardFacts;
 use super::finished::{GoalFinished, finished_goal};
+use crate::domain::stack_plan::steps::Step;
 use crate::domain::user_path::weeks_text;
-use crate::domain::{GoalKind, StackDistance};
+use crate::domain::{GoalKind, StackDistance, StudyTime, percent};
 
 /// The card's one button.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -49,12 +50,12 @@ pub fn goal_card(facts: &CardFacts<'_>) -> GoalCard {
     let CardFacts {
         goal,
         plan,
-        steps,
-        done,
+        trail,
         version,
         ..
     } = *facts;
-    let finished = (version > 0 && done >= steps.len()).then(|| finished_goal(goal, steps));
+    let (done, steps) = (trail.done(), trail.all());
+    let finished = (version > 0 && trail.is_complete()).then(|| finished_goal(goal, steps));
     let kind = match goal.kind {
         GoalKind::Stack => "New stack".to_owned(),
         GoalKind::Role => "Role".to_owned(),
@@ -74,9 +75,9 @@ pub fn goal_card(facts: &CardFacts<'_>) -> GoalCard {
             Some(primary),
         )
     } else {
-        let left: u32 = steps.iter().skip(done).map(|s| u32::from(s.hours)).sum();
-        let next = steps.get(done).map(|next| match left {
-            0 => format!("Next: {}", next.name),
+        let left: StudyTime = trail.ahead().iter().map(Step::time).sum();
+        let next = trail.current().map(|next| match left {
+            StudyTime::ZERO => format!("Next: {}", next.name),
             _ => format!(
                 "Next: {} · {} left",
                 next.name,
@@ -128,6 +129,7 @@ fn action(label: &str, to: &str) -> CardAction {
 mod tests {
     use super::*;
     use crate::domain::NewGoal;
+    use crate::domain::stack_plan::Trail;
     use crate::domain::stack_plan::steps::steps_of;
     use crate::domain::stack_plan::tests::{plan, skill};
 
@@ -145,28 +147,21 @@ mod tests {
     /// The card for `goal` on a two-skill plan after `done` steps of `version`.
     fn card(goal: &NewGoal, done: usize, version: u32) -> GoalCard {
         let plan = plan(vec![skill("a", &[]), skill("b", &[])]);
-        let steps = steps_of(&plan);
         goal_card(&CardFacts {
             goal,
             plan: &plan,
-            steps: &steps,
-            done,
+            trail: &Trail::new(steps_of(&plan), done),
             version,
-            per_week: 5.0,
+            per_week: StudyTime::from_hours(5),
             distance: Some(StackDistance::Far),
         })
     }
 
     #[test]
     fn weeks_round_up_to_at_least_one() {
-        assert_eq!(weeks_text(0, 5.0), "about 1 week");
-        assert_eq!(weeks_text(11, 5.0), "about 3 weeks");
-        assert_eq!(
-            weeks_text(2, 0.0),
-            "about 4 weeks",
-            "no study time counts as half an hour"
-        );
-        assert_eq!((percent(1, 3), percent(0, 0)), (33, 0));
+        let at_five = |h| weeks_text(StudyTime::from_hours(h), StudyTime::from_hours(5));
+        assert_eq!(at_five(0), "about 1 week");
+        assert_eq!(at_five(11), "about 3 weeks");
     }
 
     #[test]

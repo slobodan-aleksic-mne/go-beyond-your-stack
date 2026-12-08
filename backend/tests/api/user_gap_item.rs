@@ -66,7 +66,7 @@ pub async fn skill_id(pool: &PgPool, name: &str) -> String {
 pub async fn finish_step(pool: &PgPool, url: &str, skill: &str) {
     let user = UserId(url.rsplit('/').next().unwrap().parse().unwrap());
     PgSkillCompletionRepository::new(pool.clone())
-        .complete(user, SkillId(skill.parse().unwrap()), 5)
+        .complete(user, SkillId(skill.parse().unwrap()), 5, None)
         .await
         .unwrap();
 }
@@ -417,4 +417,40 @@ async fn an_edit_from_a_stale_page_is_409(pool: PgPool) {
     let body = json!({"status": "maybe"});
     let reply = patch(&app, format!("{user}/gap-items/{k8s}"), body).await;
     assert_eq!(reply.status, StatusCode::BAD_REQUEST);
+}
+
+#[sqlx::test(migrations = false)]
+async fn removing_the_last_open_step_finishes_the_goal(pool: PgPool) {
+    let (app, user) = ana_elixir(&pool).await;
+    let role = json!({"type": "role", "roleId": "Backend Engineer", "stackId": "rust"});
+    post(&app, format!("{user}/goals"), role).await;
+    let path = post(&app, format!("{user}/paths"), json!({})).await.json();
+    let mut steps: Vec<String> = (path["timeline"].as_array().unwrap().iter())
+        .filter(|i| i["isStep"] == true)
+        .map(|i| i["id"].as_str().unwrap().to_owned())
+        .collect();
+    // The capstone was built on another goal's path; one skill before it is still open.
+    let open = steps.remove(steps.len() - 2);
+    for id in &steps {
+        finish_step(&pool, &user, id).await;
+    }
+    let body = json!({"action": "remove", "skillId": open});
+    let change = (post(&app, format!("{user}/gap-previews"), body).await).json();
+    assert_eq!(change["next"], Value::Null, "{change}");
+    assert_eq!(change["ahead"], "This finishes your goal");
+    assert_eq!(change["kept"].as_array().unwrap().len(), steps.len());
+    let goals = get(app.clone(), &format!("{user}/goals")).await.json();
+    assert_eq!(goals["items"][0]["isActive"], true, "a preview is no edit");
+
+    let reply = delete(&app, format!("{user}/gap-items/{open}")).await;
+    assert!(reply.status.is_success(), "{}", reply.status);
+    let finished: i64 =
+        sqlx::query_scalar("SELECT count(*) FROM user_goals WHERE finished_at IS NOT NULL")
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+    assert_eq!(finished, 1);
+    let projects = get(app.clone(), &format!("{user}/projects")).await.json();
+    let name = "Learning path: Backend Engineer · Rust / Axum";
+    assert!(projects.to_string().contains(name), "{projects}");
 }

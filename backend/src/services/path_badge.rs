@@ -50,7 +50,7 @@ impl PathBadgeService {
         let graph = SkillGraph::new(self.journeys.skills.graph(Some(user)).await?);
         let taught = self.learned.taught(&goal, latest, &graph, &have, &reached);
         let (_, path) = taught.await?;
-        let items = badges(&path.plan, &path.steps, path.done);
+        let items = badges(&path.plan, &path.trail);
         Ok(PathBadges {
             title: goal.goal.title,
             items: (items.into_iter())

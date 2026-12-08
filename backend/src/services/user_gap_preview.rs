@@ -5,6 +5,7 @@
 use std::sync::Arc;
 
 use crate::domain::stack_plan::edits::GapEdit;
+use crate::domain::user_gap_item::GapMove;
 use crate::domain::{SkillId, UserId};
 use crate::services::ServiceResult;
 use crate::services::user_gap_item::{GapAdd, UserGapItemService, refused};
@@ -44,28 +45,21 @@ impl UserGapPreviewService {
             return Ok(None);
         }
         let state = journey.gap_state();
-        let (edits, add, name) = match change {
+        let (edits, kind, name) = match change {
             GapChange::Add(add) => {
                 let adding = self.gap.adding(&journey, add, true).await?;
-                (adding.edits, true, adding.name)
+                (adding.edits, GapMove::Add, adding.name)
             }
             GapChange::Remove(skill) => {
                 let name = state.remove(*skill).map_err(refused)?;
-                (vec![GapEdit::Remove(*skill)], false, name)
+                (vec![GapEdit::Remove(*skill)], GapMove::Remove, name)
             }
         };
-        let mut next = journey.edits.clone();
-        for e in edits {
-            next.apply(&e);
-        }
-        let after = journey.steps_with(&next);
-        let change = (add, name.as_str());
         Ok(Some(path_change(
-            &journey.steps,
-            &after,
-            journey.done,
+            &journey.trail,
+            &journey.trail_after(&edits),
             journey.version(),
-            change,
+            (kind, &name),
             journey.per_week,
         )))
     }

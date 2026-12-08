@@ -4,7 +4,16 @@
 
 use crate::domain::stack_plan::steps::Step;
 use crate::domain::validation::NAME_MAX;
-use crate::domain::{GoalKind, NewGoal, Span, UserProject, UserProjectId};
+use crate::domain::{GoalKind, NewGoal, Span, UserGoalId, UserProject, UserProjectId};
+
+/// A goal whose last open step is done; saved with the step or gap edit that finished it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GoalFinish {
+    /// The goal.
+    pub goal: UserGoalId,
+    /// What it adds to the profile's projects; `None` for a stack goal.
+    pub project: Option<UserProject>,
+}
 
 /// The project a finished role or project goal becomes; `None` for a stack goal.
 #[must_use]

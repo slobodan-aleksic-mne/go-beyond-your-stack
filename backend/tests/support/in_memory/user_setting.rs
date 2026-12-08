@@ -2,7 +2,7 @@
 
 use async_trait::async_trait;
 use backend::domain::{UserId, UserSettings};
-use backend::ports::{RepoError, UserSettingRepository};
+use backend::ports::{PlanStart, RepoError, UserSettingRepository};
 
 use super::Store;
 
@@ -31,7 +31,7 @@ impl UserSettingRepository for InMemoryUserSettingRepository {
         &self,
         user: UserId,
         settings: &UserSettings,
-        _restart_plan: bool,
+        _start: PlanStart,
     ) -> Result<(), RepoError> {
         let mut tables = self.0.lock();
         let row = tables.users.iter_mut().find(|(u, _)| u.id == user);

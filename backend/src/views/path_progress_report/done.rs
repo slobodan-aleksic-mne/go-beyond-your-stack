@@ -4,7 +4,7 @@
 use std::collections::HashMap;
 
 use crate::domain::SkillId;
-use crate::domain::stack_plan::states::StepState;
+use crate::domain::stack_plan::states::{StepState, StepStatus, last_done};
 
 /// The banner after a step is done.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -33,10 +33,9 @@ pub struct LevelChange {
 #[must_use]
 pub fn level_changes<S: std::hash::BuildHasher>(
     states: &[StepState],
-    done: usize,
     levels: &HashMap<SkillId, u8, S>,
 ) -> Vec<LevelChange> {
-    (states.iter().take(done))
+    (states.iter().filter(|x| x.status == StepStatus::Done))
         .filter_map(|x| {
             let s = x.step.skill.as_ref()?;
             let level = levels.get(&x.step.skill_id)?;
@@ -49,16 +48,16 @@ pub fn level_changes<S: std::hash::BuildHasher>(
         .collect()
 }
 
-/// The banner for the step before `done`; `level` is the user's level of its skill, if set.
+/// The banner for the step just done; `level` is the user's level of its skill, if set.
 #[must_use]
 pub fn done_banner(
     states: &[StepState],
-    done: usize,
     level: Option<u8>,
     badge: Option<&str>,
 ) -> Option<DoneBanner> {
-    let last = &states.get(done.checked_sub(1)?)?.step;
+    let last = &last_done(states)?.step;
     let total = states.len();
+    let done = (states.iter().filter(|x| x.status == StepStatus::Done)).count();
     let steps = if done == total {
         format!("That makes {done} of {total} steps: your path is complete.")
     } else {
@@ -89,40 +88,39 @@ pub fn done_banner(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::domain::stack_plan::Trail;
     use crate::domain::stack_plan::states::states_of;
     use crate::domain::stack_plan::steps::tests::sample;
 
-    fn states() -> Vec<StepState> {
-        states_of(&sample(), 0, false)
+    fn at(done: usize) -> Vec<StepState> {
+        states_of(&Trail::new(sample(), done), false)
     }
 
     #[test]
     fn the_banner_names_the_step_just_done_and_what_comes_next() {
-        let s = states();
-        assert_eq!(done_banner(&s, 0, None, None), None);
-        let a = done_banner(&s, 1, None, None).unwrap();
+        assert_eq!(done_banner(&at(0), None, None), None);
+        let a = done_banner(&at(1), None, None).unwrap();
         assert_eq!(a.title, "a is done · +80 XP");
         assert_eq!(
             a.text,
             "Your level stays 0 until you change it. That makes 1 of 5 steps; your next step \
              is unlocked."
         );
-        let set = done_banner(&s, 1, Some(4), Some("New")).unwrap();
+        let set = done_banner(&at(1), Some(4), Some("New")).unwrap();
         assert!(set.text.starts_with("Level set to 4."));
         assert_eq!(set.badge.as_deref(), Some("Badge earned: New"));
-        let cap = done_banner(&s, 4, None, None).unwrap();
-        assert_eq!(cap.title, "Build it is done");
-        let last = done_banner(&s, 5, None, None).unwrap();
+        let last = done_banner(&at(5), None, None).unwrap();
+        assert_eq!(last.title, "Build it is done");
         assert!(last.text.ends_with("your path is complete."));
     }
 
     #[test]
     fn level_changes_are_the_levels_set_for_finished_skills() {
-        let s = states();
-        let levels: HashMap<SkillId, u8> = [(s[0].step.skill_id, 4), (s[3].step.skill_id, 5)]
+        let s = at(5);
+        let levels: HashMap<SkillId, u8> = [(s[0].step.skill_id, 4), (s[4].step.skill_id, 5)]
             .into_iter()
             .collect();
-        let changes = level_changes(&s, 4, &levels);
+        let changes = level_changes(&s, &levels);
         assert_eq!(
             changes,
             [LevelChange {

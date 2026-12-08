@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO user_gap_items (id, user_goal_id, skill_id, target_level, status, source,\n                     user_custom_skill_draft_id, created_at)\n                 VALUES ($1, $2, $3, 3, $4, $5, $6, clock_timestamp())\n                 ON CONFLICT (user_goal_id, skill_id) DO UPDATE SET status = EXCLUDED.status,\n                     source = CASE WHEN EXCLUDED.status = 'removed' OR user_gap_items.source IN ('ai', 'fallback')\n                         THEN user_gap_items.source ELSE EXCLUDED.source END,\n                     user_custom_skill_draft_id = COALESCE(EXCLUDED.user_custom_skill_draft_id,\n                         user_gap_items.user_custom_skill_draft_id),\n                     created_at = EXCLUDED.created_at",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b4c8683a7721da22106aa23603e10a622080b2e5f67571fb4a0da45ad8c452ad"
+}

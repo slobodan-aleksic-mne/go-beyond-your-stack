@@ -4,6 +4,7 @@ use serde::Serialize;
 use ts_rs::TS;
 use uuid::Uuid;
 
+use crate::domain::percent;
 use crate::services::user_path::PathPage;
 
 mod parts;
@@ -24,19 +25,19 @@ pub struct PathSummary {
     /// Every step.
     pub total_steps: u32,
     /// Finished in percent.
-    pub steps_percent: u32,
+    pub steps_percent: u8,
     /// XP earned.
     pub xp_earned: u32,
     /// XP of every step.
     pub xp_total: u32,
     /// Earned in percent.
-    pub xp_percent: u32,
+    pub xp_percent: u8,
     /// Study hours left.
     pub hours_left: u32,
     /// "about 3 weeks".
     pub weeks_left: String,
     /// Hours a week.
-    pub hours_per_week: f32,
+    pub hours_per_week: f64,
 }
 
 /// The current step's button.
@@ -81,11 +82,6 @@ pub struct UserPath {
     pub timeline: Vec<TimelineItem>,
 }
 
-/// `part` of `whole` in percent.
-fn percent(part: u32, whole: u32) -> u32 {
-    (part * 100 + whole / 2).checked_div(whole).unwrap_or(0)
-}
-
 /// A count as the client's number.
 fn count(n: usize) -> u32 {
     u32::try_from(n).unwrap_or(u32::MAX)
@@ -111,7 +107,7 @@ impl From<PathPage> for UserPath {
                 xp_percent: percent(s.xp_earned, s.xp_total),
                 hours_left: s.hours_left,
                 weeks_left: s.weeks_left,
-                hours_per_week: s.per_week,
+                hours_per_week: s.per_week.into(),
             },
             continue_step: p.continue_step.map(|(id, label)| ContinueStep {
                 skill_id: id.0,

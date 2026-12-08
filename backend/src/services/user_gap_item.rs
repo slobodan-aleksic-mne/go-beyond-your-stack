@@ -5,7 +5,7 @@
 use std::sync::Arc;
 
 use crate::domain::stack_plan::edits::GapEdit;
-use crate::domain::user_gap_item::GapEditError;
+use crate::domain::user_gap_item::{GapEditError, GapMove};
 use crate::domain::validation::FieldErrors;
 use crate::domain::{SkillId, UserId};
 use crate::services::journey::Journeys;
@@ -91,7 +91,9 @@ impl UserGapItemService {
         let Adding { edits, skill, name } = self.adding(&journey, add, false).await?;
         Ok((
             skill,
-            self.paths.replan(&journey, &edits, true, &name).await?,
+            self.paths
+                .replan(&journey, &edits, GapMove::Add, &name)
+                .await?,
         ))
     }
 
@@ -107,7 +109,7 @@ impl UserGapItemService {
         state.seen(seen).map_err(refused)?;
         let name = state.remove(skill).map_err(refused)?;
         self.paths
-            .replan(&journey, &[GapEdit::Remove(skill)], false, &name)
+            .replan(&journey, &[GapEdit::Remove(skill)], GapMove::Remove, &name)
             .await
     }
 }

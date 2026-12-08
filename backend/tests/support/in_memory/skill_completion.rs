@@ -4,6 +4,7 @@
 use std::collections::HashMap;
 
 use async_trait::async_trait;
+use backend::domain::skill_completion::GoalFinish;
 use backend::domain::{SkillId, UserId};
 use backend::ports::{RepoError, SkillCompletionRepository};
 
@@ -25,7 +26,13 @@ impl SkillCompletionRepository for InMemorySkillCompletionRepository {
         Err(RepoError::NotFound("skill"))
     }
 
-    async fn complete(&self, _user: UserId, _skill: SkillId, _level: u8) -> Result<(), RepoError> {
+    async fn complete(
+        &self,
+        _: UserId,
+        _: SkillId,
+        _: u8,
+        _: Option<&GoalFinish>,
+    ) -> Result<(), RepoError> {
         Ok(())
     }
 

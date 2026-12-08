@@ -18,7 +18,10 @@ pub mod owned;
 pub mod role;
 pub mod states;
 pub mod steps;
+pub mod trail;
 pub mod why;
+
+pub use trail::Trail;
 
 pub use content::{
     Capstone, Carry, CodePair, CodeSample, Exercise, KnownSkill, PlanBadge, PlanExtra, Resource,
@@ -96,9 +99,6 @@ pub struct PlanSkill {
     /// Added by the user on the gap page.
     #[serde(skip)]
     pub added: bool,
-    /// Added after the path was finished: its step follows the capstone.
-    #[serde(skip)]
-    pub after_capstone: bool,
 }
 
 /// A hand-written plan, as `seed/stack_plans.json` holds it.

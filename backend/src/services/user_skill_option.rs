@@ -85,7 +85,7 @@ impl UserSkillOptionService {
         request: &PageRequest,
     ) -> ServiceResult<Page<SkillOption>> {
         let journey = self.journeys.open(user).await?;
-        let steps = journey.steps.iter().map(|s| s.skill_id);
+        let steps = journey.trail.all().iter().map(|s| s.skill_id);
         let mut scope = SearchScope {
             taken: (steps.clone()).map(|id| (id, IN_GAP.to_owned())).collect(),
             have: steps.chain(journey.have.iter().copied()).collect(),

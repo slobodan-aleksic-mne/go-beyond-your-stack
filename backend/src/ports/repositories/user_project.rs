@@ -3,7 +3,7 @@
 use async_trait::async_trait;
 
 use crate::domain::{SkillMerge, UserId, UserProject, UserProjectId, UserSkillInput};
-use crate::ports::RepoError;
+use crate::ports::{RepoError, Save};
 
 /// Reads and writes projects.
 #[async_trait]
@@ -18,7 +18,7 @@ pub trait UserProjectRepository: Send + Sync + std::fmt::Debug {
         user: UserId,
         project: &UserProject,
         profile: &[UserSkillInput],
-        is_new: bool,
+        save: Save,
     ) -> Result<SkillMerge, RepoError>;
 
     /// Removes the project. A missing project is fine.

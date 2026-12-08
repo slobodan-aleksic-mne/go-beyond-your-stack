@@ -7,11 +7,12 @@ use std::collections::HashMap;
 
 use super::added::place;
 use super::edits::AddedSkill;
-use super::fit::{Have, percent};
+use super::fit::Have;
 use super::graph_step::step;
 use super::{Exercise, PlanSkill, Resource, StackPlan};
 use crate::domain::SkillId;
 use crate::domain::graph::SkillGraph;
+use crate::domain::percent;
 
 /// A skill a role needs on top of its stack.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -29,8 +30,8 @@ pub struct RoleSkill {
 }
 
 /// The study hours of every skill in `plan`.
-fn hours(plan: &StackPlan) -> f64 {
-    plan.skills.iter().map(|s| f64::from(s.hours)).sum()
+fn hours(plan: &StackPlan) -> u32 {
+    plan.skills.iter().map(|s| u32::from(s.hours)).sum()
 }
 
 /// `skill` as a step of `plan`, placed by the graph, with generic notes.
@@ -46,7 +47,6 @@ fn placed(plan: &StackPlan, graph: &SkillGraph, skill: SkillId, name: &str) -> P
     let added = AddedSkill {
         skill_id: skill,
         name: name.to_owned(),
-        after_capstone: false,
         reason: None,
         custom: None,
     };
@@ -112,10 +112,7 @@ pub fn with_role(
     // A skill that is a step already can't be offered to add.
     let steps: Have = plan.skills.iter().map(|s| s.skill_id).collect();
     plan.extras.retain(|x| !steps.contains(&x.skill_id));
-    plan.head_start = percent(
-        f64::from(base.head_start) * hours(base),
-        100.0 * hours(&plan),
-    );
+    plan.head_start = percent(u32::from(base.head_start) * hours(base), 100 * hours(&plan));
     plan
 }
 

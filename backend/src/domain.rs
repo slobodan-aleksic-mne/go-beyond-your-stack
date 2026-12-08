@@ -7,6 +7,7 @@ pub mod ids;
 pub mod learned;
 pub mod onboarding_check;
 pub mod paging;
+pub mod percent;
 pub mod project_skill;
 pub mod schedule;
 pub mod session;
@@ -22,6 +23,7 @@ pub mod stack_catalog;
 pub mod stack_plan;
 pub mod stack_suggestion;
 pub mod stack_tier;
+pub mod study_time;
 pub mod user;
 pub mod user_custom_skill_draft;
 pub mod user_gap_item;
@@ -40,10 +42,12 @@ pub use ids::{
     UserRoleId,
 };
 pub use paging::{Page, PageRequest};
+pub use percent::percent;
 pub use session::SessionToken;
 pub use skill::{RelationKind, SkillKind, SkillSource};
 pub use span::Span;
 pub use stack_tier::StackDistance;
+pub use study_time::StudyTime;
 pub use user::{User, UserFact};
 pub use user_goal::{GoalKind, NewGoal, UserGoal};
 pub use user_path::{NewPath, PathChangeKind, PathDiff, PathStepRow, UserPath};

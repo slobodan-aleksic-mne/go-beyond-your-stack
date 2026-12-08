@@ -22,8 +22,6 @@ pub struct AddedSkill {
     pub skill_id: SkillId,
     /// Its name.
     pub name: String,
-    /// Added after the path was finished: it follows the capstone.
-    pub after_capstone: bool,
     /// Why a project needs it, for an approved suggestion.
     pub reason: Option<String>,
     /// A custom skill's draft; its step is built from it.
@@ -136,7 +134,6 @@ pub fn edited(
             tier,
             needs,
             added: true,
-            after_capstone: added.after_capstone,
             ..added_step(base, graph, added)
         }
     });
@@ -169,7 +166,6 @@ mod tests {
         AddedSkill {
             skill_id: id,
             name: name.into(),
-            after_capstone: false,
             reason: None,
             custom: None,
         }
@@ -374,13 +370,7 @@ mod tests {
         });
         let edits = GapEdits {
             removed: vec![id("Node.js")],
-            added: vec![
-                added(id("Node.js"), "Node.js"),
-                AddedSkill {
-                    after_capstone: true,
-                    ..added(id("Git"), "Git")
-                },
-            ],
+            added: vec![added(id("Node.js"), "Node.js"), added(id("Git"), "Git")],
         };
         let plan = edited(&base, &Have::new(), &edits, &g, None);
         let node = find(&plan, "node");
@@ -389,10 +379,7 @@ mod tests {
             ("node", vec!["js".to_owned()], true)
         );
         let git = find(&plan, "Git");
-        assert_eq!(
-            (git.hours, git.resources.clone(), git.after_capstone),
-            (6, vec![link], true)
-        );
+        assert_eq!((git.hours, git.resources.clone()), (6, vec![link]));
     }
 
     #[test]

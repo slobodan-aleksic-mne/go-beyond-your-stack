@@ -1,9 +1,9 @@
 //! The week plan on Path: this week and next, filled with the open steps at the plan's hours a
 //! week, and what comes after.
 
-use crate::domain::SkillId;
-use crate::domain::stack_plan::states::StepState;
+use crate::domain::stack_plan::states::{StepState, StepStatus};
 use crate::domain::user_path::weeks_text;
+use crate::domain::{SkillId, StudyTime};
 
 /// A step's part of one week.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -17,71 +17,58 @@ pub struct WeekItem {
 }
 
 /// This week and next.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct WeekPlan {
-    /// Hours a week.
-    pub per_week: f32,
-    /// ("This week", hours, items).
-    pub weeks: Vec<(String, f32, Vec<WeekItem>)>,
+    /// Study time a week.
+    pub per_week: StudyTime,
+    /// ("This week", its study time, items).
+    pub weeks: Vec<(String, StudyTime, Vec<WeekItem>)>,
     /// "Then: 30 h more · about 5 weeks".
     pub later: String,
 }
 
-/// Rounded to one decimal.
-fn tenth(h: f32) -> f32 {
-    (h * 10.0).round() / 10.0
-}
-
-/// The week plan of the open steps; `None` when no step has hours left.
+/// The week plan of the open steps among `states`; `None` when none of them has hours.
 #[must_use]
-pub fn week_plan(open: &[StepState], per_week: f32) -> Option<WeekPlan> {
-    let work: Vec<&StepState> = open.iter().filter(|s| s.step.hours > 0).collect();
-    if work.is_empty() {
-        return None;
-    }
-    let per_week = per_week.max(0.5);
-    let (mut i, mut spent) = (0usize, 0f32);
+pub fn week_plan(states: &[StepState], per_week: StudyTime) -> Option<WeekPlan> {
+    let is_open = |s: &&StepState| s.status != StepStatus::Done && s.step.hours > 0;
+    let mut work = states.iter().filter(is_open).peekable();
+    work.peek()?;
+    let per_week = per_week.max(StudyTime::HALF_HOUR);
+    // What the weeks before did of the step at the front.
+    let mut spent = StudyTime::ZERO;
     let mut weeks = Vec::new();
     for label in ["This week", "Next week"] {
         let mut left = per_week;
         let mut items = Vec::new();
-        while let Some(next) = work.get(i).filter(|_| left > 0.0) {
-            let hours = f32::from(next.step.hours);
-            let take = left.min(hours - spent);
-            let text = match (spent == 0.0, (take - hours).abs() < f32::EPSILON) {
-                (true, true) => format!("Start and finish · {} h", tenth(take)),
-                (true, false) => format!("Start · {} of {hours} h", tenth(take)),
-                _ if spent + take >= hours - f32::EPSILON => format!("Finish · {} h", tenth(take)),
-                _ => format!("Continue · {} h", tenth(take)),
+        while let Some(next) = work.peek().filter(|_| left > StudyTime::ZERO) {
+            let (step, time) = (&next.step, next.step.time());
+            let take = left.min(time.minus(spent));
+            let is_last = spent + take == time;
+            let text = match (spent == StudyTime::ZERO, is_last) {
+                (true, true) => format!("Start and finish · {take}"),
+                (true, false) => format!("Start · {} of {time}", take.number()),
+                (false, true) => format!("Finish · {take}"),
+                (false, false) => format!("Continue · {take}"),
             };
             items.push(WeekItem {
-                skill_id: next.step.skill_id,
-                name: next.step.short.clone(),
+                skill_id: step.skill_id,
+                name: step.short.clone(),
                 text,
             });
-            left -= take;
-            spent += take;
-            if spent >= hours - f32::EPSILON {
-                (i, spent) = (i + 1, 0.0);
+            left = left.minus(take);
+            spent = spent + take;
+            if is_last {
+                work.next();
+                spent = StudyTime::ZERO;
             }
         }
         if !items.is_empty() {
-            weeks.push((label.to_owned(), tenth(per_week - left), items));
+            weeks.push((label.to_owned(), per_week.minus(left), items));
         }
     }
-    let rest: f32 = work
-        .iter()
-        .skip(i)
-        .map(|s| f32::from(s.step.hours))
-        .sum::<f32>()
-        - spent;
-    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
-    let later = if rest > 0.0 {
-        format!(
-            "Then: {} h more · {}",
-            tenth(rest),
-            weeks_text(rest.ceil() as u32, per_week)
-        )
+    let rest = work.map(|s| s.step.time()).sum::<StudyTime>().minus(spent);
+    let later = if rest > StudyTime::ZERO {
+        format!("Then: {rest} more · {}", weeks_text(rest, per_week))
     } else {
         "Then: the capstone".to_owned()
     };
@@ -95,17 +82,18 @@ pub fn week_plan(open: &[StepState], per_week: f32) -> Option<WeekPlan> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::domain::stack_plan::Trail;
     use crate::domain::stack_plan::states::states_of;
     use crate::domain::stack_plan::steps::tests::sample;
 
     #[test]
     fn a_short_week_starts_a_step_and_the_next_finishes_it() {
-        let states = states_of(&sample(), 0, false);
-        let plan = week_plan(&states, 5.0).unwrap();
+        let states = states_of(&Trail::new(sample(), 0), false);
+        let plan = week_plan(&states, StudyTime::from_hours(5)).unwrap();
         assert_eq!(plan.weeks.len(), 2);
         assert_eq!(plan.weeks[0].2[0].text, "Start · 5 of 8 h");
         assert_eq!(plan.weeks[1].2[0].text, "Finish · 3 h");
-        let slow = week_plan(&states, 3.0).unwrap();
+        let slow = week_plan(&states, StudyTime::from_hours(3)).unwrap();
         assert_eq!(slow.weeks[1].2[0].text, "Continue · 3 h", "2 h are left");
         assert!(plan.later.starts_with("Then: "), "{}", plan.later);
         assert!(plan.later.contains("h more"));
@@ -113,8 +101,8 @@ mod tests {
 
     #[test]
     fn a_long_week_holds_everything_and_then_the_capstone() {
-        let states = states_of(&sample(), 0, false);
-        let plan = week_plan(&states, 100.0).unwrap();
+        let states = states_of(&Trail::new(sample(), 0), false);
+        let plan = week_plan(&states, StudyTime::from_hours(100)).unwrap();
         assert_eq!(plan.weeks.len(), 1, "next week has nothing left");
         assert_eq!(plan.weeks[0].2[0].text, "Start and finish · 8 h");
         assert_eq!(plan.later, "Then: the capstone");
@@ -122,7 +110,7 @@ mod tests {
 
     #[test]
     fn only_the_capstone_left_has_no_week_plan() {
-        let states = states_of(&sample(), 3, false);
-        assert_eq!(week_plan(&states[3..4], 10.0), None);
+        let states = states_of(&Trail::new(sample(), 4), false);
+        assert_eq!(week_plan(&states, StudyTime::from_hours(10)), None);
     }
 }

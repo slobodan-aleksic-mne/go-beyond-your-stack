@@ -4,7 +4,7 @@
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use crate::domain::user_setting::{HOUR_CHOICES, WEEK_ORDER, day_label, hours_label};
+use crate::domain::user_setting::{HOUR_CHOICES, WEEK_ORDER, day_label};
 use crate::domain::{SettingId, SettingValue, UserSettings};
 
 /// One setting, tagged by its id.
@@ -22,7 +22,7 @@ pub enum UserSetting {
     /// Hours a day.
     StudyHours {
         /// One of the choices.
-        value: f32,
+        value: f64,
         /// The hour counts offered.
         choices: Vec<SettingChoice>,
     },
@@ -40,7 +40,7 @@ pub enum UserSetting {
 #[ts(export)]
 pub struct SettingChoice {
     /// An hour count or a weekday number.
-    pub value: f32,
+    pub value: f64,
     /// "1.5 h", "Mon".
     pub label: String,
 }
@@ -94,12 +94,12 @@ impl UserSetting {
                 choices: Vec::new(),
             },
             SettingId::StudyHours => Self::StudyHours {
-                value: settings.study_hours,
+                value: settings.study_hours.into(),
                 choices: HOUR_CHOICES
                     .iter()
-                    .map(|&value| SettingChoice {
-                        value,
-                        label: hours_label(value),
+                    .map(|&time| SettingChoice {
+                        value: time.into(),
+                        label: time.to_string(),
                     })
                     .collect(),
             },
@@ -108,7 +108,7 @@ impl UserSetting {
                 choices: WEEK_ORDER
                     .iter()
                     .map(|&day| SettingChoice {
-                        value: f32::from(day),
+                        value: day.into(),
                         label: day_label(day).to_owned(),
                     })
                     .collect(),

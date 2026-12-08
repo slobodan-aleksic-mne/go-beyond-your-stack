@@ -24,7 +24,11 @@ impl AppState {
         let journeys = Arc::new(r.journeys());
         let learned = Arc::new(LearnedService::new(journeys.clone()));
         let user = Arc::new(r.user(projects.clone(), learned.clone()));
-        let user_path = Arc::new(UserPathService::new(journeys.clone(), is_ai_configured));
+        let user_path = Arc::new(UserPathService::new(
+            journeys.clone(),
+            r.clock.clone(),
+            is_ai_configured,
+        ));
         let user_gap_item = Arc::new(UserGapItemService::new(journeys.clone(), user_path.clone()));
         let quizzes = Arc::new(r.skill_quiz(journeys.clone()));
         let reports = Arc::new(PathProgressReportService::new(

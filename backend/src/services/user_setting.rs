@@ -3,7 +3,7 @@
 use std::sync::Arc;
 
 use crate::domain::{SettingId, SettingValue, UserId, UserSettings};
-use crate::ports::UserSettingRepository;
+use crate::ports::{PlanStart, UserSettingRepository};
 use crate::services::{ServiceError, ServiceResult};
 
 /// The settings use cases.
@@ -37,8 +37,11 @@ impl UserSettingService {
             .map_err(|_| ServiceError::NotFound("setting"))?;
         let mut settings = self.settings.get(user).await?;
         settings.apply(id, value)?;
-        let restart_plan = id != SettingId::AiAssistance;
-        self.settings.update(user, &settings, restart_plan).await?;
+        let start = match id {
+            SettingId::AiAssistance => PlanStart::Keep,
+            SettingId::StudyHours | SettingId::StudyDays => PlanStart::Today,
+        };
+        self.settings.update(user, &settings, start).await?;
         Ok((id, settings))
     }
 }
