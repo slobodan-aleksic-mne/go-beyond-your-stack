@@ -1,14 +1,12 @@
-//! The routes of one user, `/api/v1/users/{user_id}/…`. Their handlers take `UserParam`, the guard
+//! The routes under one user, `/api/v1/users/{user_id}/…`. Their handlers take `UserParam`, the guard
 //! that lets a request pass only when the browser is signed in as that user.
 
-use axum::{
-    Router,
-    routing::{get, patch, post, put},
-};
+use axum::Router;
+use axum::routing::{get, patch, post, put};
 
 use crate::api::handlers::{
     path_badge, path_progress_report, quiz_attempt, skill_checklist_item, skill_completion,
-    skill_content, skill_explanation, skill_quiz, user, user_custom_skill_draft, user_gap_item,
+    skill_content, skill_explanation, skill_quiz, user_custom_skill_draft, user_gap_item,
     user_gap_preview, user_goal, user_goal_option, user_goal_preview, user_path, user_project,
     user_role, user_schedule_restart, user_setting, user_skill, user_skill_option,
 };
@@ -22,10 +20,6 @@ pub fn router() -> Router<AppState> {
 /// Who the user is: settings, skills, jobs and projects.
 fn profile() -> Router<AppState> {
     Router::new()
-        .route(
-            "/v1/users/{user_id}",
-            get(user::get_user).patch(user::update_user),
-        )
         .route(
             "/v1/users/{user_id}/settings",
             get(user_setting::list_user_settings),

@@ -82,9 +82,8 @@ pub(super) async fn by_ids(
     )
     .fetch_all(conn)
     .await?;
-    rows.into_iter()
-        .map(|row| draft(row).map(|d| (d.id.0, d)))
-        .collect()
+    let drafts = rows.into_iter().map(draft);
+    drafts.map(|d| d.map(|d| (d.id.0, d))).collect()
 }
 
 #[async_trait]
@@ -112,8 +111,7 @@ impl UserCustomSkillDraftRepository for PgUserCustomSkillDraftRepository {
         if !insert(&mut tx, user, draft).await? {
             return Err(RepoError::Conflict("That draft is already stored.".into()));
         }
-        tx.commit().await?;
-        Ok(())
+        Ok(tx.commit().await?)
     }
 }
 

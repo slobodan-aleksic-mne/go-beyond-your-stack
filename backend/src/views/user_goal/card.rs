@@ -2,8 +2,9 @@
 //! carries over; and, once the last step is done, where the finished goal was saved.
 
 use super::carry::{CarryOver, carry_over};
-use super::facts::{CardFacts, percent, weeks_text};
+use super::facts::{CardFacts, percent};
 use super::finished::{GoalFinished, finished_goal};
+use crate::domain::user_path::weeks_text;
 use crate::domain::{GoalKind, StackDistance};
 
 /// The card's one button.

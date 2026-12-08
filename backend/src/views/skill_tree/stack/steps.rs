@@ -4,9 +4,9 @@ use std::collections::HashSet;
 
 use super::left::Left;
 use super::{TreeInput, ids_in};
-use crate::domain::skill_tree::links::PlanIds;
-use crate::domain::skill_tree::{NodeState, TreeNode};
 use crate::domain::stack_plan::states::{StepState, StepStatus};
+use crate::views::skill_tree::links::PlanIds;
+use crate::views::skill_tree::{NodeState, TreeNode};
 
 /// A step's state and caption; `number` counts from 1.
 fn step_look(

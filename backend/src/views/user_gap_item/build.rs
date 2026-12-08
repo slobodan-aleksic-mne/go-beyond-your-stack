@@ -1,14 +1,14 @@
 //! Building the gap view from the plan's step states, and the skills the gap offers.
 
 use super::card::card;
-use super::missing::{Origins, missing};
 use super::review::GapReview;
 use super::view::{GapGroup, GapView, Quest};
-use crate::domain::skill_tree::SkillTree;
 use crate::domain::stack_plan::StackPlan;
 use crate::domain::stack_plan::states::{StepState, StepStatus};
-use crate::domain::user_goal::weeks_text;
+use crate::domain::user_gap_item::{Origins, missing};
+use crate::domain::user_path::weeks_text;
 use crate::domain::{SkillId, StackDistance};
+use crate::views::skill_tree::SkillTree;
 
 /// What the view is built from.
 #[derive(Debug, Clone, Copy)]

@@ -1,5 +1,5 @@
-//! The whole API as one table, in ROUTES.md order: this file holds the routes open to everyone,
-//! `user.rs` the routes of one user. Every path is written in full, with Axum 0.8 `{param}` syntax.
+//! The whole API as one table, in ROUTES.md order: this file holds the general routes,
+//! `user.rs` everything under one user. Every path is written in full, with Axum 0.8 `{param}` syntax.
 
 mod user;
 
@@ -41,6 +41,10 @@ pub fn router() -> Router<AppState> {
             post(onboarding_check::create_onboarding_check),
         )
         .route("/v1/users", post(users::create_user))
+        .route(
+            "/v1/users/{user_id}",
+            get(users::get_user).patch(users::update_user),
+        )
         .route("/v1/sessions", post(session::create_session))
         .route(
             "/v1/sessions/{session_id}",

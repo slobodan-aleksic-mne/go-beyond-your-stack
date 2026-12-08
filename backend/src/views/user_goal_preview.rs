@@ -2,7 +2,7 @@
 //! deleted: the current path is saved and comes back on a switch back.
 
 use crate::domain::stack_plan::steps::Step;
-use crate::domain::user_gap_preview::PathChange;
+use crate::views::user_gap_preview::PathChange;
 
 mod change;
 

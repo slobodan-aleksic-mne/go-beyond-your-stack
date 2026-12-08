@@ -12,6 +12,7 @@ pub mod repositories;
 pub mod services;
 pub mod state;
 pub mod telemetry;
+pub mod views;
 
 use std::{future::Future, path::Path, sync::Arc};
 

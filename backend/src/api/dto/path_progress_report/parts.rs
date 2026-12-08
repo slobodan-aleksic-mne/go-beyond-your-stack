@@ -5,7 +5,7 @@ use serde::Serialize;
 use ts_rs::TS;
 use uuid::Uuid;
 
-use crate::domain::path_progress_report::{self as report, percent};
+use crate::views::path_progress_report::{self as report, percent};
 
 /// The exercise to finish before "Mark as done" unlocks.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]

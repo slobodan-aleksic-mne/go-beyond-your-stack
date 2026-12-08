@@ -23,7 +23,8 @@ You only read and report; you never edit files.
 - `AppState` holding repositories or clients instead of services.
 - `unwrap()` / `expect()` in application code; stringly-typed errors; `Box<dyn Error>` outside `main`;
   errors not flowing `RepoError`/`LlmError` → `ServiceError` → `ApiError`.
-- Business rules in handlers or repositories instead of `domain/`.
+- Business rules in handlers, repositories or `views/` instead of `domain/`; screen texts in
+  `domain/` instead of `views/`.
 - Domain types deriving sqlx or ts-rs traits (bind `id.0`, DTOs use plain `Uuid`).
 - Strings where an enum or newtype belongs; needless `clone()` in hot paths; needless lifetimes.
 - A multi-step write outside one repository method with a transaction.

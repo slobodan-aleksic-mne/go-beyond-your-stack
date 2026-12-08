@@ -4,8 +4,8 @@ use serde::Serialize;
 use ts_rs::TS;
 use uuid::Uuid;
 
-use crate::domain::user_path::timeline::{self as line, TimelineState};
-use crate::domain::user_path::week as path;
+use crate::views::user_path::timeline::{self as line, TimelineState};
+use crate::views::user_path::week as path;
 
 /// A step's part of a week.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]

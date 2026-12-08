@@ -4,7 +4,7 @@ use serde::Serialize;
 use ts_rs::TS;
 use uuid::Uuid;
 
-use crate::domain::user_gap_item::{self as gap, Tone};
+use crate::views::user_gap_item::{self as gap, Tone};
 
 /// Where a card sits in the learn-first order.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]

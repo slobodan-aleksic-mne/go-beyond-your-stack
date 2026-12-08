@@ -3,13 +3,13 @@
 
 use crate::domain::stack_catalog::StackCatalog;
 use crate::domain::stack_plan::states::StepStatus;
-use crate::domain::user_goal::weeks_text;
-use crate::domain::user_path::timeline::{TimelineItem, timeline};
-use crate::domain::user_path::view::{PathTier, path_tiers};
-use crate::domain::user_path::week::{WeekPlan, week_plan};
+use crate::domain::user_path::weeks_text;
 use crate::domain::{SkillId, UserPath};
 use crate::services::journey::Journey;
 use crate::services::user_gap_item::gap_of;
+use crate::views::user_path::timeline::{TimelineItem, timeline};
+use crate::views::user_path::view::{PathTier, path_tiers};
+use crate::views::user_path::week::{WeekPlan, week_plan};
 
 /// The numbers at the top of Path.
 #[derive(Debug, Clone, PartialEq)]

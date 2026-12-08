@@ -4,7 +4,7 @@
 use std::collections::HashSet;
 
 use crate::domain::stack_plan::steps::Step;
-use crate::domain::user_goal::weeks_text;
+use crate::domain::user_path::weeks_text;
 use crate::domain::user_path::{hours_of, signed_hours};
 
 /// The change, as the approval dialog shows it.

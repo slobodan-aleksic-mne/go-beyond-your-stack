@@ -13,9 +13,9 @@ developer already knows, and the app keeps working when the LLM fails.
 | Capability | Where to see it | Where it lives (`backend/src/`) |
 | --- | --- | --- |
 | Skill profile | Onboarding wizard; Profile: skills, levels, jobs and projects, the goal | `domain/user_skill.rs`, `domain/user_goal.rs`, `services/user.rs`, `services/user_goal.rs` |
-| Gap analysis | Gap: the list of missing skills (add, remove), a project's suggestions, the skill tree | `domain/graph/`, `domain/user_gap_item/`, `services/user_gap_item.rs` |
-| Learning path | Path: timeline, steps with the reason for their place, week plan | `domain/stack_plan/`, `domain/user_path/`, `services/user_path.rs` |
-| Progress check | Progress: step done, level check, what comes next, what a new path version changes | `domain/path_progress_report/`, `services/path_progress_report.rs` |
+| Gap analysis | Gap: the list of missing skills (add, remove), a project's suggestions, the skill tree | `domain/graph/`, `domain/user_gap_item/`, `views/skill_tree/`, `services/user_gap_item.rs` |
+| Learning path | Path: timeline, steps with the reason for their place, week plan | `domain/stack_plan/`, `domain/user_path/`, `views/user_path/`, `services/user_path.rs` |
+| Progress check | Progress: step done, level check, what comes next, what a new path version changes | `domain/skill_completion.rs`, `domain/user_path/change.rs`, `views/path_progress_report/`, `services/path_progress_report.rs` |
 | Agent feature | The table below; the "AI online" chip in the header switches it off | `llm/`, `services/prompts.rs`, `services/skill_content.rs`, `services/project_skill.rs` |
 
 The goal type decides the skills: a **new stack** brings its plan, a **role** adds 2–5 skills of its
@@ -82,7 +82,7 @@ cd frontend && npm run lint && npm run typecheck
 ## Architecture
 
 ```
-api (Axum handlers, DTOs)  →  services (use cases)  →  domain (pure rules)
+api (Axum handlers, DTOs)  →  services (use cases)  →  views (screen texts)  →  domain (pure rules)
                                      │
                                      ▼
                               ports (traits)  ◄──  repositories/postgres, llm (adapters)

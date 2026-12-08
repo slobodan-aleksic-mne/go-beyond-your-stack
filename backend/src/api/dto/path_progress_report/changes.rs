@@ -3,7 +3,7 @@
 use serde::Serialize;
 use ts_rs::TS;
 
-use crate::domain::path_progress_report::{DiffRow as Row, VersionDiff as Diff};
+use crate::views::path_progress_report::{DiffRow as Row, VersionDiff as Diff};
 
 /// One row of a diff.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]

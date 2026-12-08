@@ -83,6 +83,7 @@ go-beyond-your-stack/
 │   ├── src/
 │   │   ├── main.rs  lib.rs  config.rs  telemetry.rs  state.rs  error.rs
 │   │   ├── domain.rs        domain/        entity types (<parent>_<entity>) + rules: graph stack_plan paging validation
+│   │   ├── views.rs         views/         what the screens show: texts, labels, layout (pure)
 │   │   ├── ports.rs         ports/         contracts: repositories/ (one per entity), llm, clock
 │   │   ├── services.rs      services/      use cases as structs, one per route file (backend/
 │   │   │                                   CLAUDE.md "Naming across layers"), + prompts.rs
@@ -116,7 +117,7 @@ go-beyond-your-stack/
 One crate, hexagonal (ports and adapters) through modules:
 
 ```
-api (handlers, dto)  →  services (use cases)  →  domain (pure rules)
+api (handlers, dto)  →  services (use cases)  →  views (screen texts)  →  domain (pure rules)
                               │
                               ▼
                        ports (traits)  ◄──  repositories/postgres, llm  (adapters)
@@ -126,6 +127,8 @@ tests/architecture.rs fails the build if a layer imports what it must not.
 ```
 
 - `domain/` imports nothing outside itself: no axum, sqlx, reqwest, tokio, ports or services.
+- `views/` turns the domain's facts into what a screen shows (texts, labels, layout): pure functions
+  that import only `domain/`. `domain/` never imports `views/`. A rule never goes in a view.
 - `ports/` defines traits and their error types. No adapters.
 - `services/` are structs built with the ports they need (`Arc<dyn …>`). They never import sqlx,
   reqwest, `repositories/` or `llm/`. Prompt text lives in `services/prompts.rs` (pure functions),

@@ -4,11 +4,11 @@
 use std::sync::Arc;
 
 use crate::domain::graph::SkillGraph;
-use crate::domain::path_badge::{Badge, badges};
 use crate::domain::stack_plan::fit::Have;
 use crate::domain::{UserId, UserPathId};
 use crate::services::journey::Journeys;
 use crate::services::{LearnedService, ServiceError, ServiceResult};
+use crate::views::path_badge::{Badge, badges};
 
 /// One path's badges.
 #[derive(Debug, Clone)]

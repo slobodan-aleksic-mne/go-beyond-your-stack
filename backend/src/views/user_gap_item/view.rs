@@ -2,10 +2,10 @@
 //! order and the skills that can still be added.
 
 use super::card::GapCard;
-use super::missing::MissingSkill;
 use super::review::GapReview;
-use crate::domain::skill_tree::SkillTree;
+use crate::domain::user_gap_item::MissingSkill;
 use crate::domain::{SkillId, StackDistance};
+use crate::views::skill_tree::SkillTree;
 
 /// How a card's state is coloured.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

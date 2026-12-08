@@ -149,13 +149,22 @@ mod tests {
     #[sqlx::test]
     async fn a_project_without_a_year_is_corrupt_data(pool: PgPool) {
         let (user, _, _) = journey(&pool).await;
-        sqlx::query("INSERT INTO user_projects (id, user_id, name) VALUES ($1, $2, 'Shop')")
-            .bind(Uuid::now_v7())
-            .bind(user.0)
-            .execute(&pool)
-            .await
-            .unwrap();
-        let list = PgUserProjectRepository::new(pool).list(user).await;
-        assert!(matches!(list, Err(RepoError::Corrupt(_))));
+        let projects = PgUserProjectRepository::new(pool.clone());
+        let insert =
+            "INSERT INTO user_projects (id, user_id, name, start_year) VALUES ($1, $2, 'Shop', $3)";
+        let add = async |year: Option<i16>| {
+            let query = sqlx::query(insert).bind(Uuid::now_v7()).bind(user.0);
+            query.bind(year).execute(&pool).await.unwrap();
+        };
+        add(Some(2021)).await;
+        let listed = projects.list(user).await.unwrap();
+        assert!(
+            listed
+                .iter()
+                .any(|p| p.name == "Shop" && p.span.start == 2021)
+        );
+        add(None).await;
+        let broken = projects.list(user).await;
+        assert!(matches!(broken, Err(RepoError::Corrupt(_))));
     }
 }

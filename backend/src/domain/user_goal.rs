@@ -8,19 +8,9 @@ use chrono::{DateTime, Utc};
 
 use crate::domain::{UserGoalId, UserId};
 
-pub mod card;
-pub mod carry;
 pub mod choice;
-pub mod facts;
-pub mod finished;
-pub mod offer;
 
-pub use card::{CardAction, GoalCard, goal_card};
-pub use carry::{CarryOver, carry_over};
 pub use choice::{GoalChoice, PROJECT_STACK};
-pub use facts::{CardFacts, weeks_text};
-pub use finished::GoalFinished;
-pub use offer::{HomeStackOffer, PROJECT_EXAMPLES};
 
 /// What the goal aims at.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

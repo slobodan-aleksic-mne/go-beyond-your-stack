@@ -1,4 +1,4 @@
-//! What a goal card is built from, and the numbers it shows: weeks left and percent done.
+//! What a goal card is built from, and the percent it shows.
 
 use crate::domain::stack_plan::StackPlan;
 use crate::domain::stack_plan::steps::Step;
@@ -21,19 +21,6 @@ pub struct CardFacts<'a> {
     pub per_week: f32,
     /// From the home stack.
     pub distance: Option<StackDistance>,
-}
-
-/// "about 3 weeks" for `hours` at `per_week` hours a week (at least one week).
-#[must_use]
-pub fn weeks_text(hours: u32, per_week: f32) -> String {
-    #[allow(
-        clippy::cast_possible_truncation,
-        clippy::cast_sign_loss,
-        clippy::cast_precision_loss
-    )]
-    let weeks = ((hours as f32 / per_week.max(0.5)).ceil() as u32).max(1);
-    let noun = if weeks == 1 { "week" } else { "weeks" };
-    format!("about {weeks} {noun}")
 }
 
 /// The percent `part` is of `whole` (0 for an empty whole).

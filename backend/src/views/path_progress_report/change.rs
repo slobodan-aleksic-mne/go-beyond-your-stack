@@ -3,8 +3,8 @@
 
 use super::Stats;
 use super::versions::VersionDiff;
-use crate::domain::user_gap_preview::PathChange;
 use crate::domain::user_path::{PathChangeKind, UserPath, signed_hours};
+use crate::views::user_gap_preview::PathChange;
 
 /// The note on the change that made the latest version; `None` while it is version 1.
 #[must_use]
@@ -45,8 +45,8 @@ pub fn path_change(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::domain::path_progress_report::version_diffs;
-    use crate::domain::path_progress_report::versions::tests::version;
+    use crate::views::path_progress_report::version_diffs;
+    use crate::views::path_progress_report::versions::tests::version;
 
     fn stats(done: usize) -> Stats {
         Stats {

@@ -12,6 +12,7 @@ same in every layer (`backend/CLAUDE.md` "Naming across layers"). Then work thro
 
 - Write or extend the pure function that holds the rule (gap, ordering, diff, ...).
 - Plain Rust types only: serde derives at most; no sqlx, axum, reqwest, tokio or ts-rs.
+- Texts, labels and layout for a screen go in `backend/src/views/` (pure, imports only the domain).
 - Unit tests at the bottom of the file: the normal case and at least one edge case.
 
 ## 2. Port and repository

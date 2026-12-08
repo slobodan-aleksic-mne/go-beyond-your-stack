@@ -55,15 +55,17 @@ mod tests {
 
     #[test]
     fn an_unknown_status_is_corrupt() {
-        let row = |status: &str| SuggestionRow {
+        let row = |by_ai, status: &str| SuggestionRow {
             skill_id: Uuid::nil(),
             name: "Redis".into(),
             reason: String::new(),
-            by_ai: true,
+            by_ai,
             status: status.into(),
         };
-        assert!(suggestion(row("rejected")).is_ok());
-        let error = suggestion(row("in_gap")).unwrap_err();
+        let source = |by_ai| suggestion(row(by_ai, "rejected")).unwrap().source;
+        assert_eq!(source(true), SuggestionSource::Ai);
+        assert_eq!(source(false), SuggestionSource::Fallback);
+        let error = suggestion(row(true, "in_gap")).unwrap_err();
         assert!(matches!(error, RepoError::Corrupt(_)));
     }
 }

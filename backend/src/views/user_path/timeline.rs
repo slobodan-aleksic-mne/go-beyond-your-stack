@@ -4,9 +4,9 @@
 use std::collections::{HashMap, HashSet};
 
 use crate::domain::SkillId;
-use crate::domain::skill_tree::{NodeState, SkillTree, TreeNode};
 use crate::domain::stack_plan::StackPlan;
 use crate::domain::stack_plan::states::{StepState, StepStatus};
+use crate::views::skill_tree::{NodeState, SkillTree, TreeNode};
 
 /// How a point is drawn.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

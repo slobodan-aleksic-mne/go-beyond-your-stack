@@ -1,9 +1,9 @@
 //! The switch as chips: what stays done, what starts, what is put aside, and the time ahead.
 
 use super::{PreviewSide, shorts};
-use crate::domain::user_gap_preview::PathChange;
-use crate::domain::user_goal::weeks_text;
 use crate::domain::user_path::hours_of;
+use crate::domain::user_path::weeks_text;
+use crate::views::user_gap_preview::PathChange;
 
 /// The change of switching from `current` to `target`.
 pub fn switch_change(

@@ -5,9 +5,9 @@ use std::sync::Arc;
 
 use crate::domain::UserId;
 use crate::domain::stack_catalog::{StackCatalog, StackChoice};
-use crate::domain::user_goal::PROJECT_EXAMPLES;
 use crate::ports::UserRepository;
 use crate::services::ServiceResult;
+use crate::views::user_goal::PROJECT_EXAMPLES;
 
 /// The goal picker's options.
 #[derive(Debug, Clone)]

@@ -5,10 +5,10 @@
 use std::sync::Arc;
 
 use crate::domain::stack_plan::edits::GapEdit;
-use crate::domain::user_gap_preview::{PathChange, path_change};
 use crate::domain::{SkillId, UserId};
 use crate::services::ServiceResult;
 use crate::services::user_gap_item::{GapAdd, UserGapItemService, refused};
+use crate::views::user_gap_preview::{PathChange, path_change};
 
 /// The edit to preview.
 #[derive(Debug, Clone, PartialEq, Eq)]

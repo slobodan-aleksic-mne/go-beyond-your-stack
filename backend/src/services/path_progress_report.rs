@@ -5,19 +5,19 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use crate::domain::path_badge::{Badge, badges};
-use crate::domain::path_progress_report::{
-    AfterStep, DoneBanner, LevelChange, LevelCheck, NextStep, QuizOffer, Stats, VersionDiff,
-    after_steps, done_banner, level_changes, level_check, next_step, path_change, stats_of,
-    version_diffs,
-};
 use crate::domain::schedule::ScheduleStatus;
-use crate::domain::user_gap_preview::PathChange;
-use crate::domain::user_goal::HomeStackOffer;
 use crate::domain::{SkillId, UserId, UserPathId};
 use crate::ports::Clock;
 use crate::services::journey::{Journey, Journeys};
 use crate::services::{ServiceError, ServiceResult};
+use crate::views::path_badge::{Badge, badges};
+use crate::views::path_progress_report::{
+    AfterStep, DoneBanner, LevelChange, LevelCheck, NextStep, QuizOffer, Stats, VersionDiff,
+    after_steps, done_banner, level_changes, level_check, next_step, path_change, stats_of,
+    version_diffs,
+};
+use crate::views::user_gap_preview::PathChange;
+use crate::views::user_goal::HomeStackOffer;
 
 mod schedule;
 

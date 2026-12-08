@@ -7,7 +7,7 @@ use uuid::Uuid;
 use super::GapItemStatus;
 use crate::api::dto::stack_suggestion::SuggestionSource;
 use crate::domain::project_skill::{ProjectSkill, ReviewStatus};
-use crate::domain::user_gap_item as gap;
+use crate::views::user_gap_item as gap;
 
 /// One suggested skill.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]

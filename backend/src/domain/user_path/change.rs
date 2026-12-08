@@ -3,7 +3,6 @@
 
 use super::{NewPath, PathChangeKind, PathDiff, PathStepRow};
 use crate::domain::stack_plan::steps::Step;
-use crate::domain::user_goal::weeks_text;
 
 /// Study hours of `steps`.
 #[must_use]
@@ -51,6 +50,19 @@ pub fn first_version(steps: &[Step]) -> NewPath {
 pub fn signed_hours(hours: i32) -> String {
     let sign = if hours >= 0 { "+" } else { "−" };
     format!("{sign}{} h", hours.unsigned_abs())
+}
+
+/// "about 3 weeks" for `hours` at `per_week` hours a week (at least one week).
+#[must_use]
+pub fn weeks_text(hours: u32, per_week: f32) -> String {
+    #[allow(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        clippy::cast_precision_loss
+    )]
+    let weeks = ((hours as f32 / per_week.max(0.5)).ceil() as u32).max(1);
+    let noun = if weeks == 1 { "week" } else { "weeks" };
+    format!("about {weeks} {noun}")
 }
 
 /// The version an add or remove of `names` saves: `before` and `after` are the steps around

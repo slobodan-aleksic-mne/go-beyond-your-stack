@@ -4,11 +4,12 @@
 use std::sync::Arc;
 
 use crate::domain::project_skill::GoalStart;
-use crate::domain::user_goal::{CardFacts, GoalCard, GoalChoice, HomeStackOffer, goal_card};
+use crate::domain::user_goal::GoalChoice;
 use crate::domain::{UserGoal, UserId, UserPathId};
 use crate::ports::JobTitleRepository;
 use crate::services::journey::{Journey, Journeys};
 use crate::services::{ProjectSkillService, ServiceResult};
+use crate::views::user_goal::{CardFacts, GoalCard, HomeStackOffer, goal_card};
 
 /// One goal with its card.
 #[derive(Debug, Clone)]

@@ -5,8 +5,8 @@ use std::collections::HashSet;
 
 use super::TreeInput;
 use crate::domain::SkillId;
-use crate::domain::skill_tree::{NodeState, TreeNode};
 use crate::domain::stack_plan::content::KnownSkill;
+use crate::views::skill_tree::{NodeState, TreeNode};
 
 /// Who stands on the left, in order.
 #[derive(Debug, Clone)]

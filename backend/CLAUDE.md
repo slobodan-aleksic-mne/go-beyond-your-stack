@@ -31,6 +31,9 @@ src/
                      plans, role skills (role.rs), head start (fit.rs), order reasons (why.rs)
     stack_catalog/   built once at startup from seed/ (D16): stack + plan skills, chains,
                      every goal's plan, home and goal stack choices, distances
+  views/             what the screens show, from the domain's facts: texts, labels, layout; pure,
+                     unit tests at the bottom: path_badge path_progress_report skill_tree
+                     user_gap_item user_gap_preview user_goal user_goal_preview user_path
   ports/             contracts the services need
     repositories/    one file per repository (see "Naming across layers") + RepoError
     llm.rs           trait LlmClient (JSON out), LlmError, LlmRequest, LlmTask
@@ -109,6 +112,7 @@ included**; a resource with no id before it has a bare name. Every layer has the
 | service | `services/<name>.rs` | `UserGoalService::list`, `::create` |
 | AppState | `state.rs` | field `user_goal: Arc<UserGoalService>` (the file name, singular) |
 | domain | `domain/<name>.rs` | `UserGoal`, `GoalKind` |
+| view | `views/<name>.rs` | `GoalFinished`, only when a screen needs built texts |
 | repository | `ports/repositories/<name>.rs`, `repositories/postgres/<name>.rs` | `UserGoalRepository`, `PgUserGoalRepository` |
 | table | `migrations/` | `user_goals`; a reference to it is `user_goal_id` |
 | test | `tests/api/<name>.rs`, `tests/support/in_memory/<name>.rs` | `InMemoryUserGoalRepository` |
@@ -152,8 +156,10 @@ Other ports: `LlmClient`, `Clock`. Fallbacks are domain functions over the seed'
 ## Layer rules (enforced by tests/architecture.rs)
 
 - `domain/`: no axum, sqlx, reqwest, tokio, and no other crate modules.
+- `views/`: depend on `domain/` only. A new screen text goes here, a new rule in `domain/`. Two kinds
+  of text stay in `domain/`: validation messages, and a path version's diff lines (stored with it).
 - `ports/`: traits and error types only; no adapters.
-- `services/`: depend on `domain/` and `ports/`. Never import sqlx, reqwest, `repositories/`, `llm/`,
+- `services/`: depend on `domain/`, `views/` and `ports/`. Never import sqlx, reqwest, `repositories/`, `llm/`,
   `api/` or `state`.
 - `repositories/` and `llm/`: implement ports; the only places sqlx and reqwest appear.
 - `api/`: handlers call services from `AppState`; never repositories, llm or ports.

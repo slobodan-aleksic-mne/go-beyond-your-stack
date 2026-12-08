@@ -3,7 +3,7 @@
 
 use crate::domain::SkillId;
 use crate::domain::stack_plan::states::StepState;
-use crate::domain::user_goal::weeks_text;
+use crate::domain::user_path::weeks_text;
 
 /// A step's part of one week.
 #[derive(Debug, Clone, PartialEq, Eq)]

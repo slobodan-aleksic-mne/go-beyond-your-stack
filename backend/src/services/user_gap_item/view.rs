@@ -3,11 +3,12 @@
 
 use std::collections::{HashMap, HashSet};
 
-use crate::domain::skill_tree::{Lineage, TreeInput, stack_tree};
 use crate::domain::stack_catalog::{StackCatalog, goal_label};
-use crate::domain::user_gap_item::{GapFacts, GapView, Origins, addable, gap_review, gap_view};
+use crate::domain::user_gap_item::{Origins, addable};
 use crate::domain::{GoalKind, SkillId};
 use crate::services::journey::Journey;
+use crate::views::skill_tree::{Lineage, TreeInput, stack_tree};
+use crate::views::user_gap_item::{GapFacts, GapView, gap_review, gap_view};
 
 /// The longest project title the quest shows.
 const TITLE_MAX: usize = 70;

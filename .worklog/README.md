@@ -182,10 +182,16 @@ The first command should list the commits for that decision. The second should s
 - **Agent's role:** the user asked for the guard, stopped the agent to review the plan and the file names, and had both custom skill holes, which the agent found on the way, fixed too. Its reviewer agent then found that project descriptions could still reach shared AI text. The agent had advised pushing and recording first.
 
 ### D24. SQL is checked when the project compiles
-- **When:** day 5 · **Area:** data, tooling · **Commits:** TBD · **Looking back:** it paid off at once: the compiler found a project column that may be empty, which the code read as always filled.
+- **When:** day 5 · **Area:** data, tooling · **Commits:** `38576b0` · **Looking back:** it paid off at once: the compiler found a project column that may be empty, which the code read as always filled.
 - **Context:** the queries were plain text read into tuples, so a wrong column or two swapped fields only showed when a test ran them. **Options considered:** keep them and rely on the tests; `query!` with a live database at build time; `query!` with the saved schema.
 - **Choice:** `query!` and `query_as!` with named rows, checked against the committed `.sqlx/`. **Why:** mistakes show at compile time, and a build still needs no database. Trade-off: `.sqlx/` must be refreshed after each query or migration change (one script).
 - **Agent's role:** the agent named it as the main thing missing for idiomatic Rust but advised waiting until after the deadline. The user decided to do it now; the agent did it on a separate branch.
+
+### D25. Screen texts get their own layer
+- **When:** day 5 · **Area:** architecture · **Commits:** TBD · **Looking back:** too early to say.
+- **Context:** the pure rules in `domain/` also built what the screens show (labels, sentences, the tree's layout), so the rules were harder to find. **Options considered:** leave it; build the texts in the DTOs; a pure `views/` layer between services and domain.
+- **Choice:** `views/`, which may import only `domain/`; the architecture test checks both directions. **Why:** the texts stay in Rust with their unit tests, and `domain/` is mostly rules. Trade-off: one more layer, and diff lines stored with a path version and validation messages stay in `domain/`.
+- **Agent's role:** the agent named the mix as a weak spot and advised waiting until after the deadline. The user decided to do it now; the agent moved the code.
 
 ## Anything else
 Known limitations and what comes next are in the main `README.md`.
