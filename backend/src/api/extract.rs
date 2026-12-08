@@ -7,6 +7,7 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use serde::{Serialize, de::DeserializeOwned};
+use serde_json::Value;
 
 use crate::error::ApiError;
 
@@ -24,10 +25,26 @@ impl<T: DeserializeOwned, S: Send + Sync> FromRequest<S> for Json<T> {
     type Rejection = ApiError;
 
     async fn from_request(request: Request, state: &S) -> Result<Self, ApiError> {
-        axum::Json::<T>::from_request(request, state)
+        let axum::Json(body) = axum::Json::<Value>::from_request(request, state)
             .await
-            .map(|axum::Json(value)| Self(value))
-            .map_err(|rejection| ApiError::rejected(rejection.status(), rejection.body_text()))
+            .map_err(|rejection| ApiError::rejected(rejection.status(), rejection.body_text()))?;
+        let bad = |message| ApiError::rejected(StatusCode::BAD_REQUEST, message);
+        if has_nul(&body) {
+            return Err(bad("Text can't contain a NUL character.".to_owned()));
+        }
+        serde_json::from_value(body)
+            .map(Self)
+            .map_err(|error| bad(format!("Invalid JSON body: {error}")))
+    }
+}
+
+/// Whether any text in `value` holds a NUL character, which Postgres cannot store.
+fn has_nul(value: &Value) -> bool {
+    match value {
+        Value::String(text) => text.contains('\0'),
+        Value::Array(items) => items.iter().any(has_nul),
+        Value::Object(fields) => fields.values().any(has_nul),
+        _ => false,
     }
 }
 
@@ -90,7 +107,7 @@ mod tests {
         http::StatusCode,
         routing::{get, post},
     };
-    use serde_json::{Value, json};
+    use serde_json::json;
 
     use serde::Deserialize;
     use uuid::Uuid;
@@ -149,6 +166,18 @@ mod tests {
             let reply = call(router(), request("POST", "/named", Some(body))).await;
             assert_eq!(reply.status, StatusCode::BAD_REQUEST, "{body}");
             assert_eq!(code(&reply.body), "bad_request");
+        }
+    }
+
+    #[tokio::test]
+    async fn a_nul_character_is_400_wherever_it_is() {
+        for body in [
+            r#"{"name":"a\u0000"}"#,
+            r#"{"name":"a","more":[1,"\u0000"]}"#,
+        ] {
+            let reply = call(router(), request("POST", "/named", Some(body))).await;
+            assert_eq!(reply.status, StatusCode::BAD_REQUEST, "{body}");
+            assert_eq!(reply.body["error"], "Text can't contain a NUL character.");
         }
     }
 
