@@ -1,0 +1,22 @@
+# Agent logs
+
+Readable logs of the Claude Code sessions that built this project, from 5 to 8 December 2026. They end
+shortly before the submission files were written.
+
+| Files | What they are |
+|---|---|
+| `session-01-*` | The main session, one file per day: design, frontend, API rules, Rust backend, AI, final checks |
+| `session-02-*` | A short check of the git status |
+| `session-03-*` | A side session on the frontend: custom skills, project goals, page layout |
+| `subagent-01-*`, `subagent-18-*` | `ui-reviewer`: the app reviewed in a real browser, early and at the end |
+| `subagent-02-*` to `subagent-17-*` | `reviewer`: code reviews, most of them before a commit |
+
+**What to look at first:** `session-01-2026-12-07.md` from 11:05 UTC, where the API and naming rules were
+agreed step by step before any backend code, and the `reviewer` logs next to the commits that followed.
+
+**What is in them:** the instructions, the agent's replies, every tool call and the start of its result.
+
+**What is left out:** home paths, names, emails, account ids and keys; screenshots; the model's hidden
+reasoning; system prompts; and long outputs after their first lines.
+
+Made with `scripts/scrub-session-logs.sh`.
