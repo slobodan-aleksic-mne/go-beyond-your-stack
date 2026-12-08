@@ -43,7 +43,7 @@ references: `docs/`; the demo step by step: [`docs/DEMO.md`](docs/DEMO.md).
 
 ## Run it locally
 
-Requirements: Docker with Compose.
+Requirements: Docker with Compose, and ports 8080 and 5432 free (stop a local PostgreSQL first).
 
 ```bash
 cp .env.example .env          # LLM_PROVIDER=fake works with no key
