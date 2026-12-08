@@ -1,8 +1,8 @@
 # Demo script
 
-The finished video is [`Go-Beyond-Your-Stack-Demo-v2.mp4`](Go-Beyond-Your-Stack-Demo-v2.mp4) (2:59): a screen
+The finished video is [`Go-Beyond-Your-Stack-Demo-v3.mp4`](Go-Beyond-Your-Stack-Demo-v3.mp4) (2:59): a screen
 recording of the running app with the real AI, with captions and a computer voice. Waiting times are cut, and
-the first steps of the short Go goal were finished off camera. The steps below repeat the demo by hand, or
+the first steps of the Rust project were finished off camera. The steps below repeat the demo by hand, or
 record it again: at most 3 minutes, screen recording only.
 
 ## Before recording
@@ -27,8 +27,8 @@ record it again: at most 3 minutes, screen recording only.
 | 1:12–1:25 | Path | Timeline, steps with their reason, finish date | The path in learning order, with a study plan | 3 |
 | 1:25–2:00 | Progress | Django next to Ecto, the AI lesson, **Common mistakes**. Tick the exercise, **Mark as done**, answer the quiz, save the level. Show what comes next | The AI explains the new skill through what Ana knows. The quiz is scored in Rust, not by the model | 4, 5 |
 | 2:00–2:20 | AI off | Switch the AI off in the header chip | The note is now a labelled template, the quiz becomes a level picker, everything still works | 5 |
-| 2:20–2:38 | Change goal | AI on. **Change goal** → Project: "A chat app for our support team with file uploads" → **Suggest a stack** → Elixir / Phoenix → **Review the impact** → **Approve and switch goal**. On Gap, approve a suggested skill | A project gets its own skills, each with a reason; the user decides | 1, 2, 5 |
-| 2:38–2:50 | Finished goal | The last step of a short goal (below) | A finished goal joins the profile, and the next one can start | 4 |
+| 2:20–2:38 | Change goal | AI on. **Change goal** → Project: "A fast, memory-safe image resizing API with cloud storage" → **Suggest a stack** → Rust / Axum → **Review the impact** → **Approve and switch goal**. On Gap, approve a suggested skill | A project gets its own skills, each with a reason; the user decides | 1, 2, 5 |
+| 2:38–2:50 | Finished goal | The last step of the Rust project (below) | A finished goal joins the profile, and the next one can start | 4 |
 | 2:50–3:00 | Extras | The bell with a missed day (below), dark mode, badges, a narrow window | One Rust crate, clean layers, tested | – |
 
 ### The 409 conflict
@@ -46,11 +46,11 @@ In the video, tab A's approval is the one from 0:30–0:58, so open tab B's prev
 
 Record this as its own clip:
 
-1. **Change goal** → New stack → **Go** (the language alone: 5 steps), approve, then **Generate learning path**.
-2. Not recorded: on Progress, tick and finish the first four steps (**Decide later** skips the quiz).
-3. Recorded: finish "Build a Go CLI". The page says "Go is complete"; Gap, Path and Progress leave the
+1. After the switch to the Rust project, press **Generate learning path**.
+2. Not recorded: on Progress, tick and finish every step before the last one and set its level.
+3. Recorded: finish "Build the Axum API". The page says "Every step is done"; Gap, Path and Progress leave the
    navigation; **Choose your next goal** starts the next one.
-4. Profile → Experience → **Stacks learned** shows Go with its finish time.
+4. Profile → Experience → **Projects Built** shows the project with the skills learned for it.
 
 ### The bell: a missed study day
 
