@@ -364,7 +364,8 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   step templates) and labels the result `source: "fallback"`. Nothing in the core waits on the LLM.
 - Provider- and model-agnostic: OpenAI-compatible API via `LLM_BASE_URL`, `LLM_MODEL`,
   `LLM_API_KEY` (works with Claude at `https://api.anthropic.com/v1/`). Don't send
-  `response_format`: Claude's compatible endpoint rejects `json_object`. Never log keys, headers
+  `response_format`: Claude's compatible endpoint rejects `json_object`. A request's `max_tokens`
+  is the answer's size; `openai.rs` adds room for thinking, which counts toward it. Never log keys, headers
   or full prompts.
 
 ## Security

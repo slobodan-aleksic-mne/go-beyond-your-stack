@@ -45,7 +45,7 @@ pub struct LlmRequest {
     pub system: String,
     /// The facts, user text delimited and capped (`services::prompts`).
     pub user: String,
-    /// The longest reply wanted, in tokens.
+    /// The longest answer wanted, in tokens; an adapter adds room for the model to think.
     pub max_tokens: u32,
 }
 

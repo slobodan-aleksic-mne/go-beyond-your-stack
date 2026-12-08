@@ -95,8 +95,9 @@ pub fn level_quiz(f: &StepFacts<'_>) -> LlmRequest {
         "You write a short level quiz on one skill for a developer. {DATA_RULE} Shape: \
 {{\"questions\": [exactly 5 objects {{\"level\": 1 to 5 in order, \"question\": string, \
 \"options\": [3 or 4 distinct strings], \"answer\": index of the one right option, \
-\"explanation\": one sentence on why it is right}}]}}. Level 1 is the basics, level 5 \
-expert use. Ask about the skill itself, never about the learner."
+\"explanation\": one short sentence on why it is right}}]}}. Keep questions under 20 words \
+and options under 12. Level 1 is the basics, level 5 expert use. Ask \
+about the skill itself, never about the learner."
     );
     LlmRequest {
         task: LlmTask::Quiz,

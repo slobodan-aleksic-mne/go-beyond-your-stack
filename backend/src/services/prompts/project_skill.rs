@@ -11,8 +11,9 @@ pub fn project_skill(description: &str, stack: &str, skills: &[&str]) -> LlmRequ
         "You help an experienced developer plan what to learn for a project. The stack is \
 already chosen and planned. From the skills listed, pick one to five the project itself needs \
 next to that stack, most important first, each with one sentence on what this project uses it \
-for. Never pick an alternative to the stack, and use the names exactly as listed. {DATA_RULE} \
-Shape: {{\"skills\": [{{\"name\": string, \"reason\": string (at most 200 characters)}}]}}."
+for. Pick only what the description itself calls for: one good pick is enough, and tools any \
+project could use (hosting, CI, testing, version control) count only when it names them. Never \
+pick an alternative to the stack, and use the names exactly as listed. {DATA_RULE} Shape: {{\"skills\": [{{\"name\": string, \"reason\": string (at most 200 characters)}}]}}."
     );
     let user = format!(
         "Skills: {}\n<learner>\nStack: {}\nProject: {}\n</learner>",

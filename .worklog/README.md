@@ -171,7 +171,7 @@ The first command should list the commits for that decision. The second should s
 
 ### D19. Haiku through one OpenAI-compatible adapter; a second provider only on the roadmap
 
-- **When:** day 5 · **Area:** architecture · **Commits:** `54d886c` · **Looking back:** TBD
+- **When:** day 5 · **Area:** architecture · **Commits:** `54d886c` · **Looking back:** held, after one fix. With the real model most replies were cut off: Haiku 5.5 thinks before it answers, and that counts toward `max_tokens`. The fake provider could not show it. With room added, 18 of 18 calls in a check over five goals worked at the first attempt, in 3–7 s
 - **Context:** the AI layer needs a model, and a plan for when the provider fails. **Options considered:** Haiku, Sonnet or Opus; one provider, or a second provider as an automatic fallback; retries in each adapter, or one wrapper over a small `Provider` trait.
 - **Choice:** Haiku (`claude-haiku-5-5`) through the OpenAI-compatible endpoint. Inside `llm/`, a `Provider` trait (real, fake, failing) sits under `ResilientLlm`, the only `LlmClient` services get (D5). No second provider: a failure shows the labelled template. **Why:** the replies are short JSON, and Haiku answers well within 10 s per attempt. A second provider adds a key, cost and another failure mode, and the fixed fallback already covers an outage. Trade-off: the lessons are plainer than a larger model's.
 - **Agent's role:** the agent proposed the layering. The user asked to see the architecture before any code, chose Haiku and asked for a fallback provider. Then agreed with the agent that it is only named as the next step (one more `Provider`), not built.

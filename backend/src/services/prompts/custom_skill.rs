@@ -29,9 +29,9 @@ to a learning path. Describe the skill, pick at most three prerequisites from th
 only (use their names exactly; none when nothing fits), estimate the study hours to reach a \
 working level, write one transfer note from the learner's home stack, and list three to five \
 concrete checks that show the skill is learned. {DATA_RULE} Shape: {{\"description\": string \
-(at most 2 sentences), \"prerequisites\": [{{\"name\": string, \"reason\": string}}], \
-\"hours\": integer 1-40, \"transferNote\": string (at most 3 sentences), \"checklist\": \
-[string under 120 characters, 3 to 5 items]}}."
+(at most 2 sentences), \"prerequisites\": [{{\"name\": string, \"reason\": string under 150 \
+characters}}], \"hours\": integer 1-40, \"transferNote\": string (at most 3 sentences), \"checklist\": \
+[string under 90 characters, 3 to 5 items]}}."
     );
     let plan: Vec<String> = f.plan.iter().take(30).map(|s| field(s)).collect();
     let user = format!(

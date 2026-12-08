@@ -10,6 +10,10 @@ use super::Provider;
 use crate::config::{LlmConfig, Secret};
 use crate::ports::{LlmError, LlmRequest};
 
+/// Tokens on top of the answer's own limit: models that think first (Claude 5 by default, and
+/// this endpoint cannot turn it down) count their thinking toward `max_tokens`.
+const THINKING_ROOM: u32 = 4_000;
+
 /// A provider at an OpenAI-compatible endpoint.
 #[derive(Debug, Clone)]
 pub struct OpenAiCompatibleProvider {
@@ -23,18 +27,32 @@ pub struct OpenAiCompatibleProvider {
 #[derive(Deserialize)]
 struct Completion {
     choices: Vec<Choice>,
+    #[serde(default)]
+    usage: Usage,
+}
+
+/// What the reply cost, for the log.
+#[derive(Deserialize, Default)]
+struct Usage {
+    #[serde(default)]
+    completion_tokens: u32,
 }
 
 /// One choice.
 #[derive(Deserialize)]
 struct Choice {
     message: Message,
+    /// "stop", or "length" when the token limit cut the reply off.
+    #[serde(default)]
+    finish_reason: Option<String>,
 }
 
 /// Its message.
 #[derive(Deserialize)]
 struct Message {
-    content: String,
+    /// Missing when the model wrote nothing.
+    #[serde(default)]
+    content: Option<String>,
 }
 
 impl OpenAiCompatibleProvider {
@@ -55,7 +73,7 @@ impl Provider for OpenAiCompatibleProvider {
     async fn send(&self, request: &LlmRequest) -> Result<String, LlmError> {
         let body = json!({
             "model": self.model,
-            "max_tokens": request.max_tokens,
+            "max_tokens": request.max_tokens + THINKING_ROOM,
             "messages": [
                 {"role": "system", "content": request.system},
                 {"role": "user", "content": request.user},
@@ -76,10 +94,14 @@ impl Provider for OpenAiCompatibleProvider {
             return Err(LlmError::Rejected(status.to_string()));
         }
         let completion: Completion = reply.json().await.map_err(malformed)?;
+        let (task, tokens) = (request.task.as_str(), completion.usage.completion_tokens);
+        tracing::info!(task, tokens, "the AI replied");
         let first = completion.choices.into_iter().next();
-        first
-            .map(|c| c.message.content)
-            .ok_or(LlmError::Malformed("no choices in the reply".into()))
+        let choice = first.ok_or(LlmError::Malformed("no choices in the reply".into()))?;
+        if choice.finish_reason.as_deref() == Some("length") {
+            return Err(LlmError::Malformed("cut off at the token limit".into()));
+        }
+        (choice.message.content).ok_or(LlmError::Malformed("an empty reply".into()))
     }
 }
 
@@ -178,6 +200,21 @@ mod tests {
         assert!(seen.contains("authorization: Bearer test-key"));
         assert!(seen.contains("\"model\":\"claude-haiku-5-5\""));
         assert!(!seen.contains("response_format"));
+        assert!(
+            seen.contains("\"max_tokens\":4099"),
+            "the answer's 99 plus room to think"
+        );
+    }
+
+    #[tokio::test]
+    async fn a_reply_cut_off_or_without_text_is_malformed() {
+        let cut = r#"{"choices": [{"finish_reason": "length", "message": {"content": "{\"a\""}}],
+            "usage": {"completion_tokens": 4099}}"#;
+        let error = LlmError::Malformed("cut off at the token limit".into());
+        assert_eq!(answer(200, cut).await.0, Err(error));
+        let empty = r#"{"choices": [{"finish_reason": "stop", "message": {"content": null}}]}"#;
+        let error = LlmError::Malformed("an empty reply".into());
+        assert_eq!(answer(200, empty).await.0, Err(error));
     }
 
     #[tokio::test]
