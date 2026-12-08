@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO user_skills (user_id, skill_id, level, years, added_at)\n         SELECT $1, skill, level, years, now() + position * interval '1 microsecond'\n         FROM UNNEST($2::uuid[], $3::smallint[], $4::smallint[]) WITH ORDINALITY\n              AS t(skill, level, years, position)\n         ORDER BY position\n         ON CONFLICT (user_id, skill_id) DO UPDATE\n         SET level = GREATEST(user_skills.level, EXCLUDED.level),\n             years = GREATEST(user_skills.years, EXCLUDED.years)\n         WHERE EXCLUDED.level > user_skills.level OR EXCLUDED.years > user_skills.years\n         RETURNING xmax = 0 AS \"inserted!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "inserted!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray",
+        "Int2Array",
+        "Int2Array"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "7515fdf398a03332cf929055ef22f8cea4943b49e40cc9e287040f5847c384b1"
+}

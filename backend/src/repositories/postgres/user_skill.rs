@@ -50,10 +50,10 @@ impl UserSkillRepository for PgUserSkillRepository {
         let ids: Vec<Uuid> = skills.iter().map(|s| s.skill_id.0).collect();
         let levels: Vec<i16> = skills.iter().map(|s| i16::from(s.level)).collect();
         let years: Vec<i16> = skills.iter().map(|s| i16::from(s.years)).collect();
-        // clock_timestamp() moves on per row, so the list keeps the order they were given in.
+        // A microsecond apart, so the list keeps the order they were given in.
         sqlx::query!(
             "INSERT INTO user_skills (user_id, skill_id, level, years, added_at)
-             SELECT $1, skill, level, years, clock_timestamp()
+             SELECT $1, skill, level, years, now() + position * interval '1 microsecond'
              FROM UNNEST($2::uuid[], $3::smallint[], $4::smallint[]) WITH ORDINALITY
                   AS t(skill, level, years, position)
              ORDER BY position",
@@ -118,7 +118,7 @@ pub(super) async fn merge(
     // RETURNING skips conflicting rows the WHERE left alone; xmax = 0 marks an insert.
     let changed: Vec<bool> = sqlx::query_scalar!(
         r#"INSERT INTO user_skills (user_id, skill_id, level, years, added_at)
-         SELECT $1, skill, level, years, clock_timestamp()
+         SELECT $1, skill, level, years, now() + position * interval '1 microsecond'
          FROM UNNEST($2::uuid[], $3::smallint[], $4::smallint[]) WITH ORDINALITY
               AS t(skill, level, years, position)
          ORDER BY position

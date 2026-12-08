@@ -514,6 +514,9 @@ the rule, then why, in a few words. Move a rule into the owning `CLAUDE.md` or s
 - The design PDFs are the user's own design, open to change; the binding requirements are the
   challenge's five capabilities (`CHALLENGE.md`). Never argue against a proposed change because
   "the PDF shows it differently" — judge it against the challenge. (User designed the PDF.)
+- A refactor keeps every rule in this file, the `CLAUDE.md` files and the decision log, names and
+  layers included. If one is in the way, stop before changing code: name the rule, say why it should
+  change and what that gains, and wait for the user's yes. (A size cut broke agreed rules unasked.)
 
 <!-- - Example: Use `{param}` route syntax, never `:param` (Axum 0.8; user correction, day 1). -->
 

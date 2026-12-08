@@ -25,7 +25,7 @@ pub(super) async fn reset(pool: &PgPool) -> Result<(), RepoError> {
     let years: Vec<i16> = ANA_SKILLS.iter().map(|s| i16::from(s.2)).collect();
     sqlx::query!(
         "INSERT INTO user_skills (user_id, skill_id, level, years, added_at)
-         SELECT $1, s.id, d.level, d.years, clock_timestamp()
+         SELECT $1, s.id, d.level, d.years, now() + position * interval '1 microsecond'
          FROM UNNEST($2::text[], $3::smallint[], $4::smallint[]) WITH ORDINALITY
               AS d(name, level, years, position)
          JOIN skills s ON lower(s.name) = lower(d.name) AND s.source <> 'custom'

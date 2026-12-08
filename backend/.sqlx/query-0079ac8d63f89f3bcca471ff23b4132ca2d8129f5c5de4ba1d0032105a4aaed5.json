@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO user_skills (user_id, skill_id, level, years, added_at)\n         SELECT $1, s.id, d.level, d.years, now() + position * interval '1 microsecond'\n         FROM UNNEST($2::text[], $3::smallint[], $4::smallint[]) WITH ORDINALITY\n              AS d(name, level, years, position)\n         JOIN skills s ON lower(s.name) = lower(d.name) AND s.source <> 'custom'\n         ORDER BY d.position",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "TextArray",
+        "Int2Array",
+        "Int2Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0079ac8d63f89f3bcca471ff23b4132ca2d8129f5c5de4ba1d0032105a4aaed5"
+}
