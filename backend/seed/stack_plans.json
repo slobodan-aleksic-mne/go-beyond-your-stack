@@ -2754,7 +2754,7 @@
             }
           },
           "exercise": {
-            "prompt": "Port your Django Post model to Ecto and write the query above.",
+            "prompt": "Port your Django Post model to Ecto and query the 10 newest published posts.",
             "items": [
               "Schema and migration run without errors",
               "A changeset rejects an empty title",
