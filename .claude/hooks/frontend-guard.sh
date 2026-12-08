@@ -15,9 +15,9 @@ esac
 [ -f "$path" ] || exit 0
 rel="${path#"$src"/}"
 
-# 1. Nothing in src/ imports mock data: the mock API is a separate json-server (mock-api/, D12).
+# 1. Nothing in src/ imports mock data: every value comes from the Rust API.
 if grep -qE "from ['\"][^'\"]*(mocks/|mock-api)" "$path"; then
-  echo "frontend rule: $rel imports mock data. src/ only calls the API with request(); mock endpoints live in frontend/mock-api/<feature>/routes.ts." >&2
+  echo "frontend rule: $rel imports mock data. src/ only calls the Rust API with request()." >&2
   exit 2
 fi
 
@@ -44,7 +44,7 @@ fi
 case "$rel" in
   pages/* | layouts/* | components/* | features/*/components/*)
     if grep -nE "\.sort\(|effort.*[*/]|topolog|prerequisite.*filter" "$path" >/dev/null; then
-      echo "frontend rule: $rel looks like it computes domain data (sorting, effort maths or prerequisite filtering). The API must return this ready to display; put it in frontend/mock-api/ for now. If this is pure presentation, ignore this message." >&2
+      echo "frontend rule: $rel looks like it computes domain data (sorting, effort maths or prerequisite filtering). The API must return this ready to display; compute it in Rust. If this is pure presentation, ignore this message." >&2
       exit 2
     fi ;;
 esac

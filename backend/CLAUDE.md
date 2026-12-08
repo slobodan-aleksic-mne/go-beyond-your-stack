@@ -15,6 +15,7 @@ src/
   clock.rs           SystemClock: the Clock adapter (tests use a FixedClock)
   state.rs           AppState (services only) + AppState::build(): the composition root
     repositories.rs  Repositories: one adapter per port, plus the StackCatalog
+    build.rs with.rs llm.rs  the app on Postgres, the services over any ports, the LLM provider
   error.rs           ApiError: ServiceError → HTTP status + JSON body
   domain/            pure rules and types; unit tests at the bottom of each file
     entity types, <parent>_<entity> like every layer: ids skill user user_skill user_role
@@ -22,7 +23,7 @@ src/
     skill_content skill_explanation skill_quiz user_custom_skill_draft onboarding_check
     stack_suggestion; project_skill (a project's suggestions: no route, stored as gap items);
     cross-entity rules keep rule names:
-    graph replan paging validation words (whole-word matching) stack_tier demo (Ana, the one demo source), span (role and
+    graph paging validation words (whole-word matching) stack_tier demo (Ana, the one demo source), span (role and
     project years), experience (skill links, profile merge), skill_use (derived skill years),
     schedule (the study plan's finish date and missed days), learned (what the paths taught)
     graph/           check.rs (GraphError, cycles) combine.rs (skills + kinds → Graph) kinds.rs
@@ -34,7 +35,6 @@ src/
     repositories/    one file per repository (see "Naming across layers") + RepoError
     llm.rs           trait LlmClient (JSON out), LlmError, LlmRequest, LlmTask
     clock.rs         trait Clock
-    fallback_catalog.rs  trait FallbackCatalog (fixed fallback data only)
   services/          use cases as structs, one per route file: <Name>Service (+ ServiceError
                      in services.rs); a replan is a UserPathService method
     prompts.rs       prompt text as pure functions (user text delimited and capped)
@@ -51,7 +51,6 @@ src/
     json.rs          extract_json(): JSON out of fenced or chatty model replies
     openai.rs        OpenAiCompatibleProvider (base URL, model, key)
     fake.rs failing.rs  FakeProvider, FailingProvider (an outage)
-    fallback.rs      FileFallbackCatalog: implements FallbackCatalog from seed/stacks.json + templates
   api/
     hardening.rs     harden(): body limit, timeout, panic → 500, JSON errors, headers, dev CORS
     testing.rs       #[cfg(test)] call()/request() helpers for router tests
@@ -115,14 +114,15 @@ included**; a resource with no id before it has a bare name. Every layer has the
   `search_skills`); a list is plural (`list_skill_quizzes`). A PATCH or PUT is always `update_`
   (never `approve_`); a POST to a collection is always `create_` (never a verb like `complete_`).
 - **Services:** the handler's action without the name: `update_user_gap_item` →
-  `UserGapItemService::update`. A replan is `UserPathService::replan`; `UserGapItemService` and
-  `UserGoalService` hold an `Arc<UserPathService>`.
+  `UserGapItemService::update`. A replan is `UserPathService::replan`; `UserGapItemService`
+  holds an `Arc<UserPathService>`.
 - **Domain:** entity types use the same names; rules that span entities keep rule names
-  (`graph`, `replan`, `paging`, `validation`).
+  (`graph`, `stack_plan`, `paging`, `validation`).
 - **Repositories and tables** exist only for stored entities, with the same name. Computed
   resources (`user_goal_preview`, `path_progress_report`, `onboarding_check`…) have a service but
-  no repository. Two exceptions: `StackTierRepository` (`stack_tiers`, `stack_distances`) and
-  `UserSettingRepository` (the typed settings columns of `users`). Child tables take the entity's
+  no repository. Two exceptions: `UserSettingRepository` (the typed settings
+  columns of `users`) and `SkillCompletionRepository` (exercise ticks too). `stack_tiers` and
+  `stack_distances` are written by the seeder; the app reads them from the `StackCatalog`. Child tables take the entity's
   name as prefix (`user_paths` → `user_path_steps`; `user_roles` →
   `user_role_skills`) and belong to its repository.
 
@@ -131,7 +131,6 @@ included**; a resource with no id before it has a bare name. Every layer has the
 | `UserRepository`, `UserSettingRepository` | users |
 | `SessionRepository` | sessions |
 | `SkillRepository` | skills, skill_relations |
-| `StackTierRepository` | stack_tiers, stack_distances |
 | `JobTitleRepository` | job_titles |
 | `UserSkillRepository` | user_skills |
 | `UserRoleRepository` | user_roles, user_role_skills |
@@ -140,13 +139,12 @@ included**; a resource with no id before it has a bare name. Every layer has the
 | `UserGapItemRepository` | user_gap_items |
 | `UserCustomSkillDraftRepository` | user_custom_skill_drafts |
 | `UserPathRepository` | user_paths, user_path_steps |
-| `SkillCompletionRepository` | skill_completions |
-| `SkillChecklistItemRepository` | skill_checklist_items |
+| `SkillCompletionRepository` | skill_completions, skill_checklist_items |
 | `SkillContentRepository` | skill_contents |
 | `SkillExplanationRepository` | skill_explanations |
 | `SkillQuizRepository` | skill_quizzes |
 
-Other ports: `LlmClient`, `FallbackCatalog`, `Clock`.
+Other ports: `LlmClient`, `Clock`. Fallbacks are domain functions over the seed's data, not a port.
 
 ## Layer rules (enforced by tests/architecture.rs)
 
@@ -198,7 +196,7 @@ Other ports: `LlmClient`, `FallbackCatalog`, `Clock`.
 - `tracing` with structured fields; never log secrets or full prompts.
 - Every public domain function has unit tests, including edge cases (cycles, empty gap,
   already-met skills, higher target on a done skill).
-- After changing a query: `cargo sqlx prepare`, commit `.sqlx/`.
+- Queries are `sqlx::query…` with `.bind(…)`, each run by a test against Postgres; no `query!` macros.
 - After changing a DTO: `cargo test` so ts-rs regenerates `frontend/src/api/generated/`.
 - Clippy pedantic is on as warnings: fix them or allow one locally with a reason; don't fight style
   lints for long.
@@ -211,8 +209,8 @@ Other ports: `LlmClient`, `FallbackCatalog`, `Clock`.
 - `api::harden()` adds body limit, timeout, security headers and dev-only CORS to the router.
 - Write transactions: lock the user's row first (`SELECT … FOR UPDATE`), then other tables, always
   in that order. No LLM or HTTP calls inside a transaction.
-- `UserPathRepository::save_version(plan, expected_version)` returns `RepoError::Conflict` when the
-  latest version changed; it surfaces as `409 Conflict`.
+- `UserGapItemRepository::save(…, expected)` and `UserPathRepository::create` return
+  `RepoError::Conflict` when the latest version changed; it surfaces as `409 Conflict`.
 - Idempotent writes use `ON CONFLICT`. Constraints in migrations back every invariant (unique,
   partial unique, `CHECK`, foreign keys).
 - Seeding takes `pg_advisory_xact_lock(hashtext('seed-skills'))`.

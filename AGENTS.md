@@ -75,19 +75,19 @@ go-beyond-your-stack/
 ├── .claude/   settings.json  hooks/  agents/ (reviewer, ui-reviewer)  skills/      .mcp.json (Playwright)
 ├── .githooks/pre-commit   .worklog/README.md   scripts/scrub-session-logs.sh
 ├── backend/
-│   ├── Cargo.toml  Cargo.lock  rust-toolchain.toml  .cargo/config.toml  .sqlx/  CLAUDE.md
+│   ├── Cargo.toml  Cargo.lock  rust-toolchain.toml  .cargo/config.toml  CLAUDE.md  ROUTES.md  DTOS.md
 │   ├── migrations/                 0001_initial_schema.sql …
 │   ├── seed/                       skills.json (only copy, read-only), skill_kinds.json,
-│   │                               resources.json, relations, aliases, roles, stacks, stack_tiers
+│   │                               stack_plans (with the curated links), language_goals, role_skills,
+│   │                               project_keywords, code_snippets, job_titles, stack_tiers
 │   ├── src/
 │   │   ├── main.rs  lib.rs  config.rs  telemetry.rs  state.rs  error.rs
-│   │   ├── domain.rs        domain/        entity types (<parent>_<entity>) + rules: graph replan paging validation
-│   │   ├── ports.rs         ports/         contracts: repositories/ (one per entity), llm, clock,
-│   │   │                                   fallback_catalog
+│   │   ├── domain.rs        domain/        entity types (<parent>_<entity>) + rules: graph stack_plan paging validation
+│   │   ├── ports.rs         ports/         contracts: repositories/ (one per entity), llm, clock
 │   │   ├── services.rs      services/      use cases as structs, one per route file (backend/
 │   │   │                                   CLAUDE.md "Naming across layers"), + prompts.rs
 │   │   ├── repositories.rs  repositories/  postgres/ (one per stored entity) + seed.rs
-│   │   ├── llm.rs           llm/           resilient json openai fake failing fallback
+│   │   ├── llm.rs           llm/           resilient json openai fake failing
 │   │   └── api.rs           api/           routes.rs routes/ handlers/ dto/ (32 files each), extract
 │   │                                       paging hardening
 │   └── tests/
@@ -101,9 +101,9 @@ go-beyond-your-stack/
     └── src/
         ├── main.tsx
         ├── api/         client.ts  keys.ts  generated/ (ts-rs output)
-        ├── types/       handwritten types, one per entity (until generated/ replaces them)
-        ├── features/    profile/  skills/  gap-analysis/  learning-path/
-        │                each: api.ts  components/
+        ├── types/       the client's types, one per entity, same shapes as generated/
+        ├── features/    onboarding/ profile/ skills/ experience/ gap-analysis/ learning-path/ progress/
+        │                schedule/ ai/ journey/; each: api.ts  components/
         ├── pages/       thin route components
         ├── layouts/     AppLayout
         ├── components/  ui/ (shadcn) + shared
@@ -140,14 +140,14 @@ tests/architecture.rs fails the build if a layer imports what it must not.
 - Module style: `domain.rs` next to `domain/`; no `mod.rs`. The one exception is
   `tests/support/mod.rs`, because every file directly in `tests/` becomes its own test binary.
 
-## Build order (follow it)
+## Build order (how it was built)
 
 1. Frontend against a temporary json-server mock API (D12), deleted once Rust served every route.
 2. Backend skeleton: Docker Compose, Postgres, config, telemetry, error chain, health route,
    migrations, seeding, ts-rs types, architecture test.
 3. Domain rules with unit tests → ports → repositories → services → handlers, one capability at
    a time (profile → gap → path → progress → replan), at the paths in `backend/ROUTES.md`.
-4. LLM: port, fake and failing clients, `ResilientLlm`, fallback catalog, then the real client.
+4. LLM: port, fake and failing providers, `ResilientLlm`, labelled fallbacks, then the real one.
    Custom skills and cached step content.
 
 ## Domain rules (do not break these)
@@ -160,8 +160,8 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   are provenance only; `parent_id` (UUID FK) is the runtime link.
 - **Relationship direction:** an edge `A → B` always means **learn A before B**. Types:
   `prerequisite` (decides order), `related` (effort discount), `category` (default; suggestion only).
-- **Missing skills are a feature:** alias match → graph → custom skill → LLM suggests related skills
-  with order → fallback catalog → user approves. Match existing skills by ID; never duplicate.
+- **Missing skills are a feature:** graph search → custom skill → the LLM drafts it (or a labelled
+  template) → the user reviews and adds it. Match existing skills by ID; never duplicate.
 - **Suggestions** (AI or fallback) start as `suggested`. Only `approved` ones count toward the gap
   and the path.
 - **Completion is not mastery.** Marking a step done updates progress only; the user changes their
@@ -176,10 +176,10 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   (a /health check) in a framework the user knows (same kind first: server or UI) and the new one.
   Fixed snippets only; the LLM never writes or runs code.
 - **Goals** have a type: `role`, `project` or `stack`. A stack or role resolves to its skills from
-  the seed (aliases first, then the graph); those enter the gap directly. A project has no seed
+  the seed's plans and the graph; those enter the gap directly. A project has no seed
   entry: the LLM proposes skills from the description, each validated against the graph, all
-  `suggested`. If the LLM fails, match description keywords to aliases and graph names, label the
-  result `fallback`, and offer "pick a stack instead". All three end as one set of target skills
+  `suggested`. If the LLM fails, match the description's words to graph names and keywords and label
+  the result `fallback`. All three end as one set of target skills
   with levels; the gap is that set plus its prerequisites, minus what the user has.
 - **Changing the goal** has a dry-run preview (`POST …/goal-previews`: no writes, no lock) that
   shows what the next path version keeps, adds and drops. Switching then replans as usual.
@@ -340,8 +340,8 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   step's ticked exercise share). A whole missed day shows in the header bell with the new finish
   date; "Recalculate" (`POST …/schedule-restarts`) starts the plan again from today. A new
   path version or goal starts it again too. To show it, set `users.plan_started_on` back two study days.
-- **Resources** are curated links in `seed/resources.json` (video, docs, guide, with skill id and
-  length). Never embed players; the LLM only picks a resource by id and never invents URLs.
+- **Resources** are curated links in the seed (`stack_plans.json`, `role_skills.json`): video, docs or
+  guide. Never embed players; the LLM never picks or writes a link.
 
 ## LLM rules
 
@@ -353,15 +353,15 @@ tests/architecture.rs fails the build if a layer imports what it must not.
   extracted from markdown fences or surrounding prose. Worst case 25 s, under the 30 s request
   timeout, so a slow provider ends in a labelled fallback, not a 408.
 - At most one LLM call per HTTP request; anything longer is generated once and cached.
-- **Two-level validation:** `llm/validate.rs` checks the response shape; services and domain check
-  business correctness (skill IDs exist, order is acyclic, no duplicates).
+- **Two-level validation:** `llm/` accepts only a reply with JSON; services and domain check its shape
+  and business correctness (skills exist in the graph, lengths, no duplicates).
 - **AI assistance switch** (the header chip's menu): the user's `ai-assistance` setting
   (`PATCH /api/v1/users/{user_id}/settings/{setting_id}`). Off makes every LLM call for that user fail as in an outage, so each AI spot shows its labelled
   fallback and the chip says "AI off". It is how the demo shows what the LLM adds and that it
   fails gracefully. In Rust: the service reads the setting and goes straight to the fallback when it is off;
   `GET /api/health` reports only whether a provider is configured.
-- On failure, the service uses the `FallbackCatalog` port (fixed data only: stack skill lists,
-  step templates) and labels the result `source: "fallback"`. Nothing in the core waits on the LLM.
+- On failure, the service uses fixed data from the seed (the plan's step template, word matches in
+  the skill graph) and labels the result `template` or `fallback`. Nothing in the core waits on the LLM.
 - Provider- and model-agnostic: OpenAI-compatible API via `LLM_BASE_URL`, `LLM_MODEL`,
   `LLM_API_KEY` (works with Claude at `https://api.anthropic.com/v1/`). Don't send
   `response_format`: Claude's compatible endpoint rejects `json_object`. A request's `max_tokens`
@@ -396,7 +396,7 @@ No authentication (one demo user, a deliberate scope cut), but everything else i
   (`SELECT 1 FROM users WHERE id = $1 FOR UPDATE`), then touches other tables. One fixed order
   means no deadlocks, and concurrent writes for the same user are serialized.
 - **Optimistic concurrency for replans:** the client sends the path version it was looking at;
-  `save_version` checks it under the lock. If another version was saved meanwhile, return
+  the repository checks it under the lock. If another version was saved meanwhile, return
   `409 Conflict` and the UI reloads the path instead of overwriting newer work.
 - **Idempotent actions:** "mark done" and "approve suggestion" can be sent twice safely
   (`INSERT … ON CONFLICT … DO UPDATE` / `DO NOTHING`).
@@ -471,7 +471,6 @@ cd backend && cargo llvm-cov --all-targets --fail-under-lines 100 --fail-under-f
                                                 # coverage; needs `docker compose up -d db`; with
                                                 # Homebrew Rust set LLVM_COV and LLVM_PROFDATA to
                                                 # $(brew --prefix llvm)/bin/llvm-cov and llvm-profdata
-cd backend && cargo sqlx prepare                # after changing any query; commit .sqlx/
 cd frontend && npm run dev                      # Vite on :5173, proxies /api to the Rust API on :8080
 cd frontend && npm run lint && npm run typecheck
 cd backend && cargo audit && cd ../frontend && npm audit --audit-level=high   # before submitting

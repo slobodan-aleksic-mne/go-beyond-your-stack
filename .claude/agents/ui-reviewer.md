@@ -25,14 +25,16 @@ Compare each screen with its page in `docs/Go-Beyond-Your-Stack-Design-Review-v3
    (role / project / new stack).
 2. **Profile** — skills with years and levels, learned skills, goal card, Change goal dialog with
    its preview, earned badges under the name.
-3. **Gap** — skill tree, carry-over on each card, add a skill and remove one on the page, approve /
-   reject an AI suggestion; also a project goal (suggestions to approve).
-4. **Path** — steps by tier, open the current step: transfer note with source badge, code
-   comparison, exercise checklist, resource links; Mark as done unlocks when the checklist is done.
-5. **Progress** — done banner, level dialog, "What comes next", version diff with reasons, badges.
-6. **AI coach** — open it from the header chip, run "add a requirement", apply the proposal.
-7. **AI failure** — with `LLM_PROVIDER=failing`: chip says "AI unavailable", banners with Retry
-   appear in place, everything stays usable and labelled.
+3. **Gap** — the list of missing skills, add a skill and remove one (each with its preview), the
+   skill tree; with a project goal also its suggestions (approve and reject).
+4. **Path** — timeline, steps by tier with why here, a transfer hint and resource links; study plan
+   and finish date.
+5. **Progress** — the current step: transfer note with source badge, code comparison, AI lesson,
+   "Explain more", exercise; Mark as done unlocks when the checklist is done; the level quiz;
+   "What comes next", version diff with reasons, badges.
+6. **AI off** — switch AI assistance off in the header chip's menu: the chip says "AI off", every AI
+   spot shows its labelled fallback, the level is picked by hand and everything stays usable.
+   Switch it on again afterwards.
 
 On every page: take a snapshot (structure) and a screenshot (look), read the console messages,
 and check the network requests for failures.

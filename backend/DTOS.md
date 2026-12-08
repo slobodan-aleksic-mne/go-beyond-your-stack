@@ -2,7 +2,7 @@
 
 Request and response types for every route in `ROUTES.md`. Change a DTO here first, then in Rust
 (`src/api/dto/<file>.rs`, `#[derive(TS)]`), then run `cargo test` so ts-rs regenerates
-`frontend/src/api/generated/`, which the frontend imports instead of handwritten types.
+`frontend/src/api/generated/`. The client's own types (`frontend/src/types/`) follow the same shapes.
 
 ## Conventions
 

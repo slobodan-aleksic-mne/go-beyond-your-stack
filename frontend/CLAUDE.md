@@ -21,7 +21,7 @@ src/
                         the active path id, settings, progress report, step content)
     keys.ts             query key factory
     generated/          ts-rs output; never edit by hand
-  types/                handwritten types, one file per entity + index.ts (replaced by generated/)
+  types/                handwritten types, one file per entity + index.ts; what the client imports
   features/
     onboarding/         api.ts, components/ (Wizard, StepName, StepHomeStack,
                         StepSkills, StepGoal, FirstVisitCard with "Sign in as …",
@@ -51,7 +51,7 @@ src/
                         AiStatusChip, FallbackBanner, TransferNote, CodeCompare, ResourceLinks, change-goal/ (ChangeGoalDialog:
                         pick → review the dry run → approve; used by Profile and Progress), LevelPicker, EmptyState, GoalPicker,
                         SearchSelect)
-  hooks/                shared non-data hooks (useCurrentUser)
+  hooks/                shared non-data hooks (usePageUser, useListKeys)
   lib/                  utils.ts (cn) and format.ts — display formatting only
 ```
 
@@ -128,11 +128,11 @@ Code shapes (examples): the `react-client-patterns` skill.
   searches use `SkillSearchBox`, a thin wrapper that feeds it the API's skill search.
 - An optional single choice is cleared by clicking the selected item again; never add a "None" or
   "I'm new" option for it (the user asked for untoggle, not an extra choice).
-- Mock views show the signed-in user's own data: "Your stack", carry-over, head start and
+- Every view shows the signed-in user's own data: "Your stack", carry-over, head start and
   "partly known" come from their profile, never from Ana's demo snapshots (an empty profile
   shows an empty stack, not Python / Django).
-- Role and project gaps keep their approval list below the skill tree, as it is now. The user
-  tried "review list first, then a summary line" and rejected it; don't propose it again.
+- The Gap page's order: quest header, the list of missing skills, a project's suggestions to
+  approve, the skill tree, the learning order. (The user approved this layout.)
 - "Add skill to gap" shows only a few suggestions (graph plans: up to four right under the
   stack); typed text searches the whole graph like every skill search ("dja" finds
   "Python / Django"). Never list the whole graph as suggestions.
